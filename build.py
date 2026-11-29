@@ -668,10 +668,13 @@ for i,a in enumerate(atasozleri):
     onc = atasozleri[i-1] if i>0 else None; snr = atasozleri[i+1] if i+1<len(atasozleri) else None
     gez = '<p style="margin-top:36px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">' + (f'<a href="{soz_sayfa(onc)}">Önceki: {E(onc["soz"])}</a>' if onc else "<span></span>") + (f'<a href="{soz_sayfa(snr)}">Sonraki: {E(snr["soz"])}</a>' if snr else "") + "</p>"
     _alt = [("tr",soz_sayfa(a)),("en",en_soz(a["en"]))] if a.get("en") else None
-    sayfa = bas(f"{a['soz']}: anlamı | Atasözlerimizi Yaşatalım", f"{a['soz']} atasözünün anlamı. "+(a.get("anlam") or "")[:110], soz_sayfa(a), sema=sema, og=a.get("kapak_w"), alt=_alt) + ust_koyu() + f'''
+    _sn = a["soz"].rstrip(". ")
+    _kl = (sz.get("kelime") or "") if sz.get("anlam") else ""
+    _ac = f"{_sn} atasözü ne demek? Anlamı" + (f", {_kl} sözcüğünün anlamı" if _kl else "") + (" ve kısa videosu" if v else "") + " burada."
+    sayfa = bas(f"{_sn} ne demek? Anlamı | Atasözlerimizi Yaşatalım", _ac, soz_sayfa(a), sema=sema, og=a.get("kapak_w"), alt=_alt) + ust_koyu() + f'''
 <main id="ana" class="sayfa"><div class="w"><p class="yol"><a class="eve" href="/" title="Ana sayfa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg>Ana sayfa</a> / <a href="/atasozleri/">Atasözleri</a> / No. {E(a.get("no"))}</p>
 <div class="soz-sayfa"><article class="makale"><h1 class="soz">{E(a["soz"])}</h1>
-<div class="kutu"><h2>Anlamı</h2><p>{E(a.get("anlam"))}</p></div>
+<div class="kutu"><h2>{E(_sn)} ne demek?</h2><p>{E(a.get("anlam"))}</p></div>
 {f'<div class="kutu"><h2>{E((sz.get("kelime") or "")[:1].replace("i","İ").upper()+(sz.get("kelime") or "")[1:])} ne demek?</h2><p>{E(sz.get("anlam"))}</p></div>' if sz.get("kelime") and sz.get("anlam") else ""}
 {f'<p style="margin-top:22px">Videodaki soru: {E(a.get("soru"))}</p>' if a.get("soru") else ""}{f'<p style="margin-top:14px;font-size:16px"><a href="{en_soz(a["en"])}" hreflang="en" lang="en">In English: {E(a["en"]["literal"])}</a></p>' if a.get("en") else ""}{gez}</article>
 <aside>{vid_btn(v, a["soz"]) if v else ""}</aside></div></div></main>{ALT}'''
