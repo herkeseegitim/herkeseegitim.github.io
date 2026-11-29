@@ -131,7 +131,7 @@ for d in ["fonts","img","urun","atasozleri","hakkinda","canta"]: os.makedirs(os.
 for f in ["bg.woff2","bg-ext.woff2"]: shutil.copy(os.path.join(KOK,"fonts",f), os.path.join(OUT,"fonts",f))
 os.makedirs(os.path.join(OUT,"assets"), exist_ok=True); shutil.copy(os.path.join(KOK,"src","count.js"), os.path.join(OUT,"assets","count.js"))  # GoatCounter v2.7.0, yalnız site sayfalarında
 # ---- özel gün kartları (Öğretmenim, 22 Kas): kökteki klasör bayt bayt kopyalanır; CSP hash'li tek dosya, sayaçsız, dokunulmaz
-KARTLAR = ["ogretmenim", "bilinmeyen"]  # bilinmeyen: Bilinmeyenin Kutusu (26 Kas), index.html + og.png
+KARTLAR = ["ogretmenim", "bilinmeyen", "en/holidays-around-the-world-demo"]  # bilinmeyen: Bilinmeyenin Kutusu (26 Kas), index.html + og.png; en/holidays-around-the-world-demo: Etsy yılbaşı oyununun ücretsiz demosu (29 Kas)
 for _kt in KARTLAR:
     os.makedirs(os.path.join(OUT,_kt), exist_ok=True); [shutil.copy(os.path.join(KOK,_kt,_f), os.path.join(OUT,_kt,_f)) for _f in sorted(os.listdir(os.path.join(KOK,_kt))) if _f in ("index.html","og.png")]
 css = open(os.path.join(KOK,"src","site.css"),encoding="utf-8").read()
