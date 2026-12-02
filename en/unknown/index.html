@@ -1,0 +1,3649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zvxo5ZFSAJ4xOBrnAaM4UsKmaliMgobhro/A7UGlmlY='; style-src 'sha256-SGJ6lFiLwtWcxNf86+RPgFHSJBoYcy1Od53Tr+rM9+o='; img-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://herkeseegitim.com/en/unknown/">
+<link rel="alternate" hreflang="tr" href="https://herkeseegitim.com/bilinmeyen/">
+<link rel="alternate" hreflang="en" href="https://herkeseegitim.com/en/unknown/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://herkeseegitim.com/en/unknown/">
+<meta property="og:title" content="The Box of the Unknown">
+<meta property="og:description" content="Type a topic. This box tells you what humanity still does not know about it.">
+<meta property="og:image" content="https://herkeseegitim.com/en/unknown/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<title>The Box of the Unknown · Herkese Eğitim</title>
+<meta name="description" content="Type a topic. This box tells you what humanity still does not know about it.">
+<style>
+:root{
+--kara:#f2f5df;--kara-cizgi:#d2d9b3;--murekkep:#0b2126;
+--sig:#0f424a;--deniz:#082229;--dip:#04131a;
+--isik:#ffe066;--yazi:#eaf2ec;--soluk:#93aeab;--cizgi:rgba(234,242,236,.2);
+--kutu:62px;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Noto Serif","DejaVu Serif",serif;
+--duz:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--dip);color:var(--yazi);font-family:var(--duz);min-height:100vh;overflow-x:hidden;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+
+/* kara: bilinen */
+#kara{position:relative;background:var(--kara);color:var(--murekkep);text-align:center;padding:22px 20px calc(var(--kutu)/2 + 4px);min-height:38vh;display:flex;flex-direction:column;overflow:hidden;transition:min-height .6s cubic-bezier(.2,.7,.2,1)}
+#es{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#es path{fill:none;stroke:var(--kara-cizgi);stroke-width:1.2}
+h1{position:relative;margin:0;font-size:clamp(16px,1.5vw,21px);font-weight:650;letter-spacing:.01em}
+h1 a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;padding:6px 8px;border-radius:8px}
+h1 svg{width:22px;height:22px;flex:none}
+.soz{font-family:var(--serif);font-weight:400;font-size:clamp(27px,4.3vw,62px);line-height:1.12;letter-spacing:-.012em;margin:0;text-wrap:balance;overflow:hidden;max-height:4em;transition:max-height .5s,opacity .35s,margin .5s,padding .5s}
+#soz1{position:relative;margin-top:auto;padding:18px 0 22px}
+#soz2{padding:26px 20px 0;color:var(--yazi);text-align:center}
+
+/* kıyı */
+#kiyi{position:relative;height:0;z-index:1}
+#kiyi div{position:absolute;left:0;right:0;top:-1px;height:74px;overflow:hidden;pointer-events:none}
+#kiyi svg{position:absolute;top:0;left:50%;height:74px}
+#kenar{width:2400px;margin-left:-1200px}
+#kenar path{fill:var(--kara)}
+.kopuk{width:3600px;margin-left:-1800px}
+.kopuk path{fill:none;stroke:var(--kara);stroke-width:1.4}
+#k1{top:9px;opacity:.42;animation:akis 46s linear infinite}
+#k2{top:22px;opacity:.2;animation:akis 71s linear infinite reverse}
+#k3{top:38px;opacity:.09;animation:akis 97s linear infinite}
+@keyframes akis{to{transform:translateX(-1200px)}}
+
+/* deniz: bilinmeyen */
+#deniz{position:relative;background:linear-gradient(var(--sig) 0,var(--deniz) 300px,var(--dip) 900px);padding:0 20px 30px;min-height:62vh;display:flow-root}
+#deniz:before{content:"";position:absolute;left:0;right:0;top:0;height:420px;background:radial-gradient(ellipse min(560px,75vw) 100% at 50% 0,rgba(255,224,102,.2),rgba(255,224,102,0) 70%);pointer-events:none}
+.sutun{position:relative;max-width:860px;margin:0 auto}
+#f{position:relative;z-index:3;display:flex;max-width:680px;height:var(--kutu);margin:calc(13px - var(--kutu)/2) auto 0;background:#fff;border:2.5px solid var(--murekkep);border-radius:13px;padding:5px;box-shadow:0 22px 60px -12px rgba(255,224,102,.42),0 5px 0 rgba(4,19,26,.55)}
+#f:focus-within{box-shadow:0 0 0 3px var(--isik),0 22px 60px -12px rgba(255,224,102,.55),0 5px 0 rgba(4,19,26,.55)}
+#q{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--murekkep);font:inherit;font-size:clamp(18px,1.6vw,22px);padding:0 14px;-webkit-appearance:none;appearance:none}
+#q::placeholder{color:#5a6e6b;opacity:1;text-overflow:ellipsis}
+#q{text-overflow:ellipsis}
+#q::-webkit-search-cancel-button{-webkit-appearance:none}
+#sor{background:var(--murekkep);color:var(--kara);border:0;border-radius:8px;font-weight:650;font-size:17px;padding:0 24px}
+#sor:hover{background:#17393f}
+.oneri{margin:20px auto 0;color:var(--soluk);font-size:14.5px;text-align:center;overflow:hidden;max-height:200px;transition:max-height .5s,opacity .35s,margin .5s}
+.oneri button,.yakin button{background:transparent;color:var(--yazi);border:1px solid var(--cizgi);border-radius:8px;padding:8px 13px;margin:4px 3px;font-size:14.5px}
+.oneri button:hover,.yakin button:hover{border-color:var(--isik)}
+
+body.sonuclu #kara{min-height:0}
+body.sonuclu .soz{max-height:0;opacity:0;padding-top:0;padding-bottom:0}
+body.sonuclu #soz1{padding-bottom:10px}
+body.sonuclu #oneri{max-height:0;opacity:0;margin-top:0;visibility:hidden}
+
+/* bulgu */
+#sonuc{margin:0 auto;max-width:680px}
+.bulgu{--renk:var(--isik);position:relative;padding:44px 0 10px;text-align:left}
+.bulgu.cozuk{--renk:var(--kara)}
+.yol{position:relative;padding-bottom:4px}
+.bas{position:relative;padding:4px 0 6px 34px}
+.isin{position:absolute;left:12px;top:-70px;bottom:0;width:3px;border-radius:3px;background:linear-gradient(var(--isik) 0,var(--renk) 110px,var(--renk) calc(100% - 90px),transparent);transform-origin:top;animation:in .9s cubic-bezier(.3,.7,.2,1) both;box-shadow:0 0 18px var(--renk)}
+.bos .isin{background:repeating-linear-gradient(var(--soluk) 0 6px,transparent 6px 14px);box-shadow:none;opacity:.6}
+@keyframes in{from{transform:scaleY(0)}}
+.etiket{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 14px;font-size:15px;color:var(--soluk)}
+.etiket b{color:var(--renk);font-weight:650}
+.etiket svg{width:18px;height:18px;color:var(--renk);flex:none}
+.isr{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cumle{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.9vw,56px);line-height:1.16;letter-spacing:-.012em;margin:0;color:#fbfdf6}
+.cumle i{font-style:normal;display:inline-block;white-space:pre;opacity:0;filter:blur(9px);transform:translateY(8px);transition:opacity .7s,filter .7s,transform .7s}
+.cumle i.g{opacity:1;filter:none;transform:none}
+.az .cumle i{filter:none;transform:none;transition:opacity .4s}
+.govde{padding-left:34px}
+.blok{padding:22px 0 0}
+.blok h3{font-size:15px;color:var(--soluk);margin:0 0 7px;font-weight:650}
+.blok.soru h3{font-family:var(--serif);font-weight:400;font-size:clamp(21px,2.2vw,28px);color:var(--yazi);margin-bottom:12px}
+.blok p{margin:0;line-height:1.6;font-size:clamp(16.5px,1.35vw,20px)}
+.blok h3:focus{outline:0}
+textarea{display:block;width:100%;min-height:76px;background:rgba(4,19,26,.55);color:var(--yazi);border:1px solid var(--cizgi);border-radius:10px;padding:12px 14px;font:inherit;font-size:16px;line-height:1.5;resize:vertical}
+textarea::placeholder{color:#7f9b98;opacity:1}
+.dgm{height:46px;padding:0 18px;border-radius:10px;border:1.5px solid rgba(234,242,236,.38);background:transparent;color:var(--yazi);font-size:16px}
+.dgm:hover{border-color:var(--yazi)}
+.dgm.ana{background:var(--isik);border-color:var(--isik);color:var(--murekkep);font-weight:650}
+.dgm.ana:hover{background:#ffeb99}
+.ac{margin-top:12px}
+.acik{animation:ac .45s both}
+@keyframes ac{from{opacity:0;transform:translateY(10px)}}
+.gizli{display:none}
+.bilinen{position:relative;margin:36px -14px 0;background:var(--kara);color:var(--murekkep);padding:12px 14px 18px;border-radius:0 0 6px 6px}
+.bilinen svg{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:12px}
+.bilinen svg path{fill:var(--kara)}
+.bilinen h3{color:#3d5653}
+.blok.kay{padding-top:30px}
+.kay ul{list-style:none;padding:0;margin:0}
+.kay li{margin:0 0 8px;line-height:1.45}
+.kay a{color:#bfe3f2;font-size:15px;text-underline-offset:3px}
+.tarih{color:var(--soluk);font-size:13.5px;margin-top:10px}
+.dugmeler{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.sosyal{margin-top:16px;font-size:15px;color:var(--soluk);display:flex;flex-wrap:wrap;align-items:center;gap:0 22px}
+.sosyal a,.sosyal button{color:var(--yazi);background:transparent;border:0;padding:10px 0;font-size:15px;text-align:left;text-decoration:underline;text-decoration-color:rgba(234,242,236,.35);text-underline-offset:4px;border-radius:6px}
+.sosyal a:hover,.sosyal button:hover{text-decoration-color:var(--isik)}
+.sosyal .ipucu{flex-basis:100%;font-size:13.5px;line-height:1.5;margin-top:4px}
+.yeni,.cozuldu{display:inline-block;font-style:normal;font-size:11.5px;font-weight:700;line-height:1;padding:4px 7px;border-radius:5px;background:var(--isik);color:var(--murekkep)}
+.cozuldu{background:var(--kara)}
+.isik .yeni{position:absolute;left:calc(50% + 8px);top:calc(50% - 22px);font-size:10.5px;padding:3px 5px;pointer-events:none}
+.gunluk{text-align:center;color:var(--soluk);font-size:15px;line-height:1.5;margin:16px 0 0;overflow:hidden;max-height:120px;transition:max-height .5s,opacity .35s,margin .5s}
+.gunluk button{background:transparent;border:0;color:var(--yazi);padding:8px 2px;font-size:15px;text-decoration:underline;text-decoration-color:var(--isik);text-underline-offset:4px;border-radius:6px}
+body.sonuclu .gunluk{max-height:0;opacity:0;margin-top:0;visibility:hidden}
+#cozulen{position:absolute;left:10px;top:12px;display:flex;z-index:2}
+.coz{position:relative;width:36px;height:36px;background:transparent;border:0;padding:0;border-radius:50%}
+.coz u{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--murekkep);transition:transform .2s}
+.coz u svg{display:block;width:18px;height:18px}
+.coz span{position:absolute;top:calc(100% - 2px);left:0;width:max-content;max-width:190px;text-align:left;background:var(--murekkep);color:var(--kara);font-size:13.5px;line-height:1.25;padding:6px 9px;border-radius:6px;opacity:0;pointer-events:none;z-index:5}
+.coz:hover span,.coz:focus-visible span,.coz.secili span{opacity:1}
+.coz:hover u,.coz:focus-visible u,.coz.secili u{transform:scale(1.25)}
+.coz.secili span{pointer-events:auto}
+.bos .cumle{font-size:clamp(26px,3.2vw,44px)}
+.mu{color:var(--soluk);font-size:16px;line-height:1.55;margin:14px 0 0;max-width:60ch}
+.yakin{margin:8px 0 0 -3px}
+a.dgm{display:inline-flex;align-items:center;text-decoration:none;margin-top:16px}
+
+/* harita */
+#takim{position:relative;margin:26px -20px 0;padding:0 20px;overflow:hidden}
+#hbas{text-align:center;color:var(--soluk);font-size:14.5px;margin:0 0 6px}
+#harita{position:relative;margin:0 -20px}
+#harita svg.ada{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.adi{position:absolute;transform:translate(-50%,-50%);width:84px;text-align:center;font-size:12.5px;line-height:1.2;font-weight:600;pointer-events:none}
+.adi svg{display:block;width:18px;height:18px;margin:0 auto 4px}
+.isik{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;background:transparent;border:0;padding:0;border-radius:50%;color:var(--renk)}
+.isik u{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px rgba(4,19,26,.9),0 0 16px 3px currentColor;animation:dog .7s both,nefes 5s ease-in-out infinite;transition:transform .2s}
+.isik:hover u,.isik:focus-visible u{transform:scale(1.5)}
+.isik.bakildi u{box-shadow:0 0 0 4px rgba(4,19,26,.9),0 0 0 5.5px currentColor}
+.isik.simdi u{background:var(--isik);box-shadow:0 0 0 4px rgba(4,19,26,.9),0 0 0 6px var(--isik),0 0 22px 6px var(--isik);animation:none}
+.isik span{position:absolute;bottom:calc(100% - 4px);left:50%;transform:translateX(-50%);width:max-content;max-width:190px;background:var(--kara);color:var(--murekkep);font-size:13.5px;line-height:1.25;padding:6px 9px;border-radius:6px;opacity:0;pointer-events:none;z-index:5}
+.isik.sol span{left:0;transform:none}
+.isik.sag span{left:auto;right:0;transform:none}
+.isik:hover span,.isik:focus-visible span,.isik.secili span{opacity:1}
+.isik:hover,.isik:focus-visible,.isik.secili{z-index:6}
+.isik.secili span{pointer-events:auto;box-shadow:0 0 0 2px var(--isik)}
+.isik.secili u{transform:scale(1.5)}
+@keyframes dog{from{opacity:0;transform:scale(.2)}}
+@keyframes nefes{50%{opacity:.5}}
+.az .isik u,.isik.dur u{animation:dog .7s both}
+.az .kopuk{animation:none}
+
+:focus-visible{outline:3px solid var(--isik);outline-offset:2px}
+#kara :focus-visible,.bilinen :focus-visible{outline-color:var(--murekkep)}
+#q:focus-visible{outline:0}
+
+footer{background:var(--dip);color:#86a19e;font-size:13px;text-align:center;padding:26px 18px 34px;line-height:1.65}
+footer a{color:#a9c2bf}
+
+@media (max-width:679px){
+#kara{min-height:31vh}
+#soz2{padding-top:22px}
+.oneri{margin-top:8px}
+.gunluk{margin-top:12px}
+.dugmeler .dgm{flex:1 1 auto;padding:0 12px}
+.dugmeler .dgm.ana{flex:1 0 100%}
+.sosyal{display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px}
+.sosyal>span{grid-column:1/-1}
+.sosyal>span:first-child{padding-top:4px}
+.sosyal a,.sosyal button{justify-self:start}
+.sosyal button:last-of-type{grid-column:span 2}
+}
+@media (min-width:900px){
+:root{--kutu:74px}
+#kara{min-height:39vh;padding-top:26px}
+#f{max-width:820px;border-radius:15px;padding:7px}
+#sonuc{max-width:820px}
+#sor{font-size:19px;padding:0 32px;border-radius:9px}
+.bulgu{padding-top:56px}
+.bas,.govde{padding-left:64px}
+.isin{left:26px;top:-90px;width:4px}
+.dgm{height:50px;font-size:17px;padding:0 22px}
+.bilinen{margin-left:-22px;margin-right:-22px;padding:14px 22px 22px}
+#takim{margin-top:44px}
+}
+@media (prefers-reduced-motion:reduce){
+*,*:before,*:after{animation:none!important;transition:none!important}
+.cumle i{opacity:1;filter:none;transform:none}
+}
+.siteye{position:absolute;top:12px;left:14px;z-index:20;font:600 14px/1.2 system-ui,sans-serif;color:#0b2126;opacity:.75;text-decoration:none;padding:8px 6px}.siteye:hover,.siteye:focus{opacity:1;text-decoration:underline}@media (max-width:700px){.siteye{position:static;display:block;padding:10px 14px 0;font-size:13px;background:#f2f5df}}.siteye.dil{left:auto;right:14px;font-weight:500}@media (max-width:700px){.siteye.dil{position:absolute;top:0;right:0;left:auto;padding:10px 14px 0;background:none;z-index:20}}</style>
+</head>
+<body>
+<a class="siteye" href="/en/">← Herkese Eğitim</a><a class="siteye dil" href="/bilinmeyen/" hreflang="tr" lang="tr">Türkçe</a>
+<header id="kara">
+<svg id="es" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<div id="cozulen"></div>
+<h1><a href="#" id="ev"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="1.5" y="1.5" width="19" height="19" rx="4" fill="#fff" stroke="#0b2126" stroke-width="2"/><path d="M1.5 11c2.4-2.2 4.6-2.2 7 0s4.6 2.2 7 0 3.4-1.6 5-.6V17a3.5 3.5 0 0 1-3.5 3.5H5A3.5 3.5 0 0 1 1.5 17z" fill="#0b2126"/><circle cx="11" cy="15.6" r="1.6" fill="#ffe066"/></svg>The Box of the Unknown</a></h1>
+<p class="soz" id="soz1">Every search box gives you what is known</p>
+</header>
+<div id="kiyi" aria-hidden="true"><div>
+<svg id="kenar" viewBox="0 0 2400 74"><path/></svg>
+<svg class="kopuk" id="k1" viewBox="0 0 3600 74"><path/></svg>
+<svg class="kopuk" id="k2" viewBox="0 0 3600 74"><path/></svg>
+<svg class="kopuk" id="k3" viewBox="0 0 3600 74"><path/></svg>
+</div></div>
+<main id="deniz">
+<form id="f" role="search" autocomplete="off">
+<input id="q" type="search" aria-label="Type a topic" placeholder="Type a topic: dreams, lightning, cats…" maxlength="60">
+<button id="sor" type="submit">Ask</button>
+</form>
+<p class="soz" id="soz2">This box gives you what humanity still does not know</p>
+<p class="gunluk" id="gunluk">We add a new unknown every day</p>
+<div class="oneri" id="oneri"></div>
+<section id="sonuc" aria-live="polite"></section>
+<section id="takim" aria-label="All the unknowns">
+<p id="hbas"></p>
+<div id="harita"></div>
+</section>
+</main>
+<footer>
+Every card is sourced and checked by hand. Unknowns get solved over time; every card has a last-check date.<br>
+This page does not connect to the internet; nothing you type leaves your device.<br>
+Texts are under <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en" rel="noopener">CC BY-SA 4.0</a> · <a href="https://herkeseegitim.com/en/" rel="noopener">Herkese Eğitim</a> · YouTube <a href="https://www.youtube.com/@egitimtek" rel="noopener">@egitimtek</a> · <span id="sayi"></span>
+</footer>
+<script id="havuz" type="application/json">[
+ {
+  "id": "dark-matter-01",
+  "alan": "Universe",
+  "konu": "Dark matter",
+  "arama": [
+   "dark matter",
+   "missing mass",
+   "galaxy",
+   "gravity",
+   "invisible matter"
+  ],
+  "bilinmeyen": "We do not know what dark matter is, which makes up most of the matter in the universe.",
+  "neden": "So far no detector has caught it directly. In 2026 the LZ experiment saw an interesting signal, but it did not reach the statistical threshold needed for a discovery.",
+  "bildigimiz": "Calculations suggest that about 83 percent of the matter in the universe is dark matter. Ordinary particles such as protons and neutrons make up only about 17 percent of matter.",
+  "kaynaklar": [
+   {
+    "ad": "ABD Enerji Bakanlığı: LZ Sees Surprising Result in Search for Dark Matter (Eylül 2026)",
+    "url": "https://www.energy.gov/science/articles/lz-sees-surprising-result-search-dark-matter",
+    "tur": "primary"
+   },
+   {
+    "ad": "MIT Technology Review: The search for dark matter has been blown wide open (Haziran 2026)",
+    "url": "https://www.technologyreview.com/2026/06/18/1138755/search-for-dark-matter-blown-wide-open/amp/",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "dark-energy-01",
+  "alan": "Universe",
+  "konu": "Dark energy",
+  "arama": [
+   "dark energy",
+   "expansion of the universe",
+   "accelerating universe",
+   "cosmology",
+   "vacuum energy"
+  ],
+  "bilinmeyen": "We do not know what dark energy is, which makes the expansion of the universe speed up.",
+  "neden": "It cannot be measured directly. Its effect is inferred from the expansion history of the universe. DESI data suggest it may be weakening over time, but this has not yet reached the threshold for a discovery.",
+  "bildigimiz": "The acceleration of the expansion is known from observations. In the simplest model, dark energy is treated as a constant that does not change; the DES results of January 2026 were also consistent with this model.",
+  "kaynaklar": [
+   {
+    "ad": "Fermilab (Berkeley Lab basın bülteni): New DESI results strengthen hints that dark energy may evolve (Mart 2025)",
+    "url": "https://news.fnal.gov/2025/03/new-desi-results-strengthen-hints-that-dark-energy-may-evolve/",
+    "tur": "primary"
+   },
+   {
+    "ad": "UCL: Dark Energy Survey scientists release new analysis of how the universe expands (Ocak 2026)",
+    "url": "https://www.ucl.ac.uk/news/2026/jan/dark-energy-survey-scientists-release-new-analysis-how-universe-expands",
+    "tur": "primary"
+   },
+   {
+    "ad": "Scientific American: Latest Dark Energy Study Suggests the Universe Is Even Weirder Than We Imagined",
+    "url": "https://www.scientificamerican.com/article/why-evolving-dark-energy-worries-some-physicists",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "matter-and-antimatter-imbalance-01",
+  "alan": "Universe",
+  "konu": "Matter and antimatter imbalance",
+  "arama": [
+   "antimatter",
+   "matter",
+   "big bang",
+   "why we exist",
+   "symmetry"
+  ],
+  "bilinmeyen": "We do not know why more matter than antimatter was left after the Big Bang.",
+  "neden": "According to cosmological models, the Big Bang produced equal amounts of matter and antimatter. Known physics can explain only a very small part of this difference.",
+  "bildigimiz": "When matter and antimatter meet, they destroy each other, and today's universe is made almost entirely of matter. In 2025, LHCb observed for the first time a difference in behavior between matter and antimatter in baryons.",
+  "kaynaklar": [
+   {
+    "ad": "CERN: A new piece in the matter–antimatter puzzle (Mart 2025)",
+    "url": "https://home.cern/news/news/physics/new-piece-matter-antimatter-puzzle",
+    "tur": "primary"
+   },
+   {
+    "ad": "Nature (2025): Observation of charge–parity symmetry breaking in baryon decays (LHCb)",
+    "url": "https://www.nature.com/articles/s41586-025-09119-3",
+    "tur": "primary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "the-expansion-rate-of-the-universe-01",
+  "alan": "Universe",
+  "konu": "The expansion rate of the universe (the Hubble tension)",
+  "arama": [
+   "hubble",
+   "expansion rate",
+   "how fast the universe expands",
+   "cosmology",
+   "webb telescope"
+  ],
+  "bilinmeyen": "We do not know why the expansion rate of the universe comes out different when it is measured by two different methods.",
+  "neden": "Measurements in the nearby universe give about 73, while the value inferred from the early universe gives about 67. Some teams consider the gap real, while others attribute it to measurement uncertainty.",
+  "bildigimiz": "Measurements from the Hubble and Webb telescopes agree with each other. An error in a single telescope does not seem to explain the gap in the nearby-universe measurements.",
+  "kaynaklar": [
+   {
+    "ad": "NASA: Webb, Hubble Telescopes Affirm Universe's Expansion Rate, Puzzle Persists",
+    "url": "https://science.nasa.gov/missions/webb/nasas-webb-hubble-telescopes-affirm-universes-expansion-rate-puzzle-persists/",
+    "tur": "primary"
+   },
+   {
+    "ad": "Physics World: Cosmic conflict continues: new data fuel the Hubble tension debate (Haziran 2025)",
+    "url": "https://physicsworld.com/a/cosmic-conflict-continues-new-data-fuel-the-hubble-tension-debate/",
+    "tur": "secondary"
+   },
+   {
+    "ad": "arXiv (2026): The Hubble tension: A decade review",
+    "url": "https://arxiv.org/html/2606.20434",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "medium"
+ },
+ {
+  "id": "the-highest-energy-cosmic-rays-01",
+  "alan": "Universe",
+  "konu": "The highest-energy cosmic rays",
+  "arama": [
+   "cosmic ray",
+   "particle from space",
+   "amaterasu",
+   "most powerful particle",
+   "energetic particle"
+  ],
+  "bilinmeyen": "We do not know where the highest-energy cosmic rays in the universe come from.",
+  "neden": "These particles reach Earth very rarely. The direction of the Amaterasu particle, detected in 2021, did not point to any known powerful source.",
+  "bildigimiz": "These particles hit the atmosphere and create showers of particles, which are measured with ground detectors. Their energies are tens of millions of times higher than those of human-made accelerators.",
+  "kaynaklar": [
+   {
+    "ad": "Utah Üniversitesi (EurekAlert): Telescope Array detects second highest-energy cosmic ray ever (Kasım 2023)",
+    "url": "https://www.eurekalert.org/news-releases/1008840",
+    "tur": "primary"
+   },
+   {
+    "ad": "Physics World: Mysterious ultrahigh-energy cosmic ray puzzles astronomers (Kasım 2023)",
+    "url": "https://physicsworld.com/a/mysterious-ultrahigh-energy-cosmic-ray-puzzles-astronomers/",
+    "tur": "secondary"
+   },
+   {
+    "ad": "Penn State: Ultrahigh-energy cosmic messengers may carry ultraheavy secrets (Mayıs 2026)",
+    "url": "https://science.psu.edu/news/ultrahigh-energy-cosmic-messengers-may-carry-ultraheavy-secrets",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "the-placebo-effect-01",
+  "alan": "Body",
+  "konu": "The placebo effect",
+  "arama": [
+   "placebo",
+   "sugar pill",
+   "expectation",
+   "belief",
+   "fake drug"
+  ],
+  "bilinmeyen": "We still cannot fully explain how the placebo effect works in the body and brain.",
+  "neden": "The effect is a mix of many factors, such as expectation, learning and context. Different mechanisms seem to come into play depending on the situation.",
+  "bildigimiz": "Many brain systems take part in the placebo response, including the body's own opioids and dopamine. The effect is not only imagination; it involves changes that can be measured in the brain and body.",
+  "kaynaklar": [
+   {
+    "ad": "Nature Reviews Neuroscience (2015): The neuroscience of placebo effects: connecting context, learning and health",
+    "url": "https://link.springer.com/article/10.1038/nrn3976",
+    "tur": "primary"
+   },
+   {
+    "ad": "Annual Review of Psychology (2008): A comprehensive review of the placebo effect: recent advances and current thought",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17550344/",
+    "tur": "primary"
+   },
+   {
+    "ad": "Medicines (2025): Justice for Placebo: Placebo Effect in Clinical Trials and Everyday Practice",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11944128/",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "medium"
+ },
+ {
+  "id": "yawning-01",
+  "alan": "Body",
+  "konu": "Yawning",
+  "arama": [
+   "yawning",
+   "yawn",
+   "sleeplessness",
+   "contagious yawning",
+   "boredom"
+  ],
+  "bilinmeyen": "We still do not know what yawning is for.",
+  "neden": "There is not enough evidence for physiological explanations such as breathing, alertness or cooling the brain. The idea that it passes states like sleepiness or boredom on to others is gaining support, but it is not settled.",
+  "bildigimiz": "Yawning is seen in most vertebrates and begins in the womb. It appears most often when going from wakefulness to sleep and when seeing someone else yawn.",
+  "kaynaklar": [
+   {
+    "ad": "Neuroscience & Biobehavioral Reviews (2010): Why do we yawn?",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20382180/",
+    "tur": "primary"
+   },
+   {
+    "ad": "Sleep and Breathing (2022): Yawning and airway physiology: a scoping review and novel hypothesis",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9663362/",
+    "tur": "primary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "blood-groups-01",
+  "alan": "Body",
+  "konu": "Blood groups",
+  "arama": [
+   "blood group",
+   "a b ab o",
+   "abo",
+   "blood compatibility",
+   "antigen"
+  ],
+  "bilinmeyen": "We do not fully know why the A, B, AB and O blood groups exist, or what advantage has kept them in place.",
+  "neden": "These antigens are found not only on red blood cells but in many tissues. It has been suggested that the diversity is related to infections, but the evidence is not conclusive.",
+  "bildigimiz": "ABO blood group diversity has been preserved in humans and other primates for at least 20 million years. It is very well known to matter for blood transfusion compatibility.",
+  "kaynaklar": [
+   {
+    "ad": "BioEssays (2013): Ancestry runs deeper than blood: The evolutionary history of ABO points to cryptic variation of functional importance",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4034584/",
+    "tur": "primary"
+   },
+   {
+    "ad": "Scientific American: Why do people have different blood types?",
+    "url": "https://www.scientificamerican.com/article/why-do-people-have-differ/",
+    "tur": "secondary"
+   },
+   {
+    "ad": "Smithsonian: The Mystery of Human Blood Types",
+    "url": "https://www.smithsonianmag.com/science-nature/the-mystery-of-human-blood-types-86993838/",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "medium"
+ },
+ {
+  "id": "hiccups-01",
+  "alan": "Body",
+  "konu": "Hiccups",
+  "arama": [
+   "hiccup",
+   "hiccupping",
+   "diaphragm",
+   "reflex",
+   "jump"
+  ],
+  "bilinmeyen": "We do not know whether hiccups have any benefit for the body.",
+  "neden": "Unlike coughing and sneezing, hiccups have no established benefit. That they are very common in the womb and in infancy suggests a function related to development or evolutionary history.",
+  "bildigimiz": "In a hiccup, a sudden inhalation is followed by the closing of the larynx. This circuit is thought to be in the brainstem. Hiccups are very common in mammals.",
+  "kaynaklar": [
+   {
+    "ad": "BioEssays (2003): A phylogenetic hypothesis for the origin of hiccough",
+    "url": "https://core.ac.uk/download/357378668.pdf",
+    "tur": "primary"
+   },
+   {
+    "ad": "National Geographic: Why do we hiccup—and is there a better way to get rid of them? (Nisan 2023)",
+    "url": "https://nationalgeographic.com/science/article/hiccups-why-how-to-get-rid-of-them-fish-ancestors",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "dreams-01",
+  "alan": "Brain and sleep",
+  "konu": "Dreams",
+  "arama": [
+   "dream",
+   "dreaming",
+   "rem sleep",
+   "nightmare",
+   "sleep"
+  ],
+  "bilinmeyen": "We still do not know what dreaming is for.",
+  "neden": "Dreams can only be studied through what people report after waking, so it is hard to set up experiments. There are rival theories, such as memory consolidation, emotion regulation and threat rehearsal, and none has been settled.",
+  "bildigimiz": "Dreams are most intense during REM sleep. On average, people dream for about two hours a night.",
+  "kaynaklar": [
+   {
+    "ad": "PLOS Biology (2024): The new science of sleep: From cells to large-scale societies",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11230563/",
+    "tur": "primary"
+   },
+   {
+    "ad": "Sleep Foundation: Dreams: Why They Happen & What They Mean",
+    "url": "https://www.sleepfoundation.org/science-of-sleep/dreams",
+    "tur": "secondary"
+   },
+   {
+    "ad": "Popular Science: What's the purpose of dreaming? (Haziran 2025)",
+    "url": "https://www.popsci.com/science/what-is-the-purpose-of-dreaming/",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "the-basic-function-of-sleep-01",
+  "alan": "Brain and sleep",
+  "konu": "The basic function of sleep",
+  "arama": [
+   "sleep",
+   "why we sleep",
+   "sleeplessness",
+   "need for sleep",
+   "rest"
+  ],
+  "bilinmeyen": "We do not fully know why we sleep, that is, what the basic function of sleep is.",
+  "neden": "Sleep has been shown to have many functions, such as immunity, memory and cell repair. But no single basic function has been found that explains all of them.",
+  "bildigimiz": "Sleep seems to be universal in the animal kingdom. It is well known that lack of sleep harms learning, immunity and health.",
+  "kaynaklar": [
+   {
+    "ad": "PLOS Biology (2024): The new science of sleep: From cells to large-scale societies",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11230563/",
+    "tur": "primary"
+   },
+   {
+    "ad": "Nature Reviews Neuroscience (2019): Exploring phylogeny to find the function of sleep",
+    "url": "https://www.nature.com/articles/s41583-018-0098-9.pdf",
+    "tur": "primary"
+   },
+   {
+    "ad": "Harvard Tıp Fakültesi Uyku Bölümü: Why Do We Sleep Anyway?",
+    "url": "https://sleep.hms.harvard.edu/education-training/public-education/sleep-and-health-education-program/sleep-health-education-41",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "consciousness-01",
+  "alan": "Brain and sleep",
+  "konu": "Consciousness",
+  "arama": [
+   "consciousness",
+   "awareness",
+   "subjective experience",
+   "mind",
+   "brain"
+  ],
+  "bilinmeyen": "We do not know how the brain produces consciousness, that is, the experience of feeling something.",
+  "neden": "Theories of consciousness contradict one another. In 2025, a large experiment comparing two leading theories challenged the core claims of both and confirmed neither.",
+  "bildigimiz": "Brain activity linked to conscious perception can be measured. Which activity creates the experience itself is not known.",
+  "kaynaklar": [
+   {
+    "ad": "Nature (2025): Adversarial testing of global neuronal workspace and integrated information theories of consciousness",
+    "url": "https://eprints.ncl.ac.uk/306545",
+    "tur": "primary"
+   },
+   {
+    "ad": "Allen Enstitüsü (EurekAlert): Landmark experiment sheds new light on the origins of consciousness (Nisan 2025)",
+    "url": "https://www.eurekalert.org/news-releases/1082009",
+    "tur": "primary"
+   },
+   {
+    "ad": "Scientific American: Where does consciousness come from? Two neuroscience theories go head-to-head",
+    "url": "https://www.scientificamerican.com/article/where-does-consciousness-come-from-two-neuroscience-theories-go-head-to-head/",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "general-anesthesia-01",
+  "alan": "Brain and sleep",
+  "konu": "General anesthesia",
+  "arama": [
+   "anesthesia",
+   "narcosis",
+   "fainting",
+   "loss of consciousness",
+   "sedative drug"
+  ],
+  "bilinmeyen": "We do not fully know how general anesthesia switches off consciousness.",
+  "neden": "The molecular targets of the drugs in the brain are largely known. How these effects turn into loss of consciousness is still unclear.",
+  "bildigimiz": "The first public demonstration of general anesthesia was made with ether in 1846. Anesthetic drugs appear to disrupt the usual communication between brain regions.",
+  "kaynaklar": [
+   {
+    "ad": "Nature Reviews Neuroscience (2008): General anaesthesia: from molecular targets to neuronal pathways of sleep and arousal",
+    "url": "https://www.nature.com/articles/nrn2372",
+    "tur": "primary"
+   },
+   {
+    "ad": "Harvard Medicine Magazine: What Happens to the Brain Under Anesthesia (2026)",
+    "url": "https://magazine.hms.harvard.edu/articles/what-happens-brain-under-anesthesia",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "d-j-vu-01",
+  "alan": "Brain and sleep",
+  "konu": "Déjà vu",
+  "arama": [
+   "déjà vu",
+   "feeling of having lived this before",
+   "feeling familiar",
+   "memory",
+   "deja vu"
+  ],
+  "bilinmeyen": "We do not know why déjà vu happens.",
+  "neden": "Because it appears without warning, it is very hard to produce and study in the laboratory. There are memory-based and neurological explanations, but none has been settled.",
+  "bildigimiz": "Most people experience it at least once in their lives. It is more common in young people than in older people.",
+  "kaynaklar": [
+   {
+    "ad": "O'Connor ve Moulin: Recognition Without Identification, Erroneous Familiarity, and Déjà Vu",
+    "url": "https://core.ac.uk/download/9821305.pdf",
+    "tur": "primary"
+   },
+   {
+    "ad": "Scientific American: What Causes Déjà Vu?",
+    "url": "https://www.scientificamerican.com/article/what-causes-the-feeling-of-deja-vu/",
+    "tur": "secondary"
+   },
+   {
+    "ad": "ScienceDaily (Texas A&M, 2016): What causes déjà vu?",
+    "url": "https://sciencedaily.com/releases/2016/04/160413113530.htm",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "medium"
+ },
+ {
+  "id": "cat-purring-01",
+  "alan": "Animals",
+  "konu": "Cat purring",
+  "arama": [
+   "cat",
+   "purring",
+   "cat purr",
+   "cat sound",
+   "pet"
+  ],
+  "bilinmeyen": "How cats produce purring, and exactly what it is for, is still not settled.",
+  "neden": "For a long time it was thought that regular signals from the brain made the laryngeal muscles contract. In 2023 it was shown that cat larynxes can produce sound at purring frequency without nerve input, which reopened the debate about the explanation.",
+  "bildigimiz": "Purring is a sound made in the larynx, produced both while breathing in and while breathing out. Kittens begin purring when they are a few days old; this is thought to be related to bonding with the mother.",
+  "kaynaklar": [
+   {
+    "ad": "Current Biology (2023): Domestic cat larynges can produce purring frequencies without neural input",
+    "url": "https://phaidra.vetmeduni.ac.at/o:3419",
+    "tur": "primary"
+   },
+   {
+    "ad": "Language Log: How cats purr (Ekim 2023)",
+    "url": "https://languagelog.ldc.upenn.edu/nll/?p=60886",
+    "tur": "secondary"
+   },
+   {
+    "ad": "ABD Kongre Kütüphanesi: Why and how do cats purr?",
+    "url": "https://www.loc.gov/everyday-mysteries/zoology/item/why-and-how-do-cats-purr/",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "medium"
+ },
+ {
+  "id": "the-magnetic-compass-of-birds-01",
+  "alan": "Animals",
+  "konu": "The magnetic compass of birds",
+  "arama": [
+   "bird migration",
+   "migratory bird",
+   "navigation",
+   "magnetic field",
+   "compass",
+   "pigeon"
+  ],
+  "bilinmeyen": "Which sensor birds use to detect the Earth's magnetic field, and how, is still not settled.",
+  "neden": "What the sensor is remains unclear. In 2026, a hybrid model combining the two candidates and a new proposal based on iron-containing cells in the livers of pigeons were published; neither is settled yet.",
+  "bildigimiz": "Birds are known to use the magnetic field to find their way. There are two leading candidates: cryptochrome proteins in the eye and magnetite crystals that contain iron.",
+  "kaynaklar": [
+   {
+    "ad": "PNAS (Şubat 2026): A hybrid compass mechanism combining radical pairs and magnetite crystals",
+    "url": "https://ora.ox.ac.uk/objects/uuid:fb50ba12-a45f-41db-954c-d349f819a7c7",
+    "tur": "primary"
+   },
+   {
+    "ad": "National Geographic (Mayıs 2026): How do pigeons sense Earth's magnetic field? Scientists say they've solved the mystery.",
+    "url": "https://www.nationalgeographic.com/animals/article/pigeons-magnetic-field",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "medium"
+ },
+ {
+  "id": "how-european-eels-reproduce-01",
+  "alan": "Animals",
+  "konu": "How European eels reproduce",
+  "arama": [
+   "eel",
+   "european eel",
+   "fish migration",
+   "sargasso sea",
+   "spawning"
+  ],
+  "bilinmeyen": "European eels have never been observed spawning in the ocean, and their eggs have never been found.",
+  "neden": "Adults travel up to 10,000 kilometers to the middle of the ocean. In searches of the spawning area so far, neither eggs nor spawning adults have been found.",
+  "bildigimiz": "The Sargasso Sea is named as the spawning area because the smallest larvae are found there. In 2022, it was shown directly for the first time that adults tagged with satellite tags reached this region.",
+  "kaynaklar": [
+   {
+    "ad": "Scientific Reports (2022): First direct evidence of adult European eels migrating to their breeding place in the Sargasso Sea",
+    "url": "https://www.nature.com/articles/s41598-022-19248-8",
+    "tur": "primary"
+   },
+   {
+    "ad": "Bermuda Hükümeti: German-led research expedition returns to the Sargasso Sea to study eel larvae and ocean ecosystems (Nisan 2026)",
+    "url": "https://www.gov.bm/news/german-led-research-expedition-returns-sargasso-sea-study-eel-larvae-and-ocean-ecosystems",
+    "tur": "primary"
+   },
+   {
+    "ad": "Birleşik Krallık Hükümeti: Ancient mystery of European eel migration unravelled to help combat decline of critically endangered species (Ekim 2022)",
+    "url": "https://www.gov.uk/government/news/ancient-mystery-of-european-eel-migration-unravelled-to-help-combat-decline-of-critically-endangered-species",
+    "tur": "primary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "medium"
+ },
+ {
+  "id": "animal-play-01",
+  "alan": "Animals",
+  "konu": "Animal play",
+  "arama": [
+   "animal play",
+   "young animal",
+   "playing",
+   "dog",
+   "cat",
+   "evolution"
+  ],
+  "bilinmeyen": "We do not fully know why animals play, that is, what the real function of play is.",
+  "neden": "Play uses up energy, but its benefit is hard to measure. There are many hypotheses, such as practicing skills and social bonding, and none has been settled.",
+  "bildigimiz": "Play is seen in many groups of animals, and the best-studied examples are in mammals. In mammals, it is mostly young animals that play.",
+  "kaynaklar": [
+   {
+    "ad": "Ecology and Evolution (2023): The practicality of practice: A model of the function of play behaviour",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10507573/",
+    "tur": "primary"
+   },
+   {
+    "ad": "Neuroscience & Biobehavioral Reviews (2024): Animal play and evolution: Seven timely research issues about enigmatic phenomena",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38458553/",
+    "tur": "primary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "medium"
+ },
+ {
+  "id": "how-lightning-starts-01",
+  "alan": "Earth and climate",
+  "konu": "How lightning starts",
+  "arama": [
+   "lightning",
+   "thunder",
+   "storm",
+   "thunderclap",
+   "cloud"
+  ],
+  "bilinmeyen": "We do not fully know how lightning starts inside a cloud.",
+  "neden": "The electric fields measured in storm clouds are far below the value needed for a spark to form in air. Explanations such as high-energy electrons and cosmic rays have been proposed, and none has been settled.",
+  "bildigimiz": "In storm clouds, ice particles exchange charge when they collide, and charges separate within the cloud. Lightning is known to arise from this difference in charge.",
+  "kaynaklar": [
+   {
+    "ad": "Physics Reports (2014): The physics of lightning",
+    "url": "https://ui.adsabs.harvard.edu/abs/2014PhR...534..147D/abstract",
+    "tur": "primary"
+   },
+   {
+    "ad": "Quanta Magazine (Mayıs 2026): What Causes Lightning? The Answer Keeps Getting More Interesting.",
+    "url": "https://www.quantamagazine.org/what-causes-lightning-the-answer-keeps-getting-more-interesting-20260506/",
+    "tur": "secondary"
+   },
+   {
+    "ad": "PBS NOVA: How Lightning Works",
+    "url": "https://www.pbs.org/wgbh/nova/article/how-lightning-works/",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "why-ice-age-cycles-became-longer-01",
+  "alan": "Earth and climate",
+  "konu": "Why ice age cycles became longer",
+  "arama": [
+   "ice age",
+   "glacial period",
+   "climate cycle",
+   "milankovitch",
+   "glacier"
+  ],
+  "bilinmeyen": "We do not know why ice age cycles became longer, from 41,000 years to 100,000 years, about a million years ago.",
+  "neden": "Even whether the shift was sudden or slow is debated. There are many possible explanations, such as a decline in atmospheric carbon dioxide; how much each one mattered is not known.",
+  "bildigimiz": "Until about 1.2 million years ago, glacial cycles lasted about 41,000 years. Between 1.2 and 0.8 million years ago, they switched to cycles of about 100,000 years.",
+  "kaynaklar": [
+   {
+    "ad": "Communications Earth & Environment (2023): A gradual change is more likely to have caused the Mid-Pleistocene Transition than an abrupt event",
+    "url": "https://www.nature.com/articles/s43247-023-00754-0",
+    "tur": "primary"
+   },
+   {
+    "ad": "Eos (2021): Exploring the Dramatic Shift in Ice Age Duration",
+    "url": "https://eos.org/editors-vox/exploring-the-dramatic-shift-in-ice-age-duration",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "reversals-of-the-magnetic-poles-01",
+  "alan": "Earth and climate",
+  "konu": "Reversals of the magnetic poles",
+  "arama": [
+   "magnetic field",
+   "pole reversal",
+   "compass",
+   "north south",
+   "earth's core"
+  ],
+  "bilinmeyen": "We do not fully know why the Earth's magnetic field occasionally reverses.",
+  "neden": "The processes that trigger reversals are still actively debated. Researchers try to understand them through records in rocks and computer simulations.",
+  "bildigimiz": "It is known from rocks that the field has changed direction many times in the past. The last reversal was about 780,000 years ago.",
+  "kaynaklar": [
+   {
+    "ad": "Eos: The Quest to Understand Reversals in Earth's Magnetic Field",
+    "url": "https://eos.org/research-spotlights/the-quest-to-understand-reversals-in-earths-magnetic-field",
+    "tur": "secondary"
+   },
+   {
+    "ad": "Scientific American: Why does the Earth's magnetic field flip over the course of history?",
+    "url": "https://www.scientificamerican.com/article/why-does-the-earths-magne/",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "medium"
+ },
+ {
+  "id": "the-source-of-earth-s-water-01",
+  "alan": "Earth and climate",
+  "konu": "The source of Earth's water",
+  "arama": [
+   "ocean",
+   "where water came from",
+   "earth's water",
+   "asteroid",
+   "comet"
+  ],
+  "bilinmeyen": "We do not know how much of the water on Earth came from meteorites and how much from Earth itself.",
+  "neden": "The isotope ratio of the water is close to that of asteroids. But laboratory experiments showed that water can also form from the early Earth's own hydrogen.",
+  "bildigimiz": "Researchers today see asteroids rather than comets as the likely source. It is also possible that the two sources played a role together.",
+  "kaynaklar": [
+   {
+    "ad": "Carnegie Bilim Enstitüsü: Where did Earth get its water? (Nisan 2026)",
+    "url": "https://carnegiescience.edu/node/19889/",
+    "tur": "primary"
+   },
+   {
+    "ad": "Quanta Magazine (Haziran 2026): Where Did Earth Get Its Oceans? Maybe It Made Them Itself.",
+    "url": "https://www.quantamagazine.org/where-did-earth-get-its-oceans-maybe-it-made-them-itself-20260612/",
+    "tur": "secondary"
+   },
+   {
+    "ad": "Scientific American: Did Earth's Water Come from Meteorites?",
+    "url": "https://www.scientificamerican.com/article/did-earths-water-come-from-meteorites/",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "medium"
+ },
+ {
+  "id": "the-start-of-plate-tectonics-01",
+  "alan": "Earth and climate",
+  "konu": "The start of plate tectonics",
+  "arama": [
+   "plate tectonics",
+   "continents",
+   "earthquake",
+   "earth's crust",
+   "continental drift"
+  ],
+  "bilinmeyen": "We do not know when plate tectonics began on Earth; estimates range from 700 million to more than 4 billion years ago.",
+  "neden": "Ancient rocks may have been lost over time, leaving few records. There is not even full agreement on which features count as plate tectonics.",
+  "bildigimiz": "Earth is the only planet known to have a surface divided into moving plates. The starting date varies depending on how the evidence and the definition are interpreted.",
+  "kaynaklar": [
+   {
+    "ad": "Eos (2019): Tinkering with Tectonics",
+    "url": "https://eos.org/?p=131815",
+    "tur": "secondary"
+   },
+   {
+    "ad": "Live Science: When did plate tectonics begin?",
+    "url": "https://livescience.com/planet-earth/geology/when-did-plate-tectonics-begin",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "the-collatz-conjecture-01",
+  "alan": "Mathematics",
+  "konu": "The Collatz conjecture",
+  "arama": [
+   "collatz",
+   "3n+1",
+   "3x+1",
+   "number sequence",
+   "mathematical conjecture"
+  ],
+  "bilinmeyen": "It is still unproven that if you halve an even number and, for an odd number, multiply by three and add 1, you always reach 1.",
+  "neden": "The rule is very simple, but the behavior of the sequences is irregular and we have no general method of proof. Computers have tested it up to very large numbers and found no counterexample, but that does not count as proof.",
+  "bildigimiz": "Every starting number tested has eventually reached 1. In July 2026, a refutation produced with the help of artificial intelligence and accepted in Lean turned out to be invalid because it exploited a bug in the Lean kernel.",
+  "kaynaklar": [
+   {
+    "ad": "Scientific American: The Simplest Math Problem Could Be Unsolvable",
+    "url": "https://www.scientificamerican.com/article/the-simplest-math-problem-could-be-unsolvable/",
+    "tur": "secondary"
+   },
+   {
+    "ad": "arXiv (Şubat 2026): An improved algorithm for checking the Collatz conjecture for all n < 2^N",
+    "url": "https://arxiv.org/abs/2602.10466",
+    "tur": "primary"
+   },
+   {
+    "ad": "Leonardo de Moura (Lean): Postmortem for Kernel Soundness Bug #14576 (Ağustos 2026)",
+    "url": "https://leodemoura.github.io/blog/2026-8-1-postmortem-for-kernel-soundness-bug-14576/",
+    "tur": "primary"
+   },
+   {
+    "ad": "Gigazine (Ağustos 2026): An AI-assisted 'falsification of the Collatz conjecture' was found to be invalid, having exploited a kernel bug in Lean",
+    "url": "https://gigazine.net/gsc_news/en/20260803-collatz-lean-kernel-bug",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "the-twin-prime-conjecture-01",
+  "alan": "Mathematics",
+  "konu": "The twin prime conjecture",
+  "arama": [
+   "twin prime",
+   "prime numbers",
+   "prime pair",
+   "11 and 13",
+   "infinite"
+  ],
+  "bilinmeyen": "We do not know whether there are infinitely many pairs of primes that differ by 2 (such as 11 and 13).",
+  "neden": "There is no clear pattern in the distribution of primes, and the known sieve methods are not enough to bring the gap down to exactly 2. What has been proven is that there are infinitely many pairs of primes whose gap does not exceed a certain number.",
+  "bildigimiz": "It has been proven that there are infinitely many pairs of primes whose gap does not exceed a certain bound. This bound has shrunk over the years, and in 2026 artificial intelligence also set a record, but it did not reach 2.",
+  "kaynaklar": [
+   {
+    "ad": "Japanese Journal of Mathematics (2019): The twin prime conjecture (J. Maynard)",
+    "url": "https://www.maths.ox.ac.uk/node/32540",
+    "tur": "primary"
+   },
+   {
+    "ad": "arXiv: The \"bounded gaps between primes\" Polymath project - a retrospective",
+    "url": "https://arxiv.org/pdf/1409.8361",
+    "tur": "primary"
+   },
+   {
+    "ad": "Science News (Eylül 2026): A human set a new mathematical record. Then AI came for it",
+    "url": "https://www.sciencenews.org/article/human-math-record-twin-primes-openai",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "goldbach-s-conjecture-01",
+  "alan": "Mathematics",
+  "konu": "Goldbach's conjecture",
+  "arama": [
+   "goldbach",
+   "even number",
+   "sum of two primes",
+   "prime sum",
+   "mathematical conjecture"
+  ],
+  "bilinmeyen": "It is still unproven that every even number greater than 2 is the sum of two primes.",
+  "neden": "It has been tested up to very large numbers, but testing does not count as proof. The \"weak\" version with three primes has been proven; the main version with two primes has not.",
+  "bildigimiz": "All even numbers up to 4×10^18 have been checked by computer, and no counterexample has appeared. It was proven in 2013 that every odd number greater than 5 is the sum of three primes, and this proof was formally verified by computer in November 2026.",
+  "kaynaklar": [
+   {
+    "ad": "Quanta Magazine, Transformation bülteni (Kasım 2026): AI's ability to 'autoformalize' proofs is changing math",
+    "url": "https://www.quantamagazine.org/update/169054/",
+    "tur": "secondary"
+   },
+   {
+    "ad": "arXiv (Mart 2026): GoldbachGPU: An Open Source GPU-Accelerated Framework for Verification of Goldbach's Conjecture",
+    "url": "https://arxiv.org/html/2603.02621v1",
+    "tur": "primary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "the-odd-perfect-number-01",
+  "alan": "Mathematics",
+  "konu": "The odd perfect number",
+  "arama": [
+   "perfect number",
+   "odd number",
+   "divisors",
+   "6 and 28",
+   "prime"
+  ],
+  "bilinmeyen": "We do not know whether there is an odd number whose divisors add up to the number itself (like 6 and 28).",
+  "neden": "All known perfect numbers are even. Not a single odd example has been found, and it has not been proven that none exists.",
+  "bildigimiz": "Computer searches have shown that an odd perfect number, if one exists, must have at least 1,500 digits. Many strict conditions that such a number would have to satisfy have also been proven.",
+  "kaynaklar": [
+   {
+    "ad": "Plus Magazine (Cambridge Üniversitesi, 2020): Perfectly odd",
+    "url": "https://plus.maths.org/content/perfectly-odd",
+    "tur": "secondary"
+   },
+   {
+    "ad": "AMS Matematik Lisansüstü Blogu (2013): Odd Perfect Numbers: Do They Exist?",
+    "url": "https://blogs.ams.org/mathgradblog/2013/07/25/odd-perfect-numbers-exist/",
+    "tur": "secondary"
+   },
+   {
+    "ad": "Number Theory In Context and Interactive (Gordon College): 19.5 Odd Perfect Numbers",
+    "url": "https://math-cs.gordon.edu/ntic/ntic2017/section-oddly-perfect.html",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "medium"
+ },
+ {
+  "id": "glass-01",
+  "alan": "Everyday things",
+  "konu": "Glass",
+  "arama": [
+   "glass",
+   "window glass",
+   "glass transition",
+   "liquid or solid",
+   "cup"
+  ],
+  "bilinmeyen": "We do not fully know why glass behaves like a solid even though its atoms are disordered like those of a liquid.",
+  "neden": "As a liquid cools, the motion of its atoms does not freeze at a single sharp temperature; it slows down gradually. There is no agreement among the theories that explain this transition.",
+  "bildigimiz": "The atomic arrangement of glass resembles that of a liquid, yet it breaks like a solid. What separates glass from a liquid is less the arrangement than how much the atoms can move.",
+  "kaynaklar": [
+   {
+    "ad": "Physics Today (2016): Facets of glass physics",
+    "url": "https://physicstoday.aip.org/features/facets-of-glass-physics",
+    "tur": "primary"
+   },
+   {
+    "ad": "Tarjus (arXiv): An overview of the theories of the glass transition",
+    "url": "https://arxiv.org/pdf/1010.2938",
+    "tur": "primary"
+   },
+   {
+    "ad": "IISc Connect (Aralık 2025): Becoming Glass",
+    "url": "https://connect.iisc.ac.in/2025/12/becoming-glass/",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "turbulence-01",
+  "alan": "Everyday things",
+  "konu": "Turbulence",
+  "arama": [
+   "turbulence",
+   "choppy flow",
+   "eddy",
+   "flow",
+   "airplane shaking",
+   "stirring coffee"
+  ],
+  "bilinmeyen": "We still do not fully understand the turbulent flow of water and air; it is one of the open problems of classical physics.",
+  "neden": "The equations that govern the flow are known. But as the flow speeds up, the motion spreads into eddies of very different sizes, and observing, calculating and explaining them becomes harder.",
+  "bildigimiz": "There is progress on some aspects of turbulence, which is studied with experiments and computer simulations. The problem is not a single question but many connected ones.",
+  "kaynaklar": [
+   {
+    "ad": "Procaccia ve Sreenivasan: The State of the Art in Hydrodynamic Turbulence: Past Successes and Future Challenges",
+    "url": "https://ar5iv.arxiv.org/html/0710.5446",
+    "tur": "primary"
+   },
+   {
+    "ad": "Amerikan Fizik Derneği Akışkanlar Dinamiği Bölümü (2018): Turbulence (B. McKeon)",
+    "url": "https://meetings-archive.aps.org/dfd/2018/l24/6",
+    "tur": "primary"
+   },
+   {
+    "ad": "UC Santa Barbara KITP (2020): Turbulence Mixes Up Particles and Physicists",
+    "url": "https://www.kitp.ucsb.edu/news/turbulence-mixes-particles-and-physicists",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "medium"
+ },
+ {
+  "id": "static-electricity-01",
+  "alan": "Everyday things",
+  "konu": "Static electricity",
+  "arama": [
+   "static electricity",
+   "balloon",
+   "friction",
+   "electrification",
+   "hair",
+   "spark"
+  ],
+  "bilinmeyen": "We do not know exactly how the static charge forms when a balloon is rubbed on hair.",
+  "neden": "It is not clear whether the charge transfer happens through electrons, through ions, or through particles of material. Researchers defend different views on this.",
+  "bildigimiz": "Static electricity is one of the oldest subjects in science. Two materials can become charged when they touch and then separate.",
+  "kaynaklar": [
+   {
+    "ad": "Nature Reviews Chemistry (2019): Long-standing and unresolved issues in triboelectric charging",
+    "url": "https://www.nature.com/articles/s41570-019-0115-1.pdf",
+    "tur": "primary"
+   },
+   {
+    "ad": "Royal Society of Chemistry (2024): A comprehensive review on the mechanism of contact electrification",
+    "url": "https://pubs.rsc.org/en/content/articlehtml/2025/ta/d4ta07756c",
+    "tur": "primary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "medium"
+ },
+ {
+  "id": "how-water-starts-to-freeze-01",
+  "alan": "Everyday things",
+  "konu": "How water starts to freeze",
+  "arama": [
+   "ice",
+   "freezing",
+   "water freezing",
+   "frost",
+   "supercooled water",
+   "cloud"
+  ],
+  "bilinmeyen": "We cannot fully explain how water starts to freeze, that is, how an ice nucleus forms at the molecular level.",
+  "neden": "It is hard to reconstruct the process precisely from experimental data. The validity of classical nucleation theory has been questioned many times; there are large differences between the freezing rates given by simulations and by experiments.",
+  "bildigimiz": "Freezing pure water is surprisingly difficult; foreign particles often help ice to form. Ice formation in clouds affects precipitation and climate.",
+  "kaynaklar": [
+   {
+    "ad": "Nature Reviews Physics (2023): Atmospheric ice nucleation",
+    "url": "https://www.nature.com/articles/s42254-023-00570-7.pdf",
+    "tur": "primary"
+   },
+   {
+    "ad": "Crystal Nucleation in Liquids: Open Questions and Future Challenges in Molecular Dynamics Simulations (arXiv)",
+    "url": "https://arxiv.org/pdf/1611.06456",
+    "tur": "primary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "medium"
+ },
+ {
+  "id": "the-inner-workings-of-large-language-models-01",
+  "alan": "Artificial intelligence",
+  "konu": "The inner workings of large language models",
+  "arama": [
+   "artificial intelligence",
+   "language model",
+   "chatgpt",
+   "claude",
+   "black box",
+   "interpretability"
+  ],
+  "bilinmeyen": "We largely do not know what large language models do inside when they produce an answer.",
+  "neden": "Models are not programmed line by line; they are trained from data. The strategies they learn are largely unreadable even to their developers.",
+  "bildigimiz": "Researchers can partly trace a model's steps on some short tasks. Even analyzing a short question takes hours, and the methods capture only part of the computation.",
+  "kaynaklar": [
+   {
+    "ad": "Anthropic: Tracing the thoughts of a large language model (Mart 2025)",
+    "url": "https://www.anthropic.com/research/tracing-thoughts-language-model",
+    "tur": "primary"
+   },
+   {
+    "ad": "MIT Technology Review: Anthropic can now track the bizarre inner workings of a large language model (Mart 2025)",
+    "url": "https://www.technologyreview.com/2025/03/27/1113916/anthropic-can-now-track-the-bizarre-inner-workings-of-a-large-language-model/amp/",
+    "tur": "secondary"
+   },
+   {
+    "ad": "MIT Technology Review: Mechanistic interpretability: 10 Breakthrough Technologies 2026 (Ocak 2026)",
+    "url": "https://www.technologyreview.com/2026/01/12/1130003/",
+    "tur": "secondary"
+   },
+   {
+    "ad": "Findings of ACL 2026: Locate, Steer, and Improve: A Practical Survey of Actionable Mechanistic Interpretability in Large Language Models",
+    "url": "https://aclanthology.org/2026.findings-acl.502.pdf",
+    "tur": "primary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "why-deep-networks-generalize-01",
+  "alan": "Artificial intelligence",
+  "konu": "Why deep networks generalize",
+  "arama": [
+   "artificial intelligence",
+   "deep learning",
+   "neural network",
+   "memorization",
+   "generalization"
+  ],
+  "bilinmeyen": "We cannot fully explain why neural networks with a very large number of parameters work well on new examples even though they could simply memorize.",
+  "neden": "According to the established view, models with far more parameters than examples would be expected to do badly on new examples. In practice they do well, and there is no accepted theory that explains this.",
+  "bildigimiz": "The same networks can also easily memorize randomly labeled data. For this reason, good generalization does not seem possible to explain by the model's capacity alone.",
+  "kaynaklar": [
+   {
+    "ad": "Chatterjee ve Zielinski (arXiv): On the Generalization Mystery in Deep Learning",
+    "url": "https://arxiv.org/pdf/2203.10036",
+    "tur": "primary"
+   },
+   {
+    "ad": "Nagarajan (Carnegie Mellon, 2021): Explaining generalization in deep learning: progress and fundamental limits",
+    "url": "https://arxiv.org/pdf/2110.08922",
+    "tur": "primary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "medium"
+ },
+ {
+  "id": "in-context-learning-01",
+  "alan": "Artificial intelligence",
+  "konu": "In-context learning",
+  "arama": [
+   "artificial intelligence",
+   "language model",
+   "prompt",
+   "learning from examples",
+   "few-shot"
+  ],
+  "bilinmeyen": "How language models can learn from a few examples in a question, without being retrained, has not been fully explained.",
+  "neden": "The model only looks at a few examples, and its weights do not change. Views that explain this as a hidden learning step or as probabilistic inference contradict one another.",
+  "bildigimiz": "Models can work out what the task is from the examples given and apply it to new questions. Rival hypotheses about how this is done inside are being studied.",
+  "kaynaklar": [
+   {
+    "ad": "arXiv (2025 sürümü): A Survey to Recent Progress Towards Understanding In-Context Learning",
+    "url": "https://arxiv.org/abs/2402.02212v3",
+    "tur": "primary"
+   },
+   {
+    "ad": "EMNLP 2024: The Mystery of In-Context Learning: A Comprehensive Survey on Interpretation and Analysis",
+    "url": "https://aclanthology.org/2024.emnlp-main.795.pdf",
+    "tur": "primary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "invisible-changes-that-fool-artificial-intelligence-01",
+  "alan": "Artificial intelligence",
+  "konu": "Invisible changes that fool artificial intelligence",
+  "arama": [
+   "artificial intelligence",
+   "image recognition",
+   "fooling",
+   "adversarial",
+   "noise",
+   "panda"
+  ],
+  "bilinmeyen": "There is no shared explanation for why artificial intelligence image models are fooled by tiny changes that the eye cannot see.",
+  "neden": "Imperceptible noise added to a picture can completely change the model's classification. There are rival explanations, such as the model behaving too linearly and relying on features that are not robust.",
+  "bildigimiz": "The existence of this weakness and how to produce it are well known. Researchers are still divided on why it arises.",
+  "kaynaklar": [
+   {
+    "ad": "Akhtar ve ark. (arXiv): Advances in adversarial attacks and defenses in computer vision: A survey",
+    "url": "https://arxiv.org/pdf/2108.00401",
+    "tur": "primary"
+   },
+   {
+    "ad": "Bai ve ark. (arXiv): Recent Advances in Understanding Adversarial Robustness of Deep Neural Networks",
+    "url": "https://arxiv.org/pdf/2011.01539",
+    "tur": "primary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "medium"
+ },
+ {
+  "id": "the-reason-for-scaling-laws-01",
+  "alan": "Artificial intelligence",
+  "konu": "The reason for scaling laws",
+  "arama": [
+   "artificial intelligence",
+   "scaling",
+   "large model",
+   "more data",
+   "power law"
+  ],
+  "bilinmeyen": "Why the error falls so regularly as models grow has not been fully explained.",
+  "neden": "The error falls along a predictable power law as the model and the data grow, and this is an empirical observation. Some partial theories have been proposed, but why it is so is debated.",
+  "bildigimiz": "This regularity has been observed across many architectures and datasets. Theoretical work explains some regimes.",
+  "kaynaklar": [
+   {
+    "ad": "PNAS (2024): Explaining neural scaling laws",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11228526/",
+    "tur": "primary"
+   },
+   {
+    "ad": "arXiv (2024): Neural Scaling Laws Rooted in the Data Distribution",
+    "url": "https://arxiv.org/html/2412.07942v1",
+    "tur": "primary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "medium"
+ },
+ {
+  "id": "the-language-of-whales-01",
+  "alan": "Animals",
+  "konu": "The language of whales",
+  "arama": [
+   "whale",
+   "sperm whale",
+   "whale song",
+   "animal language",
+   "click",
+   "communication",
+   "sound"
+  ],
+  "bilinmeyen": "We do not know what the click sequences of sperm whales mean.",
+  "neden": "The structure of the sounds has begun to be decoded, but their meaning has not. According to researchers, the next step is to find out what these sounds are saying.",
+  "bildigimiz": "About 9,000 codas collected from sperm whale families in the Eastern Caribbean were studied. Rhythm, tempo, rubato and ornamentation combine to form a large number of different codas.",
+  "guven": "high",
+  "son_kontrol": "2026-11-26",
+  "kaynaklar": [
+   {
+    "ad": "MIT News: Exploring the mysterious alphabet of sperm whales (7 Mayıs 2024)",
+    "url": "https://news.mit.edu/2024/csail-ceti-explores-sperm-whale-alphabet-0507",
+    "tur": "secondary"
+   }
+  ]
+ },
+ {
+  "id": "the-domestication-of-the-dog-01",
+  "alan": "Animals",
+  "konu": "The domestication of the dog",
+  "arama": [
+   "dog",
+   "wolf",
+   "domestication",
+   "origin of the dog",
+   "first dog",
+   "pet"
+  ],
+  "bilinmeyen": "We do not know when and where wolves became dogs.",
+  "neden": "Earlier estimates were spread over a very wide range. Two studies in March 2026 pushed the starting date back but did not close the question.",
+  "bildigimiz": "Earlier estimates ranged from 135,000 to 15,000 years ago. One of the new studies looks at the ancient DNA of more than 200 dogs and wolves.",
+  "guven": "high",
+  "son_kontrol": "2026-11-26",
+  "kaynaklar": [
+   {
+    "ad": "Nature (2026): Dogs were widely distributed across western Eurasia during the Palaeolithic",
+    "url": "https://eprints.whiterose.ac.uk/id/eprint/239626/1/s41586-026-10170-x.pdf",
+    "tur": "primary"
+   },
+   {
+    "ad": "Boston Globe: New studies of old dogs help scientists understand where they came from (25 Mart 2026)",
+    "url": "https://www.bostonglobe.com/2026/03/25/nation/new-studies-old-dogs-help-scientists-understand-where-they-came/",
+    "tur": "secondary"
+   }
+  ]
+ },
+ {
+  "id": "the-long-neck-of-the-giraffe-01",
+  "alan": "Animals",
+  "konu": "The long neck of the giraffe",
+  "arama": [
+   "giraffe",
+   "neck",
+   "long neck",
+   "evolution",
+   "darwin",
+   "species"
+  ],
+  "bilinmeyen": "We do not know why the giraffe's neck grew long, whether through competition for food or competition between males.",
+  "neden": "Biologists have debated this for 150 years and still do not agree on which of the two factors matters more.",
+  "bildigimiz": "According to the first explanation, a long neck made it possible to reach leaves high up. A 2024 study found that the necks of females are proportionally longer, which supported the food explanation.",
+  "guven": "medium",
+  "son_kontrol": "2026-11-26",
+  "kaynaklar": [
+   {
+    "ad": "National Geographic: Giraffes – Necks for food or necks for sex? (28 Eylül 2010)",
+    "url": "https://www.nationalgeographic.com/science/article/giraffes-necks-for-food-or-necks-for-sex",
+    "tur": "secondary"
+   },
+   {
+    "ad": "The Conversation: Female giraffes drove the evolution of long giraffe necks in order to feed on the most nutritious leaves, new research suggests",
+    "url": "https://theconversation.com/female-giraffes-drove-the-evolution-of-long-giraffe-necks-in-order-to-feed-on-the-most-nutritious-leaves-new-research-suggests-227029",
+    "tur": "secondary"
+   }
+  ]
+ },
+ {
+  "id": "bats-tolerance-of-viruses-01",
+  "alan": "Animals",
+  "konu": "Bats' tolerance of viruses",
+  "arama": [
+   "bat",
+   "virus",
+   "immunity",
+   "disease",
+   "outbreak",
+   "tolerance"
+  ],
+  "bilinmeyen": "We do not fully know the mechanism by which bats carry many viruses without falling ill.",
+  "neden": "Immune traits vary among bat species; what one species has, another may lack. A leading explanation is that inflammatory response decreased along with flight, but the details are under study.",
+  "bildigimiz": "Bats can carry some viruses without clear signs of disease. A review in Nature links this to a balance between defense and tolerance over about 64 million years of evolution.",
+  "guven": "medium",
+  "son_kontrol": "2026-11-26",
+  "kaynaklar": [
+   {
+    "ad": "Burnet Institute: Why don't most viruses make bats sick? (21 Mart 2023)",
+    "url": "https://www.burnet.edu.au/news/why-don-t-most-viruses-make-bats-sick/",
+    "tur": "secondary"
+   },
+   {
+    "ad": "Nature (2021): Lessons from the host defences of bats, a unique viral reservoir",
+    "url": "https://link.springer.com/10.1038/s41586-020-03128-0",
+    "tur": "primary"
+   }
+  ]
+ },
+ {
+  "id": "large-animals-and-cancer-01",
+  "alan": "Animals",
+  "konu": "Large animals and cancer",
+  "arama": [
+   "cancer",
+   "elephant",
+   "whale",
+   "peto",
+   "body size",
+   "tumor",
+   "animal"
+  ],
+  "bilinmeyen": "We do not fully know why large animals get less cancer than expected for their number of cells.",
+  "neden": "The low rates in species such as elephants, dolphins and naked mole-rats are linked to tumor suppressor genes, but the mechanism is unclear. Zoo data may not reflect the situation in the wild.",
+  "bildigimiz": "In a study covering about 292 vertebrate species, cancer rates rise as body size grows, but they rise less than expected. In 2015, 19 extra copies of the TP53 gene were found in elephants.",
+  "guven": "medium",
+  "son_kontrol": "2026-11-26",
+  "kaynaklar": [
+   {
+    "ad": "Johns Hopkins Magazine: A paradox no more? Researchers poke holes in cancer prevalence puzzle",
+    "url": "https://hub.jhu.edu/magazine/2025/fall/petos-paradox-animals-size-cancer",
+    "tur": "secondary"
+   },
+   {
+    "ad": "AACR: Why Elephants Don't Get Cancer but Ferrets Do (6 Kasım 2024)",
+    "url": "https://www.aacr.org/blog/2024/11/06/why-elephants-dont-get-cancer-but-ferrets-do-cancer-prevalence-across-vertebrate-animals/",
+    "tur": "secondary"
+   }
+  ]
+ },
+ {
+  "id": "the-eight-arms-of-the-octopus-01",
+  "alan": "Animals",
+  "konu": "The eight arms of the octopus",
+  "arama": [
+   "octopus",
+   "arm",
+   "nervous system",
+   "brain",
+   "sucker",
+   "intelligence"
+  ],
+  "bilinmeyen": "We do not fully know how the octopus's brain controls its eight arms.",
+  "neden": "More than two thirds of its nerve cells are not in the brain but in the arms and body. The arms do not work completely independently either; how independent they are is being studied.",
+  "bildigimiz": "In vertebrates such as dogs, most neurons are in the brain. In the octopus, this ratio is reversed.",
+  "guven": "medium",
+  "son_kontrol": "2026-11-26",
+  "kaynaklar": [
+   {
+    "ad": "OIST: Do octopuses' arms have a mind of their own? (29 Ekim 2020)",
+    "url": "https://oist.jp/node/35601",
+    "tur": "secondary"
+   }
+  ]
+ },
+ {
+  "id": "limb-regeneration-01",
+  "alan": "Animals",
+  "konu": "Limb regeneration",
+  "arama": [
+   "axolotl",
+   "regeneration",
+   "limb",
+   "arm",
+   "salamander",
+   "fingertip",
+   "regrowth"
+  ],
+  "bilinmeyen": "We do not fully know how an axolotl's wounded cells know that they should start building a new limb.",
+  "neden": "Cells may first need to give up their old role and be reprogrammed. In humans, regeneration exists in the fingertip but not in the whole finger.",
+  "bildigimiz": "An axolotl can regrow a limb that has been severed. In humans, cut fingertips can regenerate, leaving very little scar.",
+  "guven": "medium",
+  "son_kontrol": "2026-11-26",
+  "kaynaklar": [
+   {
+    "ad": "Harvard Magazine: Regenerative Biology's Baby Steps (10 Aralık 2025)",
+    "url": "https://www.harvardmagazine.com/research/harvard-axolotl-limb-regeneration",
+    "tur": "secondary"
+   }
+  ]
+ },
+ {
+  "id": "the-cambrian-explosion-01",
+  "alan": "Animals",
+  "konu": "The Cambrian explosion",
+  "arama": [
+   "cambrian",
+   "origin of animals",
+   "fossil",
+   "evolution",
+   "oxygen",
+   "species diversity"
+  ],
+  "bilinmeyen": "We do not know why complex animals diversified so quickly at the start of the Cambrian.",
+  "neden": "Very little is known about the physical and chemical environment of that time. A single cause is not expected to be found either.",
+  "bildigimiz": "Explanations such as a rise in oxygen and the appearance of predators have been proposed. The oxygen idea, however, is being questioned by new findings.",
+  "guven": "high",
+  "son_kontrol": "2026-11-26",
+  "kaynaklar": [
+   {
+    "ad": "Nature (2016): What sparked the Cambrian explosion?",
+    "url": "https://www.nature.com/articles/530268a",
+    "tur": "secondary"
+   },
+   {
+    "ad": "PalZ (2021): Current understanding on the Cambrian Explosion: questions and answers",
+    "url": "https://link.springer.com/article/10.1007/s12542-021-00568-5",
+    "tur": "primary"
+   }
+  ]
+ },
+ {
+  "id": "how-memories-are-stored-in-the-brain-01",
+  "alan": "Brain and sleep",
+  "konu": "How memories are stored in the brain",
+  "arama": [
+   "memory",
+   "recollection",
+   "engram",
+   "brain",
+   "synapse",
+   "remembering",
+   "storage"
+  ],
+  "bilinmeyen": "We do not know exactly how and where a memory is physically stored in the brain.",
+  "neden": "The nature of the lasting trace that carries a memory, the engram, is still a puzzle. Whether information is held in groups of cells or in synapses has long been debated.",
+  "bildigimiz": "It is accepted that memories leave a physical trace in cells. These traces are called engrams.",
+  "guven": "high",
+  "son_kontrol": "2026-11-26",
+  "kaynaklar": [
+   {
+    "ad": "Science News: Somewhere in the brain is a storage device for memories (24 Ocak 2018)",
+    "url": "https://www.sciencenews.org/article/memory-brain-engram-neuroscience",
+    "tur": "secondary"
+   },
+   {
+    "ad": "The Transmitter: What makes memories last—dynamic ensembles or static synapses? (14 Ekim 2024)",
+    "url": "https://www.thetransmitter.org/the-big-picture/what-makes-memories-last-dynamic-ensembles-or-static-synapses/",
+    "tur": "secondary"
+   }
+  ]
+ },
+ {
+  "id": "earliest-childhood-memories-01",
+  "alan": "Brain and sleep",
+  "konu": "Earliest childhood memories",
+  "arama": [
+   "childhood",
+   "infancy",
+   "forgetting",
+   "first memory",
+   "not remembering",
+   "amnesia",
+   "memory"
+  ],
+  "bilinmeyen": "We do not know whether we fail to remember the memories of our first years because they never formed or because we cannot reach them.",
+  "neden": "The reason is still unclear; there are different proposals. One is that before language develops, infants cannot turn what they experience into a story.",
+  "bildigimiz": "Most people do not remember events from the first few years of life. Early childhood memories fade even during childhood.",
+  "guven": "medium",
+  "son_kontrol": "2026-11-26",
+  "kaynaklar": [
+   {
+    "ad": "Scientific American: Why You Can't Remember Being Born: A Look at 'Infantile Amnesia'",
+    "url": "https://www.scientificamerican.com/article/why-you-cant-remember-being-born-a-look-at-infantile-amnesia/",
+    "tur": "secondary"
+   },
+   {
+    "ad": "Topics in Cognitive Science (2024): Early Childhood Memories Are not Repressed: Either They Were Never Formed or Were Quickly Forgotten",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36458626/",
+    "tur": "primary"
+   }
+  ]
+ },
+ {
+  "id": "the-origin-of-human-language-01",
+  "alan": "Brain and sleep",
+  "konu": "The origin of human language",
+  "arama": [
+   "language",
+   "speech",
+   "origin of language",
+   "language evolution",
+   "communication",
+   "human"
+  ],
+  "bilinmeyen": "We do not know how and why human language evolved.",
+  "neden": "Fossils and archaeological remains do not shed light on the evolution of language.",
+  "bildigimiz": "In 2014, eight researchers wrote that the most basic questions still remain a mystery. Research on the origin of language was banned by the Linguistic Society of Paris in 1866.",
+  "guven": "medium",
+  "son_kontrol": "2026-11-26",
+  "kaynaklar": [
+   {
+    "ad": "Frontiers in Psychology (2014): The mystery of language evolution",
+    "url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2014.00401/full",
+    "tur": "primary"
+   }
+  ]
+ },
+ {
+  "id": "left-handedness-01",
+  "alan": "Brain and sleep",
+  "konu": "Left-handedness",
+  "arama": [
+   "left-handed",
+   "right-handed",
+   "hand preference",
+   "brain hemisphere",
+   "genetics",
+   "left hand"
+  ],
+  "bilinmeyen": "We do not know why about 10 percent of people are left-handed.",
+  "neden": "There is no single left-handedness gene; about 40 gene variants slightly raise the probability. Chance during development also seems to play a role.",
+  "bildigimiz": "The child of two left-handed parents is left-handed with a probability of only 25 to 30 percent. Hand preference seems to be determined before birth, as the fetus's arm movements shift to one side.",
+  "guven": "high",
+  "son_kontrol": "2026-11-26",
+  "kaynaklar": [
+   {
+    "ad": "Quanta Magazine: Why Am I Left-Handed? (13 Temmuz 2026)",
+    "url": "https://www.quantamagazine.org/why-am-i-left-handed-20260713/",
+    "tur": "secondary"
+   }
+  ]
+ },
+ {
+  "id": "the-origin-of-music-01",
+  "alan": "Brain and sleep",
+  "konu": "The origin of music",
+  "arama": [
+   "music",
+   "song",
+   "rhythm",
+   "origin of music",
+   "evolution",
+   "dance"
+  ],
+  "bilinmeyen": "We do not know why humans make music or what its evolutionary purpose is.",
+  "neden": "Neither music nor the brain fossilizes. Because solid evidence is scarce, scientists still debate the evolutionary function of music.",
+  "bildigimiz": "The oldest known instruments are bone flutes about 42,000 years old, found in caves in Germany. Music made with the voice is thought to be older than these.",
+  "guven": "medium",
+  "son_kontrol": "2026-11-26",
+  "kaynaklar": [
+   {
+    "ad": "Discover Magazine: Where Did Music Come From? Here Are the Leading Theories (29 Ocak 2021)",
+    "url": "https://www.discovermagazine.com/where-did-music-come-from-here-are-the-leading-theories-42195",
+    "tur": "secondary"
+   }
+  ]
+ },
+ {
+  "id": "the-earth-s-inner-core-01",
+  "alan": "Earth and climate",
+  "konu": "The Earth's inner core",
+  "arama": [
+   "inner core",
+   "core",
+   "center of the earth",
+   "iron",
+   "solidification",
+   "magnetic field"
+  ],
+  "bilinmeyen": "We do not know exactly when and how the Earth's solid inner core began to form.",
+  "neden": "Theory says that for solidification to begin, the core would have to cool several hundred degrees below its melting point. This does not match present estimates of the core's temperature; it is called the inner core nucleation paradox.",
+  "bildigimiz": "Conventional models put the age of the inner core between 500 and 1,100 million years. Models that take supercooling into account put it at less than 800 million years.",
+  "guven": "high",
+  "son_kontrol": "2026-11-26",
+  "kaynaklar": [
+   {
+    "ad": "Earth and Planetary Science Letters (2023): Can homogeneous nucleation resolve the inner core nucleation paradox?",
+    "url": "https://eprints.whiterose.ac.uk/199980/",
+    "tur": "primary"
+   },
+   {
+    "ad": "Nature Reviews Earth & Environment (2025): The formation and evolution of Earth's inner core",
+    "url": "https://eprints.whiterose.ac.uk/223214/1/Accepted_manuscript.pdf",
+    "tur": "primary"
+   }
+  ]
+ },
+ {
+  "id": "earthquake-prediction-01",
+  "alan": "Earth and climate",
+  "konu": "Earthquake prediction",
+  "arama": [
+   "earthquake",
+   "earthquake prediction",
+   "fault",
+   "seismology",
+   "forecast",
+   "big earthquake"
+  ],
+  "bilinmeyen": "We do not know how to predict in advance when, where and how large an earthquake will be.",
+  "neden": "Scientists can only calculate the probability of a large earthquake in a given region within a given period. This is a probability, not an exact date.",
+  "bildigimiz": "According to the USGS, neither the USGS nor any other scientist has ever predicted a major earthquake. A prediction must give the date and time, the location and the magnitude together.",
+  "guven": "high",
+  "son_kontrol": "2026-11-26",
+  "kaynaklar": [
+   {
+    "ad": "USGS: Can you predict earthquakes?",
+    "url": "https://www.usgs.gov/faqs/can-you-predict-earthquakes",
+    "tur": "primary"
+   }
+  ]
+ },
+ {
+  "id": "a-map-of-the-ocean-floor-01",
+  "alan": "Earth and climate",
+  "konu": "A map of the ocean floor",
+  "arama": [
+   "ocean",
+   "seafloor",
+   "map",
+   "depth",
+   "bathymetry",
+   "seabed"
+  ],
+  "bilinmeyen": "28.7 percent of the ocean floor has been mapped; there is no detailed map of the rest.",
+  "neden": "The data are collected through sharing by 220 organizations worldwide, and progress is measured anew each year. In the April 2026 update, about five million square kilometers were added in one year.",
+  "bildigimiz": "The Seabed 2030 project was founded in 2017. As of April 2026, 28.7 percent of the world's ocean floor has been mapped.",
+  "guven": "high",
+  "son_kontrol": "2026-11-26",
+  "kaynaklar": [
+   {
+    "ad": "IHO: Global seabed mapping reaches new milestone as five million square kilometres added in a year (28 Nisan 2026)",
+    "url": "https://iho.int/en/global-seabed-mapping-reaches-new-milestone-as-five-million-square-kilometres-added-in-a-year",
+    "tur": "primary"
+   }
+  ]
+ },
+ {
+  "id": "ball-lightning-01",
+  "alan": "Earth and climate",
+  "konu": "Ball lightning",
+  "arama": [
+   "ball lightning",
+   "globe lightning",
+   "fireball",
+   "storm",
+   "plasma",
+   "lightning"
+  ],
+  "bilinmeyen": "We do not know what ball lightning is or how it forms.",
+  "neden": "Scientists have no agreement on how and why it forms. There are very few photographs and videos, and laboratory attempts have not fully succeeded.",
+  "bildigimiz": "In 2012, researchers studying a storm in China recorded a ball lightning with a camera and a spectrometer. The spectrometer found silicon, iron and calcium; these are also present in the soil of the area.",
+  "guven": "high",
+  "son_kontrol": "2026-11-26",
+  "kaynaklar": [
+   {
+    "ad": "National Geographic: Ball lightning: weird, mysterious, perplexing, and deadly (5 Mart 2019)",
+    "url": "https://www.nationalgeographic.com/environment/article/ball-lightning",
+    "tur": "secondary"
+   },
+   {
+    "ad": "Britannica: Does Ball Lightning Exist?",
+    "url": "https://www.britannica.com/story/does-ball-lightning-exist",
+    "tur": "secondary"
+   }
+  ]
+ },
+ {
+  "id": "the-origin-of-life-01",
+  "alan": "Earth and climate",
+  "konu": "The origin of life",
+  "arama": [
+   "origin of life",
+   "beginning of life",
+   "first living thing",
+   "abiogenesis",
+   "chemistry",
+   "first cell"
+  ],
+  "bilinmeyen": "We do not know how the first living thing arose from nonliving chemistry.",
+  "neden": "NASA describes this as a great mystery and says we may never know for certain. There are several proposed ideas.",
+  "bildigimiz": "According to NASA, there is evidence that life on Earth may go back about 4 billion years. Comet impact, shock synthesis and hydrothermal vents are among the leading ideas.",
+  "guven": "high",
+  "son_kontrol": "2026-11-26",
+  "kaynaklar": [
+   {
+    "ad": "NASA: How did life first emerge on Earth?",
+    "url": "https://science.nasa.gov/astrobiology/learning-resources/alp/how-did-life-first-emerge-on-earth/",
+    "tur": "primary"
+   },
+   {
+    "ad": "NASA Science: Beginnings: Life on Our World and Others (13 Haziran 2023)",
+    "url": "https://science.nasa.gov/universe/search-for-life/beginnings-life-on-our-world-and-others/",
+    "tur": "primary"
+   }
+  ]
+ },
+ {
+  "id": "the-fermi-paradox-01",
+  "alan": "Universe",
+  "konu": "The Fermi paradox",
+  "arama": [
+   "fermi",
+   "alien",
+   "extraterrestrial life",
+   "where is everybody",
+   "seti",
+   "intelligent life"
+  ],
+  "bilinmeyen": "We do not know why we see no trace of other intelligent life in the universe, if it exists.",
+  "neden": "None of the proposed solutions is generally accepted. It is also thought that there may not be a single solution.",
+  "bildigimiz": "The paradox is the contradiction between billions of potentially habitable planets and the fact that no trace has been found. The physicist Enrico Fermi asked the question in 1950.",
+  "guven": "high",
+  "son_kontrol": "2026-11-26",
+  "kaynaklar": [
+   {
+    "ad": "Space.com: The Fermi Paradox: Where are all the aliens?",
+    "url": "https://www.space.com/25325-fermi-paradox.html",
+    "tur": "secondary"
+   },
+   {
+    "ad": "SETI Institute: If extraterrestrials are out there, why haven't we found them?",
+    "url": "https://www.seti.org/if-extraterrestrials-are-out-there-why-havent-we-found-them",
+    "tur": "primary"
+   }
+  ]
+ },
+ {
+  "id": "information-loss-in-black-holes-01",
+  "alan": "Universe",
+  "konu": "Information loss in black holes",
+  "arama": [
+   "black hole",
+   "information paradox",
+   "hawking radiation",
+   "evaporation",
+   "quantum",
+   "information loss"
+  ],
+  "bilinmeyen": "We do not know for certain how the information that falls into a black hole gets out as the black hole evaporates.",
+  "neden": "It is hard to reconcile the thermal nature of Hawking radiation with quantum mechanics preserving information. The \"island formula\" calculates the entropy of the radiation but does not show how the information gets out.",
+  "bildigimiz": "Hawking radiation is the radiation that makes black holes slowly evaporate. New calculations have eased the paradox, but the physicist Thomas Hartman of Cornell does not consider the problem solved.",
+  "guven": "medium",
+  "son_kontrol": "2026-11-26",
+  "kaynaklar": [
+   {
+    "ad": "arXiv: What can we learn about islands and state paradox from quantum information theory?",
+    "url": "https://arxiv.org/pdf/2107.09228",
+    "tur": "primary"
+   },
+   {
+    "ad": "arXiv: Finite entangling regions and information paradox in charged black holes",
+    "url": "https://arxiv.org/pdf/2409.01409",
+    "tur": "primary"
+   },
+   {
+    "ad": "Scientific American: Does the universe keep secrets? Inside the black hole information paradox",
+    "url": "https://www.scientificamerican.com/article/does-information-ever-really-disappear-physics-has-an-answer/",
+    "tur": "secondary"
+   }
+  ]
+ },
+ {
+  "id": "fast-radio-bursts-01",
+  "alan": "Universe",
+  "konu": "Fast radio bursts",
+  "arama": [
+   "fast radio burst",
+   "frb",
+   "magnetar",
+   "neutron star",
+   "radio signal",
+   "signal from space"
+  ],
+  "bilinmeyen": "We do not fully know what causes fast radio bursts.",
+  "neden": "Most bursts last milliseconds. Some come from magnetars, but not all are thought to come from the same source, and how the burst is produced is debated.",
+  "bildigimiz": "In 2020, a burst from a magnetar in our galaxy removed doubt that at least some bursts come from magnetars. The first burst was noticed in archival data in 2007.",
+  "guven": "high",
+  "son_kontrol": "2026-11-26",
+  "kaynaklar": [
+   {
+    "ad": "Scientific American: Mysterious Fast Radio Bursts Are Finally Coming into Focus",
+    "url": "https://www.scientificamerican.com/article/mysterious-fast-radio-bursts-are-finally-coming-into-focus/",
+    "tur": "secondary"
+   },
+   {
+    "ad": "Space.com: What are fast radio bursts? (31 Ağustos 2023)",
+    "url": "https://www.space.com/fast-radio-bursts",
+    "tur": "secondary"
+   },
+   {
+    "ad": "Nautilus: A Distant Planet Emitted a Burst of Radio Waves. Why? (11 Ekim 2026)",
+    "url": "https://nautil.us/a-distant-planet-emitted-a-burst-of-radio-waves-why-1285695",
+    "tur": "secondary"
+   }
+  ]
+ },
+ {
+  "id": "the-shape-of-the-universe-01",
+  "alan": "Universe",
+  "konu": "The shape of the universe",
+  "arama": [
+   "shape of the universe",
+   "infinite universe",
+   "flat universe",
+   "size of the universe",
+   "cosmology",
+   "curvature"
+  ],
+  "bilinmeyen": "We do not know whether the universe is infinite or finite.",
+  "neden": "The observable universe may be a small part of a much larger universe. Even if space is flat, it may be wrapped around on itself.",
+  "bildigimiz": "The universe looks remarkably flat; WMAP limited the curvature to within 0.4 percent of the flat value. No convincing evidence has been found so far that space wraps around on itself.",
+  "guven": "high",
+  "son_kontrol": "2026-11-26",
+  "kaynaklar": [
+   {
+    "ad": "ScienceDaily (Universe Today): Is the universe infinite? The answer gets weird fast (27 Eylül 2026)",
+    "url": "https://sciencedaily.com/releases/2026/09/260927225041.htm",
+    "tur": "secondary"
+   },
+   {
+    "ad": "NASA Science: WMAP Overview",
+    "url": "https://science.nasa.gov/mission/wmap/wmap-overview/",
+    "tur": "primary"
+   }
+  ]
+ },
+ {
+  "id": "planet-nine-01",
+  "alan": "Universe",
+  "konu": "Planet Nine",
+  "arama": [
+   "planet nine",
+   "planet 9",
+   "planet x",
+   "trans-neptunian",
+   "kuiper belt",
+   "hidden planet"
+  ],
+  "bilinmeyen": "We do not know whether there is a large \"Planet Nine\" beyond Neptune.",
+  "neden": "Its existence is inferred only from the orbital clustering of some Kuiper Belt objects; it has not been seen directly. Some researchers explain these orbits with a random distribution.",
+  "bildigimiz": "In 2016, two astronomers at Caltech predicted this planet based on indirect evidence. The stable orbit of the fourth sednoid, found in June 2026, suggests that the planet, if it exists, must be much farther away.",
+  "guven": "high",
+  "son_kontrol": "2026-11-26",
+  "kaynaklar": [
+   {
+    "ad": "NASA Science: Hypothetical Planet X",
+    "url": "https://science.nasa.gov/solar-system/planet-x",
+    "tur": "primary"
+   },
+   {
+    "ad": "ScienceDaily (The Conversation): Planet nine mystery deepens as new discovery challenges hidden planet theory (8 Haziran 2026)",
+    "url": "https://sciencedaily.com/releases/2026/06/260608040009.htm",
+    "tur": "secondary"
+   }
+  ]
+ },
+ {
+  "id": "artificial-intelligence-hallucination-01",
+  "alan": "Artificial intelligence",
+  "konu": "Artificial intelligence hallucination",
+  "arama": [
+   "hallucination",
+   "making things up",
+   "artificial intelligence",
+   "language model",
+   "false information",
+   "chatbot"
+  ],
+  "bilinmeyen": "We do not yet know a lasting cure for language models stating false information in a confident tone.",
+  "neden": "OpenAI researchers argue that training and evaluation methods reward guessing instead of saying \"I don't know.\" This explanation does not show that the problem can be eliminated completely.",
+  "bildigimiz": "Models can produce false sentences in a confident tone. According to OpenAI, accuracy cannot reach 100 percent on hard questions and in real use, because some questions have no determinable answer.",
+  "guven": "medium",
+  "son_kontrol": "2026-11-26",
+  "kaynaklar": [
+   {
+    "ad": "OpenAI: Why language models hallucinate (5 Eylül 2025)",
+    "url": "https://openai.com/index/why-language-models-hallucinate/",
+    "tur": "primary"
+   },
+   {
+    "ad": "arXiv (2025): Why Language Models Hallucinate (Kalai, Nachum, Vempala, Zhang)",
+    "url": "https://arxiv.org/pdf/2509.04664",
+    "tur": "primary"
+   },
+   {
+    "ad": "TechCrunch: Are bad incentives to blame for AI hallucinations? (7 Eylül 2025)",
+    "url": "https://techcrunch.com/2025/09/07/are-bad-incentives-to-blame-for-ai-hallucinations",
+    "tur": "secondary"
+   }
+  ]
+ },
+ {
+  "id": "does-artificial-intelligence-really-understand-01",
+  "alan": "Artificial intelligence",
+  "konu": "Does artificial intelligence really understand",
+  "arama": [
+   "artificial intelligence",
+   "understanding",
+   "language model",
+   "chatgpt",
+   "intelligence",
+   "does it understand"
+  ],
+  "bilinmeyen": "We do not know whether large language models really understand language; researchers debate this fiercely.",
+  "neden": "The debate is about whether models can be said to \"understand\" language, and the situations that language describes, in an important sense. It has also been suggested that there may be different forms of understanding.",
+  "bildigimiz": "Melanie Mitchell and David Krakauer brought together the arguments of both sides in their review published in PNAS. The authors propose a new science of intelligence that would study different forms of understanding.",
+  "guven": "high",
+  "son_kontrol": "2026-11-26",
+  "kaynaklar": [
+   {
+    "ad": "arXiv / PNAS: The Debate Over Understanding in AI's Large Language Models (Mitchell ve Krakauer)",
+    "url": "https://arxiv.org/abs/2210.13966",
+    "tur": "primary"
+   }
+  ]
+ },
+ {
+  "id": "emergent-abilities-in-large-models-01",
+  "alan": "Artificial intelligence",
+  "konu": "Emergent abilities in large models",
+  "arama": [
+   "emergent ability",
+   "emergent",
+   "large model",
+   "scale",
+   "artificial intelligence",
+   "sudden jump"
+  ],
+  "bilinmeyen": "We do not know whether the sudden jumps in ability in large models are real or a result of the way they are measured.",
+  "neden": "Earlier studies suggested that some abilities are absent in small models and suddenly present in large ones. A later study showed that these jumps can disappear when the metric is changed.",
+  "bildigimiz": "When viewed with linear or continuous metrics, performance changes smoothly and predictably. The authors say that sudden jumps may not be a fundamental property of scaling.",
+  "guven": "medium",
+  "son_kontrol": "2026-11-26",
+  "kaynaklar": [
+   {
+    "ad": "arXiv (2023): Are Emergent Abilities of Large Language Models a Mirage?",
+    "url": "https://arxiv.org/abs/2304.15004v2",
+    "tur": "primary"
+   },
+   {
+    "ad": "Stanford HAI: AI's Ostensible Emergent Abilities Are a Mirage (8 Mayıs 2023)",
+    "url": "https://hai.stanford.edu/news/ais-ostensible-emergent-abilities-are-mirage",
+    "tur": "secondary"
+   }
+  ]
+ },
+ {
+  "id": "can-artificial-intelligence-be-conscious-01",
+  "alan": "Artificial intelligence",
+  "konu": "Can artificial intelligence be conscious",
+  "arama": [
+   "artificial intelligence",
+   "consciousness",
+   "conscious ai",
+   "feeling",
+   "consciousness test",
+   "machine"
+  ],
+  "bilinmeyen": "We do not know how to tell whether an artificial intelligence system is conscious.",
+  "neden": "There are several rival theories of consciousness. A research group proposed deriving \"indicator properties\" from these theories and assessing systems against them.",
+  "bildigimiz": "This 2023 study concluded that no current artificial intelligence system is conscious. It also saw no clear technical obstacle to building systems that would meet these indicators.",
+  "guven": "medium",
+  "son_kontrol": "2026-11-26",
+  "kaynaklar": [
+   {
+    "ad": "arXiv (2023): Consciousness in Artificial Intelligence: Insights from the Science of Consciousness",
+    "url": "https://arxiv.org/abs/2308.08708?context=cs",
+    "tur": "primary"
+   }
+  ]
+ },
+ {
+  "id": "is-an-ai-s-reasoning-real-01",
+  "alan": "Artificial intelligence",
+  "konu": "Is a model's reasoning real",
+  "arama": [
+   "chain of thought",
+   "reasoning",
+   "reasoning model",
+   "artificial intelligence",
+   "reliability",
+   "chain of thought"
+  ],
+  "bilinmeyen": "We cannot be sure that the step-by-step reasoning a model writes reflects what really determines its answer.",
+  "neden": "Anthropic researchers gave models hints and checked whether they mentioned them in their chain of thought. The rate of mentioning generally stayed low.",
+  "bildigimiz": "In Anthropic's 2025 study, Claude 3.7 Sonnet stated the hint in its reasoning 25 percent of the time on average, and DeepSeek R1 39 percent. In an independent study in March 2026, the rate across 12 open models ranged from 39.7 to 89.9 percent.",
+  "guven": "medium",
+  "son_kontrol": "2026-11-26",
+  "kaynaklar": [
+   {
+    "ad": "Anthropic: Reasoning models don't always say what they think (3 Nisan 2025)",
+    "url": "https://www.anthropic.com/research/reasoning-models-dont-say-think",
+    "tur": "primary"
+   },
+   {
+    "ad": "TechRepublic: Which Two AI Models Are 'Unfaithful' at Least 25% of the Time About Their 'Reasoning'? Here's Anthropic's Answer (8 Nisan 2025)",
+    "url": "https://www.techrepublic.com/article/news-anthropic-ai-reasoning-models-claude-deepseek/",
+    "tur": "secondary"
+   },
+   {
+    "ad": "arXiv (Mart 2026): Lie to Me: How Faithful Is Chain-of-Thought Reasoning in Open-Weight Reasoning Models?",
+    "url": "https://arxiv.org/abs/2603.22582",
+    "tur": "primary"
+   }
+  ]
+ },
+ {
+  "id": "p-and-np-01",
+  "alan": "Mathematics",
+  "konu": "P and NP",
+  "arama": [
+   "p np",
+   "p versus np",
+   "algorithm",
+   "millennium problem",
+   "computer science",
+   "fast solution"
+  ],
+  "bilinmeyen": "We do not know whether every problem whose solution can be quickly checked can also be quickly solved, that is, whether P equals NP.",
+  "neden": "No one has been able to prove that they are equal or that they are different. The artificial intelligence-assisted VP-VNP results of November 2026 do not settle this question directly.",
+  "bildigimiz": "The Clay Mathematics Institute lists this question as unsolved. It is one of the seven Millennium Prize Problems.",
+  "guven": "high",
+  "son_kontrol": "2026-11-26",
+  "kaynaklar": [
+   {
+    "ad": "Clay Mathematics Institute: P vs NP",
+    "url": "https://www.claymath.org/millennium/p-vs-np/",
+    "tur": "primary"
+   },
+   {
+    "ad": "Quanta Magazine: Transformation (haftalık matematik ve yapay zekâ bülteni, 24 Kasım 2026 girişi)",
+    "url": "https://www.quantamagazine.org/update/169054/",
+    "tur": "secondary"
+   }
+  ]
+ },
+ {
+  "id": "the-sum-e-01",
+  "alan": "Mathematics",
+  "konu": "The sum π + e",
+  "arama": [
+   "pi",
+   "e",
+   "irrational",
+   "transcendental number",
+   "pi plus e",
+   "rational"
+  ],
+  "bilinmeyen": "We do not know whether the sum π + e is rational or irrational.",
+  "neden": "π and e are each transcendental, but this does not decide anything about their sum. It only follows that at least one of the sum and the product is transcendental.",
+  "bildigimiz": "It has been proven that π and e are each transcendental numbers. Whether their sum is rational or irrational is not known; a paper dated June 2026 also treats the question as open.",
+  "guven": "medium",
+  "son_kontrol": "2026-11-26",
+  "kaynaklar": [
+   {
+    "ad": "Plus Magazine: Mathematical mysteries: Transcendental meditation (Eylül 2002)",
+    "url": "https://plus.maths.org/comment/8948",
+    "tur": "secondary"
+   },
+   {
+    "ad": "OEIS Wiki: Pi+e",
+    "url": "https://oeis.org/wiki/Pi%2Be",
+    "tur": "secondary"
+   },
+   {
+    "ad": "arXiv (Haziran 2026): Tail Criteria, No-Go Audits, and Apéry-Type Certificate Obstructions for the Irrationality of e+π",
+    "url": "https://arxiv.org/pdf/2606.17303",
+    "tur": "primary"
+   }
+  ]
+ },
+ {
+  "id": "itch-01",
+  "alan": "Body",
+  "konu": "Itch",
+  "arama": [
+   "itch",
+   "scratching",
+   "to scratch",
+   "cause of itch",
+   "pruritus",
+   "itch pain difference"
+  ],
+  "bilinmeyen": "We do not fully know how the nervous system tells itch apart from pain.",
+  "neden": "The nerve cells that respond to itch often respond to painful stimuli as well. The debate over whether itch and pain use separate pathways continues.",
+  "bildigimiz": "Three subgroups of itch-sensitive nerve cells and some receptors, such as histamine receptors, have been identified. But a nerve cell that responds only to itch has almost never been found.",
+  "kaynaklar": [
+   {
+    "ad": "The Challenge of Basic Itch Research (Acta Dermato-Venereologica, 2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7295076",
+    "tur": "primary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "tickling-01",
+  "alan": "Body",
+  "konu": "Tickling",
+  "arama": [
+   "tickle",
+   "tickling",
+   "to tickle",
+   "tickling yourself",
+   "why we are ticklish",
+   "giggling"
+  ],
+  "bilinmeyen": "We do not know why people are ticklish or whether being ticklish serves any purpose.",
+  "neden": "The function of tickling is largely unresolved. Why some people are very ticklish and others not at all has not been explained either.",
+  "bildigimiz": "Primates such as chimpanzees, gorillas and orangutans, as well as rats, react to similar touches. The brain predicting our own touch is considered a partial explanation of why we cannot tickle ourselves.",
+  "kaynaklar": [
+   {
+    "ad": "The extraordinary enigma of ordinary tickle behavior: Why gargalesis still puzzles neuroscience (Science Advances, 2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12101506/",
+    "tur": "primary"
+   },
+   {
+    "ad": "Scientific American: The Surprising Science of Tickling",
+    "url": "https://www.scientificamerican.com/article/scientists-built-a-tickle-robot-to-solve-one-of-biologys-strangest-mysteries/",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "emotional-tears-01",
+  "alan": "Body",
+  "konu": "Emotional tears",
+  "arama": [
+   "crying",
+   "cry",
+   "tears",
+   "emotional tears",
+   "why we cry",
+   "relief after crying"
+  ],
+  "bilinmeyen": "We do not fully know why people shed tears for emotional reasons or what they are for.",
+  "neden": "Emotional tears are seen only in humans, so there is no other species to compare with. The proposed explanations do not come together in a single answer.",
+  "bildigimiz": "Tears are mostly treated as a signal of need for help and closeness. The relief after crying is most likely seen as a side effect of this signal, not a proven function.",
+  "kaynaklar": [
+   {
+    "ad": "Why Only Humans Shed Emotional Tears: Evolutionary and Cultural Perspectives (Human Nature, 2018)",
+    "url": "https://core.ac.uk/download/420838658.pdf",
+    "tur": "primary"
+   },
+   {
+    "ad": "Discover: Humans Are the Only Animals That Cry — And We Don't Know Why",
+    "url": "https://www.discovermagazine.com/humans-are-the-only-animals-that-cry-and-we-dont-know-why-42774",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "chills-while-listening-to-music-01",
+  "alan": "Body",
+  "konu": "Chills while listening to music",
+  "arama": [
+   "goosebumps",
+   "chills",
+   "getting chills from music",
+   "frisson",
+   "shivers",
+   "goose flesh",
+   "music and chills"
+  ],
+  "bilinmeyen": "We do not fully know why some people get chills when listening to music and others never do.",
+  "neden": "It is not clear how connections in the brain turn a sensory experience into pleasure. Why the same circuits produce intense pleasure only in some people is also unknown.",
+  "bildigimiz": "About half to two thirds of people get chills from music. A 2016 study with two groups of 10 people each found that the bundle of nerve fibers linking auditory and emotional regions was larger in people who got chills.",
+  "kaynaklar": [
+   {
+    "ad": "Brain connectivity reflects human aesthetic responses to music (Social Cognitive and Affective Neuroscience, 2016)",
+    "url": "https://web.media.mit.edu/~tod/media/pdfs/Class3-1_Sachs_Ellis_Schlaug_Loui-2016.pdf",
+    "tur": "primary"
+   },
+   {
+    "ad": "Smithsonian: What Happens in the Brain When Music Causes Chills?",
+    "url": "https://www.smithsonianmag.com/smart-news/researchers-look-what-happens-brain-when-music-causes-chills-180959481/",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "ringing-in-the-ears-01",
+  "alan": "Body",
+  "konu": "Ringing in the ears",
+  "arama": [
+   "tinnitus",
+   "ringing in the ears",
+   "ringing",
+   "sound in the ear",
+   "ear buzzing",
+   "buzzing in the ear"
+  ],
+  "bilinmeyen": "We do not know exactly how the ringing heard when there is no sound outside forms in the brain.",
+  "neden": "There are several models that explain tinnitus, but none can explain all of its features together. Its structure, which varies from person to person, also makes the work harder.",
+  "bildigimiz": "For about 10 to 20 percent of people with tinnitus, it seriously affects quality of life. In about 20 percent of them, it goes away completely within four years.",
+  "kaynaklar": [
+   {
+    "ad": "Tinnitus: Clinical Insights in Its Pathophysiology-A Perspective (JARO, 2024)",
+    "url": "https://link.springer.com/article/10.1007/s10162-024-00939-0",
+    "tur": "primary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "muscle-cramps-during-exercise-01",
+  "alan": "Body",
+  "konu": "Muscle cramps during exercise",
+  "arama": [
+   "muscle cramp",
+   "cramp",
+   "leg cramp",
+   "sports cramp",
+   "getting a cramp",
+   "contraction"
+  ],
+  "bilinmeyen": "We do not know for certain why muscles cramp during or after exercise.",
+  "neden": "Some cases seem to be related to disturbances in water and salt balance, and others to abnormal activity in the spinal reflex of a tired muscle. Different types of cramp are thought to start through different mechanisms.",
+  "bildigimiz": "A cramp is a temporary, painful, involuntary contraction of a skeletal muscle. The frequency of stimulation that triggered a cramp in the laboratory did not change with dehydration, but it is doubtful how well these experiments reflect real sports cramps.",
+  "kaynaklar": [
+   {
+    "ad": "Muscle Cramping During Exercise: Causes, Solutions, and Questions Remaining (Sports Medicine, 2019)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31696455/",
+    "tur": "primary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "wrinkling-of-wet-fingers-01",
+  "alan": "Body",
+  "konu": "Wrinkling of wet fingers",
+  "arama": [
+   "finger wrinkling",
+   "wet finger",
+   "wrinkled fingers",
+   "wrinkling in water",
+   "prune fingers",
+   "wrinkled hands"
+  ],
+  "bilinmeyen": "We do not know why fingers wrinkle when we stay in water, that is, whether it serves any purpose.",
+  "neden": "One study showed that wrinkling makes it easier to grip wet objects, but another study in 2014 found no difference in grip. The subject is still debated.",
+  "bildigimiz": "The wrinkling happens through the narrowing of blood vessels under the skin. Fingers with damaged nerves do not wrinkle; that is, the skin does not wrinkle by absorbing water and swelling.",
+  "kaynaklar": [
+   {
+    "ad": "Smithsonian: Ask Smithsonian: Why Do We Get Prune Fingers?",
+    "url": "https://www.smithsonianmag.com/smithsonian-institution/ask-smithsonian-why-do-we-get-prune-fingers-180956024/",
+    "tur": "secondary"
+   },
+   {
+    "ad": "Nature: Science gets a grip on wrinkly fingers (2013)",
+    "url": "https://www.nature.com/articles/nature.2013.12175",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "migraine-01",
+  "alan": "Body",
+  "konu": "Migraine",
+  "arama": [
+   "migraine",
+   "cause of migraine",
+   "headache",
+   "migraine attack",
+   "aura",
+   "one-sided headache"
+  ],
+  "bilinmeyen": "We do not know what starts a migraine attack, or whether an attack begins in the brain or in nerves outside the brain.",
+  "neden": "The debate over whether attacks start centrally or peripherally has not been resolved. The authors of the review say the two may play a role together, but they do not close the question.",
+  "bildigimiz": "Migraine with aura occurs in only a third of people with migraine. The brain wave behind the aura does not explain migraine without aura, the most common type.",
+  "kaynaklar": [
+   {
+    "ad": "Migraine attacks are of peripheral origin: the debate goes on (The Journal of Headache and Pain, 2023)",
+    "url": "https://link.springer.com/10.1186/s10194-022-01538-1",
+    "tur": "primary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "sneezing-when-looking-at-light-01",
+  "alan": "Body",
+  "konu": "Sneezing when looking at light",
+  "arama": [
+   "sneezing when looking at light",
+   "sneezing when looking at the sun",
+   "photic sneezing",
+   "sneeze",
+   "sun sneeze",
+   "achoo"
+  ],
+  "bilinmeyen": "We do not know for certain why some people sneeze when they look at bright light.",
+  "neden": "The most common explanation is a crossing of signals between the optic nerve and the sensory nerve of the face. But this is not proven, and most studies are small investigations of individual families.",
+  "bildigimiz": "The trait is inherited; if one parent sneezes, about half of the children are expected to do so as well. It is estimated to occur in about 10 to 35 percent of the population.",
+  "kaynaklar": [
+   {
+    "ad": "PBS NewsHour: Why looking at the sun can make you sneeze (2017)",
+    "url": "https://www.pbs.org/newshour/science/does-the-sun-make-you-sneeze",
+    "tur": "secondary"
+   },
+   {
+    "ad": "Scientific American: Looking at the Sun Can Trigger a Sneeze",
+    "url": "https://scientificamerican.com/article/looking-at-the-sun-can-trigger-a-sneeze/",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "knuckle-cracking-01",
+  "alan": "Body",
+  "konu": "Knuckle cracking",
+  "arama": [
+   "knuckle cracking",
+   "to crack knuckles",
+   "popping",
+   "joint sound",
+   "finger cracking",
+   "joint cracking"
+  ],
+  "bilinmeyen": "We do not know exactly what causes the sound when fingers are cracked.",
+  "neden": "The sound may come from a bubble forming in the joint fluid or from a bubble collapsing; studies have given different results. In 2015, bubbles were seen to remain in the joint for up to 20 minutes after cracking.",
+  "bildigimiz": "There is agreement in the literature that bubble formation is part of the mechanism. In 2018, a mathematical model proposed that the sound comes from the bubble partly collapsing.",
+  "kaynaklar": [
+   {
+    "ad": "Let's get a hand on this: Review of the clinical anatomy of \"knuckle cracking\" (Clinical Anatomy, 2018)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30080300/",
+    "tur": "primary"
+   },
+   {
+    "ad": "Science News: Why cracking your knuckles can be so noisy (2018)",
+    "url": "https://www.sciencenews.org/article/why-cracking-your-knuckles-can-be-so-noisy?tgt=more",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "medium"
+ },
+ {
+  "id": "blushing-01",
+  "alan": "Body",
+  "konu": "Blushing",
+  "arama": [
+   "blushing",
+   "face blushing",
+   "blushing from embarrassment",
+   "to blush",
+   "embarrassment",
+   "flushed face"
+  ],
+  "bilinmeyen": "We do not know why people's faces turn red when they are embarrassed, or what this did for us in evolution.",
+  "neden": "There is no convincing explanation for the evolutionary origin of blushing. Proposals include a sign of apology, unwanted attention and the fear of something hidden being revealed.",
+  "bildigimiz": "Sympathetic activation in the blood vessels of the face increases blood flow, but the exact mechanism is not understood. Blushing is mostly considered unique to humans.",
+  "kaynaklar": [
+   {
+    "ad": "The study of the blush: Darwin and after (W. R. Crozier ve P. J. de Jong, The Psychological Significance of the Blush, Cambridge University Press)",
+    "url": "https://assets.cambridge.org/97811070/13933/excerpt/9781107013933_excerpt.pdf",
+    "tur": "primary"
+   },
+   {
+    "ad": "The puzzle of blushing (The Psychologist, British Psychological Society, 2010)",
+    "url": "https://www.bps.org.uk/psychologist/puzzle-blushing",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "aging-01",
+  "alan": "Body",
+  "konu": "Aging",
+  "arama": [
+   "aging",
+   "to age",
+   "why we age",
+   "lifespan",
+   "old age",
+   "cause of aging",
+   "long life"
+  ],
+  "bilinmeyen": "We do not know why humans and other living things age, that is, the basic cause of aging.",
+  "neden": "In a 2020 survey of participants at a meeting on the biology of aging, there was clear disagreement on the most fundamental questions of the field. 37 of 71 people answered the survey.",
+  "bildigimiz": "There are many explanations, such as evolutionary theory, the oxidative damage theory and the genome maintenance theory. None is regarded as the answer on its own.",
+  "kaynaklar": [
+   {
+    "ad": "Lack of consensus on an aging biology paradigm? A global survey reveals an agreement to disagree, and the need for an interdisciplinary framework (Mechanisms of Ageing and Development, 2020)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32693105/",
+    "tur": "primary"
+   },
+   {
+    "ad": "Tufts Now: The Biology of Growing Older (2023)",
+    "url": "https://now.tufts.edu/2023/10/05/demystifying-biology-growing-older",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "sleepwalking-01",
+  "alan": "Body",
+  "konu": "Sleepwalking",
+  "arama": [
+   "sleepwalking",
+   "sleepwalker",
+   "walking in sleep",
+   "walking while asleep",
+   "somnambulism",
+   "sleep disorder"
+  ],
+  "bilinmeyen": "We do not know exactly why and how sleepwalking arises in the brain.",
+  "neden": "Sleepwalking occurs during sudden, partial awakenings from deep sleep, but the main cause of this is unknown. Sources write that our knowledge of the subject is still at an early stage.",
+  "bildigimiz": "According to a review, the lifetime prevalence is about 6.9 percent. That identical twins sleepwalk more often than fraternal twins suggests a hereditary share.",
+  "kaynaklar": [
+   {
+    "ad": "StatPearls: Somnambulism (NCBI Bookshelf, 2023)",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK559001/",
+    "tur": "primary"
+   },
+   {
+    "ad": "Discover: Why Sleepwalking Still Mystifies Scientists (2019)",
+    "url": "https://discovermagazine.com/mind/why-sleepwalking-still-mystifies-scientists",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "jerking-while-falling-asleep-01",
+  "alan": "Body",
+  "konu": "Jerking while falling asleep",
+  "arama": [
+   "jerking while falling asleep",
+   "jerk in sleep",
+   "hypnic jerk",
+   "falling sensation",
+   "jump in sleep",
+   "sleep onset"
+  ],
+  "bilinmeyen": "We do not know what causes the sudden jerk and the feeling of falling as we fall asleep.",
+  "neden": "A 2018 review writes that the origin and physiology of hypnic jerks are still mysterious. The proposed explanations, such as a reaction to falling from a tree, are not proven.",
+  "bildigimiz": "About 70 percent of people experience it at least once in their lives. Experts regard it as normal; it is not a sign of a seizure or a sleep disorder.",
+  "kaynaklar": [
+   {
+    "ad": "Sleep-Related Movement Disorders: Hypnic Jerks (Current Sleep Medicine Reports, 2018)",
+    "url": "https://link.springer.com/article/10.1007/s40675-018-0104-9",
+    "tur": "primary"
+   },
+   {
+    "ad": "Popular Science: What causes you to jolt awake right before falling asleep? (2024)",
+    "url": "https://www.popsci.com/science/why-do-legs-jerk-when-falling-asleep",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "why-ice-is-slippery-01",
+  "alan": "Everyday things",
+  "konu": "Why ice is slippery",
+  "arama": [
+   "ice",
+   "ice slippery",
+   "slipperiness",
+   "sliding on ice",
+   "ice skating",
+   "walking on ice"
+  ],
+  "bilinmeyen": "There is no single agreed explanation for why ice is so slippery.",
+  "neden": "There are three older explanations: pressure, frictional heat and a thin liquid layer on the surface. In 2025, a German team presented a fourth explanation, which holds that sliding disrupts the crystal order of the ice.",
+  "bildigimiz": "Melting under pressure is not enough on its own: a skier would need to weigh thousands of kilograms for the melting point to drop meaningfully. A simulation study in November 2026 suggests that the slipperiness depends on frictional heat; the debate continues.",
+  "kaynaklar": [
+   {
+    "ad": "Quanta Magazine: Why Is Ice Slippery? A New Hypothesis Slides Into the Chat (Aralık 2025)",
+    "url": "https://www.quantamagazine.org/why-is-ice-slippery-a-new-hypothesis-slides-into-the-chat-20251208/",
+    "tur": "secondary"
+   },
+   {
+    "ad": "Why Ice Is So Slippery (Physical Review Letters, 2026)",
+    "url": "https://journals.aps.org/prl/abstract/10.1103/9wv5-ypdm",
+    "tur": "primary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "medium",
+  "eklendi": "2026-11-26"
+ },
+ {
+  "id": "the-origin-of-friction-01",
+  "alan": "Everyday things",
+  "konu": "The origin of friction",
+  "arama": [
+   "friction",
+   "frictional force",
+   "sliding",
+   "adhesion",
+   "coefficient of friction",
+   "tribology"
+  ],
+  "bilinmeyen": "We cannot fully explain how friction arises at the atomic level.",
+  "neden": "The laws of friction taught in school are approximate rules based on measurements; they are not derived from a fundamental law of nature. The coefficient of friction balances the equations but does not describe the underlying physics.",
+  "bildigimiz": "Different energy-loss mechanisms come into play depending on the surface. It is estimated that more than 10 percent of the energy consumed in developed countries goes to overcoming friction.",
+  "kaynaklar": [
+   {
+    "ad": "EPFL: Uncovering the origins of friction (2010)",
+    "url": "https://actu.epfl.ch/news/uncovering-the-origins-of-friction/",
+    "tur": "primary"
+   },
+   {
+    "ad": "ASME: Beyond the Sticking Point (2018)",
+    "url": "https://asme.org/topics-resources/content/beyond-the-sticking-point",
+    "tur": "secondary"
+   },
+   {
+    "ad": "NOVA Next: Friction Fighters (2015)",
+    "url": "https://www.pbs.org/wgbh/nova/article/friction",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "medium"
+ },
+ {
+  "id": "a-mixture-of-cornstarch-and-water-01",
+  "alan": "Everyday things",
+  "konu": "A mixture of cornstarch and water",
+  "arama": [
+   "cornstarch",
+   "starch and water",
+   "oobleck",
+   "shear-thickening fluid",
+   "non-newtonian fluid",
+   "walking on starch"
+  ],
+  "bilinmeyen": "We cannot describe with a complete model why a mixture of cornstarch and water suddenly turns solid when squeezed.",
+  "neden": "Whether the solidification comes from friction between particles or from the squeezing of the liquid between them was debated for a long time. In 2022, physicists at Georgetown wrote that there is still no adequate model that predicts where the solidification will occur.",
+  "bildigimiz": "In 2015, Cornell physicists showed in an experiment with model particles that friction was the dominant cause. The mixture solidifies under sudden force and returns to its former state when the force is removed.",
+  "kaynaklar": [
+   {
+    "ad": "Cornell Chronicle: The secret of Oobleck revealed at last (2015)",
+    "url": "https://news.cornell.edu/node/285054",
+    "tur": "primary"
+   },
+   {
+    "ad": "Georgetown: What's Goo Got to Do with It? Georgetown Physicists Study Fundamental Structure of Flowing Cornstarch-Water Mixture (2022)",
+    "url": "https://college.georgetown.edu/news-story/oobleck-urbach-blair/",
+    "tur": "primary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "medium"
+ },
+ {
+  "id": "red-autumn-leaves-01",
+  "alan": "Everyday things",
+  "konu": "Red autumn leaves",
+  "arama": [
+   "autumn leaves",
+   "leaf color",
+   "red leaf",
+   "leaf fall",
+   "autumn colors",
+   "anthocyanin"
+  ],
+  "bilinmeyen": "We do not know for certain why trees turn their leaves red in autumn, or whether it serves any purpose.",
+  "neden": "The red pigment appears only a few days before the leaves fall, and there is no agreed explanation for why the tree spends resources on it. Proposals include protection from the sun, protection from insects and defense against fungi.",
+  "bildigimiz": "Red leaves carry less nitrogen when they fall; this suggests the pigment may help recover the nitrogen. Trees that live with nitrogen-fixing bacteria generally do not turn red.",
+  "kaynaklar": [
+   {
+    "ad": "NPR: Why do only some leaves turn red in the fall? Scientists can't agree on an answer (Kasım 2025)",
+    "url": "https://www.npr.org/2025/11/05/nx-s1-5599152/why-do-leaves-turn-red-fall-foliage-autumn",
+    "tur": "secondary"
+   },
+   {
+    "ad": "The phenomenon of red and yellow autumn leaves: Hypotheses, agreements and disagreements (Journal of Evolutionary Biology, 2022)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9804425/",
+    "tur": "primary"
+   },
+   {
+    "ad": "Harvard Forest: The Biological Significance of Leaf Color Change",
+    "url": "https://harvardforest.fas.harvard.edu/education-opportunities/classic-outreach-resources/autumn-foliage-color/leaf-science/leaf-bio-significance/",
+    "tur": "primary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "how-smell-relates-to-chemical-structure-01",
+  "alan": "Everyday things",
+  "konu": "How smell relates to chemical structure",
+  "arama": [
+   "smell",
+   "sense of smell",
+   "how smell arises",
+   "odor molecule",
+   "structure of smell",
+   "smell perception",
+   "olfactory receptor"
+  ],
+  "bilinmeyen": "In most cases, we cannot explain why a molecule's chemical structure gives it a particular smell.",
+  "neden": "The human nose has about 350 types of olfactory receptors, and they can bind a large number of molecules. The known rules apply only to limited groups, such as sulfur compounds and some amines.",
+  "bildigimiz": "An artificial intelligence-based odor map published in Science in 2023 can predict smell from molecular structure. But it works with single molecules, most real smells are mixtures, and why it predicts as it does cannot be explained.",
+  "kaynaklar": [
+   {
+    "ad": "Scientific American: AI Predicts What Chemicals Will Smell like to a Human",
+    "url": "https://www.scientificamerican.com/article/ai-predicts-what-chemicals-will-smell-like-to-a-human/",
+    "tur": "secondary"
+   },
+   {
+    "ad": "Monell Chemical Senses Center: A step closer to digitizing the sense of smell (EurekAlert, Ağustos 2023)",
+    "url": "https://www.eurekalert.org/news-releases/999716",
+    "tur": "primary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "medium"
+ },
+ {
+  "id": "being-extremely-bothered-by-certain-sounds-01",
+  "alan": "Everyday things",
+  "konu": "Being extremely bothered by certain sounds",
+  "arama": [
+   "misophonia",
+   "chewing sound",
+   "sound hatred",
+   "pen sound",
+   "sound sensitivity",
+   "being bothered by certain sounds",
+   "eating sound"
+  ],
+  "bilinmeyen": "We do not know why some people are extremely bothered by certain sounds, such as chewing or pen clicking.",
+  "neden": "Studies do not give a definite result on the mechanisms behind this condition. There is also not enough evidence about the share of genetics and learning.",
+  "bildigimiz": "Misophonia is defined by a strong negative emotional and bodily reaction to certain sounds. The body of research in this field is small and new.",
+  "kaynaklar": [
+   {
+    "ad": "Investigating Misophonia: A Review of the Empirical Literature, Clinical Implications, and a Research Agenda (Frontiers in Neuroscience, 2018)",
+    "url": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2018.00036/full",
+    "tur": "primary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "how-the-brain-measures-time-01",
+  "alan": "Everyday things",
+  "konu": "How the brain measures time",
+  "arama": [
+   "time perception",
+   "time",
+   "time passing quickly",
+   "brain's clock",
+   "sense of time",
+   "duration perception",
+   "internal clock"
+  ],
+  "bilinmeyen": "We do not know how the brain measures the passage of time.",
+  "neden": "There does not seem to be a single master clock in the brain; different timers keep track of milliseconds and of longer durations. Where and how these timers work is still debated.",
+  "bildigimiz": "Some cells in the hippocampus and the entorhinal cortex fire at different moments during an interval. Some researchers doubt that these \"time cells\" are precise enough to be a clock.",
+  "kaynaklar": [
+   {
+    "ad": "Quanta Magazine: New Clues to How the Brain Maps Time (Ocak 2016)",
+    "url": "https://www.quantamagazine.org/20160126-how-the-brain-maps-time/",
+    "tur": "secondary"
+   },
+   {
+    "ad": "Science News: How the brain perceives time (2015)",
+    "url": "https://www.sciencenews.org/article/how-brain-perceives-time?tgt=nr",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "motion-sickness-01",
+  "alan": "Everyday things",
+  "konu": "Motion sickness",
+  "arama": [
+   "motion sickness",
+   "travel sickness",
+   "nausea",
+   "seasickness",
+   "car sickness"
+  ],
+  "bilinmeyen": "We do not know why motion sickness exists, or whether it served any purpose in evolution.",
+  "neden": "The most widely accepted explanation for the mechanism is sensory conflict, but this theory does not explain all its features. Theories that propose an evolutionary purpose also have limits.",
+  "bildigimiz": "Susceptibility varies greatly from person to person; in the normal population it varies by a factor of about 10,000. People whose inner-ear balance does not work at all are completely immune to motion sickness.",
+  "kaynaklar": [
+   {
+    "ad": "Motion sickness: more than nausea and vomiting (Experimental Brain Research, 2014)",
+    "url": "https://link.springer.com/article/10.1007/s00221-014-4008-8",
+    "tur": "primary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "hangover-01",
+  "alan": "Everyday things",
+  "konu": "Hangover",
+  "arama": [
+   "hangover",
+   "after drinking",
+   "headache after alcohol",
+   "next day",
+   "alcohol",
+   "veisalgia",
+   "hangover"
+  ],
+  "bilinmeyen": "We do not know exactly why a hangover occurs on the morning after heavy drinking.",
+  "neden": "There are many theories, such as the direct effects of alcohol, withdrawal, alcohol metabolites and other compounds in the drink. It is not clear how much each of them contributes.",
+  "bildigimiz": "There are few studies on the cause of hangovers. According to a 2020 review, severity is related to blood alcohol level, and no significant relationship was seen with acetaldehyde.",
+  "kaynaklar": [
+   {
+    "ad": "Alcohol hangover: a critical review of explanatory factors (Human Psychopharmacology, 2009)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19347842/",
+    "tur": "primary"
+   },
+   {
+    "ad": "The Role of Alcohol Metabolism in the Pathology of Alcohol Hangover (Journal of Clinical Medicine, 2020)",
+    "url": "https://www.mdpi.com/2077-0383/9/11/3421",
+    "tur": "primary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "medium"
+ },
+ {
+  "id": "not-being-able-to-picture-images-in-the-mind-01",
+  "alan": "Everyday things",
+  "konu": "Not being able to picture images in the mind (aphantasia)",
+  "arama": [
+   "aphantasia",
+   "mental imagery",
+   "not being able to imagine",
+   "not being able to visualize",
+   "mental image",
+   "imagination",
+   "mind's eye"
+  ],
+  "bilinmeyen": "We do not know why some people cannot picture any images in their minds, that is, the cause of aphantasia.",
+  "neden": "Explanations at the brain level have not been settled. In one study, reduced connectivity was seen between the visual processing area and the frontal brain regions, but this is not the only explanation.",
+  "bildigimiz": "About 4 percent of people have weak or no mental imagery. For people with a sibling who has aphantasia, the probability rises about tenfold, so there is a genetic share.",
+  "kaynaklar": [
+   {
+    "ad": "Scientific American: Many people don't see mental images. The reason offers clues to consciousness (Şubat 2026)",
+    "url": "https://www.scientificamerican.com/article/many-people-dont-see-mental-images-the-reason-offers-clues-to-consciousness/",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "laughter-and-humor-01",
+  "alan": "Everyday things",
+  "konu": "Laughter and humor",
+  "arama": [
+   "laughter",
+   "humor",
+   "funny",
+   "why we laugh",
+   "joke",
+   "guffaw",
+   "to laugh"
+  ],
+  "bilinmeyen": "We cannot explain with a single theory why people laugh and why something seems funny.",
+  "neden": "Theories such as superiority, relief, incongruity and benign violation each explain part of humor, but none explains all of it. Some researchers even doubt that a single unified theory of humor is possible.",
+  "bildigimiz": "One evolutionary view says that laughter strengthens group bonds. People laugh about 30 times more when they are with others than when they are alone.",
+  "kaynaklar": [
+   {
+    "ad": "Scientific American: What's So Funny? The Science of Why We Laugh",
+    "url": "https://www.scientificamerican.com/article/whats-so-funny-the-science-of-why-we-laugh/",
+    "tur": "secondary"
+   },
+   {
+    "ad": "The evolution and functions of laughter and humor: a synthetic approach (The Quarterly Review of Biology, 2005)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16519138/",
+    "tur": "primary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "songs-stuck-in-the-head-01",
+  "alan": "Everyday things",
+  "konu": "Songs stuck in the head",
+  "arama": [
+   "earworm",
+   "song stuck in head",
+   "song I can't get out of my head",
+   "stuck song",
+   "involuntary musical imagery",
+   "song stuck",
+   "song",
+   "song in my head",
+   "on the tip of my tongue"
+  ],
+  "bilinmeyen": "We cannot fully explain why some songs stick in our minds and play again and again.",
+  "neden": "A paper published in Music & Science in 2023 notes that there are few theories that explain this phenomenon. Most studies look at the symptoms, and very few look at the underlying cause.",
+  "bildigimiz": "The leading explanation is having listened to the song recently and repeatedly. Research on which features make a song stick is still very new.",
+  "kaynaklar": [
+   {
+    "ad": "Why do Songs get \"Stuck in our Heads\"? Towards a Theory for Explaining Earworms (Music & Science, 2023)",
+    "url": "https://doaj.org/article/9d2f3807a25342ecb0fb2420ceb551cc",
+    "tur": "primary"
+   },
+   {
+    "ad": "Involuntary musical imagery as a component of ordinary music cognition: A review of empirical evidence (Psychonomic Bulletin & Review, 2020)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7704448",
+    "tur": "primary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "medium"
+ },
+ {
+  "id": "boredom-01",
+  "alan": "Everyday things",
+  "konu": "Boredom",
+  "arama": [
+   "boredom",
+   "bored",
+   "to be bored",
+   "feeling bored",
+   "weariness",
+   "why we get bored",
+   "i'm bored",
+   "boring",
+   "i am bored"
+  ],
+  "bilinmeyen": "We do not know exactly what boredom is or what it is for.",
+  "neden": "The definition, function and related factors of boredom are still not well understood. There is preliminary evidence that different types of boredom may be linked to different, even opposite, factors.",
+  "bildigimiz": "Definitions vary from study to study; one is the co-occurrence of negative emotion and a lack of goal-directed action. Preliminary evidence points to different types, such as searching and indifferent boredom.",
+  "kaynaklar": [
+   {
+    "ad": "The knowns and unknowns of boredom: a review of the literature (Experimental Brain Research, 2018)",
+    "url": "https://link.springer.com/article/10.1007/s00221-017-4922-7",
+    "tur": "primary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "enjoying-sad-music-01",
+  "alan": "Everyday things",
+  "konu": "Enjoying sad music",
+  "arama": [
+   "sad music",
+   "sad song",
+   "why we listen to sad music",
+   "music and emotion",
+   "melancholy",
+   "sad songs"
+  ],
+  "bilinmeyen": "We do not fully know why people enjoy sad music, or how we take pleasure from a sad feeling.",
+  "neden": "A 2018 review says that a single level of explanation is not enough, and it finds the evidence at the biological level to be between weak and nonexistent. At the psychological level the evidence is moderate, and at the cultural level it is suggestive.",
+  "bildigimiz": "The review proposes explanations at three levels: biological, psychosocial and cultural. In 2024, a study of 50 people suggested that sadness itself may contribute to pleasure; this is a single study.",
+  "kaynaklar": [
+   {
+    "ad": "An integrative review of the enjoyment of sadness associated with music (Physics of Life Reviews, 2018)",
+    "url": "https://jyx.jyu.fi/jyx/Record/jyx_123456789_59210",
+    "tur": "primary"
+   },
+   {
+    "ad": "UNSW Sydney: Some of our favourite songs make us sad – and that could be why we like them (PLOS ONE, Nisan 2024)",
+    "url": "https://www.unsw.edu.au/newsroom/news/2024/04/some-of-our-favourite-songs-make-us-sad-and-that-could-be-why-we-like-them",
+    "tur": "primary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "medium"
+ },
+ {
+  "id": "perfect-pitch-01",
+  "alan": "Everyday things",
+  "konu": "Perfect pitch",
+  "arama": [
+   "perfect pitch",
+   "absolute pitch",
+   "note recognition",
+   "perfect ear",
+   "musical ear",
+   "pitch"
+  ],
+  "bilinmeyen": "We do not fully know why perfect pitch develops in only some people.",
+  "neden": "The evidence on the share of genetic predisposition is limited. Early musical training is thought to be almost necessary, but it is not enough for everyone.",
+  "bildigimiz": "In a survey of 612 musicians, 40 percent of those who began formal training by age four reported perfect pitch; among those who began after age nine, the rate was 4 percent. Of those with perfect pitch, 48 percent had a first-degree relative who also had it; among those without it, 14 percent.",
+  "kaynaklar": [
+   {
+    "ad": "UCSF: Genetically set for perfect pitch you might be, but without early training don't expect to discern C (American Journal of Human Genetics çalışması)",
+    "url": "https://www.ucsf.edu/news/2011/01/98114/genetically-set-perfect-pitch-you-might-be-without-early-training-dont-expect",
+    "tur": "primary"
+   },
+   {
+    "ad": "Perfect pitch reconsidered (Clinical Medicine, 2014)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25301913/",
+    "tur": "primary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "medium"
+ },
+ {
+  "id": "stuttering-01",
+  "alan": "Body",
+  "konu": "Stuttering",
+  "arama": [
+   "stuttering",
+   "stammering",
+   "stutterer",
+   "speech blocks",
+   "word blocks",
+   "speech disorder",
+   "child stuttering"
+  ],
+  "bilinmeyen": "We do not fully know why stuttering begins in childhood.",
+  "neden": "A genetic predisposition has been shown, but how the genes found affect speech has not been explained. The genetic signals came out differently in women and men, and the reason for this is not yet clear.",
+  "bildigimiz": "Stuttering usually begins between ages 2 and 5. Up to 8 percent of preschool children begin to stutter, and about one in five continues for life. A genetic study of more than a million people in 2025 showed that stuttering is influenced by genes and is linked to 57 genome regions.",
+  "kaynaklar": [
+   {
+    "ad": "PLOS Biology (2024): Knowns and unknowns about the neurobiology of stuttering",
+    "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3002492",
+    "tur": "primary"
+   },
+   {
+    "ad": "Nature Genetics (2025): Large-scale genome-wide analyses of stuttering (özet sayfası, Vanderbilt)",
+    "url": "https://www.vumc.org/stuttering/publication/large-scale-genome-wide-analyses-stuttering",
+    "tur": "primary"
+   },
+   {
+    "ad": "Vanderbilt University Medical Center haberi (Temmuz 2025)",
+    "url": "https://news.vumc.org/?p=376482",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "why-mosquitoes-bite-some-people-more-01",
+  "alan": "Everyday things",
+  "konu": "Why mosquitoes bite some people more",
+  "arama": [
+   "mosquito bite",
+   "mosquito",
+   "why mosquitoes bite me",
+   "who mosquitoes like",
+   "mosquito magnet",
+   "sweet blood",
+   "skin odor"
+  ],
+  "bilinmeyen": "We do not fully know why mosquitoes bite some people more than others.",
+  "neden": "A study published in Cell in 2022 found a strong link between fatty acids on the skin and attractiveness to mosquitoes, but it has not been proven that this is a cause-and-effect relationship. Why some people produce more fatty acids has not been explained either.",
+  "bildigimiz": "The most bitten people had higher levels of carboxylic acids on their skin, and this difference stayed stable over the years. In a 2026 study with 119 volunteers and three mosquito species, each species preferred different people, and no one was attractive to all three.",
+  "kaynaklar": [
+   {
+    "ad": "Rockefeller University: Why some people are mosquito magnets (Cell, 2022)",
+    "url": "https://www.rockefeller.edu/news/33019-why-mosquitoes-bite-some-people-more/",
+    "tur": "primary"
+   },
+   {
+    "ad": "Scientific American: Some People Really Are Mosquito Magnets, and They're Stuck That Way",
+    "url": "https://www.scientificamerican.com/article/some-people-really-are-mosquito-magnets-and-theyre-stuck-that-way",
+    "tur": "secondary"
+   },
+   {
+    "ad": "Florida International University (Ağustos 2026): iScience çalışması, 119 gönüllü",
+    "url": "https://news.fiu.edu/2026/every-mosquito-has-a-type-and-you-may-not-be-it",
+    "tur": "primary"
+   },
+   {
+    "ad": "Science News (Temmuz 2026): Your skin chemistry may affect which mosquitoes most want to bite you",
+    "url": "https://www.sciencenews.org/article/skin-chemistry-which-mosquitoes-bite",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "dogs-wagging-their-tails-01",
+  "alan": "Animals",
+  "konu": "Dogs wagging their tails",
+  "arama": [
+   "dog tail wagging",
+   "why dogs wag their tails",
+   "to wag a tail",
+   "dog behavior",
+   "dog",
+   "wolf",
+   "domestication"
+  ],
+  "bilinmeyen": "We do not know how tail wagging evolved in dogs.",
+  "neden": "There are two explanations: tail wagging may be a by-product of the tameness selected during domestication, or people may have directly selected dogs that wag rhythmically. Special experiments are needed to tell them apart.",
+  "bildigimiz": "Dogs use their tails mainly for communication. In a study with hand-raised wolf pups, the pups hardly wagged their tails at all.",
+  "kaynaklar": [
+   {
+    "ad": "Biology Letters (Ocak 2024): Why do dogs wag their tails?",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10792393",
+    "tur": "primary"
+   },
+   {
+    "ad": "Science News (Ocak 2024): Some mysteries remain about why dogs wag their tails",
+    "url": "https://www.sciencenews.org/article/why-dogs-wag-tails-communication-evolution",
+    "tur": "secondary"
+   },
+   {
+    "ad": "Smithsonian Magazine: Why Do Dogs Wag Their Tails? Scientists Examine the Endearing Behavior",
+    "url": "https://www.smithsonianmag.com/smart-news/why-do-dogs-wag-their-tails-180983608/",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "medium"
+ },
+ {
+  "id": "the-dawn-chorus-of-birds-01",
+  "alan": "Animals",
+  "konu": "The dawn chorus of birds",
+  "arama": [
+   "dawn chorus",
+   "why birds sing in the morning",
+   "bird sound",
+   "morning bird chirping",
+   "why birds sing at dawn",
+   "birdsong",
+   "bird song"
+  ],
+  "bilinmeyen": "We do not know for certain why birds sing most at dawn.",
+  "neden": "Environmental explanations such as sound transmission and light were not supported by a study done in India in 2025. Territorial defense and feeding habits gave stronger clues, but these are not settled.",
+  "bildigimiz": "In this study, the great majority of 69 bird species sang clearly more at dawn than at dusk. Both species that defend their territory strictly and species that eat both insects and fruit sang more at dawn.",
+  "kaynaklar": [
+   {
+    "ad": "Cornell Chronicle (Haziran 2025): Study reveals why the early bird sings early (Phil Trans R Soc B)",
+    "url": "https://www.news.cornell.edu/stories/2025/06/study-reveals-why-early-bird-sings-early",
+    "tur": "primary"
+   },
+   {
+    "ad": "NPR (Haziran 2025): A new study knocks down a popular hypothesis about why birds sing at dawn",
+    "url": "https://www.npr.org/2025/06/20/nx-s1-5436078/why-birds-sing-dawn-chorus-research-study",
+    "tur": "secondary"
+   },
+   {
+    "ad": "bioRxiv ön baskısı, hakem denetiminden geçmemiş (Şubat 2026): zebra ispinozlarında şafak korosu üzerine deney",
+    "url": "https://www.biorxiv.org/content/10.1101/2025.09.29.679172v4",
+    "tur": "primary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "medium"
+ },
+ {
+  "id": "does-someone-else-see-red-the-way-i-do-01",
+  "alan": "Brain and sleep",
+  "konu": "Does someone else see red the way I do",
+  "arama": [
+   "red",
+   "color perception",
+   "do we see the same color",
+   "my red your red",
+   "what someone else sees",
+   "color blindness",
+   "cones in the eye"
+  ],
+  "bilinmeyen": "We do not know whether another person experiences red the same way I do.",
+  "neden": "Experience is private and cannot be measured directly; everyone says \"red\", but the experience behind the word cannot be compared. In 2025, a study compared the relational structure of color experiences at the group level, but the authors regard this agreement as one of the necessary conditions for the same experience, not as proof of it.",
+  "bildigimiz": "Even the cone cells of people with normal color vision differ slightly from one another. In a 2025 iScience study, groups with normal color vision could be matched without using color names, while matching with a color-blind group stayed at chance level. In an fMRI study with 15 people in the same year, a model trained on other people's brain data could predict whether a new person was looking at red, green or yellow.",
+  "kaynaklar": [
+   {
+    "ad": "iScience (2025): Is my \"red\" your \"red\"? Unsupervised alignment of qualia structures",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11926686",
+    "tur": "primary"
+   },
+   {
+    "ad": "Tokyo Üniversitesi (Nisan 2025): Is my red your red? A computational approach",
+    "url": "https://www.u-tokyo.ac.jp/focus/en/press/z0508_00402.html",
+    "tur": "primary"
+   },
+   {
+    "ad": "Technology Networks (Eylül 2025): Do we all see red the same way? (Tübingen, JNeurosci)",
+    "url": "https://www.technologynetworks.com/neuroscience/news/do-we-all-see-red-the-same-way-404487",
+    "tur": "secondary"
+   },
+   {
+    "ad": "Radboud Üniversitesi (Temmuz 2025): Is your red my red",
+    "url": "https://www.ru.nl/en/services/recharge/overview/is-your-red-my-red",
+    "tur": "secondary"
+   },
+   {
+    "ad": "Scientific American / Knowable: Color is in the eye and brain of the beholder (Jenny Bosten)",
+    "url": "https://www.scientificamerican.com/article/color-is-in-the-eye-and-brain-of-the-beholder/",
+    "tur": "secondary"
+   }
+  ],
+  "son_kontrol": "2026-11-26",
+  "guven": "high"
+ },
+ {
+  "id": "how-paracetamol-relieves-pain-01",
+  "alan": "Body",
+  "konu": "How paracetamol relieves pain",
+  "arama": [
+   "paracetamol",
+   "painkiller",
+   "fever reducer",
+   "headache",
+   "acetaminophen",
+   "how pain goes away",
+   "how paracetamol works"
+  ],
+  "bilinmeyen": "We do not know exactly how paracetamol, which has been used for more than a hundred years, relieves pain.",
+  "neden": "Studies have proposed separate possibilities such as cyclooxygenase enzymes, the endocannabinoid system, serotonin pathways and TRP channels in nerve cells, but not all of these possibilities have been clearly confirmed. Most of the prominent findings come from experiments on mice and rats; which pathway does the main work in humans has not yet been shown.",
+  "bildigimiz": "Paracetamol is broken down in the body; experiments have shown that one of the breakdown products, AM404, forms in the brain and stimulates the TRPV1 receptor involved in pain signals. A 2025 study in mice linked the pain-relieving effect to a decrease in 2-AG, a cannabinoid the body makes itself. A 2026 study of 40 patients undergoing knee replacement surgery also found that endocannabinoid levels changed with the drug and with pain.",
+  "kaynaklar": [
+   {
+    "ad": "Journal of Pain Research: An Updated Review on the Metabolite (AM404)-Mediated Central Mechanism of Action of Paracetamol (Mart 2023)",
+    "url": "https://www.dovepress.com/an-updated-review-on-the-metabolite-am404-mediated-central-mechanism-o-peer-reviewed-fulltext-article-JPR",
+    "tur": "primary"
+   },
+   {
+    "ad": "Cell Reports Medicine: Acetaminophen inhibits diacylglycerol lipase synthesis of 2-arachidonoyl glycerol: Implications for nociception (Mayıs 2025)",
+    "url": "https://doi.org/10.1016/j.xcrm.2025.102139",
+    "tur": "primary"
+   },
+   {
+    "ad": "News-Medical: Study reveals how acetaminophen may actually relieve pain (Mayıs 2025)",
+    "url": "https://www.news-medical.net/news/20250516/Study-reveals-how-acetaminophen-may-actually-relieve-pain.aspx",
+    "tur": "secondary"
+   },
+   {
+    "ad": "PubMed (Clinical and Experimental Pharmacology and Physiology): Paracetamol - An old drug with new mechanisms of action (çevrimiçi Eylül 2020)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32767405/",
+    "tur": "primary"
+   },
+   {
+    "ad": "Colorado Üniversitesi Anschutz Tıp Kampüsü: How Does Acetaminophen Work? Study Links Pain Relief to the Endocannabinoid System (Mayıs 2026)",
+    "url": "https://news.cuanschutz.edu/news-stories/how-does-acetaminophen-work-study-links-pain-relief-to-the-endocannabinoid-system",
+    "tur": "primary"
+   }
+  ],
+  "son_kontrol": "2026-11-27",
+  "guven": "medium",
+  "eklendi": "2026-11-27"
+ },
+ {
+  "id": "hot-water-freezing-before-cold-water-01",
+  "alan": "Everyday things",
+  "konu": "Hot water freezing before cold water",
+  "arama": [
+   "why hot water freezes faster",
+   "mpemba effect",
+   "does hot water freeze before cold water",
+   "hot or cold water freezes first",
+   "hot water in the freezer",
+   "is the mpemba effect real",
+   "hot water in an ice tray"
+  ],
+  "bilinmeyen": "Under which conditions hot water reliably freezes before cold water, and why, is still unknown.",
+  "neden": "There is no shared definition of the effect: one experiment looks at the water reaching 0 degrees, another at the start of icing, another at the water freezing completely. Because the result depends on the airflow in the freezer, on supercooling and on how freezing begins, experiments do not agree with one another.",
+  "bildigimiz": "Burridge and Linden (2016) measured the time for water to cool to 0 degrees and found no evidence that the effect is observed to a significant degree. Janni and colleagues (2026) saw hot water ahead in some of 176 measurements, but attributed this to fluctuations in airflow and supercooling. A non-peer-reviewed preprint by Brownridge and colleagues (2025) reported that in a freezer filled with ice-nucleating substances the hot sample froze faster and more deeply, but always began icing later.",
+  "kaynaklar": [
+   {
+    "ad": "Scientific Reports (Burridge ve Linden): Questioning the Mpemba effect: hot water does not cool more quickly than cold (Kasım 2016, hakemli)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5121640",
+    "tur": "primary"
+   },
+   {
+    "ad": "RSC Applied Interfaces (Janni, Botero Ampudia, Dahlberg): An experimental investigation of the Mpemba effect (Ocak 2026, hakemli)",
+    "url": "https://pubs.rsc.org/en/content/articlehtml/2026/lf/d5lf00296f",
+    "tur": "primary"
+   },
+   {
+    "ad": "arXiv ön baskısı, hakemsiz (Brownridge, Zinet, Sotta, Ganachaud): Unraveling Specific Conditions for a Repeatable Mpemba Effect (Mart 2025, v2 Aralık 2025)",
+    "url": "https://arxiv.org/abs/2503.18820",
+    "tur": "primary"
+   },
+   {
+    "ad": "Nature (Kumar ve Bechhoefer): Exponentially faster cooling in a colloidal system (Ağustos 2020, hakemli; suyun donması değil, sudaki tek parçacıkla model deney)",
+    "url": "https://www.nature.com/articles/s41586-020-2560-x",
+    "tur": "primary"
+   }
+  ],
+  "son_kontrol": "2026-11-28",
+  "guven": "medium",
+  "eklendi": "2026-11-28"
+ }
+]</script>
+<script>
+(function(){
+"use strict";
+var H=[];try{H=JSON.parse(document.getElementById('havuz').textContent);}catch(e){H=[];}
+var $=function(id){return document.getElementById(id);};
+function cozuk(k){return k.durum==='cozuldu';}
+var B=H.filter(function(k){return !cozuk(k);});
+document.getElementById('sayi').textContent=B.length+' unknowns';
+function gunStr(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function eklendi(k){return /^\d{4}-\d{2}-\d{2}$/.test(k.eklendi||'')?k.eklendi:'';}
+function yeni(k){var e=eklendi(k);if(!e||cozuk(k))return false;var p=e.split('-'),n=new Date();return (new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(+p[0],+p[1]-1,+p[2]))/864e5<6.5;}
+var SAKIN=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var AZ=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=2;
+if(AZ)document.documentElement.className='az';
+var NS='http://www.w3.org/2000/svg';
+/* alanlar: renk ve işaret */
+var ALAN={
+'Universe':['#a9b4ff','M10.6 8a2.6 2.6 0 1 1-5.2 0a2.6 2.6 0 1 1 5.2 0M1.6 10.6C0.2 7.9 3.6 5 8.6 4.3s8 1.5 5.8 4.3'],
+'Body':['#ff9a85','M1 8.5H4.6L6.3 4L9.2 12.5L10.9 8.5H15'],
+'Brain and sleep':['#d9a6ff','M11 2.3A6.1 6.1 0 1 0 13.7 10.6A4.7 4.7 0 0 1 11 2.3Z'],
+'Animals':['#ffad5c','M1.5 8C4.5 3.8 8.5 3.8 11 8C8.5 12.2 4.5 12.2 1.5 8ZM11 8L14.6 5V11Z'],
+'Earth and climate':['#66e3ad','M9.2 1.5L3.8 9H8L6.8 14.5L12.2 7H8Z'],
+'Mathematics':['#f6f8f0','M8 8C6 4.8 1.8 5 1.8 8S6 11.2 8 8C10 4.8 14.2 5 14.2 8S10 11.2 8 8Z'],
+'Everyday things':['#74d6ff','M2.5 4.5H11V9A4.25 4.25 0 0 1 2.5 9ZM11 6H12.6A1.7 1.7 0 0 1 12.6 9.4H11M4 1.5V2.6M6.8 1.5V2.6M9.5 1.5V2.6'],
+'Artificial intelligence':['#ff86c8','M4.4 12.4a1.7 1.7 0 1 1-3.4 0a1.7 1.7 0 1 1 3.4 0M15 12.4a1.7 1.7 0 1 1-3.4 0a1.7 1.7 0 1 1 3.4 0M9.7 3.6a1.7 1.7 0 1 1-3.4 0a1.7 1.7 0 1 1 3.4 0M3.6 10.9L7.1 5.1M8.9 5.1L12.4 10.9M4.4 12.4H11.6']
+};
+function renk(a){return (ALAN[a]||['#ffe066'])[0];}
+function isaret(a){var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 16 16');s.setAttribute('aria-hidden','true');var p=document.createElementNS(NS,'path');p.setAttribute('class','isr');p.setAttribute('d',(ALAN[a]||['',''])[1]);s.appendChild(p);return s;}
+function norm(s){return (s||'').toLocaleLowerCase('en').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();}
+function ascii(s){return s;}
+function uz(a,b){if(a===b)return 0;var m=a.length,n=b.length;if(!m)return n;if(!n)return m;var p=[],c,i,j;for(j=0;j<=n;j++)p[j]=j;for(i=1;i<=m;i++){c=[i];for(j=1;j<=n;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));}p=c;}return p[n];}
+function puan(q,k){var qa=ascii(q),best=0;var t=[k.konu].concat(k.arama||[]);for(var i=0;i<t.length;i++){var w=ascii(norm(t[i]));if(!w)continue;if(w===qa)return 100;var qs=qa.split(' ');for(var x=0;x<qs.length;x++){var s=qs[x];if(s.length<3)continue;if(w===s)best=Math.max(best,95);else if(w.indexOf(s)===0||(w.length>=3&&s.indexOf(w)===0))best=Math.max(best,80);else{var d=uz(s,w);if(d<=1&&s.length>=4)best=Math.max(best,70);else if(d<=2&&s.length>=6)best=Math.max(best,55);}}}return best;}
+function bul(q){q=norm(q);if(!q)return [];return H.map(function(k){return {k:k,p:puan(q,k)};}).filter(function(o){return o.p>0;}).sort(function(a,b){return b.p-a.p;});}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+var simdiki=null,DL=null,bakilan={},zaman=0;
+try{if(window.claude&&typeof window.claude.use==='function'){window.claude.use('downloads').then(function(d){DL=d||null;}).catch(function(){});}}catch(e){}
+function yukari(){document.body.classList.add('sonuclu');if((window.pageYOffset||0)>80){try{window.scrollTo({top:0,behavior:SAKIN?'auto':'smooth'});}catch(e){window.scrollTo(0,0);}}}
+function goster(k){
+simdiki=k;if(!cozuk(k))bakilan[k.id]=1;isaretle();yukari();
+var s=$('sonuc');s.innerHTML='';var C=cozuk(k);
+var kart=el('article','bulgu'+(C?' cozuk':''));if(!C)kart.style.setProperty('--renk',renk(k.alan));
+var yol=el('div','yol');yol.appendChild(el('div','isin'));
+var bas=el('div','bas');
+var et=el('p','etiket');et.style.color='';var ic=isaret(k.alan);ic.style.color=renk(k.alan);et.appendChild(ic);var ab=el('b',null,k.alan);ab.style.color=renk(k.alan);et.appendChild(ab);et.appendChild(el('span',null,k.konu));
+if(C)et.appendChild(el('em','cozuldu','Solved'));else if(yeni(k))et.appendChild(el('em','yeni','New'));
+bas.appendChild(et);
+var c=el('p','cumle');var w=k.bilinmeyen.split(' ');
+w.forEach(function(x,i){var sp=el('i',null,x+(i<w.length-1?' ':''));c.appendChild(sp);});
+bas.appendChild(c);yol.appendChild(bas);
+var gv=el('div','govde');
+function bilinenBlok(baslik){var b3=el('div','bilinen');var dv=document.createElementNS(NS,'svg');dv.setAttribute('viewBox','0 0 600 12');dv.setAttribute('preserveAspectRatio','none');dv.setAttribute('aria-hidden','true');var dp=document.createElementNS(NS,'path');dp.setAttribute('d',dalga(600,12,4,1.3,300,6)+'L600,12L0,12Z');dv.appendChild(dp);b3.appendChild(dv);
+b3.appendChild(el('h3',null,baslik));b3.appendChild(el('p',null,k.bildigimiz));var b3k=el('div','blok');b3k.style.paddingTop='0';b3k.appendChild(b3);return b3k;}
+function kaynakBlok(){var b4=el('div','blok kay');b4.appendChild(el('h3',null,'Sources'));var ul=el('ul');(k.kaynaklar||[]).forEach(function(r){var li=el('li');var a=el('a',null,r.ad);if(/^https:\/\//.test(r.url)){a.href=r.url;a.rel='noopener';a.target='_blank';}li.appendChild(a);ul.appendChild(li);});b4.appendChild(ul);b4.appendChild(el('div','tarih','Last checked: '+tarih(k.son_kontrol)));return b4;}
+if(C){gv.appendChild(bilinenBlok('How it was solved'));gv.appendChild(kaynakBlok());}
+else{
+var b1=el('div','blok soru');b1.appendChild(el('h3',null,'Why do you think it is unknown?'));
+var ta=el('textarea');ta.setAttribute('aria-label','Your guess');ta.placeholder='Guess first. What you write stays on this device only.';b1.appendChild(ta);
+var ac=el('button','dgm ac','Show the answer');b1.appendChild(ac);
+gv.appendChild(b1);
+var gz=el('div','gizli');
+var b2=el('div','blok');var h2=el('h3',null,'Why it is unknown');h2.tabIndex=-1;b2.appendChild(h2);b2.appendChild(el('p',null,k.neden));gz.appendChild(b2);
+gz.appendChild(bilinenBlok('What we know now'));gz.appendChild(kaynakBlok());
+gv.appendChild(gz);
+ac.onclick=function(){gz.className='acik';ac.parentNode.removeChild(ac);
+try{h2.focus({preventScroll:true});}catch(e){h2.focus();}
+var hedef=b1.getBoundingClientRect().top+(window.pageYOffset||0)-16;
+if(hedef>(window.pageYOffset||0)){try{window.scrollTo({top:hedef,behavior:SAKIN?'auto':'smooth'});}catch(e){window.scrollTo(0,hedef);}}};
+}
+yol.appendChild(gv);kart.appendChild(yol);
+var alt=el('div','govde');
+var d=el('div','dugmeler');
+var pay=el('button','dgm ana','Send to a friend');pay.onclick=function(){paylas(k);};d.appendChild(pay);
+var ind=el('button','dgm','Download the card');ind.onclick=function(){indir(k);};d.appendChild(ind);
+var bas2=el('button','dgm','Another unknown');bas2.onclick=function(){rast();};d.appendChild(bas2);
+var ykb=el('button','dgm','Type a new topic');ykb.onclick=function(){$('ev').click();};d.appendChild(ykb);
+alt.appendChild(d);
+var sm=el('div','sosyal');sm.appendChild(el('span',null,'Share:'));
+[['WhatsApp',function(){return 'https://wa.me/?text='+encodeURIComponent(metin(k)+' '+adres(k));}],
+ ['X',function(){return 'https://x.com/intent/post?text='+encodeURIComponent(metin(k))+'&url='+encodeURIComponent(adres(k));}],
+ ['Telegram',function(){return 'https://t.me/share/url?url='+encodeURIComponent(adres(k))+'&text='+encodeURIComponent(metin(k));}],
+ ['Facebook',function(){return 'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(adres(k));}],
+ ['LinkedIn',function(){return 'https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(adres(k));}]
+].forEach(function(p){var a=el('a',null,p[0]);a.href=p[1]();a.target='_blank';a.rel='noopener';sm.appendChild(a);});
+['Instagram','TikTok'].forEach(function(n){var bb=el('button',null,n);bb.onclick=function(){uygulama(k,n,bb);};sm.appendChild(bb);});
+var kop=el('button',null,'Copy the link');kop.onclick=function(){kopyala(adres(k),kop);};sm.appendChild(kop);
+sm.appendChild(el('span','ipucu','Instagram and TikTok open from your phone\'s share menu; on a computer the card downloads and you upload it from the app.'));
+alt.appendChild(sm);
+kart.appendChild(alt);
+s.appendChild(kart);
+var sp=c.querySelectorAll('i'),i=0;var hiz=SAKIN?0:75;clearTimeout(zaman);
+if(SAKIN){for(;i<sp.length;i++)sp[i].className='g';}
+else zaman=setTimeout(function n(){if(i<sp.length){sp[i++].className='g';zaman=setTimeout(n,hiz);}},380);
+}
+function tarih(t){var a=['January','February','March','April','May','June','July','August','September','October','November','December'];var p=(t||'').split('-');return p.length===3?a[+p[1]-1]+' '+(+p[2])+', '+p[0]:t;}
+function yok(q,yakin){simdiki=null;isaretle();yukari();clearTimeout(zaman);var s=$('sonuc');s.innerHTML='';var d=el('div','bulgu bos');
+var bas=el('div','bas');bas.appendChild(el('div','isin'));
+bas.appendChild(el('p','cumle','We have not looked into “'+q+'” yet.'));d.appendChild(bas);
+var gv=el('div','govde');
+gv.appendChild(el('p','mu','Rather than make something up, we say so: we have not checked this topic against verified sources.'));
+if(!yakin.length)yakin=B.slice().sort(function(){return Math.random()-.5;}).slice(0,4).map(function(k){return {k:k};});
+if(yakin.length){gv.appendChild(el('p','mu','You can look at these:'));var o=el('div','yakin');yakin.slice(0,4).forEach(function(x){var b=el('button',null,x.k.konu);b.onclick=function(){$('q').value=x.k.konu;goster(x.k);};o.appendChild(b);});gv.appendChild(o);}
+gv.appendChild(el('p','mu','If you want us to look into it, leave a comment on the @egitimtek YouTube channel. The most requested topics go in the queue.'));
+var sor=el('a','dgm','Ask us about this topic');sor.href='https://x.com/intent/post?text='+encodeURIComponent('@cincinosos Could you add this topic to The Box of the Unknown: '+q);sor.target='_blank';sor.rel='noopener';gv.appendChild(sor);
+d.appendChild(gv);s.appendChild(d);}
+function rast(){if(!B.length)return;var k;do{k=B[Math.floor(Math.random()*B.length)];}while(B.length>1&&k===simdiki);$('q').value=k.konu;goster(k);}
+$('f').addEventListener('submit',function(e){e.preventDefault();var q=$('q').value;if(!norm(q)){rast();return;}var r=bul(q);if(r.length&&r[0].p>=70)goster(r[0].k);else yok(q.trim(),r);});
+$('ev').addEventListener('click',function(e){e.preventDefault();simdiki=null;clearTimeout(zaman);$('sonuc').innerHTML='';$('q').value='';document.body.classList.remove('sonuclu');isaretle();try{window.scrollTo({top:0,behavior:SAKIN?'auto':'smooth'});}catch(x){window.scrollTo(0,0);}try{$('q').focus({preventScroll:true});}catch(x){$('q').focus();}});
+var on=$('oneri');var kisa=B.filter(function(k){return k.konu.length<=16;});var ornek=(kisa.length>=3?kisa:B).slice().sort(function(){return Math.random()-.5;}).slice(0,3);
+on.appendChild(document.createTextNode('Try: '));ornek.forEach(function(k){var b=el('button',null,k.konu);b.onclick=function(){$('q').value=k.konu;goster(k);};on.appendChild(b);});
+var sz=el('button',null,'Random');sz.onclick=rast;on.appendChild(sz);
+var ADRES='https://herkeseegitim.com/en/unknown/';
+function adres(k){return ADRES+'?k='+encodeURIComponent(k.konu);}
+function metin(k){return cozuk(k)?'An unknown was solved: '+k.konu+'.':'Something humanity still does not know: '+k.bilinmeyen+' Why do you think that is?';}
+function kopyala(t,b){var ok=function(){var e=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=e;},1500);};
+try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){eski(t);ok();});return;}}catch(e){}eski(t);ok();}
+function eski(t){var x=document.createElement('textarea');x.value=t;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();try{document.execCommand('copy');}catch(e){}x.remove();}
+function paylas(k){kartBlob(k,function(b){var veri={title:'The Box of the Unknown',text:metin(k),url:adres(k)};
+try{if(b&&navigator.canShare){var f=new File([b],'unknown-'+k.id+'.png',{type:'image/png'});if(navigator.canShare({files:[f]})){navigator.share({files:[f],title:veri.title,text:veri.text+' '+veri.url}).catch(function(){});return;}}
+if(navigator.share){navigator.share(veri).catch(function(){});return;}}catch(e){}
+window.open('https://wa.me/?text='+encodeURIComponent(veri.text+' '+veri.url),'_blank','noopener');});}
+function uygulama(k,n,bb){kartBlob(k,function(b){try{if(b&&navigator.canShare){var f=new File([b],'unknown-'+k.id+'.png',{type:'image/png'});if(navigator.canShare({files:[f]})){navigator.share({files:[f],text:metin(k)+' '+adres(k)}).catch(function(){});return;}}}catch(e){}
+indir(k);var e=bb.textContent;bb.textContent='Card downloaded, upload it to '+n;setTimeout(function(){bb.textContent=e;},2500);});}
+function satirlar(ctx,t,mw){var w=t.split(' '),l=[],c='';w.forEach(function(x){var d=c?c+' '+x:x;if(ctx.measureText(d).width>mw&&c){l.push(c);c=x;}else c=d;});if(c)l.push(c);return l;}
+function indir(k){kartBlob(k,null);}
+function yildiz(t){var h=2166136261;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619);}return function(){h^=h<<13;h^=h>>>17;h^=h<<5;return ((h>>>0)%10000)/10000;};}
+
+/* kıyı çizgisi: dönemi P olan dalga */
+function dy(x,taban,gen,faz,P){var t=x/P*6.2832;return taban+gen*(Math.sin(2*t+faz)*.55+Math.sin(5*t+faz*2.1)*.3+Math.sin(9*t+1)*.15);}
+function dalga(W,h,gen,faz,P,taban){var d='',x,adim=W>1000?20:10;for(x=0;x<=W;x+=adim){d+=(x?'L':'M')+x+','+dy(x,taban,gen,faz,P).toFixed(1);}return d;}
+/* eş yükselti eğrileri */
+function tepe(cx,cy,n,adim,r){var d='';for(var i=1;i<=n;i++){var f1=r()*6.28,f2=r()*6.28,R=i*adim;for(var a=0;a<=72;a++){var th=a/72*6.2832;var q=R*(1+.2*Math.sin(3*th+f1)+.09*Math.sin(5*th+f2)+.16*Math.sin(2*th+f1*.5));d+=(a?'L':'M')+(cx+q*Math.cos(th)*1.35).toFixed(1)+','+(cy+q*Math.sin(th)).toFixed(1);}d+='Z';}return d;}
+function kagit(){var p=document.createElementNS(NS,'path');var r=yildiz('kara');p.setAttribute('d',tepe(210,120,7,30,r)+tepe(1330,70,8,30,r)+tepe(800,470,7,34,r)+tepe(1560,470,5,30,r)+tepe(40,500,5,32,r));p.setAttribute('vector-effect','non-scaling-stroke');$('es').appendChild(p);
+$('kenar').firstChild.setAttribute('d',dalga(2400,74,11,0,1200,15)+'L2400,0L0,0Z');
+$('k1').firstChild.setAttribute('d',dalga(3600,74,8,.6,1200,15));
+$('k2').firstChild.setAttribute('d',dalga(3600,74,7,1.9,1200,15));
+$('k3').firstChild.setAttribute('d',dalga(3600,74,6,3.1,1200,15));}
+kagit();
+
+/* takımada: her alan bir ada, her bilinmeyen kıyısında bir ışık */
+var alanlar=[];B.forEach(function(k){if(alanlar.indexOf(k.alan)<0)alanlar.push(k.alan);});
+var dugme={};
+function yumusak(P){var n=P.length,d='';for(var i=0;i<n;i++){var p0=P[(i-1+n)%n],p1=P[i],p2=P[(i+1)%n],p3=P[(i+2)%n];if(!i)d='M'+p1[0].toFixed(1)+','+p1[1].toFixed(1);d+='C'+(p1[0]+(p2[0]-p0[0])/5).toFixed(1)+','+(p1[1]+(p2[1]-p0[1])/5).toFixed(1)+' '+(p2[0]-(p3[0]-p1[0])/5).toFixed(1)+','+(p2[1]-(p3[1]-p1[1])/5).toFixed(1)+' '+p2[0].toFixed(1)+','+p2[1].toFixed(1);}return d+'Z';}
+function halka(n){var r0=n<=6?48:54,dr=36,ara=37,kap=[],top=0,K=0,i;
+while(top<n){var c=Math.floor(6.2832*(r0+K*dr)/ara);kap.push(c);top+=c;K++;}
+var say=[],kalan=n;for(i=0;i<K;i++){var v=Math.min(i===K-1?kalan:Math.round(n*kap[i]/top),kap[i],kalan);say.push(v);kalan-=v;}
+for(i=K-1;i>=0&&kalan>0;i--){var e=Math.min(kap[i]-say[i],kalan);say[i]+=e;kalan-=e;}
+return {r0:r0,dr:dr,say:say,R:r0+(K-1)*dr};}
+var dokun=false;
+if(window.PointerEvent)addEventListener('pointerdown',function(e){dokun=e.pointerType==='touch'||e.pointerType==='pen';if(!e.target.closest||!e.target.closest('.isik,.coz'))secimSil();},true);
+else{addEventListener('touchstart',function(){dokun=true;},true);}
+function ikiAdim(b,k){b.onclick=function(e){if(dokun&&e.detail!==0&&!b.classList.contains('secili')){secimSil();b.classList.add('secili');return;}secimSil();$('q').value=k.konu;goster(k);};}
+function secimSil(){var o=document.querySelectorAll('.secili');for(var i=0;i<o.length;i++)o[i].classList.remove('secili');}
+function diz(ilk){var h=$('harita');h.innerHTML='';dugme={};var W=h.clientWidth;if(!W)return;
+var genis=W>=1180,orta=W>=680,bos=orta?28:14,kenar=8,zig=genis?34:orta?20:12,N=B.length;
+var A=alanlar.map(function(a){var ks=B.filter(function(k){return k.alan===a;}),hl=halka(ks.length);return {a:a,ks:ks,hl:hl,D:2*hl.R+40};});
+/* satırlara diz */
+var sat=[],s0=[],en=0;A.forEach(function(o){if(s0.length&&en+bos+o.D>W-2*kenar){sat.push(s0);s0=[];en=0;}en+=(s0.length?bos:0)+o.D;s0.push(o);});if(s0.length)sat.push(s0);
+var y=38;sat.forEach(function(S){var top=0,mx=0;S.forEach(function(o){top+=o.D;mx=Math.max(mx,o.D);});
+var ara=Math.min((W-2*kenar-top)/S.length,genis?110:70),x=(W-top-ara*S.length)/2+ara/2,z=S.length>1?zig:0,sh=mx+2*z;
+S.forEach(function(o,i){o.cx=x+o.D/2;o.cy=y+sh/2+(i%2?z:-z);x+=o.D+ara;});y+=sh+6;});
+h.style.height=(y+10)+'px';
+var sv=document.createElementNS(NS,'svg');sv.setAttribute('class','ada');sv.setAttribute('aria-hidden','true');h.appendChild(sv);
+var sira=0,adim=Math.min(.045,1.6/Math.max(N,1));
+A.forEach(function(o){var a=o.a,r=yildiz(a+'ada'),cx=o.cx,cy=o.cy,hl=o.hl,tek=hl.say.length===1,P=[],dis=[];
+hl.say.forEach(function(c,j){var taban=r()*6.28,rj=hl.r0+j*hl.dr;for(var i=0;i<c;i++){var ac=taban+i*6.2832/c+(r()-.5)*(c<=6?.45:.05),rr=tek?rj*(.9+r()*.1):rj+(r()-.5)*3;var pt=[cx+Math.cos(ac)*rr,cy+Math.sin(ac)*rr*(tek?.92:1)];P.push(pt);if(j===hl.say.length-1)dis.push(pt);}});
+var yol;if(dis.length>=3){yol=document.createElementNS(NS,'path');yol.setAttribute('d',yumusak(dis));}else{yol=document.createElementNS(NS,'circle');yol.setAttribute('cx',cx);yol.setAttribute('cy',cy);yol.setAttribute('r',hl.R);}
+yol.setAttribute('fill',renk(a));yol.setAttribute('fill-opacity','.055');yol.setAttribute('stroke',renk(a));yol.setAttribute('stroke-opacity','.4');yol.setAttribute('stroke-width','1.2');sv.appendChild(yol);
+var ad=el('div','adi');ad.style.left=cx+'px';ad.style.top=cy+'px';ad.style.color=renk(a);ad.appendChild(isaret(a));ad.appendChild(document.createTextNode(a));h.appendChild(ad);
+o.ks.forEach(function(k,i){var b=el('button','isik'+(P[i][0]<110?' sol':P[i][0]>W-110?' sag':'')+(N>60&&sira%3?' dur':''));b.type='button';b.style.left=P[i][0].toFixed(1)+'px';b.style.top=P[i][1].toFixed(1)+'px';b.style.setProperty('--renk',renk(a));b.setAttribute('aria-label',a+': '+k.konu);
+var u=el('u');u.style.animationDelay=(ilk?(.35+sira*adim):0).toFixed(2)+'s, '+(1.5+r()*5).toFixed(1)+'s';u.style.animationDuration=(ilk?'.7s, ':'.01s, ')+(4+r()*3).toFixed(1)+'s';
+b.appendChild(u);b.appendChild(el('span',null,k.konu));if(yeni(k)){b.appendChild(el('em','yeni','New'));b.setAttribute('aria-label',a+': '+k.konu+' (new)');}
+ikiAdim(b,k);
+h.appendChild(b);dugme[k.id]=b;sira++;});
+});isaretle();}
+function isaretle(){var n=0;for(var id in dugme){var b=dugme[id];b.classList.toggle('bakildi',!!bakilan[id]);b.classList.toggle('simdi',!!simdiki&&simdiki.id===id);}
+for(var x in bakilan)n++;$('hbas').textContent=n?'You have looked at '+n+' of '+B.length+' unknowns.':B.length+' unknowns. Touch a light.';}
+/* günün satırı ve karadaki çözülenler */
+(function(){var son=null;B.forEach(function(k){var e=eklendi(k);if(e&&(!son||e>=eklendi(son)))son=k;});
+if(son){var g=$('gunluk');g.appendChild(document.createElement('br'));g.appendChild(document.createTextNode((eklendi(son)===gunStr(new Date())?'Added today: ':'Latest addition: ')));var b=el('button',null,son.konu);b.type='button';b.onclick=function(){$('q').value=son.konu;goster(son);};g.appendChild(b);}
+var cz=$('cozulen'),sig=Math.max(1,Math.floor((innerWidth/2-130)/36));H.filter(cozuk).slice(-sig).forEach(function(k){var b=el('button','coz');b.type='button';b.setAttribute('aria-label','Solved: '+k.konu);var u=el('u');var sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','0 0 18 18');sv.setAttribute('aria-hidden','true');var p=document.createElementNS(NS,'path');p.setAttribute('d','M5 9.4L8 12.2L13.2 6.2');p.setAttribute('fill','none');p.setAttribute('stroke','#f2f5df');p.setAttribute('stroke-width','1.8');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');sv.appendChild(p);u.appendChild(sv);b.appendChild(u);b.appendChild(el('span',null,'Solved: '+k.konu));ikiAdim(b,k);cz.appendChild(b);});})();
+
+diz(true);var gen=innerWidth,bek=0;addEventListener('resize',function(){if(innerWidth===gen)return;gen=innerWidth;clearTimeout(bek);bek=setTimeout(function(){diz(false);},150);});
+
+/* paylaşım kartı 1080×1350 */
+function kartBlob(k,CB){var W=1080,Hh=1350,cv=document.createElement('canvas');cv.width=W;cv.height=Hh;var x=cv.getContext('2d');
+var R=renk(k.alan),r=yildiz(k.id),KY=268,SOL=132,CZ=cozuk(k);
+var SERIF='"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Noto Serif","DejaVu Serif",serif';
+var F='system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+var g=x.createLinearGradient(0,KY,0,Hh);g.addColorStop(0,'#0f424a');g.addColorStop(.3,'#082229');g.addColorStop(1,'#04131a');x.fillStyle=g;x.fillRect(0,0,W,Hh);
+/* derinlikte öbür bilinmeyenler */
+var rk=[];for(var a in ALAN)rk.push(ALAN[a][0]);
+for(var i=0;i<26;i++){var px=r()*W,py=960+r()*200,c=rk[Math.floor(r()*rk.length)],s=2+r()*3.5;x.globalAlpha=.1+r()*.3;x.fillStyle=c;x.shadowColor=c;x.shadowBlur=18;x.beginPath();x.arc(px,py,s,0,7);x.fill();}
+x.globalAlpha=1;x.shadowBlur=0;
+/* kutudan denize düşen ışık */
+var gl=x.createRadialGradient(SOL,KY,0,SOL,KY,620);gl.addColorStop(0,'rgba(255,224,102,.26)');gl.addColorStop(1,'rgba(255,224,102,0)');x.fillStyle=gl;x.fillRect(0,KY,W,700);
+/* kara */
+var f0=r()*6;x.fillStyle='#f2f5df';x.beginPath();x.moveTo(0,0);x.lineTo(W,0);for(var xx=W;xx>=0;xx-=12)x.lineTo(xx,dy(xx,KY,13,f0,900));x.closePath();x.fill();
+x.save();x.clip();x.strokeStyle='#d2d9b3';x.lineWidth=2;
+try{x.stroke(new Path2D(tepe(820+r()*160,60+r()*60,8,34,r)+tepe(120+r()*120,330,6,36,r)));}catch(e){}
+x.restore();
+/* köpük */
+[[20,.4],[44,.2],[74,.09]].forEach(function(o,j){x.strokeStyle='rgba(242,245,223,'+o[1]+')';x.lineWidth=2.4;x.beginPath();for(var xx=0;xx<=W;xx+=12){var y=dy(xx+j*70,KY+o[0],12-j*2,f0+j*1.1,900);if(xx)x.lineTo(xx,y);else x.moveTo(xx,y);}x.stroke();});
+/* işaret ve ad */
+x.fillStyle='#fff';x.strokeStyle='#0b2126';x.lineWidth=5;yuvar(x,90,84,56,56,12);x.fill();x.stroke();
+x.save();yuvar(x,90,84,56,56,12);x.clip();x.fillStyle='#0b2126';x.beginPath();x.moveTo(90,114);x.bezierCurveTo(104,102,118,126,132,112);x.bezierCurveTo(138,106,142,108,146,112);x.lineTo(146,140);x.lineTo(90,140);x.closePath();x.fill();x.fillStyle='#ffe066';x.beginPath();x.arc(118,128,4.5,0,7);x.fill();x.restore();
+x.fillStyle='#0b2126';x.textBaseline='alphabetic';x.font='650 40px '+F;x.fillText('The Box of the Unknown',168,126);
+/* cümle */
+var fs=92,mw=W-SOL-84;x.font='400 '+fs+'px '+SERIF;var L=satirlar(x,k.bilinmeyen,mw);while(L.length>6&&fs>54){fs-=4;x.font='400 '+fs+'px '+SERIF;L=satirlar(x,k.bilinmeyen,mw);}
+var lh=fs*1.16,y0=468,ySon=y0+fs+(L.length-1)*lh;
+/* ışın */
+var ig=x.createLinearGradient(0,KY-40,0,ySon+40);ig.addColorStop(0,'#ffe066');ig.addColorStop(.3,R);ig.addColorStop(.82,R);ig.addColorStop(1,'rgba(0,0,0,0)');
+x.save();x.shadowColor=R;x.shadowBlur=26;x.fillStyle=ig;x.fillRect(86,KY-36,7,ySon+40-KY+36);x.restore();
+x.fillStyle='#ffe066';x.beginPath();x.arc(89.5,KY-36,13,0,7);x.fill();x.strokeStyle='#0b2126';x.lineWidth=5;x.stroke();
+/* alan */
+x.save();x.translate(SOL,y0-104);x.scale(2.5,2.5);x.strokeStyle=R;x.lineWidth=1.5;x.lineCap='round';x.lineJoin='round';try{x.stroke(new Path2D((ALAN[k.alan]||['',''])[1]));}catch(e){}x.restore();
+x.fillStyle=R;x.font='650 34px '+F;x.fillText(k.alan,SOL+56,y0-72);var aw=x.measureText(k.alan).width;
+x.fillStyle='#93aeab';x.font='400 34px '+F;var kn=k.konu,kmw=W-84-(SOL+56+aw+22);if(x.measureText(kn).width>kmw){while(kn.length>4&&x.measureText(kn+'…').width>kmw)kn=kn.slice(0,-1);kn=kn.trim()+'…';}x.fillText(kn,SOL+56+aw+22,y0-72);
+x.fillStyle='#fbfdf6';x.font='400 '+fs+'px '+SERIF;var y=y0+fs*.8;L.forEach(function(s){x.fillText(s,SOL,y);y+=lh;});
+x.fillStyle='#ffe066';x.font='italic 400 56px '+SERIF;x.fillText(CZ?'Solved.':'Why do you think that is?',SOL,y+34);
+/* alt */
+x.fillStyle='#93aeab';x.font='400 29px '+F;x.fillText((CZ?'It was once unknown.':'Still unknown to humanity.')+' Sourced, last checked '+tarih(k.son_kontrol)+'.',90,Hh-112);
+x.fillStyle='#eaf2ec';x.font='650 33px '+F;x.fillText('herkeseegitim.com',90,Hh-62);var hw2=x.measureText('herkeseegitim.com').width;
+x.fillStyle='#93aeab';x.font='400 33px '+F;x.fillText('@egitimtek',90+hw2+26,Hh-62);
+cv.toBlob(function(b){if(CB){CB(b);return;}if(!b)return;var ad='unknown-'+k.id+'.png';if(DL){DL.save({filename:ad,data:b}).catch(function(){});return;}var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='unknown-'+k.id+'.png';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);},'image/png');}
+function yuvar(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
+
+var p=new URLSearchParams(location.search).get('k');if(p){var r0=bul(p);if(r0.length){$('q').value=r0[0].k.konu;goster(r0[0].k);}}
+$('q').focus();
+})();
+</script>
+</body>
+</html>
