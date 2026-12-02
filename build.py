@@ -131,7 +131,7 @@ for d in ["fonts","img","urun","atasozleri","hakkinda","canta"]: os.makedirs(os.
 for f in ["bg.woff2","bg-ext.woff2"]: shutil.copy(os.path.join(KOK,"fonts",f), os.path.join(OUT,"fonts",f))
 os.makedirs(os.path.join(OUT,"assets"), exist_ok=True); shutil.copy(os.path.join(KOK,"src","count.js"), os.path.join(OUT,"assets","count.js"))  # GoatCounter v2.7.0, yalnız site sayfalarında
 # ---- özel gün kartları (Öğretmenim, 22 Kas): kökteki klasör bayt bayt kopyalanır; CSP hash'li tek dosya, sayaçsız, dokunulmaz
-KARTLAR = ["ogretmenim", "bilinmeyen", "en/holidays-around-the-world-demo"]  # bilinmeyen: Bilinmeyenin Kutusu (26 Kas), index.html + og.png; en/holidays-around-the-world-demo: Etsy yılbaşı oyununun ücretsiz demosu (29 Kas)
+KARTLAR = ["ogretmenim", "bilinmeyen", "en/holidays-around-the-world-demo", "en/unknown"]  # bilinmeyen: Bilinmeyenin Kutusu (26 Kas), index.html + og.png; en/holidays-around-the-world-demo: Etsy yılbaşı oyununun ücretsiz demosu (29 Kas); en/unknown: Bilinmeyenin Kutusu İngilizce sürümü (g122, 2 Ara)
 for _kt in KARTLAR:
     os.makedirs(os.path.join(OUT,_kt), exist_ok=True); [shutil.copy(os.path.join(KOK,_kt,_f), os.path.join(OUT,_kt,_f)) for _f in sorted(os.listdir(os.path.join(KOK,_kt))) if _f in ("index.html","og.png")]
 css = open(os.path.join(KOK,"src","site.css"),encoding="utf-8").read()
@@ -248,9 +248,9 @@ def qr_gizli():
 
 # ---- schema.org
 KISI = {"@type":"Person","@id":SITE+"/hakkinda/#idiye","name":"İdiye Ökten","url":SITE+"/hakkinda/","sameAs":["https://www.linkedin.com/in/idiye/"]}
-SLOGAN = "Eskinin bilgeliği, yeninin teknolojisi"
+SLOGAN = "Geçmişin bilgeliği, bugünün teknolojisi"
 MISYON = "Herkese Eğitim, eğitimden yola çıkarak teknolojinin doğru, etik ve yerinde kullanımını yaygınlaştırır. Amacı insanların işini kolaylaştırmak, daha üretken olmalarına ve daha anlamlı bir hayat kurmalarına yardım etmek."
-ACIKLAMA = "Eskinin bilgeliği, yeninin teknolojisi. Teknolojiyi doğru, etik ve yerinde kullanmak için ücretsiz araçlar, atölyeler, tahmin soruları ve her gün bir atasözü."
+ACIKLAMA = "Geçmişin bilgeliği, bugünün teknolojisi: teknolojiyi doğru, etik ve yerinde kullanmak için ücretsiz araçlar, atölyeler, tahmin soruları ve her gün bir atasözü."
 KURUM = {"@type":"Organization","@id":SITE+"/#kurum","name":"Herkese Eğitim","url":SITE+"/","logo":SITE+"/img/logo.png","slogan":SLOGAN,"description":MISYON,"founder":{"@id":KISI["@id"]},"email":"herkeseegitimtek@gmail.com",
   "sameAs":["https://www.youtube.com/@egitimtek","https://x.com/cincinosos","https://www.instagram.com/egitimtek/","https://www.facebook.com/profile.php?id=100071231929402","https://www.threads.com/@egitimtek","https://www.tiktok.com/@egitimtek","https://github.com/herkeseegitim"]}
 def sema_urun(u):
@@ -314,7 +314,9 @@ DIZI = {"tahmin":("3 saniyede tahmin et","Günlük hayattan bir soru, 3 saniye d
         "didi":("Didi Soruyor","Doğru sanılan bir bilgi soruluyor. Cevap videoda."),
         "bekleyis":("Bekleyiş","Eskiden neyi ne kadar beklerdik? Önce tahmin edin."),
         "unutulmaya":("Unutulmaya yüz tutmuş sözcükler","Her bölümde az kullanılan bir sözcüğün anlamı var."),
-        "nesnelerin-masallari":("Nesnelerin Masalları","Her bölümde bir nesne kendi hikâyesini anlatır.")}
+        "nesnelerin-masallari":("Nesnelerin Masalları","Her bölümde bir nesne kendi hikâyesini anlatır."),
+        "hikaye":("Hikâye","Kâğıt görünümlü, kodla çizilmiş kısa hikâyeler."),
+        "dogru-bilinen-yanlislar":("Doğru bilinen yanlışlar","Doğru sanılan bir iddia, kaynaklarıyla birlikte incelenir.")}
 # yeni dizi anahtarı üç yere birden girer: DIZI (burada), VRENK ve VSIRA (src/sayfalar.py); eksikse sayfalar.py'deki denetim build'i durdurur
 
 # ---- arama dizini
@@ -364,11 +366,12 @@ for u in urunler:
     satirlar.append(f'''<div class="{cls}" id="u-{u["id"]}" data-tarih="{u.get("lansman") or ""}" data-durum="{u["durum"]}" data-kademe="{u["kademe"]}" data-ihtiyac="{u["ihtiyac"]}" data-kim="{u["kim"]}"><span class="rozet" hidden>Size uygun</span><span class="no" aria-hidden="true">{u["no"]}</span>
 <h3><a href="{urun_sayfa(u)}">{E(u["ad"])}</a></h3><p class="ne">{E(u["kisa"])}</p><p class="sin">{E(u["sinif"])}{"<br><b>"+E(ETIKET)+"</b>" if u is hafta_u else ""}</p><div class="eyl">{oyna_dugme(u, "dugme")}{ac_dugme(u, "dugme acik" if u.get("oyna") else "dugme") or zaman}</div></div>''')
 
+ANA_DISI = {"didi"}  # dizi 28 Kas'ta durdu (İdiye 2 Ara): ana sayfa vitrininde yok; videolar ve sayfalar sitede kalır
 def son_videolar(n=10):
-    l = sorted([v for v in videolar if v.get("tarih")], key=lambda v: v["tarih"], reverse=True)[:n]
+    l = sorted([v for v in videolar if v.get("tarih") and v.get("dizi") not in ANA_DISI], key=lambda v: v["tarih"], reverse=True)[:n]
     kartlar = "".join(f'<figure id="v-{E(v["id"])}" data-tarih="{E(v.get("tarih") or "")}">{vid_btn(v)}<figcaption><span class="vd-dz">{E(DIZI.get(v.get("dizi"),("Video",))[0])}</span><a href="{video_sayfa(v)}">{E(v.get("kisa_ad"))}</a></figcaption></figure>' for v in l)
     sayi = {d: sum(1 for v in videolar if v.get("dizi")==d) for d in DIZI}
-    cip = "".join(f'<a class="vd-cip" href="/videolar/#dizi={d}">{E(DIZI[d][0])} <i>{n_}</i></a>' for d,n_ in sayi.items() if n_)
+    cip = "".join(f'<a class="vd-cip" href="/videolar/#dizi={d}">{E(DIZI[d][0])} <i>{n_}</i></a>' for d,n_ in sayi.items() if n_ and d not in ANA_DISI)
     return f'<div class="dizi"><h3>Son videolar</h3><div class="raf">{kartlar}</div><div class="vd-alt">{cip}<a class="dugme kir" href="/videolar/">Bütün videolar ({len(videolar)})</a></div></div>'
 def raf(dizi, sinir=8):
     l = [v for v in videolar if v.get("dizi")==dizi]
@@ -591,27 +594,27 @@ arac_html = (f'<section class="arac-serit" id="araclar-serit" aria-labelledby="a
   f'<h2 id="as-b" class="gizli">Adım adım araç dizileri</h2><ul class="as-diskler">{"".join(_diskler)}</ul>'
   f'<div class="as-kartlar">{"".join(_kartlar)}</div></div>'
   f'<script type="application/json" id="arac-veri">{arac_veri}</script></section>')
-ana = bas("Herkese Eğitim: eskinin bilgeliği, yeninin teknolojisi",
-  ACIKLAMA+" NotebookLM, Padlet, Padlet Arcade ve Wordwall adım adım.", "/", sema=sema_ana, alt=DIL_ALT) + f'''
+BILINMEYEN_KAPAK = resim(os.path.join(KOK,"bilinmeyen","og.png"),"bilinmeyenin-kutusu",640)  # ana sayfa vitrini: Bilinmeyenin Kutusu kartı (g121)
+ana = bas("Herkese Eğitim: geçmişin bilgeliği, bugünün teknolojisi",
+  ACIKLAMA+" Eskinin bekleyişleri, unutulan sözcükler, eski aletler ve kâğıt hikâyeler.", "/", sema=sema_ana, alt=DIL_ALT) + f'''
 <header class="ust"><div class="w"><a class="logo" href="/"><img src="{LOGO_ACIK}" alt="Herkese Eğitim ana sayfa" width="200" height="46"></a>{NAV}</div></header>
 <main id="ana">
 <section class="sahne" aria-labelledby="h1"><div class="arka" aria-hidden="true"><div class="duvar gece">{"".join(duvar)}</div><div class="gunkat"><div class="duvar gun">{"".join(duvar).replace(' loading="lazy"',"")}</div></div><div class="ortu"></div></div>
 <canvas class="tahta" id="tahta" aria-hidden="true"></canvas>
 <div class="w"><div class="yazi">
-<h1 id="h1" class="gir" style="--d:150ms">Eskinin bilgeliği, yeninin teknolojisi</h1>
-<p class="alt alt-sl gir" style="--d:300ms">Teknolojiyi doğru, etik ve yerinde kullanmak için</p>
+<h1 id="h1" class="gir" style="--d:150ms">Geçmişin bilgeliği, bugünün teknolojisi</h1>
+<p class="alt alt-sl gir" style="--d:300ms">Eskinin bekleyişleri, unutulan sözcükler, atasözleri, eski aletler, kâğıt hikâyeler.</p>
 <a class="ben gir" style="--d:420ms" href="/hakkinda/"><img src="{AVATAR}" alt="" width="58" height="58"><span><b style="color:var(--krem);font-weight:650">İdiye Ökten</b><br><i class="soz">Öğrenme ve öğretme aşkıyla.</i></span></a>
 <div class="ara gir" style="--d:700ms" role="search"><label for="ara">Ara: araç, atölye, atasözü, video</label><input id="ara" type="search" autocomplete="off" placeholder="yüzde, klavye, harman, makara" role="combobox" aria-expanded="false" aria-controls="ara-sonuc" aria-autocomplete="list"><ul class="sonuc" id="ara-sonuc" role="listbox" aria-label="Arama sonuçları" hidden></ul><p id="ara-durum" class="gizli" role="status"></p></div>
 <a class="izledin" id="izledin" href="#" hidden><img src="{AVATAR}" alt=""><div><small class="iz-k"></small><b class="iz-b"></b><span class="iz-i"></span></div></a>
 </div></div>
 <div class="cuma-grup">
-<a class="cuma-not" href="#padlet">{f'<img src="{PADLET["kapak_w"]}" alt="">' if PADLET.get("kapak_w") else ""}<small>YouTube dizisi</small><b>{E(PADLET["ad"])}</b><span>{len(PADLET["bolumler"])} bölüm, 2026 arayüzü</span><span class="bul">Buldunuz. Aşağıda sizi bekliyor.</span></a>
+<a class="cuma-not" href="/bilinmeyen/">{f'<img src="{BILINMEYEN_KAPAK}" alt="">' if BILINMEYEN_KAPAK else ""}<small>Web sayfası</small><b>Bilinmeyenin Kutusu</b><span>Bir konu yazın, insanlığın o konuda hâlâ bilmediğini öğrenin.</span><span class="bul">Buldunuz. Kutu sizi bekliyor.</span></a>
 <a class="cuma-not" href="#notebooklm">{f'<img src="{NOTEBOOKLM["kapak_w"]}" alt="">' if NOTEBOOKLM.get("kapak_w") else ""}<small>YouTube dizisi</small><b>{E(NOTEBOOKLM["ad"])}</b><span>{len(NOTEBOOKLM["bolumler"])} bölüm, 2026 arayüzü</span></a>
 <a class="cuma-not" href="{urun_sayfa(UR["atasozu-oyunu"])}">{f'<img src="{UR["atasozu-oyunu"]["kapak_w"]}" alt="">' if UR["atasozu-oyunu"].get("kapak_w") else ""}<small>Oyun</small><b>{E(UR["atasozu-oyunu"]["ad"])}</b><span>{E(UR["atasozu-oyunu"]["kisa"])}</span></a>
 </div>
 <div class="cetvel" role="toolbar" aria-label="Tahta"><button type="button" id="t-kalem" aria-pressed="false">Kalem</button><button type="button" id="t-temizle">Temizle</button><button type="button" id="t-ses" aria-pressed="false">Ses</button><span class="ipucu" id="t-ipucu">Bu sayfa da bir tahta. Kalemi alın, yazın.</span></div>
 </section>
-{arac_html}
 {muze_html if VITRINLER else (lambda b: f'<section class="blm" id="icinde" aria-labelledby="inv-b" style="padding-top:0"><div class="w"><a class="inv-ana" href="{INV_ADRES}" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;text-decoration:none;color:inherit;border:2px solid currentColor;border-radius:16px;padding:16px 18px">' + (f'<img src="{b["kapak_w"]}" alt="" loading="lazy" style="width:min(220px,100%);border-radius:10px">' if b.get("kapak_w") else "") + f'<span style="flex:1;min-width:220px"><small>İçinde Ne Var?</small><b id="inv-b" style="display:block;font-size:1.35em;margin:4px 0">{E(b["soru"])}</b><span>{E(b["kisa"])}</span><br><span style="text-decoration:underline">Bütün bölümler</span></span></a></div></section>')(INV[-1]) if INV else ""}
 {yollar_html}
 {yol_band("merak")}
@@ -726,7 +729,7 @@ open(os.path.join(OUT,"atasozleri","index.html"),"w",encoding="utf-8").write(
 # ---- hakkında
 hk = open(os.path.join(KOK,"src","hakkinda.html"),encoding="utf-8").read()
 open(os.path.join(OUT,"hakkinda","index.html"),"w",encoding="utf-8").write(
-  bas("Hakkında: İdiye Ökten | Herkese Eğitim","İdiye Ökten ve Herkese Eğitim. Eskinin bilgeliği, yeninin teknolojisi: teknolojinin doğru, etik ve yerinde kullanımı için ücretsiz araçlar, atölyeler ve videolar.","/hakkinda/",
+  bas("Hakkında: İdiye Ökten | Herkese Eğitim","İdiye Ökten ve Herkese Eğitim. Geçmişin bilgeliği, bugünün teknolojisi: teknolojinin doğru, etik ve yerinde kullanımı için ücretsiz araçlar, atölyeler ve videolar.","/hakkinda/",
       sema=[{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":KISI,"url":SITE+"/hakkinda/"}], alt=[("tr","/hakkinda/"),("en","/en/about/")]) + ust_koyu()
   + f'<main id="ana" class="sayfa"><div class="w"><p class="yol"><a class="eve" href="/" title="Ana sayfa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg>Ana sayfa</a> / Hakkında</p><article class="hk">{hk.replace("{SLOGAN}",E(SLOGAN)).replace("{MISYON}",E(MISYON)).replace("{AVATAR}",AVATAR)}</article></div></main>{ALT}')
 
@@ -740,7 +743,7 @@ open(os.path.join(OUT,"404.html"),"w",encoding="utf-8").write(bas("Teneffüs | H
 open(os.path.join(OUT,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n# Düz metin özet: {SITE}/llms.txt\n")
 yollar = ["/","/hakkinda/","/atasozleri/"]+[urun_sayfa(u) for u in urunler]+[soz_sayfa(a) for a in atasozleri]+EK_YOLLAR+[f"/{_kt}/" for _kt in KARTLAR]
 _lm = {urun_sayfa(u): u.get("lansman") for u in urunler}
-_lm.update({"/ogretmenim/": "2026-11-22", "/bilinmeyen/": "2026-11-26"})
+_lm.update({"/ogretmenim/": "2026-11-22", "/bilinmeyen/": "2026-11-26", "/en/unknown/": "2026-12-02"})
 _lm.update({soz_sayfa(a): a.get("tarih") for a in atasozleri})
 _lm.update({video_sayfa(v): v.get("tarih") for v in videolar if not video_sayfa(v).startswith("/atasozleri/")})
 _lm = {k: v[:10] for k, v in _lm.items() if v and re.fullmatch(r"\d{4}-\d\d-\d\d.*", v) and v[:10] <= BUGUN.isoformat()}
@@ -779,7 +782,8 @@ def _dis_sekme(m):
         return '<a ' + ic + ' target="_blank" rel="noopener">'
     return m.group(0)
 for _k,_d,_ds in os.walk(OUT):
-    if os.path.relpath(_k, OUT).replace(os.sep, "/").split("/")[0] in ["oyna"] + KARTLAR: continue  # oyun dosyası bayt bayt kaynakla aynı kalır (g113)
+    _rg = os.path.relpath(_k, OUT).replace(os.sep, "/")
+    if _rg.split("/")[0] in ["oyna"] + KARTLAR or any(_rg == _x or _rg.startswith(_x + "/") for _x in KARTLAR): continue  # oyun dosyası bayt bayt kaynakla aynı kalır (g113); iç içe kart klasörleri de (g122)
     for _f in _ds:
         if _f.endswith(".html"):
             _p = os.path.join(_k,_f); _h = open(_p,encoding="utf-8").read()
