@@ -48,8 +48,8 @@ for b in sorted({x for u in urunler for x in u["branslar"] if x!="hepsi"}):
     yaz(f"/brans/{b}/", sayfa(f"{ad} | Herkese Eğitim", f"{ad} için ücretsiz atölyeler, tahta araçları ve kısa videolar.", f"/brans/{b}/", g, None, f" / {E(ad)}"))
 
 # videolar
-VRENK = {"tahmin":"tur","atasozu":"kir","ozel-gun":"cet","bilgisayarin-icinde":"mur","tanitim":"sol","didi":"mor","bekleyis":"pet","unutulmaya":"hrd","nesnelerin-masallari":"gul"}
-VSIRA = ["tahmin","atasozu","didi","bekleyis","unutulmaya","nesnelerin-masallari","ozel-gun","bilgisayarin-icinde","tanitim"]
+VRENK = {"tahmin":"tur","atasozu":"kir","ozel-gun":"cet","bilgisayarin-icinde":"mur","tanitim":"sol","didi":"mor","bekleyis":"pet","unutulmaya":"hrd","nesnelerin-masallari":"gul","hikaye":"hrd","dogru-bilinen-yanlislar":"mor"}
+VSIRA = ["tahmin","atasozu","didi","bekleyis","unutulmaya","hikaye","dogru-bilinen-yanlislar","nesnelerin-masallari","ozel-gun","bilgisayarin-icinde","tanitim"]
 assert set(VRENK) == set(VSIRA) == set(DIZI), "yeni dizi anahtarı DIZI, VRENK ve VSIRA'ya birlikte girmeli"
 def _vbrans(v):
     u = UR.get(v.get("urun") or "")
@@ -77,7 +77,7 @@ bsay = {}
 for v in videolar:
     for b in _vbrans(v).split():
         bsay[b] = bsay.get(b,0)+1
-SIK = "abcçdefgğh"
+SIK = "abcçdefgğhijkl"  # 12 dizi + Hepsi sığsın (g121)
 def _sik(k, ops, sec_l):
     li = ""
     for i,(d,ad,l,n,r) in enumerate(ops):
@@ -298,6 +298,7 @@ _en = bas("Herkese Eğitim: old wisdom, new technology",
 {_en_yollar}
 {_en_band("merak", "Curious minds", "Old Turkish sayings, word for word, with a short video for each.", "curious")}
 {_en_bsoz}
+<div class="w"><section class="en-blok"><p>Type a topic. The box tells you what humanity still does not know about it, with sources. <a href="/en/unknown/">The Box of the Unknown</a></p></section></div>
 <div class="w"><section class="en-blok en-son" aria-labelledby="en-h2c"><h2 id="en-h2c">Short videos</h2>
 <p>Three-second quiz questions, Turkish proverbs and special days, mostly in Turkish. The proverb videos have English subtitles. The English videos have their own playlist on the channel.</p>
 <p><a class="dugme acik" href="https://www.youtube.com/@egitimtek">YouTube: @egitimtek</a></p>
