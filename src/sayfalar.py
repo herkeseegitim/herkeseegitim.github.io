@@ -215,7 +215,7 @@ def _en_arac(k, i):
             f'<a class="dugme acik" href="https://www.youtube.com/watch?v={d["video"]}">Watch the English video</a></p></article>')
 _en_tr = "".join(f'<li><b>{E(EN_ATOLYE[k][0])}</b><span>{E(EN_ATOLYE[k][1])}</span><a href="{E(_ue[k]["url"])}" lang="tr">{E(_ue[k]["ad"])}</a><i>Turkish interface</i></li>'
                  for k in EN_ATOLYE if k in _ue and _ue[k]["durum"] == "yayinda")
-EN_SLOGAN = "Old wisdom, new technology."
+EN_SLOGAN = "Yesterday's wisdom, today's technology"
 EN_ALT_SL = "For using technology well, ethically and where it fits."
 def _kisalt(t, n):
     return t if len(t) <= n else t[:n-1].rsplit(' ',1)[0].rstrip(',;:') + '…'
@@ -291,26 +291,54 @@ _EN_SAHNE = f'''<header class="ust"><div class="w"><a class="logo" href="/en/"><
 <div class="cetvel" role="toolbar" aria-label="Board"><button type="button" id="t-kalem" aria-pressed="false">Pen</button><button type="button" id="t-temizle">Clear</button><button type="button" id="t-ses" aria-pressed="false">Sound</button><span class="ipucu" id="t-ipucu" data-yaz="Write and draw. Circle today’s proverb with the pen.">This page is a board too. Pick up the pen and write.</span></div>
 </section>'''
 
-_en_sema = [{"@context":"https://schema.org","@type":"WebPage","name":"Herkese Eğitim in English","description":EN_SLOGAN+" "+EN_ALT_SL,"inLanguage":"en","url":SITE+"/en/","isPartOf":{"@id":SITE+"/#site"},"publisher":{"@id":KURUM["@id"]}}]
-_en = bas("Herkese Eğitim: old wisdom, new technology",
-  "Old wisdom, new technology. Free classroom tools, workshops and a Turkish proverb every day, for using technology well, ethically and where it fits.",
-  "/en/", sema=_en_sema, dil="en", alt=DIL_ALT) + _EN_SAHNE + f'''
-{_en_yollar}
-{_en_band("merak", "Curious minds", "Old Turkish sayings, word for word, with a short video for each.", "curious")}
-{_en_bsoz}
-<div class="w"><section class="en-blok"><p>Type a topic. The box tells you what humanity still does not know about it, with sources. <a href="/en/unknown/">The Box of the Unknown</a></p></section></div>
-<div class="w"><section class="en-blok en-son" aria-labelledby="en-h2c"><h2 id="en-h2c">Short videos</h2>
-<p>Three-second quiz questions, Turkish proverbs and special days, mostly in Turkish. The proverb videos have English subtitles. The English videos have their own playlist on the channel.</p>
-<p><a class="dugme acik" href="https://www.youtube.com/@egitimtek">YouTube: @egitimtek</a></p>
-</section></div>
-{_en_band("ogretmen", "Teachers", "Free tools that open in the browser. Nothing to install, no account.", "teachers")}
-<div class="w"><section class="en-blok" aria-labelledby="en-h2a"><h2 id="en-h2a">Two tools that work in English</h2>
-<div class="en-araclar">{_en_arac("ciztahta",1)}{_en_arac("yaztahta",2)}</div></section></div>
-{_en_band("ogrenci", "Students", "Workshops students work through on their own, from a link their teacher or parent gives them.", "students")}
-<div class="w"><section class="en-blok" aria-labelledby="en-h2b"><h2 id="en-h2b">Workshops, in Turkish for now</h2>
-<p class="en-not">Curriculum simulations for Turkish classrooms. The interface is in Turkish, but you can still try them. No account needed.</p>
-<ul class="en-tr">{_en_tr}</ul></section></div>
-</main><script type="application/json" id="veri">{_en_veri}</script>{_EN_ALT}'''
+_en_sema = [{"@context":"https://schema.org","@type":"WebPage","name":"Herkese Eğitim in English","description":EN_SLOGAN+": free classroom tools and short videos from Türkiye, for using technology well, ethically and where it fits.","inLanguage":"en","url":SITE+"/en/","isPartOf":{"@id":SITE+"/#site"},"publisher":{"@id":KURUM["@id"]}}]
+# ---- /en/ ana sayfa, Yön B "Kelime kelime" (g125). Betik site.js'te (#eb-lit), biçim site.css'te (.eb ...)
+_a5 = next(a for a in _soz_en if a.get("no") == 5)
+assert _a5["soz"] == "Lafla peynir gemisi yürümez." and _a5["en"]["equivalent"] == "Fine words butter no parsnips."
+_EB_KELIME = [("Lafla", "with talk"), ("peynir", "cheese"), ("gemisi", "ship (of cheese)"), ("yürümez", "doesn't move")]
+_eb_sw = "".join(f'<button class="ebwd" type="button" aria-pressed="false"><span class="wt" lang="tr">{E(t)}</span><span class="we">{E(e)}</span></button>' for t, e in _EB_KELIME)
+def _eb_svg(p): return f'<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">{p}</svg>'
+_EB_BILET = [
+ ("1", "/en/unknown/", "Web page", "The Unknown Box", "Type a topic. The box tells you what humanity still does not know about it, with sources.",
+  '<path d="M10 26h44v28H10z"/><path d="M8 26l6-10h36l6 10"/><path d="M32 14V4M20 12l-5-7M44 12l5-7"/><path d="M24 38h16"/>'),
+ ("2", "/en/holidays-around-the-world-demo/", "Classroom game, free demo", "Holidays Around the World", "Teams take turns. A right answer opens one square. Try the free demo in your browser.",
+  '<circle cx="32" cy="32" r="24"/><ellipse cx="32" cy="32" rx="10" ry="24"/><path d="M8 32h48M12 20h40M12 44h40"/>'),
+ ("3", _ue["ciztahta"]["url"], "Browser tool", "ÇizTahta", "A whiteboard that opens in your browser. Open a PDF and write on every page. No account.",
+  '<rect x="6" y="10" width="52" height="36" rx="4"/><path d="M14 34c6-12 10 6 16-4s8 2 14-6"/><path d="M22 56h20M32 46v10"/>')]
+_eb_bilet = "".join(f'<a class="ebtk" href="{E(h)}"><span class="no">{n}</span><span class="bd">{_eb_svg(s)}<small>{E(k)}</small><h3>{E(b)}</h3><p>{E(t)}</p></span></a>' for n, h, k, b, t, s in _EB_BILET)
+def _eb_kare(href, vid, ad, alt, et):
+    k = (VBY.get(vid) or {}).get("kapak_w")
+    assert k, vid
+    return f'<a class="ebfr" href="{E(href)}"><img src="{E(k)}" alt="" loading="lazy" width="196" height="348"><b>{E(ad)}</b><small>{E(alt)}</small><span class="ebl ebl-en">{E(et)}</span></a>'
+_eb_film = "".join([
+ _eb_kare("/en/proverbs/a-cheese-ship-does-not-move-with-talk/", "xvpLaY3ABHM", "A cheese ship doesn't move with talk", "Turkish proverb No. 5", "English subtitles"),
+ _eb_kare("/en/proverbs/stretch-your-feet-according-to-your-quilt/", "i782m2_LpRU", "Stretch your feet according to your quilt", "Turkish proverb No. 6", "English subtitles"),
+ _eb_kare("/en/proverbs/in-a-village-with-many-roosters/", "wnPAGstIWMA", "In a village with many roosters, morning comes late", "Turkish proverb No. 1", "English subtitles"),
+ _eb_kare("https://www.youtube.com/watch?v=0sBRSeLuk8s", "0sBRSeLuk8s", "Who made this proof? Superintelligence?", "Sounds true, isn't it No. 1", "In English")])
+def _eb_satir(n, href, vid, ad, tr, ne, ek=""):
+    k = (VBY.get(vid) or {}).get("kapak_w") if vid else "/img/inv-muze.webp"
+    assert k, vid
+    return f'<a class="ebrow" href="{E(href)}"><span class="n">{n}</span><img src="{E(k)}" alt="" loading="lazy" width="120" height="90"><div><h3>{E(ad)}</h3><div class="t" lang="tr">{E(tr)}</div><p>{E(ne)}</p>{ek}</div><span class="ebl ebl-tr">in Turkish</span></a>'
+_eb_dizi = "".join([
+ _eb_satir(1, "https://www.youtube.com/watch?v=p5AF9Zlsnkc", "p5AF9Zlsnkc", "The Wait", "Bekleyiş", "How long did we wait for a home phone line, a song, a photo? One question, one number."),
+ _eb_satir(2, "https://www.youtube.com/watch?v=ClAZvVzsNaY", "ClAZvVzsNaY", "Fading Words", "Unutulmaya yüz tutmuş sözcükler", "Old Turkish words few people use today. Guess the meaning, then see the word."),
+ _eb_satir(3, "https://www.youtube.com/watch?v=l_whzqR34QI", "l_whzqR34QI", "Stories", "Hikâye", "Short illustrated stories from the old neighbourhood. No. 1: what did the grocer write in his ledger?"),
+ _eb_satir(4, "/muze/", None, "The Museum of Lost Tools", "Kayıp Aletler Müzesi", "A small online museum of things we stopped using: the cassette, the telephone, the encyclopedia.", '<p class="prop">English name is a proposal</p>')])
+_ETSY = "https://www.etsy.com/shop/OldWisdomNewTech"
+_en = bas("Herkese Eğitim: yesterday's wisdom, today's technology",
+  EN_SLOGAN + ": free classroom tools and short videos from Türkiye, for using technology well, ethically and where it fits.",
+  "/en/", sema=_en_sema, dil="en", alt=DIL_ALT) + f'''<div class="eb"><header class="ebt"><a class="logo" href="/en/"><img src="{LOGO_ACIK}" alt="Herkese Eğitim, English home" width="200" height="46"></a><nav aria-label="Main"><a class="ebopt" href="#english">In English</a><a class="ebopt" href="#turkish">In Turkish</a><a href="/en/about/">About</a><a class="dil" href="/" hreflang="tr" lang="tr">Türkçe</a></nav></header>
+<main id="ana" class="ebw"><div class="ebhd"><div><h1>{E(EN_SLOGAN)}</h1><p class="ebsub">Free classroom tools and short videos from Türkiye. Nothing to install, no account.</p></div></div>
+<section class="ebst" aria-label="A Turkish proverb, word by word"><p class="ebk"><span>A Turkish proverb, word by word. Tap a word.</span><button id="eb-again" type="button">Start over</button></p>
+<p class="ebsw" lang="tr">{_eb_sw}</p><p class="eblit" id="eb-lit">In English: <b>A cheese ship doesn't move with talk</b></p>
+<p class="ebeq">Closest English saying: {E(_a5["en"]["equivalent"])} <a href="/en/proverbs/">More Turkish proverbs</a></p></section>
+<div class="ebtks" id="teachers">{_eb_bilet}</div>
+<section class="ebsec" id="english"><h2>In English <small>Videos and subtitles</small></h2><p class="eblead">Turkish proverbs with English subtitles, and videos made in English.</p><div class="ebfilm" tabindex="0" role="region" aria-label="English videos, scrolls sideways">{_eb_film}</div></section>
+<section class="ebsec" id="turkish"><h2>In Turkish <small>Series, one line each</small></h2><p class="eblead">These videos are spoken in Turkish. The pictures do most of the work.</p><div class="eblist">{_eb_dizi}</div></section>
+<div class="ebchalk"><div class="ebcb"><h3>Games for the classroom</h3><p>The full Holidays Around the World game is in the OldWisdomNewTech shop on Etsy.</p><a class="ebd" href="{_ETSY}">OldWisdomNewTech on Etsy</a></div>
+<div class="ebcb"><h3>Who makes this</h3><a class="ebben" href="/en/about/"><img src="{AVATAR}" alt="" width="58" height="58"><span><b lang="tr">İdiye Ökten</b><i>For the love of learning and teaching</i></span></a><p>İdiye Ökten makes the tools and the videos, and shares them for free.</p><a class="ebd" href="/en/about/">About</a></div></div></main>
+<footer class="ebf"><div class="ebw"><p><span lang="tr">Herkese Eğitim</span> is Turkish for “education for everyone”.</p><p><a href="/en/about/">About</a> <a href="/" hreflang="tr" lang="tr">Türkçe</a> <a href="https://www.youtube.com/@egitimtek">YouTube @egitimtek</a> <a href="{_ETSY}">OldWisdomNewTech on Etsy</a></p><p class="fn">No cookies. Visits are counted without collecting personal data. Made together with Claude.</p></div></footer></div>
+<script data-goatcounter="https://herkeseegitim.goatcounter.com/count" async src="/assets/count.js"></script><script src="/site.js?v={SURUM}"></script></body></html>'''
 yaz("/en/", _en)
 
 # ---- Turkish proverbs (/en/proverbs/): veri data/atasozleri_en.json + icerik.json atasozleri; sayfalara elle dokunulmaz
@@ -399,7 +427,7 @@ for i,a in enumerate(_soz_en):
 # ---- About (/en/about/): Türkçe Hakkında'nın ilk tahtası, İngilizce; Claude satırı yalnız burada
 _EN_MISYON = "Rooted in education, Herkese Eğitim works to spread the use of technology done well, ethically and where it fits. It aims to make people’s work easier and to help them be more productive and build more meaningful lives."
 yaz("/en/about/", bas("About: İdiye Ökten | Herkese Eğitim",
-    "İdiye Ökten and Herkese Eğitim. Old wisdom, new technology: free classroom tools, workshops and videos for using technology well, ethically and where it fits.",
+    "İdiye Ökten and Herkese Eğitim. Yesterday's wisdom, today's technology: free classroom tools, workshops and videos for using technology well, ethically and where it fits.",
     "/en/about/", sema=[{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":KISI,"url":SITE+"/en/about/","inLanguage":"en"}],
     dil="en", alt=[("en","/en/about/"),("tr","/hakkinda/")]) + _EN_UST + f"""
 <main id="ana" class="sayfa en"><div class="w">{_en_yol(("About", None))}<article class="hk">
@@ -414,7 +442,7 @@ yaz("/en/about/", bas("About: İdiye Ökten | Herkese Eğitim",
 </section>
 <section class="hk-misyon" aria-label="Herkese Eğitim"><p class="hk-sl">{E(EN_SLOGAN)}</p><p class="hk-mi">{E(_EN_MISYON)}</p></section>
 <p class="ats-trs"><a href="/hakkinda/" hreflang="tr">In Turkish: <span lang="tr">Hakkında</span></a> (with talks, certificates and the full timeline)</p>
-<p class="ats-trs">This site uses no cookies. GoatCounter counts how many people open each page, without collecting personal data.</p>
+<p class="ats-trs">Herkese Eğitim is made by İdiye Ökten.</p>
 </article></div></main>{_EN_ALT}""")
 
 # ---- İçinde Ne Var? (bilişim dizisi): data/icinde-ne-var/bolumler.json; her bölüm kendi tek dosyalık 3B sayfası

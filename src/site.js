@@ -374,3 +374,18 @@ function sec(k,odak){dl.forEach(function(d){var on=d.getAttribute("data-k")==k;d
 dl.forEach(function(d){d.addEventListener("click",function(){sec(d.getAttribute("data-k"));});});
 sec(ilk);window.addEventListener("resize",function(){var a=document.querySelector('.as-d[aria-expanded="true"]');if(a)sec(a.getAttribute("data-k"));});
 })();
+
+/* /en/ ana sayfa, Yön B: atasözü kelime kelime (g125). Her açılışta aynı söz, rastlantı yok */
+(function(){
+var lit=document.getElementById("eb-lit");if(!lit)return;
+var W=[].slice.call(document.querySelectorAll(".ebwd")),T=[];
+var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function ac(w,on){w.classList.toggle("on",on);w.setAttribute("aria-pressed",on?"true":"false");}
+function chk(){lit.classList.toggle("on",W.every(function(w){return w.classList.contains("on");}));}
+function dur(){T.forEach(clearTimeout);T=[];}
+function sifirla(){dur();W.forEach(function(w){ac(w,false);});chk();}
+W.forEach(function(w){w.addEventListener("click",function(){ac(w,!w.classList.contains("on"));chk();});});
+document.getElementById("eb-again").addEventListener("click",function(){sifirla();});
+if(rm){W.forEach(function(w){ac(w,true);});chk();}
+else{W.forEach(function(w,i){T.push(setTimeout(function(){ac(w,true);chk();},700+i*900));});}
+})();
