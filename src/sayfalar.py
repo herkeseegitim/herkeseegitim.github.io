@@ -195,7 +195,7 @@ yaz("/konu/", sayfa("Konu önerin | Herkese Eğitim","Sınıfınızın konusunu 
 EN_ARAC = {
  "ciztahta": dict(ne="A whiteboard that opens in your browser. Open a PDF and write on every page.",
    ozellik=["Pen, curtain, spotlight and laser", "Timer, random name picker and groups", "Save the lesson and your notes as a PDF"],
-   dil="Opens in English when your browser is not set to Turkish.", video="ydp5nstgcnI", ek=""),
+   dil="The link below opens it in English.", video="ydp5nstgcnI", ek="#en"),
  "yaztahta": dict(ne="Keyboard skills for grades 1 to 4. Where each key is and what it does.",
    ozellik=["At the computer, or the whole class at the board", "Letters are introduced in Jolly Phonics order", "English interface and US keyboard layout"],
    dil="The link below opens it in English.", video="BfgQQ4M0OvQ", ek="#en-us"),
@@ -303,7 +303,7 @@ _EB_BILET = [
   '<path d="M10 26h44v28H10z"/><path d="M8 26l6-10h36l6 10"/><path d="M32 14V4M20 12l-5-7M44 12l5-7"/><path d="M24 38h16"/>'),
  ("2", "/en/holidays-around-the-world-demo/", "Classroom game, free demo", "Holidays Around the World", "Teams take turns. A right answer opens one square. Try the free demo in your browser.",
   '<circle cx="32" cy="32" r="24"/><ellipse cx="32" cy="32" rx="10" ry="24"/><path d="M8 32h48M12 20h40M12 44h40"/>'),
- ("3", _ue["ciztahta"]["url"], "Browser tool", "ÇizTahta", "A whiteboard that opens in your browser. Open a PDF and write on every page. No account.",
+ ("3", _ue["ciztahta"]["url"] + "#en", "Browser tool", "ÇizTahta", "A whiteboard that opens in your browser. Open a PDF and write on every page. No account.",
   '<rect x="6" y="10" width="52" height="36" rx="4"/><path d="M14 34c6-12 10 6 16-4s8 2 14-6"/><path d="M22 56h20M32 46v10"/>'),
  ("4", _ue["yaztahta"]["url"] + "#en-us", "Browser tool", "YazTahta", "Keyboard skills for grades 1 to 4. Where each key is and what it does. English interface, US layout.",
   '<rect x="4" y="18" width="56" height="30" rx="4"/><path d="M12 27h4M22 27h4M32 27h4M42 27h4M52 27h0M12 35h4M22 35h4M32 35h4M42 35h6M18 42h28"/>')]
