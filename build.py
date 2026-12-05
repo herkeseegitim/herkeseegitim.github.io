@@ -71,11 +71,14 @@ INDIR_AD = {"atasozu-oyunu":"Atasozlerimizi Yasatalim Oyunu.html"}  # indirilen 
 INDIR = {"atasozu-oyunu"}  # adresi olmayan, yalnız indirilen tek dosya ürün (g111)
 OYNA = {"atasozu-oyunu"}  # sitenin içinde /oyna/<id>/ adresinde de açılır; dosya data/canta/ dosyasının bayt bayt kopyası, sayaçsız (g113)
 BASLIK = {"mY8zhg8sXM8":"Akıllı tahtada bir ders baştan sona: kurulum yok, hesap yok","ydp5nstgcnI":"Bir ders baştan sona (İngilizce)","2qJOXs_TSh8":"Her sayfa tahtanız olsun: ÇizTahta Chrome eklentisi","3dFYUrfl44E":"YazTahta: ilkokulda klavye","4UMHg4ggUS4":"Kaydetmeden kapattınız. Yazınız nereye gitti? | Bilgisayarın İçi"}
+DIZI_SON = {"İki Yol":"iki-yol"}  # başlık sonu "| İki Yol" olan video İki Yol dizisine girer (İdiye 5 Ara 08:51). Hikâye No. 1 bu diziye girmez.
 def kp(i):
     p = os.path.join(KOK,"data","kapak",i+".png"); return p if os.path.exists(p) else None
 for v in veri.get("videolar", []):
     v["kapak_dosya"] = kp(v["id"]); v["urun"] = EŞ_.get(v.get("urun"), v.get("urun"))
     if not v.get("baslik"): v["baslik"] = BASLIK.get(v["id"], "")
+    _son = re.split(r"\s+\|\s+", v.get("baslik") or "")[-1].strip()
+    if _son in DIZI_SON: v["dizi"] = DIZI_SON[_son]  # başlığın son parçası diziyi belirler; günlük eklemede "dizi" yazılmasa da olur (g126)
 for a in veri.get("atasozleri", []): a["kapak_dosya"] = kp(a.get("video") or "")
 for k,v in list(vu.items()):
     if k in EŞ: vu[EŞ[k]] = v
@@ -316,7 +319,8 @@ DIZI = {"tahmin":("3 saniyede tahmin et","Günlük hayattan bir soru, 3 saniye d
         "unutulmaya":("Unutulmaya yüz tutmuş sözcükler","Her bölümde az kullanılan bir sözcüğün anlamı var."),
         "nesnelerin-masallari":("Nesnelerin Masalları","Her bölümde bir nesne kendi hikâyesini anlatır."),
         "hikaye":("Hikâye","Kâğıt görünümlü, kodla çizilmiş kısa hikâyeler."),
-        "dogru-bilinen-yanlislar":("Doğru bilinen yanlışlar","Doğru sanılan bir iddia, kaynaklarıyla birlikte incelenir.")}
+        "dogru-bilinen-yanlislar":("Doğru bilinen yanlışlar","Doğru sanılan bir iddia, kaynaklarıyla birlikte incelenir."),
+        "iki-yol":("İki Yol","Sözsüz kısa hikâyeler. Ekran ikiye bölünür, aynı çocuk iki ayrı yoldan büyür; yıllar sonra ne olduğunu görürsünüz.")}
 # yeni dizi anahtarı üç yere birden girer: DIZI (burada), VRENK ve VSIRA (src/sayfalar.py); eksikse sayfalar.py'deki denetim build'i durdurur
 
 # ---- arama dizini
@@ -596,14 +600,14 @@ arac_html = (f'<section class="arac-serit" id="araclar-serit" aria-labelledby="a
   f'<script type="application/json" id="arac-veri">{arac_veri}</script></section>')
 BILINMEYEN_KAPAK = resim(os.path.join(KOK,"bilinmeyen","og.png"),"bilinmeyenin-kutusu",640)  # ana sayfa vitrini: Bilinmeyenin Kutusu kartı (g121)
 ana = bas("Herkese Eğitim: geçmişin bilgeliği, bugünün teknolojisi",
-  ACIKLAMA+" Eskinin bekleyişleri, unutulan sözcükler, eski aletler ve kâğıt hikâyeler.", "/", sema=sema_ana, alt=DIL_ALT) + f'''
+  ACIKLAMA+" Eskinin bekleyişleri, unutulan sözcükler, eski aletler, kâğıt hikâyeler ve iki ayrı yoldan büyüyen aynı çocuk.", "/", sema=sema_ana, alt=DIL_ALT) + f'''
 <header class="ust"><div class="w"><a class="logo" href="/"><img src="{LOGO_ACIK}" alt="Herkese Eğitim ana sayfa" width="200" height="46"></a>{NAV}</div></header>
 <main id="ana">
 <section class="sahne" aria-labelledby="h1"><div class="arka" aria-hidden="true"><div class="duvar gece">{"".join(duvar)}</div><div class="gunkat"><div class="duvar gun">{"".join(duvar).replace(' loading="lazy"',"")}</div></div><div class="ortu"></div></div>
 <canvas class="tahta" id="tahta" aria-hidden="true"></canvas>
 <div class="w"><div class="yazi">
 <h1 id="h1" class="gir" style="--d:150ms">Geçmişin bilgeliği, bugünün teknolojisi</h1>
-<p class="alt alt-sl gir" style="--d:300ms">Eskinin bekleyişleri, unutulan sözcükler, atasözleri, eski aletler, kâğıt hikâyeler.</p>
+<p class="alt alt-sl gir" style="--d:300ms">Eskinin bekleyişleri, unutulan sözcükler, atasözleri, eski aletler, kâğıt hikâyeler, iki ayrı yoldan büyüyen aynı çocuk.</p>
 <a class="ben gir" style="--d:420ms" href="/hakkinda/"><img src="{AVATAR}" alt="" width="58" height="58"><span><b style="color:var(--krem);font-weight:650">İdiye Ökten</b><br><i class="soz">Öğrenme ve öğretme aşkıyla.</i></span></a>
 <div class="ara gir" style="--d:700ms" role="search"><label for="ara">Ara: araç, atölye, atasözü, video</label><input id="ara" type="search" autocomplete="off" placeholder="yüzde, klavye, harman, makara" role="combobox" aria-expanded="false" aria-controls="ara-sonuc" aria-autocomplete="list"><ul class="sonuc" id="ara-sonuc" role="listbox" aria-label="Arama sonuçları" hidden></ul><p id="ara-durum" class="gizli" role="status"></p></div>
 <a class="izledin" id="izledin" href="#" hidden><img src="{AVATAR}" alt=""><div><small class="iz-k"></small><b class="iz-b"></b><span class="iz-i"></span></div></a>
