@@ -48,8 +48,8 @@ for b in sorted({x for u in urunler for x in u["branslar"] if x!="hepsi"}):
     yaz(f"/brans/{b}/", sayfa(f"{ad} | Herkese Eğitim", f"{ad} için ücretsiz atölyeler, tahta araçları ve kısa videolar.", f"/brans/{b}/", g, None, f" / {E(ad)}"))
 
 # videolar
-VRENK = {"tahmin":"tur","atasozu":"kir","ozel-gun":"cet","bilgisayarin-icinde":"mur","tanitim":"sol","didi":"mor","bekleyis":"pet","unutulmaya":"hrd","nesnelerin-masallari":"gul","hikaye":"hrd","dogru-bilinen-yanlislar":"mor"}
-VSIRA = ["tahmin","atasozu","didi","bekleyis","unutulmaya","hikaye","dogru-bilinen-yanlislar","nesnelerin-masallari","ozel-gun","bilgisayarin-icinde","tanitim"]
+VRENK = {"tahmin":"tur","atasozu":"kir","ozel-gun":"cet","bilgisayarin-icinde":"mur","tanitim":"sol","didi":"mor","bekleyis":"pet","unutulmaya":"hrd","nesnelerin-masallari":"gul","hikaye":"hrd","dogru-bilinen-yanlislar":"mor","iki-yol":"gul"}
+VSIRA = ["tahmin","atasozu","didi","bekleyis","unutulmaya","hikaye","iki-yol","dogru-bilinen-yanlislar","nesnelerin-masallari","ozel-gun","bilgisayarin-icinde","tanitim"]
 assert set(VRENK) == set(VSIRA) == set(DIZI), "yeni dizi anahtarı DIZI, VRENK ve VSIRA'ya birlikte girmeli"
 def _vbrans(v):
     u = UR.get(v.get("urun") or "")
