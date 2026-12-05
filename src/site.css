@@ -67,11 +67,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cuma-grup .cuma-not{position:relative;right:auto;top:auto;width:auto;transform:rotate(2deg);display:grid;grid-template-columns:136px 1fr;grid-auto-rows:min-content;gap:2px 14px;padding:12px;align-content:center}
 .cuma-grup .cuma-not:nth-child(2){transform:rotate(-1.5deg)}
 .cuma-grup .cuma-not:nth-child(3){transform:rotate(1deg)}
+.cuma-grup .cuma-not:nth-child(4){transform:rotate(-1deg)}
 .cuma-grup .cuma-not img{grid-row:1/span 4;align-self:center;margin:0}
 .cuma-grup .cuma-not b{font-size:20px;margin:0}
 .cuma-grup .cuma-not span{font-size:15px;line-height:1.3}
 .cuma-grup .cuma-not:hover b,.cuma-grup .cuma-not:focus-visible b{text-decoration:underline;text-underline-offset:3px}
 .cuma-grup .cuma-not:focus-visible{outline-color:var(--krem);outline-offset:4px}
+/* dört not (g128, İki Yol): 901–1240 px arasında notlar kısalır, sahnedeki yazıya ve arama kutusuna binmez */
+@media (min-width:901px) and (max-width:1240px){.cuma-grup{width:360px;gap:14px}.cuma-grup .cuma-not{grid-template-columns:120px 1fr}.cuma-grup .cuma-not span:not(.bul){display:none}}
 .izledin{position:relative;margin-top:6px;max-width:520px;background:var(--kag);color:var(--mur);border-radius:16px;padding:14px;display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;box-shadow:0 6px 0 var(--tur);text-decoration:none}
 .izledin[hidden]{display:none}
 .izledin img{width:76px;aspect-ratio:9/16;object-fit:cover;border-radius:6px}
@@ -242,6 +245,10 @@ footer .kucuk{margin-top:36px;color:#BFAF95;font-size:15px}
  .cuma-grup .cuma-not b{font-size:15px;line-height:1.15;margin-top:2px}
  .cuma-grup .cuma-not span{display:none}
  .cuma-grup .cuma-not.buldu .bul{display:block;font-size:13px}
+ .cuma-grup .iy-not{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,48%) 1fr;gap:0 12px;align-items:center;transform:rotate(-.8deg)}
+ .cuma-grup .iy-not img{grid-row:1/span 3;margin:0}
+ .cuma-grup .iy-not b{font-size:17px}
+ .cuma-grup .iy-not span{display:block;font-size:13.5px;line-height:1.3;color:var(--yum)}
  .sahne .yazi{padding-bottom:24px}
  .kapi .w{grid-template-columns:1fr;gap:12px}
  .soru legend{float:none;width:100%;padding:0 0 4px}
@@ -1031,6 +1038,7 @@ nav a.dil{font-weight:700;border:1.5px solid currentColor;border-radius:7px;padd
 .en-pbas h1{font-size:clamp(36px,5vw,60px);letter-spacing:-.03em;line-height:1.02;margin:0 0 14px;font-variation-settings:"wdth" 85}
 .en-pbas p{font-size:19px;max-width:56ch;color:var(--yum);margin:0 0 30px}
 .en-pl small{display:block}.en-pl span{display:block;font-style:italic}
+.en-tw{grid-template-columns:repeat(auto-fill,minmax(220px,260px))}  /* Two Ways bölümleri (g128) */
 .en-etk{margin:0 0 10px;font-weight:700;color:var(--kirk);font-size:16px}
 .en-kay{font-size:15px;color:var(--sol);margin-top:18px}
 .en-gez{margin-top:36px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}

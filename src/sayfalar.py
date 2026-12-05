@@ -5,8 +5,8 @@ def yaz(yol, icerik):
     p = os.path.join(OUT, yol.strip("/"), "index.html") if yol.endswith("/") else os.path.join(OUT, yol.strip("/"))
     os.makedirs(os.path.dirname(p), exist_ok=True); open(p,"w",encoding="utf-8").write(icerik)
     if yol.endswith("/"): EK_YOLLAR.append(yol)
-def sayfa(baslik, aciklama, yol, govde, sema=None, yolcuk="", og=None, og_baslik=None, og_aciklama=None):
-    return bas(baslik, aciklama, yol, sema=sema, og=og, og_baslik=og_baslik, og_aciklama=og_aciklama) + ust_koyu() + f'<main id="ana" class="sayfa"><div class="w"><p class="yol"><a class="eve" href="/" title="Ana sayfa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg>Ana sayfa</a>{yolcuk}</p>{govde}</div></main>{qr_gizli()}{ALT}'
+def sayfa(baslik, aciklama, yol, govde, sema=None, yolcuk="", og=None, og_baslik=None, og_aciklama=None, alt=None):
+    return bas(baslik, aciklama, yol, sema=sema, og=og, og_baslik=og_baslik, og_aciklama=og_aciklama, alt=alt) + ust_koyu() + f'<main id="ana" class="sayfa"><div class="w"><p class="yol"><a class="eve" href="/" title="Ana sayfa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg>Ana sayfa</a>{yolcuk}</p>{govde}</div></main>{qr_gizli()}{ALT}'
 def kart(u):
     durum = "" if u["durum"]=="yayinda" else f'<span class="etk">{tarih_tr(u["lansman"]) if u.get("lansman") else "Yakında"}</span>'
     img = f'<img src="{u["kapak_w"]}" alt="" loading="lazy">' if u.get("kapak_w") else f'<span class="kart-soru">{E(u["kisa"])}</span>'
@@ -119,9 +119,10 @@ for v in videolar:
     g = f'''<div class="soz-sayfa"><article class="makale"><p style="font-weight:700;color:#9A1B15">{E(dz[0])}</p><h1>{E(v.get("kisa_ad"))}</h1>
 {f'<p>{E(v["metin"])}</p>' if v.get("metin") else f'<p>{E(dz[1])}</p>'}
 {f'<div class="kutu"><h2>İlgili {"atölye" if u["tur"]=="atolye" else "araç"}</h2><p><a href="{urun_sayfa(u)}">{E(u["ad"])}</a>: {E(u["kisa"])}</p></div>' if u else ""}
-<p class="vd-platform"><a href="https://www.youtube.com/watch?v={E(v["id"])}">YouTube'da aç</a>{"".join(f'<a href="{E(u_)}">{ad_}</a>' for k_,ad_ in (("ig","Instagram'da aç"),("tt","TikTok'ta aç"),("x","X'te aç")) for u_ in [(v.get("platformlar") or {}).get(k_)] if u_)}</p></article><aside>{vid_btn(v)}</aside></div>
+<p class="vd-platform"><a href="https://www.youtube.com/watch?v={E(v["id"])}">YouTube'da aç</a>{"".join(f'<a href="{E(u_)}">{ad_}</a>' for k_,ad_ in (("ig","Instagram'da aç"),("tt","TikTok'ta aç"),("x","X'te aç")) for u_ in [(v.get("platformlar") or {}).get(k_)] if u_)}</p>{f'<p style="margin-top:14px;font-size:16px"><a href="{en_bolum(EN_ESI[v["id"]])}" hreflang="en" lang="en">In English: {E(EN_ESI[v["id"]]["kisa_ad"])}</a></p>' if v["id"] in EN_ESI else ""}</article><aside>{vid_btn(v)}</aside></div>
 {f'<h2 class="ara-b">Aynı diziden</h2><div class="raf">{"".join(vkart(x) for x in ayni)}</div>' if ayni else ""}'''
-    yaz(video_sayfa(v), sayfa(f"{v.get('kisa_ad')} | Herkese Eğitim", (v.get("metin") or v.get("kisa_ad") or "")[:150], video_sayfa(v), g, [sema_video(v, video_sayfa(v))], " / <a href=\"/videolar/\">Videolar</a>", og=v.get("kapak_w")))
+    yaz(video_sayfa(v), sayfa(f"{v.get('kisa_ad')} | Herkese Eğitim", (v.get("metin") or v.get("kisa_ad") or "")[:150], video_sayfa(v), g, [sema_video(v, video_sayfa(v))], " / <a href=\"/videolar/\">Videolar</a>", og=v.get("kapak_w"),
+      alt=[("tr", video_sayfa(v)), ("en", en_bolum(EN_ESI[v["id"]]))] if v["id"] in EN_ESI else None))  # g128: Türkçe bölüm <-> İngilizce bölüm
 
 # indirme: ürün başına tek dosya, kademe çantaları
 os.makedirs(os.path.join(OUT,"indir"), exist_ok=True)
@@ -312,7 +313,51 @@ def _eb_kare(href, vid, ad, alt, et):
     k = (VBY.get(vid) or {}).get("kapak_w")
     assert k, vid
     return f'<a class="ebfr" href="{E(href)}"><img src="{E(k)}" alt="" loading="lazy" width="196" height="348"><b>{E(ad)}</b><small>{E(alt)}</small><span class="ebl ebl-en">{E(et)}</span></a>'
-_eb_film = "".join([
+# ---- Two Ways (/en/two-ways/), İki Yol'un İngilizce bölümleri (g128). Veri: icerik.json "videolar_en" (build.py). Türkçe sayfalara girmez.
+EN_DIZI = {"two-ways": ("Two Ways", "Short stories without words. The screen splits in two, and the same child grows up along two different paths. Years later, you see what happened.")}
+_AY_EN = ["January","February","March","April","May","June","July","August","September","October","November","December"]
+def _tarih_en(t):
+    y, m, g = t.split("-"); return f"{int(g)} {_AY_EN[int(m)-1]} {y}"
+_tw = [v for v in videolar_en if v["dizi"] == "two-ways"]
+def _eb_tw():
+    if not _tw: return ""
+    k = next((x["kapak_w"] for x in reversed(_tw) if x.get("kapak_w")), None)  # en yeni kapaklı bölüm
+    return (f'<a class="ebfr" href="/en/two-ways/">' + (f'<img src="{E(k)}" alt="" loading="lazy" width="196" height="348">' if k else "") + '<b>Two Ways</b>'
+            f'<small>Short stories without words</small><span class="ebl ebl-en">In English</span></a>')
+if _tw:
+    _twa, _twn = EN_DIZI["two-ways"]
+    def _tw_li(v):
+        img = f'<img src="{E(v["kapak_w"])}" alt="" loading="lazy" width="420" height="746" style="width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:10px;margin-bottom:12px">' if v.get("kapak_w") else ""
+        return (f'<li><a href="{en_bolum(v)}">{img}<small>Story No. {E(v.get("no") or "")} · {_tarih_en(v["tarih"])}</small>'
+                f'<b>{E(v["kisa_ad"])}</b></a></li>')
+    yaz("/en/two-ways/", bas("Two Ways: short stories without words | Herkese Eğitim", _twn, "/en/two-ways/",
+        sema=[{"@context":"https://schema.org","@type":"CollectionPage","name":_twa,"description":_twn,"inLanguage":"en","url":SITE+"/en/two-ways/"}],
+        og=_tw[-1].get("kapak_w"), dil="en") + _EN_UST + f'''
+<main id="ana" class="sayfa en"><div class="w">
+{_en_yol((_twa, None))}
+<section class="en-pbas"><h1>{_twa}</h1>
+<p>{_twn}</p></section>
+<ol class="soz-liste en-pl en-tw">{"".join(_tw_li(v) for v in reversed(_tw))}</ol>
+<p class="ats-trs"><a href="/videolar/#dizi=iki-yol" hreflang="tr">In Turkish: <span lang="tr">İki Yol</span></a></p>
+</div></main>{_EN_ALT}''')
+    for i, v in enumerate(_tw):
+        trv = VBY.get(v.get("tr")) if v.get("tr") else None
+        sv = sema_video(v, en_bolum(v))
+        if sv: sv = dict(sv, inLanguage="en")
+        onc = _tw[i-1] if i > 0 else None; snr = _tw[i+1] if i+1 < len(_tw) else None
+        gez = ('<p class="en-gez">' + (f'<a href="{en_bolum(onc)}">Previous: {E(onc["kisa_ad"])}</a>' if onc else "<span></span>")
+               + (f'<a href="{en_bolum(snr)}">Next: {E(snr["kisa_ad"])}</a>' if snr else "") + "</p>")
+        yaz(en_bolum(v), bas(f"{v['kisa_ad']} | Two Ways", _kisalt(f"{v['kisa_ad']} {_twn}", 160), en_bolum(v), sema=[sv] if sv else None, og=v.get("kapak_w"),
+            dil="en", alt=[("en", en_bolum(v)), ("tr", video_sayfa(trv))] if trv else [("en", en_bolum(v))]) + _EN_UST + f"""
+<main id="ana" class="sayfa en"><div class="w">{_en_yol((_twa, "/en/two-ways/"), (f"Story No. {v.get('no') or ''}", None))}
+<div class="soz-sayfa"><article class="makale"><p style="font-weight:700;color:#9A1B15">{_twa} · Story No. {E(v.get("no") or "")}</p><h1>{E(v["kisa_ad"])}</h1>
+<p>{E(_twn)}</p>
+<p class="vd-platform"><a href="https://www.youtube.com/watch?v={E(v["id"])}">Open on YouTube</a></p>
+{f'<p class="ats-trs"><a href="{video_sayfa(trv)}" hreflang="tr">In Turkish: <span lang="tr">{E(trv.get("kisa_ad"))}</span></a></p>' if trv else ""}
+{gez}</article>
+<aside>{_en_vid(v, v["kisa_ad"])}</aside></div>
+</div></main>{_EN_ALT}""")
+_eb_film = "".join([_eb_tw(),
  _eb_kare("/en/proverbs/a-cheese-ship-does-not-move-with-talk/", "xvpLaY3ABHM", "A cheese ship doesn't move with talk", "Turkish proverb No. 5", "English subtitles"),
  _eb_kare("/en/proverbs/stretch-your-feet-according-to-your-quilt/", "i782m2_LpRU", "Stretch your feet according to your quilt", "Turkish proverb No. 6", "English subtitles"),
  _eb_kare("/en/proverbs/in-a-village-with-many-roosters/", "wnPAGstIWMA", "In a village with many roosters, morning comes late", "Turkish proverb No. 1", "English subtitles"),
