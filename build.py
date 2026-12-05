@@ -74,6 +74,26 @@ BASLIK = {"mY8zhg8sXM8":"Akıllı tahtada bir ders baştan sona: kurulum yok, he
 DIZI_SON = {"İki Yol":"iki-yol"}  # başlık sonu "| İki Yol" olan video İki Yol dizisine girer (İdiye 5 Ara 08:51). Hikâye No. 1 bu diziye girmez.
 def kp(i):
     p = os.path.join(KOK,"data","kapak",i+".png"); return p if os.path.exists(p) else None
+# İngilizce videolar (g128): data/icerik.json "videolar_en". Türkçe "videolar" listesine, Türkçe sayfalara, aramaya ve RSS'e girmez; yalnız /en/ sayfalarında görünür ("İzleyiciler karışmamalı", İdiye 5 Ara).
+# Kayıt: {"id", "baslik" (YouTube başlığı aynen), "tarih" (YYYY-AA-GG), "no" (bölüm no), "tr" (aynı bölümün Türkçe video kimliği, varsa)}; kapak data/kapak/<id>.png (562x1000).
+# Dizi başlığın son " | " parçasından: "| Two Ways" -> two-ways. Tarihi gelmemiş kayıt sitede görünmez.
+DIZI_SON_EN = {"Two Ways":"two-ways"}
+_tr_v, _en_v = [], list(veri.get("videolar_en", []))
+for v in veri.get("videolar", []):
+    if re.split(r"\s+\|\s+", v.get("baslik") or "")[-1].strip() in DIZI_SON_EN:
+        print(f"UYARI: {v['id']} İngilizce dizi başlığıyla Türkçe 'videolar' listesindeydi; videolar_en'e alındı. icerik.json'da taşıyın.", file=sys.stderr)
+        if not any(x["id"] == v["id"] for x in _en_v): _en_v.append({k: v[k] for k in ("id","baslik","tarih","no","tr") if k in v})
+    else: _tr_v.append(v)
+veri["videolar"] = _tr_v
+_tr_id = {v["id"] for v in _tr_v}
+videolar_en = []
+for v in _en_v:
+    assert v["id"] not in _tr_id, ("aynı video iki dilde", v["id"])
+    v = dict(v); v["dizi"] = DIZI_SON_EN.get(re.split(r"\s+\|\s+", v.get("baslik") or "")[-1].strip())
+    if not v["dizi"]: print(f"UYARI: videolar_en {v['id']}: başlık sonu bilinen bir İngilizce dizi değil, atlandı", file=sys.stderr); continue
+    if not v.get("tarih") or v["tarih"] > BUGUN.isoformat(): continue
+    v["kapak_dosya"] = kp(v["id"]); videolar_en.append(v)
+videolar_en.sort(key=lambda v: (v.get("tarih") or "", v.get("no") or 0))
 for v in veri.get("videolar", []):
     v["kapak_dosya"] = kp(v["id"]); v["urun"] = EŞ_.get(v.get("urun"), v.get("urun"))
     if not v.get("baslik"): v["baslik"] = BASLIK.get(v["id"], "")
@@ -168,6 +188,15 @@ for v in videolar:
     if not v["kisa_ad"]:
         _u = UR.get(v.get("urun") or "")
         v["kisa_ad"] = (_u["ad"]+" tanıtımı") if _u else "Herkese Eğitim videosu"
+def _slug_en(t): return re.sub(r"[^a-z0-9]+", "-", t.lower().replace("’","").replace("'","")).strip("-")
+for v in videolar_en:  # İngilizce bölümler (g128): kapak 420 px webp, adres /en/two-ways/<slug>/
+    v["kapak_w"] = resim(v.get("kapak_dosya"), "en-v-"+v["id"], 420); v["dik"] = True
+    v["kisa_ad"] = re.split(r"\s+\|\s+", v.get("baslik") or "")[0]
+    v["slug"] = v.get("slug") or _slug_en(v["kisa_ad"])
+    if not v["kapak_w"]: print(f"UYARI: videolar_en {v['id']}: data/kapak/{v['id']}.png yok, kapaksız", file=sys.stderr)
+assert len({v["slug"] for v in videolar_en}) == len(videolar_en), "videolar_en: iki bölümün adresi aynı; birine slug yazın"
+def en_bolum(v): return f"/en/{v['dizi']}/{v['slug']}/"
+EN_ESI = {v["tr"]: v for v in videolar_en if v.get("tr") and any(x["id"] == v["tr"] for x in videolar)}  # Türkçe video kimliği -> İngilizce bölüm (hreflang)
 for a in atasozleri:
     eş = next((v for v in videolar if v["id"] == a.get("video")), None)
     a["kapak_w"] = eş["kapak_w"] if eş else resim(a.get("kapak_dosya"), "a-"+a["slug"], 420)
@@ -599,6 +628,9 @@ arac_html = (f'<section class="arac-serit" id="araclar-serit" aria-labelledby="a
   f'<div class="as-kartlar">{"".join(_kartlar)}</div></div>'
   f'<script type="application/json" id="arac-veri">{arac_veri}</script></section>')
 BILINMEYEN_KAPAK = resim(os.path.join(KOK,"bilinmeyen","og.png"),"bilinmeyenin-kutusu",640)  # ana sayfa vitrini: Bilinmeyenin Kutusu kartı (g121)
+IKI_YOL_KAPAK = resim(os.path.join(KOK,"data","kapak","iki-yol-vitrin.png"),"iki-yol-vitrin",640)  # ana sayfa vitrini: İki Yol kartı (g128, İdiye 5 Ara 18:20); görsel No. 2 kapağının iki yarısı yan yana
+IKI_YOL_NOT = (f'<a class="cuma-not iy-not" href="/videolar/#dizi=iki-yol">' + (f'<img src="{IKI_YOL_KAPAK}" alt="">' if IKI_YOL_KAPAK else "")
+  + '<small>Kısa video dizisi</small><b>İki Yol</b><span>Aynı çocuk, iki ayrı yol. Yıllar sonra ne oldu?</span></a>') if any(v.get("dizi")=="iki-yol" for v in videolar) else ""
 ana = bas("Herkese Eğitim: geçmişin bilgeliği, bugünün teknolojisi",
   ACIKLAMA+" Eskinin bekleyişleri, unutulan sözcükler, eski aletler, kâğıt hikâyeler ve iki ayrı yoldan büyüyen aynı çocuk.", "/", sema=sema_ana, alt=DIL_ALT) + f'''
 <header class="ust"><div class="w"><a class="logo" href="/"><img src="{LOGO_ACIK}" alt="Herkese Eğitim ana sayfa" width="200" height="46"></a>{NAV}</div></header>
@@ -616,6 +648,7 @@ ana = bas("Herkese Eğitim: geçmişin bilgeliği, bugünün teknolojisi",
 <a class="cuma-not" href="/bilinmeyen/">{f'<img src="{BILINMEYEN_KAPAK}" alt="">' if BILINMEYEN_KAPAK else ""}<small>Web sayfası</small><b>Bilinmeyenin Kutusu</b><span>Bir konu yazın, insanlığın o konuda hâlâ bilmediğini öğrenin.</span><span class="bul">Buldunuz. Kutu sizi bekliyor.</span></a>
 <a class="cuma-not" href="#notebooklm">{f'<img src="{NOTEBOOKLM["kapak_w"]}" alt="">' if NOTEBOOKLM.get("kapak_w") else ""}<small>YouTube dizisi</small><b>{E(NOTEBOOKLM["ad"])}</b><span>{len(NOTEBOOKLM["bolumler"])} bölüm, 2026 arayüzü</span></a>
 <a class="cuma-not" href="{urun_sayfa(UR["atasozu-oyunu"])}">{f'<img src="{UR["atasozu-oyunu"]["kapak_w"]}" alt="">' if UR["atasozu-oyunu"].get("kapak_w") else ""}<small>Oyun</small><b>{E(UR["atasozu-oyunu"]["ad"])}</b><span>{E(UR["atasozu-oyunu"]["kisa"])}</span></a>
+{IKI_YOL_NOT}
 </div>
 <div class="cetvel" role="toolbar" aria-label="Tahta"><button type="button" id="t-kalem" aria-pressed="false">Kalem</button><button type="button" id="t-temizle">Temizle</button><button type="button" id="t-ses" aria-pressed="false">Ses</button><span class="ipucu" id="t-ipucu">Bu sayfa da bir tahta. Kalemi alın, yazın.</span></div>
 </section>
