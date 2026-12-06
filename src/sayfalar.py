@@ -48,8 +48,8 @@ for b in sorted({x for u in urunler for x in u["branslar"] if x!="hepsi"}):
     yaz(f"/brans/{b}/", sayfa(f"{ad} | Herkese Eğitim", f"{ad} için ücretsiz atölyeler, tahta araçları ve kısa videolar.", f"/brans/{b}/", g, None, f" / {E(ad)}"))
 
 # videolar
-VRENK = {"tahmin":"tur","atasozu":"kir","ozel-gun":"cet","bilgisayarin-icinde":"mur","tanitim":"sol","didi":"mor","bekleyis":"pet","unutulmaya":"hrd","nesnelerin-masallari":"gul","hikaye":"hrd","dogru-bilinen-yanlislar":"mor","iki-yol":"gul"}
-VSIRA = ["tahmin","atasozu","didi","bekleyis","unutulmaya","hikaye","iki-yol","dogru-bilinen-yanlislar","nesnelerin-masallari","ozel-gun","bilgisayarin-icinde","tanitim"]
+VRENK = {"tahmin":"tur","atasozu":"kir","ozel-gun":"cet","bilgisayarin-icinde":"mur","tanitim":"sol","didi":"mor","bekleyis":"pet","unutulmaya":"hrd","nesnelerin-masallari":"gul","hikaye":"hrd","dogru-bilinen-yanlislar":"mor","iki-yol":"gul","muze":"cet","emin-misin":"mor"}
+VSIRA = ["tahmin","atasozu","didi","bekleyis","unutulmaya","hikaye","iki-yol","dogru-bilinen-yanlislar","nesnelerin-masallari","ozel-gun","bilgisayarin-icinde","tanitim","muze","emin-misin"]
 assert set(VRENK) == set(VSIRA) == set(DIZI), "yeni dizi anahtarı DIZI, VRENK ve VSIRA'ya birlikte girmeli"
 def _vbrans(v):
     u = UR.get(v.get("urun") or "")
@@ -319,6 +319,7 @@ _AY_EN = ["January","February","March","April","May","June","July","August","Sep
 def _tarih_en(t):
     y, m, g = t.split("-"); return f"{int(g)} {_AY_EN[int(m)-1]} {y}"
 _tw = [v for v in videolar_en if v["dizi"] == "two-ways"]
+_IKI = sorted([v for v in videolar if v.get("dizi") == "iki-yol"], key=lambda v: _vt(v))  # /iki-yol/ sayfası bu listeden üretilir (yeni bölüm kendiliğinden girer)
 def _eb_tw():
     if not _tw: return ""
     k = next((x["kapak_w"] for x in reversed(_tw) if x.get("kapak_w")), None)  # en yeni kapaklı bölüm
@@ -332,13 +333,13 @@ if _tw:
                 f'<b>{E(v["kisa_ad"])}</b></a></li>')
     yaz("/en/two-ways/", bas("Two Ways: short stories without words | Herkese Eğitim", _twn, "/en/two-ways/",
         sema=[{"@context":"https://schema.org","@type":"CollectionPage","name":_twa,"description":_twn,"inLanguage":"en","url":SITE+"/en/two-ways/"}],
-        og=_tw[-1].get("kapak_w"), dil="en") + _EN_UST + f'''
+        og=_tw[-1].get("kapak_w"), dil="en", alt=[("en", "/en/two-ways/"), ("tr", "/iki-yol/")] if _IKI else None) + _EN_UST + f'''
 <main id="ana" class="sayfa en"><div class="w">
 {_en_yol((_twa, None))}
 <section class="en-pbas"><h1>{_twa}</h1>
 <p>{_twn}</p></section>
 <ol class="soz-liste en-pl en-tw">{"".join(_tw_li(v) for v in reversed(_tw))}</ol>
-<p class="ats-trs"><a href="/videolar/#dizi=iki-yol" hreflang="tr">In Turkish: <span lang="tr">İki Yol</span></a></p>
+<p class="ats-trs"><a href="{"/iki-yol/" if _IKI else "/videolar/#dizi=iki-yol"}" hreflang="tr">In Turkish: <span lang="tr">İki Yol</span></a></p>
 </div></main>{_EN_ALT}''')
     for i, v in enumerate(_tw):
         trv = VBY.get(v.get("tr")) if v.get("tr") else None
@@ -357,6 +358,29 @@ if _tw:
 {gez}</article>
 <aside>{_en_vid(v, v["kisa_ad"])}</aside></div>
 </div></main>{_EN_ALT}""")
+if _IKI:
+    _iyn = DIZI["iki-yol"][1]
+    def _iy_li(v):
+        img = f'<img src="{E(v["kapak_w"])}" alt="" loading="lazy" width="420" height="746" style="width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:10px;margin-bottom:12px">' if v.get("kapak_w") and v.get("dik") else ""
+        return (f'<li><a href="{video_sayfa(v)}">{img}<small>{tarih_tr(v["tarih"])}</small><b>{E(v["kisa_ad"])}</b></a>'
+                f'<a class="iy-yt" href="https://www.youtube.com/watch?v={E(v["id"])}">YouTube\'da aç</a></li>')
+    # YAKINDA (İdiye 6 Ara 20:31 'hemen görünsün', 20:32 ok): yayını gelmemiş İki Yol bölümleri kapak + tarihle, tıklanmaz; yayın günü gece yenilemesiyle açılır.
+    _iy_yak = sorted([x for x in veri.get("videolar", []) if x.get("dizi") == "iki-yol" and (x.get("tarih") or "") > BUGUN.isoformat()], key=lambda x: x["tarih"])
+    def _iy_yli(x):
+        w = resim(kp(x["id"]), "v-"+x["id"], 420)
+        img = f'<img src="{E(w)}" alt="" loading="lazy" width="420" height="746" style="width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:10px;margin-bottom:12px;opacity:.55;filter:grayscale(.4)">' if w else ""
+        ad = E(re.split(r"\s+\|\s+", x.get("baslik") or "")[0])
+        return f'<li class="iy-yakin" aria-disabled="true">{img}<small>Yakında · {tarih_tr(x["tarih"])}</small><b>{ad}</b></li>'
+    _iy_yak_html = "".join(_iy_yli(x) for x in _iy_yak)
+    _iy_en = ('<p class="ats-trs"><a href="/en/two-ways/" hreflang="en" lang="en">In English: Two Ways</a></p>' if _tw else "")
+    yaz("/iki-yol/", sayfa("İki Yol: sözsüz kısa hikâyeler | Herkese Eğitim", _iyn, "/iki-yol/",
+        f'''<section class="en-pbas"><h1>İki Yol</h1><p>{E(_iyn)}</p></section>
+<ol class="soz-liste en-pl en-tw iy-liste">{_iy_yak_html}{"".join(_iy_li(v) for v in reversed(_IKI))}</ol>
+{_iy_en}''',
+        [{"@context":"https://schema.org","@type":"CollectionPage","name":"İki Yol","description":_iyn,"inLanguage":"tr","url":SITE+"/iki-yol/"}],
+        " / İki Yol", og=next((v["kapak_w"] for v in reversed(_IKI) if v.get("kapak_w")), None),
+        alt=[("tr", "/iki-yol/"), ("en", "/en/two-ways/")] if _tw else None))
+_eb_ek = "".join(f'<a class="ebfr" href="https://www.youtube.com/watch?v={E(v["id"])}"><img src="{E(v["kapak_w"])}" alt="" loading="lazy" width="196" height="348"><b>{E(v["kisa_ad"])}</b><small>{"YazTahta" if v["dizi"]=="tools" else "What\'s Inside?"}</small><span class="ebl ebl-en">In English</span></a>' for v in videolar_en if v["dizi"] != "two-ways" and v.get("kapak_w"))
 _eb_film = "".join([_eb_tw(),
  _eb_kare("/en/proverbs/a-cheese-ship-does-not-move-with-talk/", "xvpLaY3ABHM", "A cheese ship doesn't move with talk", "Turkish proverb No. 5", "English subtitles"),
  _eb_kare("/en/proverbs/stretch-your-feet-according-to-your-quilt/", "i782m2_LpRU", "Stretch your feet according to your quilt", "Turkish proverb No. 6", "English subtitles"),
@@ -379,7 +403,7 @@ _en = bas("Herkese Eğitim: yesterday's wisdom, today's technology",
 <p class="ebsw" lang="tr">{_eb_sw}</p><p class="eblit" id="eb-lit">In English: <b>A cheese ship doesn't move with talk</b></p>
 <p class="ebeq">Closest English saying: {E(_a5["en"]["equivalent"])} <a href="/en/proverbs/">More Turkish proverbs</a></p></section>
 <div class="ebtks" id="teachers">{_eb_bilet}</div>
-<section class="ebsec" id="english"><h2>In English <small>Videos and subtitles</small></h2><p class="eblead">Turkish proverbs with English subtitles, and videos made in English.</p><div class="ebfilm" tabindex="0" role="region" aria-label="English videos, scrolls sideways">{_eb_film}</div></section>
+<section class="ebsec" id="english"><h2>In English <small>Videos and subtitles</small></h2><p class="eblead">Turkish proverbs with English subtitles, and videos made in English.</p><div class="ebfilm" tabindex="0" role="region" aria-label="English videos, scrolls sideways">{_eb_film}{_eb_ek}</div></section>
 <section class="ebsec" id="turkish"><h2>In Turkish <small>Series, one line each</small></h2><p class="eblead">These videos are spoken in Turkish. The pictures do most of the work.</p><div class="eblist">{_eb_dizi}</div></section>
 <div class="ebchalk"><div class="ebcb"><h3>Who makes this</h3><a class="ebben" href="/en/about/"><img src="{AVATAR}" alt="" width="58" height="58"><span><b lang="tr">İdiye Ökten</b><i>For the love of learning and teaching</i></span></a><p>İdiye Ökten makes the tools and the videos, and shares them for free.</p><a class="ebd" href="/en/about/">About</a></div></div></main>
 <footer class="ebf"><div class="ebw"><p><span lang="tr">Herkese Eğitim</span> is Turkish for “education for everyone”.</p><p><a href="/en/about/">About</a> <a href="/" hreflang="tr" lang="tr">Türkçe</a> <a href="https://www.youtube.com/@egitimtek">YouTube @egitimtek</a></p><p class="fn">No cookies. Visits are counted without collecting personal data. Made together with Claude.</p></div></footer></div>
@@ -553,7 +577,12 @@ for b in INV:
         _ok = Image.open(os.path.join(KOK, "data", b["kapak"])).convert("RGB"); assert _ok.size == (1200, 630), "İçinde Ne Var: og kapak 1200x630 olmalı"
         _ok.save(os.path.join(OUT, "img", f"paylas-{b['slug']}.jpg"), quality=86, optimize=True, progressive=True); b["og_gorsel"] = f"/img/paylas-{b['slug']}.jpg"
     assert "</head>" in h and 'property="og:' not in h, "İçinde Ne Var: head"
-    h = h.replace("</head>", _inv_meta(b) + "</head>", 1); _inv_son = b
+    _ek = ""
+    if 'rel="canonical"' not in h: _ek += f'<link rel="canonical" href="{SITE}{INV_ADRES}{b["slug"]}/">'
+    if 'name="description"' not in h: _ek += f'<meta name="description" content="{E(_kisalt(b.get("og_aciklama") or b.get("kisa") or b["ad"], 170))}">'
+    h = h.replace("</head>", _inv_meta(b) + _ek + "</head>", 1); _inv_son = b
+    if "<h1" not in h:  # sahne ekranda çizildiği için görünür başlığı yok: ekran okuyucu ve arama için gizli h1
+        h = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + f'<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">{E(b["ad"])}</h1>', h, count=1)
     yaz(f"{INV_ADRES}{b['slug']}/", h)
     if b.get("kisa_adres"):  # kısa adres (videoda yazılan): /<kisa>/ -> bölüm sayfası; site haritasına girmez. Sorgu korunur (lang= -> dil=); tarayıcı dili Türkçe değilse ?dil=en eklenir
         assert re.fullmatch(r"[a-z0-9-]{3,30}", b["kisa_adres"]), "İçinde Ne Var: kötü kısa adres"
@@ -626,7 +655,7 @@ for v in VITRINLER:
         h = open(os.path.join(KOK, "data", v["sayfa"]), encoding="utf-8").read()
         assert h.count("<title>") == 1 and h.count('<main id="root"></main>') == 1 and h.count('<html lang="tr">') == 1, "Müze: vitrin sayfası beklenen biçimde değil"
         h = re.sub(r"<title>.*?</title>", f"<title>{E(_t)}</title>", h, count=1)
-        h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{E(v["aciklama"])}">', h, count=1)
+        h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{E(_aciklama_kisa(v["aciklama"]))}">', h, count=1)
         h = h.replace('<html lang="tr">', f'<html lang="tr" data-ilk="{v["slug"]}">', 1)
         h = h.replace('<main id="root"></main>', '<main id="root"></main>' + _vt_etiket(v, True), 1)
         if v.get("video"): h = h.replace("</body>", _inv_video(v) + "\n</body>", 1)
@@ -635,7 +664,7 @@ for v in VITRINLER:
         h = h.replace("</head>", _meta + "</head>", 1)
     else:  # vitrin dosyası henüz yok: yalnız metinli etiket sayfası
         h = (f'<!doctype html>\n<html lang="tr" data-ilk="{v["slug"]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(_t)}</title>'
-          f'<meta name="description" content="{E(v["aciklama"])}"><meta name="theme-color" content="#10151d">{_meta}<style>'
+          f'<meta name="description" content="{E(_aciklama_kisa(v["aciklama"]))}"><meta name="theme-color" content="#10151d">{_meta}<style>'
           '@font-face{font-family:BG;src:url(/fonts/bg-ext.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF}'
           '@font-face{font-family:BG;src:url(/fonts/bg.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-21FF}'
           'html,body{margin:0;background:#10151d}.vt-etiket,.vt-etiket .vt-k,.vt-etiket h1,.vt-etiket .vt-ani{font-family:BG,system-ui,sans-serif}.vt-etiket h1{font-weight:800;letter-spacing:-.02em}'

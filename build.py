@@ -89,7 +89,7 @@ _tr_id = {v["id"] for v in _tr_v}
 videolar_en = []
 for v in _en_v:
     assert v["id"] not in _tr_id, ("aynı video iki dilde", v["id"])
-    v = dict(v); v["dizi"] = DIZI_SON_EN.get(re.split(r"\s+\|\s+", v.get("baslik") or "")[-1].strip())
+    v = dict(v); v["dizi"] = v.get("dizi") or DIZI_SON_EN.get(re.split(r"\s+\|\s+", v.get("baslik") or "")[-1].strip())  # kayıtta "dizi" yazılıysa (tools, whats-inside) o geçerli; yoksa başlık sonundan
     if not v["dizi"]: print(f"UYARI: videolar_en {v['id']}: başlık sonu bilinen bir İngilizce dizi değil, atlandı", file=sys.stderr); continue
     if not v.get("tarih") or v["tarih"] > BUGUN.isoformat(): continue
     v["kapak_dosya"] = kp(v["id"]); videolar_en.append(v)
@@ -122,7 +122,7 @@ for i,k in enumerate(SIRA, 1):
     urunler.append(u)
 UR = {u["id"]: u for u in urunler}
 
-videolar = sorted(veri.get("videolar", []), key=lambda v: v.get("tarih") or "", reverse=True)
+videolar = sorted([v for v in veri.get("videolar", []) if (v.get("tarih") or "") <= BUGUN.isoformat()], key=lambda v: v.get("tarih") or "", reverse=True)  # yayin gunu gelmemis video acik listelerde yok; Iki Yol sayfasinda Yakinda karti (6 Ara)
 atasozleri = sorted(veri.get("atasozleri", []), key=lambda a: int(a.get("no") or 0))
 for a in atasozleri: a["slug"] = a.get("slug") or slug(a["soz"])
 # İngilizce katman (Turkish proverbs): data/atasozleri_en.json, no ile eşlenir; yalnız Türkçe kaydı olan ve yayındaki söz İngilizce sayfa alır
@@ -191,7 +191,7 @@ for v in videolar:
 def _slug_en(t): return re.sub(r"[^a-z0-9]+", "-", t.lower().replace("’","").replace("'","")).strip("-")
 for v in videolar_en:  # İngilizce bölümler (g128): kapak 420 px webp, adres /en/two-ways/<slug>/
     v["kapak_w"] = resim(v.get("kapak_dosya"), "en-v-"+v["id"], 420); v["dik"] = True
-    v["kisa_ad"] = re.split(r"\s+\|\s+", v.get("baslik") or "")[0]
+    v["kisa_ad"] = re.sub(r"\s*#shorts\s*$", "", re.split(r"\s+\|\s+", v.get("baslik") or "")[0])
     v["slug"] = v.get("slug") or _slug_en(v["kisa_ad"])
     if not v["kapak_w"]: print(f"UYARI: videolar_en {v['id']}: data/kapak/{v['id']}.png yok, kapaksız", file=sys.stderr)
 assert len({v["slug"] for v in videolar_en}) == len(videolar_en), "videolar_en: iki bölümün adresi aynı; birine slug yazın"
@@ -215,13 +215,21 @@ import hashlib as _h
 SURUM = _h.sha1((open(os.path.join(KOK,"src","site.css"),encoding="utf-8").read()+open(os.path.join(KOK,"src","site.js"),encoding="utf-8").read()).encode()).hexdigest()[:8]
 OG_BOYLU = {"/img/paylas-2026.png","/img/paylas-2026-en.png"}  # varsayılan paylaşım görselleri 1200x630; sayfaya özgü görselin ölçüsü yazılmaz
 OG_BOY = '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+def _baslik_kisa(t, n=70):  # <title> için: çok uzunsa sondaki " | ..." parçaları atılır (og:title tam kalır)
+    while len(t) > n and " | " in t: t = t.rsplit(" | ", 1)[0]
+    return t
+def _aciklama_kisa(t, n=175):  # meta description: cümle ya da sözcük sınırında kesilir (og:description tam kalır)
+    if len(t) <= n: return t
+    k = t[:n]; i = k.rfind(". ")
+    if i >= 90: return k[:i+1]
+    return k[:n-1].rsplit(" ", 1)[0].rstrip(",;:") + "…"
 def bas(baslik, aciklama, yol, ek_head="", sema=None, og=None, dil="tr", alt=None, og_baslik=None, og_aciklama=None):
     can = SITE + yol
     og = og or ("/img/paylas-2026-en.png" if dil=="en" else "/img/paylas-2026.png")
     hl = "".join(f'<link rel="alternate" hreflang="{d}" href="{SITE}{y}">' for d,y in (alt or []))
     s = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False).replace("</","<\\/")}</script>' for x in (sema or []) if x)
     return f"""<!doctype html><html lang="{dil}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{E(baslik)}</title><meta name="description" content="{E(aciklama)}"><meta name="google-site-verification" content="fcOAHCubWEotluY-oCTJJcsWL2wB_IRUHvd5slJz56A" /><link rel="canonical" href="{E(can)}">
+<title>{E(_baslik_kisa(baslik))}</title><meta name="description" content="{E(_aciklama_kisa(aciklama))}"><meta name="google-site-verification" content="fcOAHCubWEotluY-oCTJJcsWL2wB_IRUHvd5slJz56A" /><link rel="canonical" href="{E(can)}">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://herkeseegitim.goatcounter.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-pfgOMgfVZwm2ODyms34QYW9h8EwicylhV77q5LHK8c0='; object-src 'none'; frame-src https://www.youtube-nocookie.com; font-src 'self'; connect-src 'self' https://herkeseegitim.goatcounter.com; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#2A2420">
 <meta property="og:type" content="website"><meta property="og:title" content="{E(og_baslik or baslik)}"><meta property="og:description" content="{E(og_aciklama or aciklama)}"><meta property="og:url" content="{E(can)}"><meta property="og:image" content="{SITE}{og}"><meta property="og:image:alt" content="{E(og_baslik or baslik)}">{OG_BOY if og in OG_BOYLU else ""}<meta property="og:site_name" content="Herkese Eğitim"><meta property="og:locale" content="{"en_US" if dil=="en" else "tr_TR"}">{hl}
@@ -349,6 +357,8 @@ DIZI = {"tahmin":("3 saniyede tahmin et","Günlük hayattan bir soru, 3 saniye d
         "nesnelerin-masallari":("Nesnelerin Masalları","Her bölümde bir nesne kendi hikâyesini anlatır."),
         "hikaye":("Hikâye","Kâğıt görünümlü, kodla çizilmiş kısa hikâyeler."),
         "dogru-bilinen-yanlislar":("Doğru bilinen yanlışlar","Doğru sanılan bir iddia, kaynaklarıyla birlikte incelenir."),
+        "muze":("Kayıp Aletler Müzesi","Kaset, çevirmeli telefon, ansiklopedi, bilyeli fare: kayıp aletlerin vitrinleri."),
+        "emin-misin":("Emin misin?","Ödev hazırlarken bulduğunuz bilgiyi kaynağından kontrol etmek."),
         "iki-yol":("İki Yol","Sözsüz kısa hikâyeler. Ekran ikiye bölünür, aynı çocuk iki ayrı yoldan büyür; yıllar sonra ne olduğunu görürsünüz.")}
 # yeni dizi anahtarı üç yere birden girer: DIZI (burada), VRENK ve VSIRA (src/sayfalar.py); eksikse sayfalar.py'deki denetim build'i durdurur
 
@@ -359,7 +369,7 @@ for u in urunler:
 for a in atasozleri:
     ara.append(dict(t="atasozu", tl="Atasözü", b=a["soz"], a=(a.get("anlam") or "")[:90], k="atasözü atasozu "+" ".join(filter(None,[a.get("soru"),(a.get("sozcuk") or {}).get("kelime")])), u=soz_sayfa(a)))
 for v in videolar:
-    if v.get("dizi")=="atasozu": continue
+    if v.get("dizi")=="atasozu" and any(a.get("video")==v["id"] for a in atasozleri): continue  # atasözü sayfası olan video atasözü satırıyla aranır
     ara.append(dict(t="video", tl="Video", b=v.get("kisa_ad"), a=DIZI.get(v.get("dizi"),("Video",))[0], k=v.get("aciklama") or "", u=video_sayfa(v)))
 
 # ---- son videolar (biyografi bağlantısı için)
@@ -550,12 +560,12 @@ _AHIZE = ('<svg class="mb-ahize" viewBox="0 0 36 27" aria-hidden="true" focusabl
 def _mb_mesgul(v):
     cam = f'<img src="{v["kapak_w"]}" alt="" loading="lazy" width="640" height="464">' if v.get("kapak_w") else ""
     vid = _mb_vid(v)
-    return (f'<li><div class="mb-v mb-mesgul"><span class="mb-cam">{cam}<span class="mb-hat">{_AHIZE}</span></span>'
+    return (f'<li class="mm-li"><div class="mb-v mb-mesgul"><span class="mb-cam">{cam}<span class="mb-hat">{_AHIZE}</span></span>'
       f'<span class="mb-no">Vitrin {v["no"]:02d}</span><b>{E(v["mesgul"]["baslik"])}</b><span class="mb-s">{E(v["mesgul"]["alt"])}</span>{vid}</div></li>')
 muze_html = (f'''<section class="muze-bant" id="muze" aria-labelledby="muze-b"><div class="w">
 <div class="mb-bas"><p class="mb-k">İçinde Ne Var?</p><h2 id="muze-b"><a href="{MUZE_ADRES}">Kayıp Aletler Müzesi</a></h2><p class="mb-a">Bir zamanlar her evde olan aletler gece burada bekliyor. Vitrine girin, içini açın, bugünküyle karşılaştırın.</p></div>
 <div class="mb-koridor"><div class="mb-kus"><i class="mb-isik" aria-hidden="true"></i>{_gece_kusu()}<p class="mb-soz"><span class="gizli">Gece Kuşu: </span>Gece açığız. Feneri ben tutarım.</p></div>
-<ol class="mb-vitrinler" aria-label="Vitrinler">{"".join(_mb_vitrin(v) for v in VITRINLER)}{"".join(_mb_mesgul(v) for v in MESGUL)}
+<ol class="mb-vitrinler{" mm" if MESGUL else ""}" aria-label="Vitrinler">{"".join(_mb_vitrin(v) for v in VITRINLER)}{"".join(_mb_mesgul(v) for v in MESGUL)}
 <li><a class="mb-v mb-ortu" href="{MUZE_ADRES}?defter=1"><span class="mb-cam">{_ORTU}</span><span class="mb-no">Sıradaki vitrin</span><b>Örtünün altında ne var?</b><span class="mb-s">Sizce hangi alet girmeli? Müzenin defterine yazın.</span></a></li></ol></div>
 <p class="mb-alt"><a href="{INV_ADRES}">İçinde Ne Var? bütün bölümler</a></p>
 </div></section>''') if VITRINLER else ""
@@ -629,7 +639,7 @@ arac_html = (f'<section class="arac-serit" id="araclar-serit" aria-labelledby="a
   f'<script type="application/json" id="arac-veri">{arac_veri}</script></section>')
 BILINMEYEN_KAPAK = resim(os.path.join(KOK,"bilinmeyen","og.png"),"bilinmeyenin-kutusu",640)  # ana sayfa vitrini: Bilinmeyenin Kutusu kartı (g121)
 IKI_YOL_KAPAK = resim(os.path.join(KOK,"data","kapak","iki-yol-vitrin.png"),"iki-yol-vitrin",640)  # ana sayfa vitrini: İki Yol kartı (g128, İdiye 5 Ara 18:20); görsel No. 2 kapağının iki yarısı yan yana
-IKI_YOL_NOT = (f'<a class="cuma-not iy-not" href="/videolar/#dizi=iki-yol">' + (f'<img src="{IKI_YOL_KAPAK}" alt="">' if IKI_YOL_KAPAK else "")
+IKI_YOL_NOT = (f'<a class="cuma-not iy-not" href="/iki-yol/">' + (f'<img src="{IKI_YOL_KAPAK}" alt="">' if IKI_YOL_KAPAK else "")
   + '<small>Kısa video dizisi</small><b>İki Yol</b><span>Aynı çocuk, iki ayrı yol. Yıllar sonra ne oldu?</span></a>') if any(v.get("dizi")=="iki-yol" for v in videolar) else ""
 ana = bas("Herkese Eğitim: geçmişin bilgeliği, bugünün teknolojisi",
   ACIKLAMA+" Eskinin bekleyişleri, unutulan sözcükler, eski aletler, kâğıt hikâyeler ve iki ayrı yoldan büyüyen aynı çocuk.", "/", sema=sema_ana, alt=DIL_ALT) + f'''
@@ -645,7 +655,7 @@ ana = bas("Herkese Eğitim: geçmişin bilgeliği, bugünün teknolojisi",
 <a class="izledin" id="izledin" href="#" hidden><img src="{AVATAR}" alt=""><div><small class="iz-k"></small><b class="iz-b"></b><span class="iz-i"></span></div></a>
 </div></div>
 <div class="cuma-grup">
-<a class="cuma-not" href="/bilinmeyen/">{f'<img src="{BILINMEYEN_KAPAK}" alt="">' if BILINMEYEN_KAPAK else ""}<small>Web sayfası</small><b>Bilinmeyenin Kutusu</b><span>Bir konu yazın, insanlığın o konuda hâlâ bilmediğini öğrenin.</span><span class="bul">Buldunuz. Kutu sizi bekliyor.</span></a>
+<a class="cuma-not" href="/bilinmeyen/">{f'<img src="{BILINMEYEN_KAPAK}" alt="">' if BILINMEYEN_KAPAK else ""}<small>Web sayfası</small><b>Bilinmeyenin Kutusu</b><span>Bir konu yazın, insanlığın o konuda hâlâ bilmediğini öğrenin.</span><span class="bul">Buldunuz. Kutuyu açabilirsiniz.</span></a>
 <a class="cuma-not" href="#notebooklm">{f'<img src="{NOTEBOOKLM["kapak_w"]}" alt="">' if NOTEBOOKLM.get("kapak_w") else ""}<small>YouTube dizisi</small><b>{E(NOTEBOOKLM["ad"])}</b><span>{len(NOTEBOOKLM["bolumler"])} bölüm, 2026 arayüzü</span></a>
 <a class="cuma-not" href="{urun_sayfa(UR["atasozu-oyunu"])}">{f'<img src="{UR["atasozu-oyunu"]["kapak_w"]}" alt="">' if UR["atasozu-oyunu"].get("kapak_w") else ""}<small>Oyun</small><b>{E(UR["atasozu-oyunu"]["ad"])}</b><span>{E(UR["atasozu-oyunu"]["kisa"])}</span></a>
 {IKI_YOL_NOT}
@@ -828,6 +838,30 @@ for _k,_d,_ds in os.walk(OUT):
             _y = re.sub(r'<a ([^>]*?)>', _dis_sekme, _y)
             if _y != _h: open(_p,"w",encoding="utf-8").write(_y)
 open(os.path.join(OUT,".nojekyll"),"w").write("")
+# ---- arama dizini eki (g129): dizinde olmayan Türkçe içerik sayfaları (sınıf, branş, İçinde Ne Var?) ve İngilizce sayfalar; noindex sayfalar girmez
+_aj = json.load(open(os.path.join(OUT,"ara.json"),encoding="utf-8")); _av = {x["u"] for x in _aj}
+def _sayfa_oku(yol):
+    _p = os.path.join(OUT, yol.strip("/"), "index.html")
+    if not os.path.exists(_p): return None
+    _s = open(_p, encoding="utf-8").read()
+    if re.search(r'<meta name="robots" content="[^"]*noindex', _s): return None
+    _t = re.search(r"<title>(.*?)</title>", _s, re.S); _d = re.search(r'<meta name="description" content="([^"]*)"', _s)
+    if not _t: return None
+    return html.unescape(_t.group(1)).strip(), html.unescape(_d.group(1)).strip() if _d else ""
+def _ad_temiz(t): return re.sub(r"\s*(\||·)\s*(Herkese Eğitim|İçinde Ne Var\?)\s*$", "", t)
+_ekle = []
+for _k,_d,_ds in os.walk(OUT):
+    if "index.html" not in _ds: continue
+    _y = "/" + os.path.relpath(_k, OUT).replace(os.sep, "/") + "/"
+    if _y == "/./": continue
+    if _y in _av: continue
+    if _y.startswith(("/sinif/","/brans/","/icinde-ne-var/")): _tl, _t = {"/sinif/":"Sınıf","/brans/":"Branş","/icinde-ne-var/":"İçinde Ne Var?"}[next(x for x in ("/sinif/","/brans/","/icinde-ne-var/") if _y.startswith(x))], "sayfa"
+    elif _y.startswith("/en/"): _tl, _t = "English", "en"
+    else: continue
+    _o = _sayfa_oku(_y)
+    if _o: _ekle.append(dict(t=_t, tl=_tl, b=_ad_temiz(_o[0]), a=_o[1][:90], k=("english " if _t == "en" else "") + _o[1], u=_y))
+_aj += sorted(_ekle, key=lambda x: x["u"])
+open(os.path.join(OUT,"ara.json"),"w",encoding="utf-8").write(json.dumps(_aj, ensure_ascii=False))
 if os.environ.get("CNAME"): open(os.path.join(OUT,"CNAME"),"w").write(os.environ["CNAME"]+"\n")
 print("tamam:", len(urunler),"ürün,",len(videolar),"video,",len(atasozleri),"atasözü, çanta:",len(canta_dosyalar))
 

@@ -83,6 +83,7 @@ if(girdi&&kutu){
   kutu.hidden=false;girdi.setAttribute("aria-expanded","true");var du=document.getElementById("ara-durum");if(du)du.textContent=sn.length?sn.length+" sonuç":"Sonuç yok";
  }
  girdi.addEventListener("input",bul);
+ var sw=kutu.closest&&kutu.closest(".sahne>.w");if(sw&&window.MutationObserver){var sy=function(){if(kutu.hidden)sw.classList.remove("sonuc-acik");else sw.classList.add("sonuc-acik");};new MutationObserver(sy).observe(kutu,{attributes:true,attributeFilter:["hidden"]});sy();}
  girdi.addEventListener("keydown",function(e){var l=kutu.querySelectorAll("a");if(!l.length)return;
   if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();secili=(secili+(e.key==="ArrowDown"?1:-1)+l.length)%l.length;l.forEach(function(a,i){a.setAttribute("aria-selected",i===secili);});girdi.setAttribute("aria-activedescendant",l[secili].id);}
   else if(e.key==="Enter"){var a=l[Math.max(secili,0)];if(a){e.preventDefault();location.href=a.href;}}

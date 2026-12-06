@@ -177,6 +177,54 @@
  ],
  "videolar": [
   {
+   "id": "bKNEq8xZV70",
+   "baslik": "Yıllar sonra durakta yağmur başlayınca ne oldu? | İki Yol",
+   "dizi": "iki-yol",
+   "urun": null,
+   "tarih": "2026-12-09",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "4warL3trrmA",
+   "baslik": "Yıllar sonra misafirlikte bardak devrilince ne oldu? | İki Yol",
+   "dizi": "iki-yol",
+   "urun": null,
+   "tarih": "2026-12-07",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "I9OB4ekx-7A",
+   "baslik": "Yıllar sonra o eve dönünce ne oldu? | İki Yol",
+   "dizi": "iki-yol",
+   "urun": null,
+   "tarih": "2026-12-08",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "742u-IQSgsU",
+   "baslik": "Yıllar sonra banyoda örümcek çıkınca ne oldu? | İki Yol",
+   "dizi": "iki-yol",
+   "urun": null,
+   "tarih": "2026-12-06",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
    "id": "mY8zhg8sXM8",
    "baslik": null,
    "dizi": "tanitim",
@@ -770,6 +818,18 @@
    }
   },
   {
+   "id": "YXEkdl4gk48",
+   "baslik": "Yedi öğrenci “evet” dedi. Sizce ne kadar anlaşılmış? #Wordwall",
+   "dizi": "tanitim",
+   "urun": null,
+   "tarih": "2026-11-12",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
    "id": "Yja11kqDAWQ",
    "baslik": "Wordwall test nasıl hazırlanır? Çoktan seçmeli soru ve yarışma 2026 | Wordwall adım adım",
    "dizi": "tanitim",
@@ -1088,9 +1148,93 @@
    }
   },
   {
+   "id": "j8wcFgepMiM",
+   "baslik": "Sınıf ortalaması 78. 5. soruyu kaç öğrenci bildi? #Wordwall",
+   "dizi": "tanitim",
+   "urun": null,
+   "tarih": "2026-11-13",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "4g1PDSuRgKY",
+   "baslik": "Dört öğrenci aynı şıkkı seçti: 2/5. Rastlantı mı? #Wordwall",
+   "dizi": "tanitim",
+   "urun": null,
+   "tarih": "2026-11-13",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
    "id": "ngdBZNMQV3E",
    "baslik": "Yel ne demek? | Unutulmaya yüz tutmuş sözcükler No. 2",
    "dizi": "unutulmaya",
+   "urun": null,
+   "tarih": "2026-11-14",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "4MnvbdB3sSQ",
+   "baslik": "Wordwall Çarkıfelek: aynı soru iki kez gelir mi? #Wordwall",
+   "dizi": "tanitim",
+   "urun": null,
+   "tarih": "2026-11-14",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "qISh4n4XFRk",
+   "baslik": "Wordwall: başkasının etkinliği hakkınızı yer mi? #Wordwall",
+   "dizi": "tanitim",
+   "urun": null,
+   "tarih": "2026-11-14",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "b0hMf1lqgnw",
+   "baslik": "Wordwall: üç ödev bağlantısı kaç etkinlik eder? #Wordwall",
+   "dizi": "tanitim",
+   "urun": null,
+   "tarih": "2026-11-14",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "cPniVZhP3NU",
+   "baslik": "Wordwall: sonuç toplayan kod hangisi? #Wordwall",
+   "dizi": "tanitim",
+   "urun": null,
+   "tarih": "2026-11-14",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "KsppNyBRgFc",
+   "baslik": "Wordwall'da 3 hak doldu: ödev verilir mi? #Wordwall",
+   "dizi": "tanitim",
    "urun": null,
    "tarih": "2026-11-14",
    "platformlar": {
@@ -1522,7 +1666,7 @@
   {
    "id": "l_whzqR34QI",
    "baslik": "Bakkal deftere ne yazıyordu? | Hikâye No. 1",
-   "dizi": "hikaye",
+   "dizi": "iki-yol",
    "urun": null,
    "tarih": "2026-11-29",
    "platformlar": {
@@ -1604,11 +1748,47 @@
    }
   },
   {
+   "id": "P9tuhQzCQQY",
+   "baslik": "PowerPoint'te 8 slayttan kaçında yazı düzenlenir? | NotebookLM",
+   "dizi": "tanitim",
+   "urun": null,
+   "tarih": "2026-11-16",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "U9jweoVWF6w",
+   "baslik": "Araç 10 kaynak buldu, kaçı deftere girer? | NotebookLM",
+   "dizi": "tanitim",
+   "urun": null,
+   "tarih": "2026-11-17",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
    "id": "XNa_FxSso4Q",
    "baslik": "NotebookLM'e kaynak ekleme: PDF, web sitesi, video",
    "dizi": "tanitim",
    "urun": null,
    "tarih": "2026-11-18",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "dPp-Ab5Ddfw",
+   "baslik": "Bir YouTube videosunu kaynak eklediniz, araç videodan neyi alıyor? | NotebookLM",
+   "dizi": "tanitim",
+   "urun": null,
+   "tarih": "2026-11-19",
    "platformlar": {
     "ig": null,
     "tt": null,
@@ -1626,6 +1806,810 @@
     "tt": null,
     "x": null
    }
+  },
+  {
+   "id": "DR2Rocc00x4",
+   "baslik": "Kış, Dünya Güneş'ten uzaklaştığı için mi olur? | Didi Soruyor No. 5",
+   "dizi": "didi",
+   "urun": null,
+   "tarih": "2026-11-21",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "_KQsazvJ99Y",
+   "baslik": "Atasözlerimizi oyunla yaşatalım | Atasözlerimizi Yaşatalım Oyunu",
+   "dizi": "tanitim",
+   "urun": "atasozu-oyunu",
+   "tarih": "2026-11-21",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "Q7vS7UdO8pY",
+   "baslik": "Ağzı kapalı kavanozdaki bal yıllarca bozulmadan kalır mı? | Didi Soruyor No. 6",
+   "dizi": "didi",
+   "urun": null,
+   "tarih": "2026-11-22",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "idqGh0t7Sec",
+   "baslik": "Çin Seddi Ay'dan görünür mü? | Didi Soruyor No. 7",
+   "dizi": "didi",
+   "urun": null,
+   "tarih": "2026-11-23",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "qGF4B0IFaj4",
+   "baslik": "Öğretmenler Günü şarkısı: öğretmeninin adından doğan şarkı · 24 Kasım",
+   "dizi": "tanitim",
+   "urun": null,
+   "tarih": "2026-11-23",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "EaxEVtUxQ3g",
+   "baslik": "Yıldırım aynı yere iki kez düşer mi? | Didi Soruyor No. 8",
+   "dizi": "didi",
+   "urun": null,
+   "tarih": "2026-11-24",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "N0lgK86ckhY",
+   "baslik": "Deve hörgücünde su mu saklar? | Didi Soruyor No. 9",
+   "dizi": "didi",
+   "urun": null,
+   "tarih": "2026-11-25",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "LilNIABLdIQ",
+   "baslik": "Toplardamarlardaki kan mavi mi? | Didi Soruyor No. 10",
+   "dizi": "didi",
+   "urun": null,
+   "tarih": "2026-11-26",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "LqlS5lpynQA",
+   "baslik": "Gizli sekme, girdiğim siteleri internet sağlayıcımdan da gizler mi? | Didi Soruyor No. 11",
+   "dizi": "didi",
+   "urun": null,
+   "tarih": "2026-11-27",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "QbTTqv0nSlQ",
+   "baslik": "Bulaşığı makinede yıkamak, elde yıkamaktan daha çok su harcar mı? | Didi Soruyor No. 12",
+   "dizi": "didi",
+   "urun": null,
+   "tarih": "2026-11-28",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "xvYJnncelow",
+   "baslik": "Bunların kaçını hatırlıyorsunuz? | Herkese Eğitim",
+   "dizi": "tanitim",
+   "urun": null,
+   "tarih": "2026-11-29",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "yxrvXG7QtC0",
+   "baslik": "Bu kaşık ne yapıyor? | Atasözlerimizi Yaşatalım No. 40",
+   "dizi": "atasozu",
+   "urun": null,
+   "tarih": "2026-12-03",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "-1VzikG1o3Q",
+   "baslik": "Pasaporta ne oldu? | Bekleyiş No. 20",
+   "dizi": "bekleyis",
+   "urun": null,
+   "tarih": "2026-12-03",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "O4u9nciUzOE",
+   "baslik": "Sıcak su soğuktan önce donar mı? | Bilinmeyenin Kutusu No. 1",
+   "dizi": "tanitim",
+   "urun": null,
+   "tarih": "2026-12-03",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "OuhcaioZmP0",
+   "baslik": "Engel nerede? | Dünya Engelliler Günü",
+   "dizi": "ozel-gun",
+   "urun": null,
+   "tarih": "2026-12-03",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "T3J8gaF78y4",
+   "baslik": "Bu mantar ne yapıyor? | Atasözlerimizi Yaşatalım No. 41",
+   "dizi": "atasozu",
+   "urun": null,
+   "tarih": "2026-12-04",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "hKok6M0JhiI",
+   "baslik": "Araba sırasına ne oldu? | Bekleyiş No. 21",
+   "dizi": "bekleyis",
+   "urun": null,
+   "tarih": "2026-12-04",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "iIW8OqP2_bg",
+   "baslik": "Okka ne demek? | Unutulmaya yüz tutmuş sözcükler No. 9",
+   "dizi": "unutulmaya",
+   "urun": null,
+   "tarih": "2026-12-04",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "VYHi-w4_qBo",
+   "baslik": "Fidan neden kolay doğrulur? | Atasözlerimizi Yaşatalım No. 42",
+   "dizi": "atasozu",
+   "urun": null,
+   "tarih": "2026-12-05",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "ZPZu_Jvotbc",
+   "baslik": "Gazete kuponlarına ne oldu? | Bekleyiş No. 22",
+   "dizi": "bekleyis",
+   "urun": null,
+   "tarih": "2026-12-05",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "7xHLD7CMsHE",
+   "baslik": "Kadınlar seçme ve seçilme hakkı için kaç yıl beklediler? | Bekleyiş Özel",
+   "dizi": "bekleyis",
+   "urun": null,
+   "tarih": "2026-12-05",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "MH97uWO3Y3o",
+   "baslik": "Bu taş neden yeşermez? | Atasözlerimizi Yaşatalım No. 43",
+   "dizi": "atasozu",
+   "urun": null,
+   "tarih": "2026-12-06",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "R-kw77RU3-k",
+   "baslik": "Hıçkırık ne işe yarar? | Bilinmeyenin Kutusu No. 3",
+   "dizi": "tanitim",
+   "urun": null,
+   "tarih": "2026-12-06",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "yd0bIYHHxEw",
+   "baslik": "ChatGPT'nin ödevindeki hatayı bulabilir misiniz? | Emin misin? No. 1",
+   "dizi": "emin-misin",
+   "urun": null,
+   "tarih": "2026-12-04",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "ZGq7dphDSBM",
+   "baslik": "Bu kasetin yanında neden kalem var? | Kayıp Aletler Müzesi",
+   "dizi": "muze",
+   "urun": null,
+   "tarih": "2026-11-12",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "CDADbx7cZFA",
+   "baslik": "Sevdiğinizi aramak eskiden ne kadar sürerdi? | Kayıp Aletler Müzesi",
+   "dizi": "muze",
+   "urun": null,
+   "tarih": "2026-11-14",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "P3UVM5O-qCc",
+   "baslik": "Google yokken bir sorunun cevabını bulmak ne kadar sürerdi? | Kayıp Aletler Müzesi",
+   "dizi": "muze",
+   "urun": null,
+   "tarih": "2026-11-16",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "c7_ZJDt6DiA",
+   "baslik": "Bilyeli fare düzelene kadar kaç kez söküp takardınız? | Kayıp Aletler Müzesi",
+   "dizi": "muze",
+   "urun": null,
+   "tarih": "2026-11-21",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "yl6bc__65xQ",
+   "baslik": "Kurulumsuz, hesapsız öğretmen tahtası — PDF üstüne çizim, perde, rastgele öğrenci",
+   "dizi": "tanitim",
+   "urun": "ciztahta",
+   "tarih": "2026-10-16",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "zP6MaX9VaUs",
+   "baslik": "“Kaç dakika kaldı?” Akıllı tahtada büyük sayaç",
+   "dizi": "tanitim",
+   "urun": "ciztahta",
+   "tarih": "2026-10-17",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "UebCXV_zce0",
+   "baslik": "Akıllı tahtada menü aramayın: basılı tutun",
+   "dizi": "tanitim",
+   "urun": "ciztahta",
+   "tarih": "2026-10-17",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "exbPiceTuW8",
+   "baslik": "Akıllı tahtada çözümü silmeden saklayın",
+   "dizi": "tanitim",
+   "urun": "ciztahta",
+   "tarih": "2026-10-17",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "JuH0eJ2m25I",
+   "baslik": "Akıllı tahtada 30 öğrenciyi 5 gruba ayırmak: 3,4 saniye",
+   "dizi": "tanitim",
+   "urun": "ciztahta",
+   "tarih": "2026-10-17",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "pEgeva82qc0",
+   "baslik": "2 MB bile değil: kurulum yok, kurma yetkisi gerekmez",
+   "dizi": "tanitim",
+   "urun": "ciztahta",
+   "tarih": "2026-10-17",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "4HRKiPtAYqY",
+   "baslik": "Okulun interneti gitti, ders bitmedi",
+   "dizi": "tanitim",
+   "urun": "ciztahta",
+   "tarih": "2026-10-17",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "5jgd_IBirV4",
+   "baslik": "Söz hakkı herkese: rastgele öğrenci seçimi",
+   "dizi": "tanitim",
+   "urun": "ciztahta",
+   "tarih": "2026-10-17",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "2XzCh8yr1DY",
+   "baslik": "Sabit makara kuvveti azaltır mı? | 8. sınıf fen",
+   "dizi": "tanitim",
+   "urun": "basit-makineler",
+   "tarih": "2026-10-24",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "OJvLp4bPlyE",
+   "baslik": "Akıllı tahtada spot: herkes aynı sayıya baksın",
+   "dizi": "tanitim",
+   "urun": "ciztahta",
+   "tarih": "2026-10-25",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "VRt_Ce4rNjo",
+   "baslik": "Soruyu sordunuz. Kaç saniye bekliyorsunuz? | ÇizTahta",
+   "dizi": "tanitim",
+   "urun": "ciztahta",
+   "tarih": "2026-10-25",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "SB0igI7rPW8",
+   "baslik": "Kurulum adresini unuttunuz mu? Mağazada ÇizTahta yazın",
+   "dizi": "tanitim",
+   "urun": "ciztahta-eklenti",
+   "tarih": "2026-10-25",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "KMsxR7ZiHJQ",
+   "baslik": "I tuşuna basınca ekranda ı mı çıkar, i mi? | YazTahta",
+   "dizi": "tanitim",
+   "urun": "yaztahta",
+   "tarih": "2026-10-25",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "ry-n05aLXOg",
+   "baslik": "Bugün ne oldu? Sınıfça bir cümle kuralım mı? | YazTahta",
+   "dizi": "tanitim",
+   "urun": "yaztahta",
+   "tarih": "2026-10-25",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "-kA16-12lRI",
+   "baslik": "Öğretmenim, kaç dakika kaldı? Arka sıra da sayacı görsün | ÇizTahta",
+   "dizi": "tanitim",
+   "urun": "ciztahta",
+   "tarih": "2026-10-26",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "rQXrZ8rDTEo",
+   "baslik": "Online sunumda konuşurken üstüne yazın: ÇizTahta Chrome eklentisi",
+   "dizi": "tanitim",
+   "urun": "ciztahta-eklenti",
+   "tarih": "2026-10-26",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "wmSbkRwiuw8",
+   "baslik": "Yazdığınız cümle bilgisayarın içinde nereye gidiyor? Bilgisayarın İçi Atölyesi",
+   "dizi": "tanitim",
+   "urun": "bilgisayarin-ici",
+   "tarih": "2026-10-26",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "ToVtoiOFVoc",
+   "baslik": "Tahtaya parmağınızla basılı tutunca ne açılır? Önce tahmin, sonra görüyoruz | ÇizTahta",
+   "dizi": "tanitim",
+   "urun": "ciztahta",
+   "tarih": "2026-10-28",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "M3YEymwvE6A",
+   "baslik": "Disketin içinde kaç parça var? | İçinde Ne Var?",
+   "dizi": "tanitim",
+   "urun": null,
+   "tarih": "2026-11-01",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "5rqeEvc49A0",
+   "baslik": "Puff'ın içinde ne var? | İçinde Ne Var? 02",
+   "dizi": "tanitim",
+   "urun": null,
+   "tarih": "2026-11-06",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "RdF7TBM2Q_A",
+   "baslik": "PDF üzerine çizim: akıllı tahtada kurulumsuz | ÇizTahta",
+   "dizi": "tanitim",
+   "urun": "ciztahta",
+   "tarih": "2026-10-17",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "g4Ptk5G2qUQ",
+   "baslik": "Cevabı gizle, adım adım aç: akıllı tahtada perde | ÇizTahta",
+   "dizi": "tanitim",
+   "urun": "ciztahta",
+   "tarih": "2026-10-17",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "QE_BegL87OQ",
+   "baslik": "Akıllı tahtada düzgün şekil çizmek | ÇizTahta",
+   "dizi": "tanitim",
+   "urun": "ciztahta",
+   "tarih": "2026-10-17",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "ZpLO3swAhI4",
+   "baslik": "Tahtayı PDF olarak kaydet, sonraki derste devam et | ÇizTahta",
+   "dizi": "tanitim",
+   "urun": "ciztahta",
+   "tarih": "2026-10-17",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "2mUyuW1Uotw",
+   "baslik": "28 kişilik numara listesi: kutuya yalnız 28 yazın",
+   "dizi": "tanitim",
+   "urun": "ciztahta",
+   "tarih": "2026-10-18",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "VrFxbtpPa78",
+   "baslik": "Grup çalışmasında ses ölçer: sınırı sınıfla koyun",
+   "dizi": "tanitim",
+   "urun": "ciztahta",
+   "tarih": "2026-10-18",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "MgfjLQmBFIk",
+   "baslik": "Avucunuz tahtaya değse de yazı bozulmuyor",
+   "dizi": "tanitim",
+   "urun": "ciztahta",
+   "tarih": "2026-10-18",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "t0W7r_m_L0w",
+   "baslik": "Tek başına mı, takım arkadaşıyla mı? Tahtada yazsın",
+   "dizi": "tanitim",
+   "urun": "ciztahta",
+   "tarih": "2026-10-18",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "R-E9dwv1UNY",
+   "baslik": "ÇizTahta eklentisi dört adımda nasıl kurulur",
+   "dizi": "tanitim",
+   "urun": "ciztahta",
+   "tarih": "2026-10-24",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "cKYktouPncw",
+   "baslik": "@ işareti nasıl yazılır? AltGr ile Q",
+   "dizi": "tanitim",
+   "urun": "yaztahta",
+   "tarih": "2026-10-19",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "ce5xOn1GIko",
+   "baslik": "Enter'a basınca ne olur? Önce tahmin, sonra görüyoruz",
+   "dizi": "tanitim",
+   "urun": "yaztahta",
+   "tarih": "2026-10-19",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "xBOIgyxsD0k",
+   "baslik": "Labda kim takıldı? Yardım istiyorum düğmesi",
+   "dizi": "tanitim",
+   "urun": "yaztahta",
+   "tarih": "2026-10-19",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "yinf0rx8tmw",
+   "baslik": "Backspace'i klavyede yerine koyabilir mi? Klavye yapbozu",
+   "dizi": "tanitim",
+   "urun": "yaztahta",
+   "tarih": "2026-10-19",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "trLkzorsmHw",
+   "baslik": "Her harf bir vagon: Harf Treni ile klavye",
+   "dizi": "tanitim",
+   "urun": "yaztahta",
+   "tarih": "2026-10-22",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "CmZ0zwlbowI",
+   "baslik": "Tatildeki tuş: eksik harfi sınıf bulur",
+   "dizi": "tanitim",
+   "urun": "yaztahta",
+   "tarih": "2026-10-24",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "Qso7qqWJZm4",
+   "baslik": "Her tuşun bir işi var: YazTahta ile klavye",
+   "dizi": "tanitim",
+   "urun": "yaztahta",
+   "tarih": "2026-10-24",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "bsRF2Nxu1Us",
+   "baslik": "Her tuşun bir işi var: ilkokulda klavye tuşlarını görerek öğrenme | YazTahta",
+   "dizi": "tanitim",
+   "urun": "yaztahta",
+   "tarih": "2026-10-18",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "2__MW8hFndA",
+   "baslik": "Tuşlar ne işe yarar? İlkokul için ücretsiz klavye tahtası #shorts",
+   "dizi": "tanitim",
+   "urun": "yaztahta",
+   "tarih": "2026-10-18",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "X040MTFWqTU",
+   "baslik": "Kaldırıma çıkarken market arabasının tutamağına bastırınca ön tekerler neden kolayca kalkar?",
+   "dizi": "tahmin",
+   "urun": "basit-makineler",
+   "tarih": "2026-11-03",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
   }
  ],
  "videolar_en": [
@@ -1635,6 +2619,24 @@
    "tarih": "2026-12-05",
    "no": 2,
    "tr": "nuOVyh4P2C8"
+  },
+  {
+   "id": "rl2sh79E0o0",
+   "baslik": "Every key has a job: a free keyboard app for primary school | YazTahta",
+   "tarih": "2026-10-18",
+   "dizi": "tools"
+  },
+  {
+   "id": "-GMhB30FtHQ",
+   "baslik": "What do the keys do? A free keyboard tool for primary classrooms #shorts",
+   "tarih": "2026-10-18",
+   "dizi": "tools"
+  },
+  {
+   "id": "YwFj6gUp65Y",
+   "baslik": "How many parts are inside a floppy disk? | What's Inside?",
+   "tarih": "2026-11-05",
+   "dizi": "whats-inside"
   }
  ],
  "atasozleri": [
@@ -2039,6 +3041,46 @@
    "sozcuk": null,
    "video": "duSXofejxcw",
    "tarih": "2026-12-02"
+  },
+  {
+   "no": 40,
+   "soz": "Sütten ağzı yanan yoğurdu üfleyerek yer.",
+   "slug": "sutten-agzi-yanan-yogurdu-ufleyerek-yer",
+   "soru": "Bu kaşık ne yapıyor?",
+   "anlam": "Bir olaydan gerekli dersi alan, sonra uyanık davranır.",
+   "sozcuk": null,
+   "video": "yxrvXG7QtC0",
+   "tarih": "2026-12-03"
+  },
+  {
+   "no": 41,
+   "soz": "Söz gümüşse sükût altındır.",
+   "slug": "soz-gumusse-sukut-altindir",
+   "soru": "Bu mantar ne yapıyor?",
+   "anlam": "Susmak bazen konuşmaktan daha iyi sonuç verir.",
+   "sozcuk": null,
+   "video": "T3J8gaF78y4",
+   "tarih": "2026-12-04"
+  },
+  {
+   "no": 42,
+   "soz": "Ağaç yaşken eğilir.",
+   "slug": "agac-yasken-egilir",
+   "soru": "Fidan neden kolay doğrulur?",
+   "anlam": "İnsanlar küçük yaşta kolay eğitilir.",
+   "sozcuk": null,
+   "video": "VYHi-w4_qBo",
+   "tarih": "2026-12-05"
+  },
+  {
+   "no": 43,
+   "soz": "Yuvarlanan taş yosun tutmaz.",
+   "slug": "yuvarlanan-tas-yosun-tutmaz",
+   "soru": "Bu taş neden yeşermez?",
+   "anlam": "Sürekli olarak iş değiştiren bir kimse başarı kazanamaz.",
+   "sozcuk": null,
+   "video": "MH97uWO3Y3o",
+   "tarih": "2026-12-06"
   }
  ],
  "takvim": [

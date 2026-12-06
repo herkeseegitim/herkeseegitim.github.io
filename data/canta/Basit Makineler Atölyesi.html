@@ -155,6 +155,9 @@ header h1 span{color:var(--sari)}
   body{font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* g129: dar ekranda üst şerit iki satır (390 px taşma) */
+@media (max-width:760px){header{height:104px;flex-wrap:wrap;align-content:center;row-gap:6px;padding:0 10px}header h1{margin-right:auto}.seri{display:none}.sekmeler{order:3;flex:1 1 100%;overflow-x:auto}.gorunum{height:calc(100% - 104px)}#atolye{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1.2fr) minmax(0,1fr)}#gorevListe{flex-direction:row;overflow-x:auto;overflow-y:hidden}}
 </style>
 </head>
 <body>
