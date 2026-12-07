@@ -302,7 +302,7 @@ def _eb_svg(p): return f'<svg viewBox="0 0 64 64" aria-hidden="true" fill="none"
 _EB_BILET = [
  ("1", "/en/unknown/", "Web page", "The Unknown Box", "Type a topic. The box tells you what humanity still does not know about it, with sources.",
   '<path d="M10 26h44v28H10z"/><path d="M8 26l6-10h36l6 10"/><path d="M32 14V4M20 12l-5-7M44 12l5-7"/><path d="M24 38h16"/>'),
- ("2", "/en/holidays-around-the-world-demo/", "Classroom game, free demo", "Holidays Around the World", "Teams take turns. A right answer opens one square. Try the free demo in your browser.",
+ ("2", "/en/holidays-around-the-world/", "Classroom game, free", "Holidays Around the World", "Teams take turns. A right answer opens one square. Play all 36 questions in your browser.",
   '<circle cx="32" cy="32" r="24"/><ellipse cx="32" cy="32" rx="10" ry="24"/><path d="M8 32h48M12 20h40M12 44h40"/>'),
  ("3", _ue["ciztahta"]["url"] + "#en", "Browser tool", "ÇizTahta", "A whiteboard that opens in your browser. Open a PDF and write on every page. No account.",
   '<rect x="6" y="10" width="52" height="36" rx="4"/><path d="M14 34c6-12 10 6 16-4s8 2 14-6"/><path d="M22 56h20M32 46v10"/>'),

@@ -158,7 +158,7 @@ for d in ["fonts","img","urun","atasozleri","hakkinda","canta"]: os.makedirs(os.
 for f in ["bg.woff2","bg-ext.woff2"]: shutil.copy(os.path.join(KOK,"fonts",f), os.path.join(OUT,"fonts",f))
 os.makedirs(os.path.join(OUT,"assets"), exist_ok=True); shutil.copy(os.path.join(KOK,"src","count.js"), os.path.join(OUT,"assets","count.js"))  # GoatCounter v2.7.0, yalnız site sayfalarında
 # ---- özel gün kartları (Öğretmenim, 22 Kas): kökteki klasör bayt bayt kopyalanır; CSP hash'li tek dosya, sayaçsız, dokunulmaz
-KARTLAR = ["ogretmenim", "bilinmeyen", "en/holidays-around-the-world-demo", "en/unknown"]  # bilinmeyen: Bilinmeyenin Kutusu (26 Kas), index.html + og.png; en/holidays-around-the-world-demo: Etsy yılbaşı oyununun ücretsiz demosu (29 Kas); en/unknown: Bilinmeyenin Kutusu İngilizce sürümü (g122, 2 Ara)
+KARTLAR = ["ogretmenim", "bilinmeyen", "en/holidays-around-the-world", "en/holidays-around-the-world-demo", "en/unknown"]  # bilinmeyen: Bilinmeyenin Kutusu (26 Kas), index.html + og.png; en/holidays-around-the-world: Etsy yılbaşı oyununun tamamı, herkese açık (g133, 7 Ara); en/holidays-around-the-world-demo: yeni adrese yönlendirme sayfası, noindex, sitemapte yok (g133); en/unknown: Bilinmeyenin Kutusu İngilizce sürümü (g122, 2 Ara)
 for _kt in KARTLAR:
     os.makedirs(os.path.join(OUT,_kt), exist_ok=True); [shutil.copy(os.path.join(KOK,_kt,_f), os.path.join(OUT,_kt,_f)) for _f in sorted(os.listdir(os.path.join(KOK,_kt))) if _f in ("index.html","og.png")]
 css = open(os.path.join(KOK,"src","site.css"),encoding="utf-8").read()
@@ -793,9 +793,9 @@ open(os.path.join(OUT,"404.html"),"w",encoding="utf-8").write(bas("Teneffüs | H
 <p class="git">Bu arada: <a class="eve" href="/" title="Ana sayfa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg>Ana sayfa</a> · <a href="/atolyeler/">Atölyeler</a> · <a href="/videolar/">Videolar</a> · <a href="/canta/">Çanta</a></p>
 </div></main>'''+ALT)
 open(os.path.join(OUT,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n# Düz metin özet: {SITE}/llms.txt\n")
-yollar = ["/","/hakkinda/","/atasozleri/"]+[urun_sayfa(u) for u in urunler]+[soz_sayfa(a) for a in atasozleri]+EK_YOLLAR+[f"/{_kt}/" for _kt in KARTLAR]
+yollar = ["/","/hakkinda/","/atasozleri/"]+[urun_sayfa(u) for u in urunler]+[soz_sayfa(a) for a in atasozleri]+EK_YOLLAR+[f"/{_kt}/" for _kt in KARTLAR if _kt != "en/holidays-around-the-world-demo"]
 _lm = {urun_sayfa(u): u.get("lansman") for u in urunler}
-_lm.update({"/ogretmenim/": "2026-11-22", "/bilinmeyen/": "2026-11-26", "/en/unknown/": "2026-12-02"})
+_lm.update({"/ogretmenim/": "2026-11-22", "/bilinmeyen/": "2026-11-26", "/en/unknown/": "2026-12-02", "/en/holidays-around-the-world/": "2026-12-07"})
 _lm.update({soz_sayfa(a): a.get("tarih") for a in atasozleri})
 _lm.update({video_sayfa(v): v.get("tarih") for v in videolar if not video_sayfa(v).startswith("/atasozleri/")})
 _lm = {k: v[:10] for k, v in _lm.items() if v and re.fullmatch(r"\d{4}-\d\d-\d\d.*", v) and v[:10] <= BUGUN.isoformat()}
