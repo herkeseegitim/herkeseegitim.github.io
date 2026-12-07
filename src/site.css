@@ -1274,7 +1274,7 @@ a.as-uzun:hover .as-ub{text-decoration:underline}
 .js .eblit{opacity:.25;transition:opacity .5s}.js .eblit.on{opacity:1}
 .ebeq{font-size:17px;color:#CFE0E8}.ebeq a{color:var(--cet);display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 #eb-again{background:transparent;border:2px solid #FFF4DE88;border-radius:999px;min-height:44px;padding:0 16px;font-weight:700;color:#FFF4DE}
-.ebtks{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:26px}
+.ebtks{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:26px}.ebtks>.ebtk:last-child:nth-child(odd){grid-column:1/-1}
 .ebtk{display:grid;grid-template-columns:64px 1fr;align-items:stretch;background:var(--cet);color:var(--mur)!important;text-decoration:none;position:relative;border-radius:6px;
  -webkit-mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) 0 0/100% 100%,none;mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000);transition:transform .2s}
 .ebtk:hover,.ebtk:focus-visible{transform:translateY(-5px)}

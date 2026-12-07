@@ -307,7 +307,9 @@ _EB_BILET = [
  ("3", _ue["ciztahta"]["url"] + "#en", "Browser tool", "ÇizTahta", "A whiteboard that opens in your browser. Open a PDF and write on every page. No account.",
   '<rect x="6" y="10" width="52" height="36" rx="4"/><path d="M14 34c6-12 10 6 16-4s8 2 14-6"/><path d="M22 56h20M32 46v10"/>'),
  ("4", _ue["yaztahta"]["url"] + "#en-us", "Browser tool", "YazTahta", "Keyboard skills for grades 1 to 4. Where each key is and what it does. English interface, US layout.",
-  '<rect x="4" y="18" width="56" height="30" rx="4"/><path d="M12 27h4M22 27h4M32 27h4M42 27h4M52 27h0M12 35h4M22 35h4M32 35h4M42 35h6M18 42h28"/>')]
+  '<rect x="4" y="18" width="56" height="30" rx="4"/><path d="M12 27h4M22 27h4M32 27h4M42 27h4M52 27h0M12 35h4M22 35h4M32 35h4M42 35h6M18 42h28"/>'),
+ ("5", "/oyna/ritim-meyveleri/", "Classroom game", "Rhythm Fruits", "Tap a fruit and hear its name as a beat, one syllable per sound. Line fruits up and play your own rhythm. Has an English tab.",
+  '<circle cx="24" cy="38" r="14"/><path d="M24 24c0-6 4-10 10-12"/><path d="M44 14v28M52 14v28"/><path d="M44 14l8-4"/>')]
 _eb_bilet = "".join(f'<a class="ebtk" href="{E(h)}"><span class="no">{n}</span><span class="bd">{_eb_svg(s)}<small>{E(k)}</small><h3>{E(b)}</h3><p>{E(t)}</p></span></a>' for n, h, k, b, t, s in _EB_BILET)
 def _eb_kare(href, vid, ad, alt, et):
     k = (VBY.get(vid) or {}).get("kapak_w")

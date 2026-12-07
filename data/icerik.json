@@ -173,6 +173,27 @@
    "kapak": "kapak/atasozu-oyunu.png",
    "canta": "canta/Atasozu Tahta Oyunu.html",
    "surum_notu": "Sürüm 0.5.2b."
+  },
+  {
+   "id": "ritim-meyveleri",
+   "ad": "Ritim Meyveleri",
+   "tur": "oyun",
+   "durum": "yayinda",
+   "lansman": null,
+   "kisa": "Meyve adının hece sayısı ritmi verir: dokunun, dinleyin, kutulara dizip ritim cümlesi kurun.",
+   "ne": "Bir meyveye dokunulur, adı hece hece çalınır. Meyveler kutulara dizilir, ritim cümlesi çalınır.",
+   "sinif": [
+    "hepsi"
+   ],
+   "brans": [
+    "hepsi"
+   ],
+   "kazanim": [],
+   "url": null,
+   "video": null,
+   "kapak": "kapak/ritim-meyveleri.png",
+   "canta": "canta/Ritim Meyveleri.html",
+   "surum_notu": "Sürüm 1.3.0."
   }
  ],
  "videolar": [

@@ -59,17 +59,21 @@ URUN = {
  "atasozu-oyunu": dict(ad="Atasözlerimizi Yaşatalım Oyunu", tur="oyun", kisa="Eksik sözcüğü bulun, sözü tamamlayın, gizli resim açılsın.",
    sinif="Her yaştan oyuncu, sınıfta gruplarla", kademe="hepsi", ihtiyac="tahta", kim="ogretmen ogrenci veli", etiket="İndir",
    ne="Her atasözünde bir sözcük eksik. Doğru cevap sözü tamamlar ve gizli resimden bir kare açar. İster bireysel ister grupla oynanır; öğretmen sınıfta gruplarla oynatabilir. Ücretsiz, hesap yok. Sitede tarayıcıda açılır; isterseniz tek dosya olarak indirin, internetsiz çalışır."),
+ "ritim-meyveleri": dict(ad="Ritim Meyveleri", tur="oyun", kisa="Meyve adının hece sayısı ritmi verir: dokunun, dinleyin, kutulara dizip ritim cümlesi kurun.",
+   sinif="Müzik ve ritim çalışması", kademe="hepsi", ihtiyac="tahta", kim="ogretmen ogrenci veli", etiket="İndir",
+   ne="On iki meyveden birine dokunulur; adı hece hece çalınır, her ad bir vuruş sürer. Meyveleri sekiz kutuya dizip ritim cümlesi kurarsınız, boş kutu es sayılır. Tempo ayarlanır, cümle döngüyle çalınır. Türkçe adlar kayıttan, İngilizce adlar yapay sesle okunur; ses açılışta kapalıdır, şarkı yoktur. Öğretmen sekmesinde ders akışı ve müzik dersi öğretim programı bağı yazılıdır. Ücretsiz, hesap yok. Sitede tarayıcıda açılır; isterseniz tek dosya olarak indirin, internetsiz çalışır."),
  "yanki": dict(ad="Yankı: Yer Altı Şehri", tur="oyun", kisa="Yer altı şehrinde Yankı adlı bir ışık yalnız oyuncudan gördüğünü öğrenir.",
    sinif="5–6. sınıf bilişim", kademe="ortaokul", ihtiyac="atolye", kim="ogretmen veli", etiket="Aç",
    ne="Dijital vatandaşlık oyunu."),
 }
-SIRA = ["ciztahta","yaztahta","eklenti","basit-makineler","bilgisayarin-ici","yuzdeler","atasozu-oyunu"]  # yanki: yayında değil, sitede gizli (İdiye 6 Kas 23:54); URUN kaydı yerinde
+SIRA = ["ciztahta","yaztahta","eklenti","basit-makineler","bilgisayarin-ici","yuzdeler","atasozu-oyunu","ritim-meyveleri"]  # yanki: yayında değil, sitede gizli (İdiye 6 Kas 23:54); URUN kaydı yerinde
 EŞ_ = EŞ = {"ciztahta-eklentisi":"eklenti","ciztahta-eklenti":"eklenti","yuzdeler-atolyesi":"yuzdeler","matematik-yuzde":"yuzdeler","basit-makineler-atolyesi":"basit-makineler","bilgisayarin-ici-atolyesi":"bilgisayarin-ici"}
 vu = {u.get("id"): u for u in veri.get("urunler", [])}
-CANTA = {"ciztahta":"ÇizTahta.html","yaztahta":"YazTahta.html","basit-makineler":"Basit Makineler Atölyesi.html","bilgisayarin-ici":"Bilgisayarın İçi Atölyesi.html","yuzdeler":"Yüzdeler Atölyesi.html","atasozu-oyunu":"Atasozu Tahta Oyunu.html"}
-INDIR_AD = {"atasozu-oyunu":"Atasozlerimizi Yasatalim Oyunu.html"}  # indirilen dosyanın adı; kaynak data/canta/ adı iç addır, değişmez (g114)
-INDIR = {"atasozu-oyunu"}  # adresi olmayan, yalnız indirilen tek dosya ürün (g111)
-OYNA = {"atasozu-oyunu"}  # sitenin içinde /oyna/<id>/ adresinde de açılır; dosya data/canta/ dosyasının bayt bayt kopyası, sayaçsız (g113)
+CANTA = {"ciztahta":"ÇizTahta.html","yaztahta":"YazTahta.html","basit-makineler":"Basit Makineler Atölyesi.html","bilgisayarin-ici":"Bilgisayarın İçi Atölyesi.html","yuzdeler":"Yüzdeler Atölyesi.html","atasozu-oyunu":"Atasozu Tahta Oyunu.html","ritim-meyveleri":"Ritim Meyveleri.html"}
+INDIR_AD = {"atasozu-oyunu":"Atasozlerimizi Yasatalim Oyunu.html","ritim-meyveleri":"Ritim-Meyveleri.html"}  # indirilen dosyanın adı; kaynak data/canta/ adı iç addır, değişmez (g114)
+INDIR = {"atasozu-oyunu","ritim-meyveleri"}  # adresi olmayan, yalnız indirilen tek dosya ürün (g111)
+EKRAN = {"ritim-meyveleri"}  # ürün sayfasında ekran görüntüsü gösterilen (kapak png, 1000x563; g130 v1.1)
+OYNA = {"atasozu-oyunu","ritim-meyveleri"}  # sitenin içinde /oyna/<id>/ adresinde de açılır; dosya data/canta/ dosyasının bayt bayt kopyası, sayaçsız (g113)
 BASLIK = {"mY8zhg8sXM8":"Akıllı tahtada bir ders baştan sona: kurulum yok, hesap yok","ydp5nstgcnI":"Bir ders baştan sona (İngilizce)","2qJOXs_TSh8":"Her sayfa tahtanız olsun: ÇizTahta Chrome eklentisi","3dFYUrfl44E":"YazTahta: ilkokulda klavye","4UMHg4ggUS4":"Kaydetmeden kapattınız. Yazınız nereye gitti? | Bilgisayarın İçi"}
 DIZI_SON = {"İki Yol":"iki-yol"}  # başlık sonu "| İki Yol" olan video İki Yol dizisine girer (İdiye 5 Ara 08:51). Hikâye No. 1 bu diziye girmez.
 def kp(i):
@@ -695,6 +699,7 @@ for u in urunler:
     sayfa = bas(f"{u['ad']}: {u['sinif']} | Herkese Eğitim", u["kisa"]+" "+u["ne"][:120], urun_sayfa(u), sema=sema, og=u.get("kapak_w")) + ust_koyu() + f'''
 <main id="ana" class="sayfa"><div class="w"><p class="yol"><a class="eve" href="/" title="Ana sayfa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg>Ana sayfa</a> / <a href="/#kitaplik">Kitaplık</a></p>
 <div class="soz-sayfa"><article class="makale"><h1>{E(u["ad"])}</h1><p style="font-size:22px;color:var(--mur)">{E(u["kisa"])}</p><p>{E(u["ne"])}</p>
+{f'<figure style="margin:20px 0 0"><img src="{u["kapak_w"]}" alt="Ritim Meyveleri ekranı: meyve düğmeleri, seçilen Muz, altta Elma, Mandalina, Nar ve Muz kutulu ritim cümlesi" width="640" height="360" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:2px solid currentColor"></figure>' if (u["id"] in EKRAN and u.get("kapak_w")) else ""}
 <div class="kutu"><h2>Kimin için</h2><p>{E(u["sinif"])}{"<br>Öğrenme çıktısı: "+E(", ".join(u["kazanim"])) if u["kazanim"] else ""}</p></div>
 <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">{oyna_dugme(u)}{ac_dugme(u,"dugme acik" if u.get("oyna") else "dugme kir",sayfa_etiket(u)) or ('<span class="dugme acik" aria-disabled="true">'+(tarih_tr(u["lansman"]) if u.get("lansman") else "Yakında")+'</span>')}</div>
 {'<div class="kutu"><h2>Veliler için</h2><p>Ücretsiz. Hesap açılmaz, kişisel bilgi istenmez.'+(' Öğrenci tarayıcıda tahmin eder, dener, sonucu kendi görür.' if u["tur"]=="atolye" else '')+'</p></div>' if u["tur"]!="oyun" else ''}
