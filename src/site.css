@@ -1305,5 +1305,7 @@ footer.ebf{background:none;border-top:2px solid #FFF4DE44;padding:26px 0 34px;co
 .ebf p{margin:4px 0}.ebf .fn{font-size:15px}
 .ebf a{color:#FFF4DE;display:inline-flex;align-items:center;min-height:44px;padding:0 6px;opacity:1}
 @media (max-width:1000px){.ebtks{grid-template-columns:1fr}.ebrow{grid-template-columns:50px 90px 1fr}.ebrow img{width:90px;height:70px}.ebrow .ebl{display:none}.ebchalk{grid-template-columns:1fr}}
+@media (max-width:900px){.ebt{flex-wrap:wrap}.ebt nav a{white-space:nowrap}}
 @media (max-width:720px){.ebt nav{flex-wrap:nowrap}.ebt nav a{padding:0 8px}.ebt nav .ebopt{display:none}.ebw{padding:0 16px}.ebt{padding:14px 16px}.ebst{padding:12px 12px 16px}.ebwd .wt{font-size:40px}.ebwd .we{font-size:17px}.ebrow{grid-template-columns:1fr;gap:8px}.ebrow .n,.ebrow img{display:none}.ebrow .ebl{display:inline-block;justify-self:start}}
+@media (max-width:420px){.ebt nav{flex-wrap:wrap;gap:0 4px}}
 @media (prefers-reduced-motion:reduce){.ebwd .we,.eblit,.ebtk{transition:none!important}.ebfilm{scroll-behavior:auto}}
