@@ -3,9 +3,9 @@
      Puff: "Videosu" düğmesi sol alttaki kaydırıcının adını örtmesin diye sahnenin sağ üst köşesine alınır. -->
 <style>a.hm-a .hev-ok{font:700 22px/1 system-ui,sans-serif;margin:-2px 6px 0 0;flex:0 0 auto}a.hm-a{gap:0}</style>
 <script>(function(){
-var L="/icinde-ne-var/";
+var L0="/icinde-ne-var/";
 function ayarla(){
- var en=(document.documentElement.lang||"").slice(0,2)==="en",et=en?"Back to Herkese Eğitim: What’s Inside?":"Herkese Eğitim'e dön: İçinde Ne Var?";
+ var en=(document.documentElement.lang||"").slice(0,2)==="en",L=en?"/en/inside/":L0,et=en?"Back to Herkese Eğitim: What’s Inside?":"Herkese Eğitim'e dön: İçinde Ne Var?";
  Array.prototype.forEach.call(document.querySelectorAll("a.hm-a"),function(a){
   if(a.getAttribute("href")!==L)a.setAttribute("href",L);
   if(a.hasAttribute("target"))a.removeAttribute("target");
