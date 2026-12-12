@@ -516,6 +516,47 @@ yaz("/en/about/", bas("About: İdiye Ökten | Herkese Eğitim",
 <p class="ats-trs">Herkese Eğitim is made by İdiye Ökten.</p>
 </article></div></main>{_EN_ALT}""")
 
+# ---- The Outside Check (/en/outside-check/, g138): menüde yok, doğrudan bağlantıyla açılır; sitemapte var, noindex yok.
+# Sayaç yok: sayfa sonundaki GoatCounter betiği ve CSP'deki goatcounter adresleri bu sayfadan çıkarılır. Varlıklar data/outside-check/ -> /en/outside-check/.
+_OC_YOL = "/en/outside-check/"
+_OC_KLASOR = os.path.join(KOK, "data", "outside-check")
+_OC_AD = {"the-outside-check-card.webp": "card.webp", "the-outside-check-print.pdf": "the-outside-check-print.pdf", "the-outside-check-print.png": "the-outside-check-print.png", "og.png": "og.png"}
+os.makedirs(os.path.join(OUT, "en", "outside-check"), exist_ok=True)
+for _ock, _och in _OC_AD.items(): shutil.copy(os.path.join(_OC_KLASOR, _ock), os.path.join(OUT, "en", "outside-check", _och))
+_OC_OG_A = "Open, find, match. No source you opened, no repeat."
+_OC_ALT = ("The Outside Check card. Take the answer apart before you repeat what an AI told you. "
+           "Step 1, Open: get the source outside the chat and open it yourself. "
+           "Step 2, Find: find the sentence, Ctrl+F a key word or number. "
+           "Step 3, Match: same claim, same name and year, same strength? "
+           "Low: skip it. Medium: check the key claim. High: check every claim. "
+           "The rule, for medium and high: no source you opened, no repeat. An answer can't check itself.")
+_OC_OG_ALT = "What's inside an AI answer? Three real sources, one wrong paragraph: a 2011 card and a 2013 card, two different studies."
+_OC_CSS = ("<style>.oc{max-width:620px;margin:0 auto}.oc h1{font-size:clamp(36px,5vw,60px);letter-spacing:-.03em;line-height:1.02;margin:0 0 18px;font-variation-settings:\"wdth\" 85}"
+           ".oc-adim{list-style:none;margin:0 0 14px;padding:0;font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1.2;letter-spacing:-.02em}"
+           ".oc-kural{font-size:clamp(20px,2.6vw,26px);font-weight:700;margin:0 0 30px}"
+           ".oc-kart{margin:0 0 22px}.oc-kart a{display:block}.oc-kart img{display:block;width:100%;max-width:600px;height:auto;margin:0 auto;border-radius:10px;box-shadow:0 6px 0 var(--cizgi)}"
+           ".oc-indir{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:0}</style>")
+_oc = bas("The Outside Check | Herkese Eğitim", _OC_OG_A, _OC_YOL, ek_head=_OC_CSS + '<meta property="og:image:width" content="1500"><meta property="og:image:height" content="786">',
+    og=_OC_YOL + "og.png", dil="en", alt=[("en", _OC_YOL)], og_baslik="The Outside Check", og_aciklama=_OC_OG_A) + _EN_UST + f"""
+<main id="ana" class="sayfa en"><div class="w oc">{_en_yol(("The Outside Check", None))}
+<h1>The Outside Check</h1>
+<ul class="oc-adim"><li>Open</li><li>Find</li><li>Match</li></ul>
+<p class="oc-kural">No source you opened, no repeat</p>
+<figure class="oc-kart"><a href="{_OC_YOL}card.webp"><img src="{_OC_YOL}card.webp" alt="{E(_OC_ALT)}" width="1200" height="1600" fetchpriority="high"></a></figure>
+<p class="oc-indir"><a class="dugme kir" href="{_OC_YOL}the-outside-check-print.pdf" download="the-outside-check-print.pdf">Download PDF</a><a class="dugme acik" href="{_OC_YOL}the-outside-check-print.png" download="the-outside-check-print.png">Download PNG</a></p>
+</div></main>"""
+_oc_alt = re.sub(r'<script data-goatcounter="[^"]*" async src="/assets/count.js"></script>', "", _EN_ALT)
+_oc_alt = _oc_alt.replace(" Visits are counted without collecting personal data. YouTube videos load only when you tap them.", "")
+assert "Visits are counted" not in _oc_alt and "YouTube videos load" not in _oc_alt and "No cookies." in _oc_alt
+_oc = _oc.replace(" https://herkeseegitim.goatcounter.com", "")
+for _a, _b in [('<meta property="og:image:alt" content="The Outside Check">', '<meta property="og:image:alt" content="' + E(_OC_OG_ALT) + '">'),
+               ('<meta name="twitter:image" content="https://herkeseegitim.com' + _OC_YOL + 'og.png">', '<meta name="twitter:image" content="https://herkeseegitim.com' + _OC_YOL + 'og.png"><meta name="twitter:image:alt" content="' + E(_OC_OG_ALT) + '">')]:
+    assert _oc.count(_a) == 1, _a
+    _oc = _oc.replace(_a, _b)
+_oc = _oc + _oc_alt
+assert "goatcounter" not in _oc.lower() and "count.js" not in _oc, "Outside Check sayfasında sayaç var"
+yaz(_OC_YOL, _oc)
+
 # ---- İçinde Ne Var? (bilişim dizisi): data/icinde-ne-var/bolumler.json; her bölüm kendi tek dosyalık 3B sayfası
 _INV_YOL = os.path.join(KOK, "data", "icinde-ne-var", "bolumler.json")
 INV = json.load(open(_INV_YOL, encoding="utf-8")) if os.path.exists(_INV_YOL) else []
