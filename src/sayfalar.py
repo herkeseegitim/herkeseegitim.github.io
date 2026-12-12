@@ -682,7 +682,7 @@ if _inv_k:
 
 # ---- Kayıp Aletler Müzesi: her vitrinin kendi sayfası (kurul v1, 13 Kas). bolumler.json, müze kaydı, "vitrinler" listesi.
 # ---- /en/inside/ (g137): İngilizce "What's Inside?" listesi. Kartlar bolumler.json'dan listelenen bölümlerle aynı (tarih kapısı aynı); metinler burada.
-# Her kart Türkçe sayfaya ?lang=en ile gider (müze tek dil: ?lang=en'siz). Paylaşım adresi /en/inside/<slug>/: İngilizce og'lu, noindex, sayfaya yönlendiren küçük sayfa (kısa adres yöntemi).
+# Her kart Türkçe sayfaya ?lang=en ile gider (g142: müze de ?lang=en; g141 sonrası). Paylaşım adresi /en/inside/<slug>/: İngilizce og'lu, noindex, sayfaya yönlendiren küçük sayfa (kısa adres yöntemi).
 EN_INV = [
  ("disket-usb", dict(ad="Floppy & USB", soru="How many parts are inside a floppy disk?", kisa="Take a 3.5-inch floppy disk and a USB stick apart in 3D and tap the parts.", etk="Open it and take it apart", dil=True,
    og_baslik="How many parts are inside a floppy disk? | What’s Inside?", og_aciklama="Take a 3.5-inch floppy disk and a USB stick apart on screen, part by part. Free, in your browser.")),
@@ -690,7 +690,7 @@ EN_INV = [
    og_baslik="What’s inside a disposable vape? | What’s Inside?", og_aciklama="Take it apart on screen: a disposable e-cigarette, part by part. Not water vapor.")),
  ("semaver-su-isiticisi", dict(ad="Samovar & kettle", soru="How does a kettle switch itself off when the water boils?", kisa="Take a samovar and an electric kettle apart in 3D. Press Boil and watch the disc snap.", etk="Open it and take it apart", dil=True,
    og_baslik="How does a kettle switch itself off when the water boils? | What’s Inside?", og_aciklama="Take a coal samovar and a cordless kettle apart on screen. Press Boil and watch the bimetal disc click.")),
- ("muze", dict(ad="Museum of Lost Tools", soru="Why is there a pencil next to this cassette?", kisa="Display cases: cassette, rotary phone, encyclopedia, ball mouse. Open each one up and compare it with today.", etk="Enter the museum", dil=False,
+ ("muze", dict(ad="Museum of Lost Tools", soru="Why is there a pencil next to this cassette?", kisa="Display cases: cassette, rotary phone, encyclopedia, ball mouse. Open each one up and compare it with today.", etk="Enter the museum", dil=True,
    og_baslik="Why is there a pencil next to this cassette? | Museum of Lost Tools", og_aciklama="Open up the cassette, wind the tape with a pencil, and compare old with new.")),
 ]
 _EN_INV_OG = "/img/paylas-2026-en.png"  # mevcut İngilizce paylaşım görseli; yeni görsel yok
