@@ -409,21 +409,21 @@ if _IKI:
         [{"@context":"https://schema.org","@type":"CollectionPage","name":"İki Yol","description":_iyn,"inLanguage":"tr","url":SITE+"/iki-yol/"}],
         " / İki Yol", og=next((v["kapak_w"] for v in reversed(_IKI) if v.get("kapak_w")), None),
         alt=[("tr", "/iki-yol/"), ("en", "/en/two-ways/")] if _tw else None))
-_eb_ek = "".join(f'<a class="ebfr" href="https://www.youtube.com/watch?v={E(v["id"])}"><img src="{E(v["kapak_w"])}" alt="" loading="lazy" width="196" height="348"><b>{E(v["kisa_ad"])}</b><small>{E(v.get("etiket") or ("YazTahta" if v["dizi"]=="tools" else "What\'s Inside?"))}</small><span class="ebl ebl-en">In English</span></a>' for v in videolar_en if v["dizi"] != "two-ways" and v.get("kapak_w"))
-_eb_film = "".join([_eb_tw(),
+_eb_ek = "".join(f'<a class="ebfr" href="https://www.youtube.com/watch?v={E(v["id"])}"><img src="{E(v["kapak_w"])}" alt="" loading="lazy" width="196" height="348"><b>{E(v["kisa_ad"])}</b><small>{E(v.get("etiket") or ("YazTahta" if v["dizi"]=="tools" else "What\'s Inside?"))}</small><span class="ebl ebl-en">In English</span></a>' for v in sorted(videolar_en, key=lambda v: v.get("tarih") or "", reverse=True) if v["dizi"] != "two-ways" and v.get("kapak_w"))  # g145: en yeni önde (İdiye 12 Ara 21:41)
+_eb_film = "".join([
  _eb_kare("/en/proverbs/a-cheese-ship-does-not-move-with-talk/", "xvpLaY3ABHM", "A cheese ship doesn't move with talk", "Turkish proverb No. 5", "English subtitles"),
  _eb_kare("/en/proverbs/stretch-your-feet-according-to-your-quilt/", "i782m2_LpRU", "Stretch your feet according to your quilt", "Turkish proverb No. 6", "English subtitles"),
  _eb_kare("/en/proverbs/in-a-village-with-many-roosters/", "wnPAGstIWMA", "In a village with many roosters, morning comes late", "Turkish proverb No. 1", "English subtitles"),
  _eb_kare("https://www.youtube.com/watch?v=0sBRSeLuk8s", "0sBRSeLuk8s", "Who made this proof? Superintelligence?", "Sounds true, isn't it No. 1", "In English")])
-def _eb_satir(n, href, vid, ad, tr, ne, ek=""):
+def _eb_satir(n, href, vid, ad, tr, ne, ek="", lab='<span class="ebl ebl-tr">in Turkish</span>'):
     k = (VBY.get(vid) or {}).get("kapak_w") if vid else "/img/inv-muze.webp"
     assert k, vid
-    return f'<a class="ebrow" href="{E(href)}"><span class="n">{n}</span><img src="{E(k)}" alt="" loading="lazy" width="120" height="90"><div><h3>{E(ad)}</h3><div class="t" lang="tr">{E(tr)}</div><p>{E(ne)}</p>{ek}</div><span class="ebl ebl-tr">in Turkish</span></a>'
+    return f'<a class="ebrow" href="{E(href)}"><span class="n">{n}</span><img src="{E(k)}" alt="" loading="lazy" width="120" height="90"><div><h3>{E(ad)}</h3><div class="t" lang="tr">{E(tr)}</div><p>{E(ne)}</p>{ek}</div>{lab}</a>'
 _eb_dizi = "".join([
- _eb_satir(1, "https://www.youtube.com/watch?v=p5AF9Zlsnkc", "p5AF9Zlsnkc", "The Wait", "Bekleyiş", "How long did we wait for a home phone line, a song, a photo? One question, one number."),
- _eb_satir(2, "https://www.youtube.com/watch?v=ClAZvVzsNaY", "ClAZvVzsNaY", "Fading Words", "Unutulmaya yüz tutmuş sözcükler", "Old Turkish words few people use today. Guess the meaning, then see the word."),
- _eb_satir(3, "https://www.youtube.com/watch?v=l_whzqR34QI", "l_whzqR34QI", "Stories", "Hikâye", "Short illustrated stories from the old neighbourhood. No. 1: what did the grocer write in his ledger?"),
- _eb_satir(4, "/muze/", None, "The Museum of Lost Tools", "Kayıp Aletler Müzesi", "A small online museum of things we stopped using: the cassette, the telephone, the encyclopedia.", '<p class="prop">English name is a proposal</p>')])
+ _eb_satir(1, "/videolar/#d-bekleyis", "p5AF9Zlsnkc", "The Wait", "Bekleyiş", "How long did we wait for a home phone line, a song, a photo? One question, one number."),
+ _eb_satir(2, "/videolar/#d-unutulmaya", "ClAZvVzsNaY", "Fading Words", "Unutulmaya yüz tutmuş sözcükler", "Old Turkish words few people use today. Guess the meaning, then see the word."),
+ _eb_satir(3, "/iki-yol/", "l_whzqR34QI", "Stories", "Hikâye", "Short illustrated stories from the old neighbourhood: the grocer's ledger, and the same child on two different paths."),
+ _eb_satir(4, "/icinde-ne-var/muze/?lang=en", None, "The Museum of Lost Tools", "Kayıp Aletler Müzesi", "A small online museum of things we stopped using: the cassette, the telephone, the encyclopedia, the ball mouse.", lab='<span class="ebl ebl-en">English page</span>')])
 _en = bas("Herkese Eğitim: yesterday's wisdom, today's technology",
   EN_SLOGAN + ": free classroom tools and short videos from Türkiye, for using technology well, ethically and where it fits.",
   "/en/", sema=_en_sema, dil="en", alt=DIL_ALT) + f'''<div class="eb"><header class="ebt"><a class="logo" href="/en/"><img src="{LOGO_ACIK}" alt="Herkese Eğitim, English home" width="200" height="46"></a><nav aria-label="Main"><a class="ebopt" href="#english">In English</a><a class="ebopt" href="#turkish">In Turkish</a><a href="/en/tools/">Tools</a><a href="/en/unknown/">The Box of the Unknown</a><a href="/en/inside/">What’s Inside?</a><a href="/en/about/">About</a><a class="dil" href="/" hreflang="tr" lang="tr">Türkçe</a></nav></header>
@@ -432,7 +432,7 @@ _en = bas("Herkese Eğitim: yesterday's wisdom, today's technology",
 <p class="ebsw" lang="tr">{_eb_sw}</p><p class="eblit" id="eb-lit">In English: <b>A cheese ship doesn't move with talk</b></p>
 <p class="ebeq">Closest English saying: {E(_a5["en"]["equivalent"])} <a href="/en/proverbs/">More Turkish proverbs</a></p></section>
 <div class="ebtks" id="teachers">{_eb_bilet}</div>
-<section class="ebsec" id="english"><h2>In English <small>Videos and subtitles</small></h2><p class="eblead">Turkish proverbs with English subtitles, and videos made in English.</p><div class="ebfilm" tabindex="0" role="region" aria-label="English videos, scrolls sideways">{_eb_film}{_eb_ek}</div></section>
+<section class="ebsec" id="english"><h2>In English <small>Videos and subtitles</small></h2><p class="eblead">Turkish proverbs with English subtitles, and videos made in English.</p><div class="ebfilm" tabindex="0" role="region" aria-label="English videos, scrolls sideways">{_eb_tw()}{_eb_ek}{_eb_film}</div></section>
 <section class="ebsec" id="turkish"><h2>In Turkish <small>Series, one line each</small></h2><p class="eblead">These videos are spoken in Turkish. The pictures do most of the work.</p><div class="eblist">{_eb_dizi}</div></section>
 <div class="ebchalk"><div class="ebcb"><h3>Who makes this</h3><a class="ebben" href="/en/about/"><img src="{AVATAR}" alt="" width="58" height="58"><span><b lang="tr">İdiye Ökten</b><i>For the love of learning and teaching</i></span></a><p>İdiye Ökten makes the tools and the videos, and shares them for free.</p><a class="ebd" href="/en/about/">About</a></div></div></main>
 <footer class="ebf"><div class="ebw"><p><span lang="tr">Herkese Eğitim</span> is Turkish for “education for everyone”.</p><p><a href="/en/about/">About</a> <a href="/en/privacy/">Privacy</a> <a href="/" hreflang="tr" lang="tr">Türkçe</a> <a href="https://www.youtube.com/@egitimtek">YouTube @egitimtek</a></p><p class="fn">No cookies. Visits are counted without collecting personal data. Made together with Claude.</p></div></footer></div>
