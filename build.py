@@ -796,6 +796,7 @@ open(os.path.join(OUT,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\n\nSite
 yollar = ["/","/hakkinda/","/atasozleri/"]+[urun_sayfa(u) for u in urunler]+[soz_sayfa(a) for a in atasozleri]+EK_YOLLAR+[f"/{_kt}/" for _kt in KARTLAR if _kt != "en/holidays-around-the-world-demo"]
 _lm = {urun_sayfa(u): u.get("lansman") for u in urunler}
 _lm.update({"/ogretmenim/": "2026-11-22", "/bilinmeyen/": "2026-11-26", "/en/unknown/": "2026-12-02", "/en/holidays-around-the-world/": "2026-12-07", "/en/outside-check/": "2026-12-12"})
+_lm.update(globals().get("_YENI_LM", {}))  # g140: yeni İngilizce sayfalar ve /kontrol/
 _lm.update({soz_sayfa(a): a.get("tarih") for a in atasozleri})
 _lm.update({video_sayfa(v): v.get("tarih") for v in videolar if not video_sayfa(v).startswith("/atasozleri/")})
 _lm = {k: v[:10] for k, v in _lm.items() if v and re.fullmatch(r"\d{4}-\d\d-\d\d.*", v) and v[:10] <= BUGUN.isoformat()}
