@@ -1,0 +1,3 @@
+(function(){var k=document.querySelector(".kalan-en");if(!k)return;var d=document.querySelector(".sil-durum"),b=document.querySelector(".sil-not-en");
+function goster(){k.querySelectorAll("li").forEach(function(li){var v=null;try{v=localStorage.getItem(li.dataset.k);}catch(e){}li.querySelector("span").textContent=v?(li.dataset.k=="he-son"?v:"saved"):"none";});}
+goster();if(b)b.addEventListener("click",function(){try{localStorage.removeItem("he-kapi");localStorage.removeItem("he-son");localStorage.removeItem("he-arac");}catch(e){}goster();d.textContent="Deleted. Nothing from us is left in this browser.";});})();

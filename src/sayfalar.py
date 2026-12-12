@@ -221,6 +221,9 @@ EN_ALT_SL = "For using technology well, ethically and where it fits."
 def _kisalt(t, n):
     return t if len(t) <= n else t[:n-1].rsplit(' ',1)[0].rstrip(',;:') + '…'
 _EN_UST = f'<header class="ust koyu"><div class="w"><a class="logo" href="/en/"><img src="{LOGO}" alt="Herkese Eğitim, English home" width="200" height="46"></a><nav aria-label="Main"><a href="/en/#teachers">Tools</a><a href="/en/proverbs/">Turkish proverbs</a><a href="/en/unknown/">The Box of the Unknown</a><a href="/en/inside/">What’s Inside?</a><a href="/en/about/">About</a><a class="dil" href="/" hreflang="tr" lang="tr">Türkçe</a></nav></div></header>'
+_EN_UST_OC = _EN_UST  # /en/outside-check/ sayfasına dokunulmaz (g140): eski üst menü
+_EN_UST = _EN_UST.replace('<a href="/en/#teachers">Tools</a>', '<a href="/en/tools/">Tools</a>')  # g140
+assert '/en/tools/' in _EN_UST
 _soz_en = [a for a in atasozleri if a.get("en")]
 _bugun_en = max(_soz_en, key=lambda a: ((a.get("tarih") or ""), a.get("no") or 0)) if _soz_en else None
 # İngilizce sayfa sonu: Türkçe sayfa sonunun (ALT) aynısı, metinler İngilizce
@@ -240,6 +243,9 @@ for _a, _b in [("<p class=\"cikis-b\">Zil çaldı</p>", "<p class=\"cikis-b\">Th
 _EN_ALT = _EN_ALT.replace(">Claude ile birlikte hazırlandı</a>", ">Made together with Claude</a>").replace(">Claude ile birlikte hazırlandı</span>", ">Made together with Claude</span>")  # 11 Kas: yeni build.py ile gelir; eski build.py'de yoksa dokunmaz
 if _oh: _EN_ALT = _EN_ALT.replace(_oh, _en_odev)
 assert "Bugünün ödevi" not in _EN_ALT and "Zil çaldı" not in _EN_ALT
+_EN_ALT_OC = _EN_ALT  # /en/outside-check/ sayfasına dokunulmaz (g140): eski altbilgi
+_EN_ALT = _EN_ALT.replace('<li><a href="/en/about/">About</a></li>', '<li><a href="/en/about/">About</a></li><li><a href="/en/privacy/">Privacy</a></li>')  # g140: gizlilik bağlantısı (Türkçe altbilgide de var)
+assert "/en/privacy/" in _EN_ALT
 _EV_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg>'
 def _en_yol(*parca):
     """Türkçe yol satırının aynısı (ev, ayak izi, tabela), İngilizce."""
@@ -304,11 +310,11 @@ _EB_BILET = [
   '<path d="M10 26h44v28H10z"/><path d="M8 26l6-10h36l6 10"/><path d="M32 14V4M20 12l-5-7M44 12l5-7"/><path d="M24 38h16"/>'),
  ("2", "/en/holidays-around-the-world/", "Classroom game, free", "Holidays Around the World", "Teams take turns. A right answer opens one square. Play all 36 questions in your browser.",
   '<circle cx="32" cy="32" r="24"/><ellipse cx="32" cy="32" rx="10" ry="24"/><path d="M8 32h48M12 20h40M12 44h40"/>'),
- ("3", _ue["ciztahta"]["url"] + "#en", "Browser tool", "ÇizTahta", "A whiteboard that opens in your browser. Open a PDF and write on every page. No account.",
+ ("3", "/en/tools/ciztahta/", "Browser tool", "ÇizTahta", "A whiteboard that opens in your browser. Open a PDF and write on every page. No account.",
   '<rect x="6" y="10" width="52" height="36" rx="4"/><path d="M14 34c6-12 10 6 16-4s8 2 14-6"/><path d="M22 56h20M32 46v10"/>'),
- ("4", _ue["yaztahta"]["url"] + "#en-us", "Browser tool", "YazTahta", "Keyboard skills for grades 1 to 4. Where each key is and what it does. English interface, US layout.",
+ ("4", "/en/tools/yaztahta/", "Browser tool", "YazTahta", "Keyboard skills for grades 1 to 4. Where each key is and what it does. English interface, US layout.",
   '<rect x="4" y="18" width="56" height="30" rx="4"/><path d="M12 27h4M22 27h4M32 27h4M42 27h4M52 27h0M12 35h4M22 35h4M32 35h4M42 35h6M18 42h28"/>'),
- ("5", "/oyna/ritim-meyveleri/", "Classroom game", "Rhythm Fruits", "Tap a fruit and hear its name as a beat, one syllable per sound. Line fruits up and play your own rhythm. Has an English tab.",
+ ("5", "/en/tools/rhythm-fruits/", "Classroom game", "Rhythm Fruits", "Tap a fruit and hear its name as a beat, one syllable per sound. Line fruits up and play your own rhythm. Has an English tab.",
   '<circle cx="24" cy="38" r="14"/><path d="M24 24c0-6 4-10 10-12"/><path d="M44 14v28M52 14v28"/><path d="M44 14l8-4"/>')]
 _eb_bilet = "".join(f'<a class="ebtk" href="{E(h)}"><span class="no">{n}</span><span class="bd">{_eb_svg(s)}<small>{E(k)}</small><h3>{E(b)}</h3><p>{E(t)}</p></span></a>' for n, h, k, b, t, s in _EB_BILET)
 def _eb_kare(href, vid, ad, alt, et):
@@ -321,6 +327,19 @@ _AY_EN = ["January","February","March","April","May","June","July","August","Sep
 def _tarih_en(t):
     y, m, g = t.split("-"); return f"{int(g)} {_AY_EN[int(m)-1]} {y}"
 _tw = [v for v in videolar_en if v["dizi"] == "two-ways"]
+# Video kimliği olmayan İngilizce bölümler (g140): data/two-ways-en.json. Yalnız metin: gönderi satırları, Türkçe karşılığına bağlantı. Video bağlantısı konmaz (kimlik dosyalarda yok).
+# "tarih" boş ya da bugünden sonraysa bölüm sitede görünmez (taslak). Kimlik gelince kaydı videolar_en'e taşıyın.
+_TWM_YOL = os.path.join(KOK, "data", "two-ways-en.json")
+_twm = []
+for _x in (json.load(open(_TWM_YOL, encoding="utf-8")) if os.path.exists(_TWM_YOL) else []):
+    assert re.fullmatch(r"[a-z0-9-]{3,80}", _x["slug"]) and isinstance(_x.get("no"), int) and _x["baslik"].strip() and len(_x["satirlar"]) == 2, ("two-ways-en kaydı", _x.get("no"))
+    assert not any(v.get("no") == _x["no"] for v in _tw) and not any(v["slug"] == _x["slug"] for v in _tw if v.get("slug")), ("two-ways-en: bölüm zaten sitede", _x["no"])
+    if _x.get("tr"): assert re.fullmatch(r"[\w-]{6,20}", _x["tr"]), ("two-ways-en tr", _x["no"])
+    if not _x.get("tarih") or _x["tarih"] > BUGUN.isoformat(): continue
+    _twm.append(dict(_x, dizi="two-ways", kisa_ad=_x["baslik"].strip(), kapak_w=None, dik=True))
+assert len({v["slug"] for v in _twm}) == len(_twm) and len({v["no"] for v in _twm}) == len(_twm), "two-ways-en: tekrar"
+_tw_all = sorted(_tw + _twm, key=lambda v: (v.get("no") or 0, v["tarih"]))
+_TW_KREDI = "Format inspired by @SamosaSociety"
 _IKI = sorted([v for v in videolar if v.get("dizi") == "iki-yol"], key=lambda v: _vt(v))  # /iki-yol/ sayfası bu listeden üretilir (yeni bölüm kendiliğinden girer)
 def _eb_tw():
     if not _tw: return ""
@@ -340,25 +359,33 @@ if _tw:
 {_en_yol((_twa, None))}
 <section class="en-pbas"><h1>{_twa}</h1>
 <p>{_twn}</p></section>
-<ol class="soz-liste en-pl en-tw">{"".join(_tw_li(v) for v in reversed(_tw))}</ol>
+<ol class="soz-liste en-pl en-tw">{"".join(_tw_li(v) for v in reversed(_tw_all))}</ol>
 <p class="ats-trs"><a href="{"/iki-yol/" if _IKI else "/videolar/#dizi=iki-yol"}" hreflang="tr">In Turkish: <span lang="tr">İki Yol</span></a></p>
 </div></main>{_EN_ALT}''')
-    for i, v in enumerate(_tw):
+    for i, v in enumerate(_tw_all):
         trv = VBY.get(v.get("tr")) if v.get("tr") else None
-        sv = sema_video(v, en_bolum(v))
-        if sv: sv = dict(sv, inLanguage="en")
-        onc = _tw[i-1] if i > 0 else None; snr = _tw[i+1] if i+1 < len(_tw) else None
+        if v.get("id"):
+            sv = sema_video(v, en_bolum(v))
+            if sv: sv = dict(sv, inLanguage="en")
+            _yt = f'<p class="vd-platform"><a href="https://www.youtube.com/watch?v={E(v["id"])}">Open on YouTube</a></p>'
+            _yan = f'<aside>{_en_vid(v, v["kisa_ad"])}</aside>'; _satir = ""; _ac = _kisalt(f"{v['kisa_ad']} {_twn}", 160)
+        else:  # video kimliği yok: yalnız metin (g140)
+            sv = {"@context":"https://schema.org","@type":"WebPage","name":v["kisa_ad"],"description":" ".join(v["satirlar"]),"inLanguage":"en","url":SITE+en_bolum(v),
+                  "isPartOf":{"@type":"CollectionPage","name":_twa,"url":SITE+"/en/two-ways/"}}
+            _yt = ""; _yan = ""; _ac = _kisalt(" ".join([v["kisa_ad"], v["satirlar"][0]]), 160)
+            _satir = "".join(f"<p>{E(x)}</p>" for x in v["satirlar"]) + f'<p class="ats-trs">{E(_TW_KREDI)}</p>'
+        onc = _tw_all[i-1] if i > 0 else None; snr = _tw_all[i+1] if i+1 < len(_tw_all) else None
         gez = ('<p class="en-gez">' + (f'<a href="{en_bolum(onc)}">Previous: {E(onc["kisa_ad"])}</a>' if onc else "<span></span>")
                + (f'<a href="{en_bolum(snr)}">Next: {E(snr["kisa_ad"])}</a>' if snr else "") + "</p>")
-        yaz(en_bolum(v), bas(f"{v['kisa_ad']} | Two Ways", _kisalt(f"{v['kisa_ad']} {_twn}", 160), en_bolum(v), sema=[sv] if sv else None, og=v.get("kapak_w"),
+        yaz(en_bolum(v), bas(f"{v['kisa_ad']} | Two Ways", _ac, en_bolum(v), sema=[sv] if sv else None, og=v.get("kapak_w"),
             dil="en", alt=[("en", en_bolum(v)), ("tr", video_sayfa(trv))] if trv else [("en", en_bolum(v))]) + _EN_UST + f"""
 <main id="ana" class="sayfa en"><div class="w">{_en_yol((_twa, "/en/two-ways/"), (f"Story No. {v.get('no') or ''}", None))}
 <div class="soz-sayfa"><article class="makale"><p style="font-weight:700;color:#9A1B15">{_twa} · Story No. {E(v.get("no") or "")}</p><h1>{E(v["kisa_ad"])}</h1>
-<p>{E(_twn)}</p>
-<p class="vd-platform"><a href="https://www.youtube.com/watch?v={E(v["id"])}">Open on YouTube</a></p>
+{_satir}<p>{E(_twn)}</p>
+{_yt}
 {f'<p class="ats-trs"><a href="{video_sayfa(trv)}" hreflang="tr">In Turkish: <span lang="tr">{E(trv.get("kisa_ad"))}</span></a></p>' if trv else ""}
 {gez}</article>
-<aside>{_en_vid(v, v["kisa_ad"])}</aside></div>
+{_yan}</div>
 </div></main>{_EN_ALT}""")
 if _IKI:
     _iyn = DIZI["iki-yol"][1]
@@ -399,7 +426,7 @@ _eb_dizi = "".join([
  _eb_satir(4, "/muze/", None, "The Museum of Lost Tools", "Kayıp Aletler Müzesi", "A small online museum of things we stopped using: the cassette, the telephone, the encyclopedia.", '<p class="prop">English name is a proposal</p>')])
 _en = bas("Herkese Eğitim: yesterday's wisdom, today's technology",
   EN_SLOGAN + ": free classroom tools and short videos from Türkiye, for using technology well, ethically and where it fits.",
-  "/en/", sema=_en_sema, dil="en", alt=DIL_ALT) + f'''<div class="eb"><header class="ebt"><a class="logo" href="/en/"><img src="{LOGO_ACIK}" alt="Herkese Eğitim, English home" width="200" height="46"></a><nav aria-label="Main"><a class="ebopt" href="#english">In English</a><a class="ebopt" href="#turkish">In Turkish</a><a href="/en/unknown/">The Box of the Unknown</a><a href="/en/inside/">What’s Inside?</a><a href="/en/about/">About</a><a class="dil" href="/" hreflang="tr" lang="tr">Türkçe</a></nav></header>
+  "/en/", sema=_en_sema, dil="en", alt=DIL_ALT) + f'''<div class="eb"><header class="ebt"><a class="logo" href="/en/"><img src="{LOGO_ACIK}" alt="Herkese Eğitim, English home" width="200" height="46"></a><nav aria-label="Main"><a class="ebopt" href="#english">In English</a><a class="ebopt" href="#turkish">In Turkish</a><a href="/en/tools/">Tools</a><a href="/en/unknown/">The Box of the Unknown</a><a href="/en/inside/">What’s Inside?</a><a href="/en/about/">About</a><a class="dil" href="/" hreflang="tr" lang="tr">Türkçe</a></nav></header>
 <main id="ana" class="ebw"><div class="ebhd"><div><h1>{E(EN_SLOGAN)}</h1><p class="ebsub">Free classroom tools and short videos from Türkiye. Nothing to install, no account.</p></div></div>
 <section class="ebst" aria-label="A Turkish proverb, word by word"><p class="ebk"><span>A Turkish proverb, word by word. Tap a word.</span><button id="eb-again" type="button">Start over</button></p>
 <p class="ebsw" lang="tr">{_eb_sw}</p><p class="eblit" id="eb-lit">In English: <b>A cheese ship doesn't move with talk</b></p>
@@ -408,7 +435,7 @@ _en = bas("Herkese Eğitim: yesterday's wisdom, today's technology",
 <section class="ebsec" id="english"><h2>In English <small>Videos and subtitles</small></h2><p class="eblead">Turkish proverbs with English subtitles, and videos made in English.</p><div class="ebfilm" tabindex="0" role="region" aria-label="English videos, scrolls sideways">{_eb_film}{_eb_ek}</div></section>
 <section class="ebsec" id="turkish"><h2>In Turkish <small>Series, one line each</small></h2><p class="eblead">These videos are spoken in Turkish. The pictures do most of the work.</p><div class="eblist">{_eb_dizi}</div></section>
 <div class="ebchalk"><div class="ebcb"><h3>Who makes this</h3><a class="ebben" href="/en/about/"><img src="{AVATAR}" alt="" width="58" height="58"><span><b lang="tr">İdiye Ökten</b><i>For the love of learning and teaching</i></span></a><p>İdiye Ökten makes the tools and the videos, and shares them for free.</p><a class="ebd" href="/en/about/">About</a></div></div></main>
-<footer class="ebf"><div class="ebw"><p><span lang="tr">Herkese Eğitim</span> is Turkish for “education for everyone”.</p><p><a href="/en/about/">About</a> <a href="/" hreflang="tr" lang="tr">Türkçe</a> <a href="https://www.youtube.com/@egitimtek">YouTube @egitimtek</a></p><p class="fn">No cookies. Visits are counted without collecting personal data. Made together with Claude.</p></div></footer></div>
+<footer class="ebf"><div class="ebw"><p><span lang="tr">Herkese Eğitim</span> is Turkish for “education for everyone”.</p><p><a href="/en/about/">About</a> <a href="/en/privacy/">Privacy</a> <a href="/" hreflang="tr" lang="tr">Türkçe</a> <a href="https://www.youtube.com/@egitimtek">YouTube @egitimtek</a></p><p class="fn">No cookies. Visits are counted without collecting personal data. Made together with Claude.</p></div></footer></div>
 <script data-goatcounter="https://herkeseegitim.goatcounter.com/count" async src="/assets/count.js"></script><script src="/site.js?v={SURUM}"></script></body></html>'''
 yaz("/en/", _en)
 
@@ -537,7 +564,7 @@ _OC_CSS = ("<style>.oc{max-width:620px;margin:0 auto}.oc h1{font-size:clamp(36px
            ".oc-kart{margin:0 0 22px}.oc-kart a{display:block}.oc-kart img{display:block;width:100%;max-width:600px;height:auto;margin:0 auto;border-radius:10px;box-shadow:0 6px 0 var(--cizgi)}"
            ".oc-indir{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:0}</style>")
 _oc = bas("The Outside Check | Herkese Eğitim", _OC_OG_A, _OC_YOL, ek_head=_OC_CSS + '<meta property="og:image:width" content="1500"><meta property="og:image:height" content="786">',
-    og=_OC_YOL + "og.png", dil="en", alt=[("en", _OC_YOL)], og_baslik="The Outside Check", og_aciklama=_OC_OG_A) + _EN_UST + f"""
+    og=_OC_YOL + "og.png", dil="en", alt=[("en", _OC_YOL)], og_baslik="The Outside Check", og_aciklama=_OC_OG_A) + _EN_UST_OC + f"""
 <main id="ana" class="sayfa en"><div class="w oc">{_en_yol(("The Outside Check", None))}
 <h1>The Outside Check</h1>
 <ul class="oc-adim"><li>Open</li><li>Find</li><li>Match</li></ul>
@@ -545,7 +572,7 @@ _oc = bas("The Outside Check | Herkese Eğitim", _OC_OG_A, _OC_YOL, ek_head=_OC_
 <figure class="oc-kart"><a href="{_OC_YOL}card.webp"><img src="{_OC_YOL}card.webp" alt="{E(_OC_ALT)}" width="1200" height="1600" fetchpriority="high"></a></figure>
 <p class="oc-indir"><a class="dugme kir" href="{_OC_YOL}the-outside-check-print.pdf" download="the-outside-check-print.pdf">Download PDF</a><a class="dugme acik" href="{_OC_YOL}the-outside-check-print.png" download="the-outside-check-print.png">Download PNG</a></p>
 </div></main>"""
-_oc_alt = re.sub(r'<script data-goatcounter="[^"]*" async src="/assets/count.js"></script>', "", _EN_ALT)
+_oc_alt = re.sub(r'<script data-goatcounter="[^"]*" async src="/assets/count.js"></script>', "", _EN_ALT_OC)
 _oc_alt = _oc_alt.replace(" Visits are counted without collecting personal data. YouTube videos load only when you tap them.", "")
 assert "Visits are counted" not in _oc_alt and "YouTube videos load" not in _oc_alt and "No cookies." in _oc_alt
 _oc = _oc.replace(" https://herkeseegitim.goatcounter.com", "")
@@ -651,7 +678,7 @@ if _inv_k:
     yaz(INV_ADRES, sayfa("İçinde Ne Var? | Herkese Eğitim", _inv_ac, INV_ADRES,
       lbas("İçinde Ne Var?", E(_inv_ac), [("Defter", "İçinde Ne Var?"), ("İçinde", f"{len(_inv_k) + bool(_inv_one)} bölüm"), ("Konu", "gündelik aletlerin içi")])
       + _inv_one + f'<h2 class="inv-agb">İçinde Ne Var? bölümleri</h2><ul class="kartlar">{"".join(_inv_k)}</ul>',
-      [{"@context":"https://schema.org","@type":"CollectionPage","name":"İçinde Ne Var?","url":SITE+INV_ADRES,"description":_inv_ac}], " / İçinde Ne Var?", og="/img/paylas-icinde-ne-var.png"))  # liste kendi önizlemesini taşır (bölümün başlığı ve görseli değil)
+      [{"@context":"https://schema.org","@type":"CollectionPage","name":"İçinde Ne Var?","url":SITE+INV_ADRES,"description":_inv_ac}], " / İçinde Ne Var?", og="/img/paylas-icinde-ne-var.png", alt=[("tr", INV_ADRES), ("en", "/en/inside/")]))  # liste kendi önizlemesini taşır; g140: /en/inside/ hreflang (bölümün başlığı ve görseli değil)
 
 # ---- Kayıp Aletler Müzesi: her vitrinin kendi sayfası (kurul v1, 13 Kas). bolumler.json, müze kaydı, "vitrinler" listesi.
 # ---- /en/inside/ (g137): İngilizce "What's Inside?" listesi. Kartlar bolumler.json'dan listelenen bölümlerle aynı (tarih kapısı aynı); metinler burada.
@@ -766,3 +793,6 @@ for v in VITRINLER:
         _ky = os.path.join(OUT, (_muze.get("kisa_adres") or "muze"), v["kisa_adres"], "index.html"); assert not os.path.exists(_ky), "Müze: kısa adres dolu"
         os.makedirs(os.path.dirname(_ky), exist_ok=True)
         open(_ky, "w", encoding="utf-8").write(f'<!DOCTYPE html>\n<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{E(_t)}</title><meta name="robots" content="noindex"><link rel="canonical" href="{SITE}{_y}"><script>{_kisa_sayac("/" + (_muze.get("kisa_adres") or "muze") + "/" + v["kisa_adres"] + "/")}setTimeout(function(){{location.replace("{_y}"+location.search+location.hash)}},150)</script><meta http-equiv="refresh" content="1; url={_y}"></head><body style="font:18px/1.5 system-ui,sans-serif;padding:24px;background:#10151d;color:#f5e6c8"><p><a style="color:#ffcb80" href="{_y}">{E(v["baslik"])} Vitrini açın</a></p></body></html>\n')
+
+# g140: İngilizce ek sayfalar (araçlar, gizlilik, Are You Sure?, Dış Kontrol)
+exec(open(os.path.join(KOK, "src", "en_ekler.py"), encoding="utf-8").read())
