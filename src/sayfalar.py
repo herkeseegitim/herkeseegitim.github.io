@@ -319,10 +319,14 @@ _EB_BILET = [
  ("5", "/en/tools/rhythm-fruits/", "Classroom game", "Rhythm Fruits", "Tap a fruit and hear its name as a beat, one syllable per sound. Line fruits up and play your own rhythm. Has an English tab.",
   '<circle cx="24" cy="38" r="14"/><path d="M24 24c0-6 4-10 10-12"/><path d="M44 14v28M52 14v28"/><path d="M44 14l8-4"/>')]
 _eb_bilet = "".join(f'<a class="ebtk" href="{E(h)}"><span class="no">{n}</span><span class="bd">{_eb_svg(s)}<small>{E(k)}</small><h3>{E(b)}</h3><p>{E(t)}</p></span></a>' for n, h, k, b, t, s in _EB_BILET)
-def _eb_kare(href, vid, ad, alt, et):
+def _eb_kare(href, vid, ad, alt, et, tr=None):
     k = (VBY.get(vid) or {}).get("kapak_w")
     assert k, vid
-    return f'<a class="ebfr" href="{E(href)}"><img src="{E(k)}" alt="" loading="lazy" width="196" height="348"><b>{E(ad)}</b><small>{E(alt)}</small><span class="ebl ebl-en">{E(et)}</span></a>'
+    if tr:  # g148 (İdiye 12 Ara 22:48 "en de"): İngilizce şeritte Türkçe kapak yerine İngilizce yazılı kart
+        g = f'<span class="ebtx" aria-hidden="true"><small lang="tr">{E(tr)}</small><em>{E(ad)}</em><i>{E(alt)}</i></span>'
+    else:
+        g = f'<img src="{E(k)}" alt="" loading="lazy" width="196" height="348">'
+    return f'<a class="ebfr" href="{E(href)}">{g}<b>{E(ad)}</b><small>{E(alt)}</small><span class="ebl ebl-en">{E(et)}</span></a>'
 # ---- Two Ways (/en/two-ways/), İki Yol'un İngilizce bölümleri (g128). Veri: icerik.json "videolar_en" (build.py). Türkçe sayfalara girmez.
 EN_DIZI = {"two-ways": ("Two Ways", "Short stories without words. The screen splits in two, and the same child grows up along two different paths. Years later, you see what happened.")}
 _AY_EN = ["January","February","March","April","May","June","July","August","September","October","November","December"]
@@ -344,7 +348,7 @@ _tw_all = sorted(_tw + _twm, key=lambda v: (v.get("no") or 0, v["tarih"]))
 _TW_KREDI = "Format inspired by @SamosaSociety"
 _IKI = sorted([v for v in videolar if v.get("dizi") == "iki-yol"], key=lambda v: _vt(v))  # /iki-yol/ sayfası bu listeden üretilir (yeni bölüm kendiliğinden girer)
 def _eb_ays():  # g146: Are You Sure? dizisinin evi
-    k = (VBY.get("yd0bIYHHxEw") or {}).get("kapak_w")
+    k = resim("kapak/ays-en-no1.png", "ays-en-no1", 420) or (VBY.get("yd0bIYHHxEw") or {}).get("kapak_w")  # g148: İngilizce No. 1 kapağı
     return (f'<a class="ebfr" href="/en/are-you-sure/">' + (f'<img src="{E(k)}" alt="" loading="lazy" width="196" height="348">' if k else "") + '<b>Are You Sure?</b>'
             '<small>Checking AI answers against the source</small><span class="ebl ebl-en">English page</span></a>')
 def _eb_tw():
@@ -417,9 +421,9 @@ if _IKI:
         alt=[("tr", "/iki-yol/"), ("en", "/en/two-ways/")] if _tw else None))
 _eb_ek = "".join(f'<a class="ebfr" href="https://www.youtube.com/watch?v={E(v["id"])}"><img src="{E(v["kapak_w"])}" alt="" loading="lazy" width="196" height="348"><b>{E(v["kisa_ad"])}</b><small>{E(v.get("etiket") or ("YazTahta" if v["dizi"]=="tools" else "What\'s Inside?"))}</small><span class="ebl ebl-en">In English</span></a>' for v in sorted(videolar_en, key=lambda v: v.get("tarih") or "", reverse=True) if v["dizi"] != "two-ways" and v.get("kapak_w"))  # g145: en yeni önde (İdiye 12 Ara 21:41)
 _eb_film = "".join([
- _eb_kare("/en/proverbs/a-cheese-ship-does-not-move-with-talk/", "xvpLaY3ABHM", "A cheese ship doesn't move with talk", "Turkish proverb No. 5", "English subtitles"),
- _eb_kare("/en/proverbs/stretch-your-feet-according-to-your-quilt/", "i782m2_LpRU", "Stretch your feet according to your quilt", "Turkish proverb No. 6", "English subtitles"),
- _eb_kare("/en/proverbs/in-a-village-with-many-roosters/", "wnPAGstIWMA", "In a village with many roosters, morning comes late", "Turkish proverb No. 1", "English subtitles"),
+ _eb_kare("/en/proverbs/a-cheese-ship-does-not-move-with-talk/", "xvpLaY3ABHM", "A cheese ship doesn't move with talk", "Turkish proverb No. 5", "English subtitles", tr="Lafla peynir gemisi yürümez"),
+ _eb_kare("/en/proverbs/stretch-your-feet-according-to-your-quilt/", "i782m2_LpRU", "Stretch your feet according to your quilt", "Turkish proverb No. 6", "English subtitles", tr="Ayağını yorganına göre uzat"),
+ _eb_kare("/en/proverbs/in-a-village-with-many-roosters/", "wnPAGstIWMA", "In a village with many roosters, morning comes late", "Turkish proverb No. 1", "English subtitles", tr="Horozu çok olan köyde sabah geç olur"),
  _eb_kare("https://www.youtube.com/watch?v=0sBRSeLuk8s", "0sBRSeLuk8s", "Who made this proof? Superintelligence?", "Sounds true, isn't it No. 1", "In English")])
 def _eb_satir(n, href, vid, ad, tr, ne, ek="", lab='<span class="ebl ebl-tr">in Turkish</span>'):
     k = (VBY.get(vid) or {}).get("kapak_w") if vid else "/img/inv-muze.webp"
