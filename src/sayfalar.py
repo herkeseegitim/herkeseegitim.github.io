@@ -97,7 +97,7 @@ cumle = (f'<div class="vg-cumle"><p class="vg-yon"><b>Boşluğu doldurun.</b> Ş
          f'<button type="button" class="vg-sil" hidden>Baştan</button></div></div>')
 oyun = [dict(id=v["id"], s=v.get("kisa_ad"), d=DIZI.get(v.get("dizi"),("",))[0], k=v.get("kapak_w") or "", u=video_sayfa(v), dik=bool(v.get("dik"))) for v in videolar if v.get("dizi")!="tanitim" and (v.get("kisa_ad") or "").strip().endswith("?")]
 oyun_json = json.dumps(oyun, ensure_ascii=False).replace("</","<\\/")
-gv = f'''<section class="vg-bas"><div><h1>Videolar</h1><p>Kısa sorular, atasözleri, özel günler ve tanıtımlar. {len(videolar)} video, hepsi <a href="https://www.youtube.com/@egitimtek">YouTube kanalında</a> da var.</p></div>
+gv = f'''<section class="vg-bas"><div><h1>Videolar</h1><p>Kısa sorular, atasözleri, özel günler ve tanıtımlar. {len(videolar)} video, hepsi <a href="https://www.youtube.com/@egitimtek">YouTube kanalında</a> da var. Ödevde yapay zekâ cevabını kontrol etmek için: <a href="/emin-misin/">Emin misin?</a></p></div>
 <div class="vg-oyna"><svg class="vg-torba" viewBox="0 0 170 180" aria-hidden="true"><g class="tk tk2"><rect x="88" y="16" width="42" height="54" rx="6"/><text x="109" y="52">?</text></g><g class="tk tk1"><rect x="52" y="8" width="46" height="60" rx="6"/><text x="75" y="48">?</text></g><path class="tb" d="M52 70C28 92 18 124 26 150C34 174 136 174 144 150C152 124 142 92 118 70Z"/><path class="tb-k" d="M40 120c18 6 32 8 45 8s28-2 45-8"/><rect class="tb-a" x="46" y="62" width="78" height="14" rx="7"/><path class="tb-i" d="M86 76c-6 10-14 14-22 12M86 76c6 10 14 14 22 12"/><circle class="tb-e" cx="85" cy="139" r="21"/><text class="tb-y" x="85" y="139">3</text><text class="tb-s" x="85" y="152">sn</text></svg>
 <div class="vg-oy-m"><p class="vg-oy-b">Torbada <b>{len(oyun)}</b> soru var.</p><p>Birini çekin. Üç saniye düşünün, sonra cevabı izleyin.</p><p class="vg-oy-a"><button type="button" class="dugme kir vg-ac" hidden>Torbadan çek</button></p></div></div></section>
 <div class="vg-ust">{cumle}<div class="vg-ara"><label for="vg-q" class="gizli">Videolarda ara</label><input id="vg-q" type="search" placeholder="Ara: makara, harman…" autocomplete="off"></div></div>
@@ -341,6 +341,10 @@ assert len({v["slug"] for v in _twm}) == len(_twm) and len({v["no"] for v in _tw
 _tw_all = sorted(_tw + _twm, key=lambda v: (v.get("no") or 0, v["tarih"]))
 _TW_KREDI = "Format inspired by @SamosaSociety"
 _IKI = sorted([v for v in videolar if v.get("dizi") == "iki-yol"], key=lambda v: _vt(v))  # /iki-yol/ sayfası bu listeden üretilir (yeni bölüm kendiliğinden girer)
+def _eb_ays():  # g146: Are You Sure? dizisinin evi
+    k = (VBY.get("yd0bIYHHxEw") or {}).get("kapak_w")
+    return (f'<a class="ebfr" href="/en/are-you-sure/">' + (f'<img src="{E(k)}" alt="" loading="lazy" width="196" height="348">' if k else "") + '<b>Are You Sure?</b>'
+            '<small>Checking AI answers against the source</small><span class="ebl ebl-en">English page</span></a>')
 def _eb_tw():
     if not _tw: return ""
     k = next((x["kapak_w"] for x in reversed(_tw) if x.get("kapak_w")), None)  # en yeni kapaklı bölüm
@@ -432,7 +436,7 @@ _en = bas("Herkese Eğitim: yesterday's wisdom, today's technology",
 <p class="ebsw" lang="tr">{_eb_sw}</p><p class="eblit" id="eb-lit">In English: <b>A cheese ship doesn't move with talk</b></p>
 <p class="ebeq">Closest English saying: {E(_a5["en"]["equivalent"])} <a href="/en/proverbs/">More Turkish proverbs</a></p></section>
 <div class="ebtks" id="teachers">{_eb_bilet}</div>
-<section class="ebsec" id="english"><h2>In English <small>Videos and subtitles</small></h2><p class="eblead">Turkish proverbs with English subtitles, and videos made in English.</p><div class="ebfilm" tabindex="0" role="region" aria-label="English videos, scrolls sideways">{_eb_tw()}{_eb_ek}{_eb_film}</div></section>
+<section class="ebsec" id="english"><h2>In English <small>Videos and subtitles</small></h2><p class="eblead">Turkish proverbs with English subtitles, and videos made in English.</p><div class="ebfilm" tabindex="0" role="region" aria-label="English videos, scrolls sideways">{_eb_tw()}{_eb_ays()}{_eb_ek}{_eb_film}</div></section>
 <section class="ebsec" id="turkish"><h2>In Turkish <small>Series, one line each</small></h2><p class="eblead">These videos are spoken in Turkish. The pictures do most of the work.</p><div class="eblist">{_eb_dizi}</div></section>
 <div class="ebchalk"><div class="ebcb"><h3>Who makes this</h3><a class="ebben" href="/en/about/"><img src="{AVATAR}" alt="" width="58" height="58"><span><b lang="tr">İdiye Ökten</b><i>For the love of learning and teaching</i></span></a><p>İdiye Ökten makes the tools and the videos, and shares them for free.</p><a class="ebd" href="/en/about/">About</a></div></div></main>
 <footer class="ebf"><div class="ebw"><p><span lang="tr">Herkese Eğitim</span> is Turkish for “education for everyone”.</p><p><a href="/en/about/">About</a> <a href="/en/privacy/">Privacy</a> <a href="/" hreflang="tr" lang="tr">Türkçe</a> <a href="https://www.youtube.com/@egitimtek">YouTube @egitimtek</a></p><p class="fn">No cookies. Visits are counted without collecting personal data. Made together with Claude.</p></div></footer></div>

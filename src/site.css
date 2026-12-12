@@ -67,7 +67,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cuma-grup .cuma-not{position:relative;right:auto;top:auto;width:auto;transform:rotate(2deg);display:grid;grid-template-columns:136px 1fr;grid-auto-rows:min-content;gap:2px 14px;padding:12px;align-content:center}
 .cuma-grup .cuma-not:nth-child(2){transform:rotate(-1.5deg)}
 .cuma-grup .cuma-not:nth-child(3){transform:rotate(1deg)}
-.cuma-grup .cuma-not:nth-child(4){transform:rotate(-1deg)}
+.cuma-grup .cuma-not:nth-child(4){transform:rotate(-1deg)}.cuma-grup .cuma-not:nth-child(5){transform:rotate(1.5deg)}@media (min-width:1001px){.cuma-grup:has(>.cuma-not:nth-child(5)){gap:12px;top:55%}.cuma-grup:has(>.cuma-not:nth-child(5)) .cuma-not{padding:8px 12px;grid-template-columns:112px 1fr}.cuma-grup:has(>.cuma-not:nth-child(5)) .cuma-not b{font-size:18px}.cuma-grup:has(>.cuma-not:nth-child(5)) .cuma-not span{font-size:14px}}
 .cuma-grup .cuma-not img{grid-row:1/span 4;align-self:center;margin:0}
 .cuma-grup .cuma-not b{font-size:20px;margin:0}
 .cuma-grup .cuma-not span{font-size:15px;line-height:1.3}

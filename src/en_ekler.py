@@ -121,7 +121,7 @@ _AYS_TR = VBY.get("yd0bIYHHxEw")
 _AYS_AC = "Can you spot the mistake in ChatGPT’s homework? All three sources are real. The paragraph cites Rosen and colleagues, 2011. The reference list gives 2013. Two different studies."
 _yeni("/en/are-you-sure/", bas("Are You Sure? | Herkese Eğitim", _AYS_AC, "/en/are-you-sure/",
   sema=[{"@context":"https://schema.org","@type":"WebPage","name":"Are You Sure?","description":_AYS_AC,"inLanguage":"en","url":SITE+"/en/are-you-sure/"}],
-  dil="en", alt=[("en", "/en/are-you-sure/")]) + _EN_UST + f"""
+  dil="en", alt=[("en", "/en/are-you-sure/"), ("tr", "/emin-misin/")]) + _EN_UST + f"""
 <main id="ana" class="sayfa en"><div class="w">{_en_yol(("Are You Sure?", None))}
 <section class="en-pbas"><h1>Are You Sure?</h1>
 <p>A series about checking the information you find while doing homework against its source.</p></section>
@@ -129,6 +129,12 @@ _yeni("/en/are-you-sure/", bas("Are You Sure? | Herkese Eğitim", _AYS_AC, "/en/
 <p>All three sources are real. The paragraph cites Rosen and colleagues, 2011. The reference list gives 2013. Two different studies.</p>
 {f'<p class="ats-trs"><a href="{video_sayfa(_AYS_TR)}" hreflang="tr">In Turkish: <span lang="tr">{E(_AYS_TR.get("kisa_ad"))}</span></a></p>' if _AYS_TR else ""}
 <p class="ats-trs">A one-page card for checking AI answers: <a href="/en/outside-check/">The Outside Check</a></p></article></div>
+<section class="soz-sayfa" style="margin-top:28px"><article class="makale"><h2 style="margin-top:0">The card</h2>
+<p>Open, Find, Match. No source you opened, no repeat.</p>
+<p><a href="/en/outside-check/"><img src="/en/outside-check/card.webp" alt="The Outside Check card: Open, Find, Match" width="1200" height="1600" loading="lazy" style="display:block;width:100%;max-width:320px;height:auto;border-radius:10px"></a></p>
+<p class="ats-trs"><a href="/en/outside-check/">The Outside Check</a> · <a href="/kontrol/" hreflang="tr" lang="tr">Dış Kontrol</a></p>
+<h2>The article</h2>
+<p class="ats-trs"><a href="https://x.com/cincinosos/status/2131735954746417383">Read the article on X</a></p></article></section>
 </div></main>{_EN_ALT}""")
 
 # ---------- /kontrol/: Dış Kontrol. Yalnız metin; kartın görseli İngilizce olduğu için konmaz. Sayaç ve dış istek yok (CSP'den goatcounter çıkarılır).
@@ -137,9 +143,31 @@ _kon = bas("Dış Kontrol | Herkese Eğitim", _KON_AC, "/kontrol/", ek_head=_OC_
 <div class="oc"><h1>Dış Kontrol</h1>
 <ul class="oc-adim"><li>Aç</li><li>Bul</li><li>Eşleştir</li></ul>
 <p class="oc-kural">Açmadığın kaynaktan aktarma yok</p>
-<p class="ats-trs">Kartın İngilizcesi: <a href="/en/outside-check/" hreflang="en" lang="en">The Outside Check</a></p></div></div></main>{ALT}'''
+<p class="ats-trs">Kartın İngilizcesi: <a href="/en/outside-check/" hreflang="en" lang="en">The Outside Check</a></p>
+<p class="ats-trs">Dizinin evi: <a href="/emin-misin/">Emin misin?</a></p></div></div></main>{ALT}'''
 _kon = re.sub(r'<script data-goatcounter="[^"]*" async src="/assets/count.js"></script>', "", _kon)
 _kon = _kon.replace(" Bu site çerez kullanmaz; ziyaretler kişisel veri toplanmadan sayılır. YouTube videoları siz dokunana kadar yüklenmez.", " Bu site çerez kullanmaz.").replace("Bu site çerez kullanmaz; ziyaretler kişisel veri toplanmadan sayılır. YouTube videoları siz dokunana kadar yüklenmez.", "Bu site çerez kullanmaz.")
 _kon = _kon.replace(" https://herkeseegitim.goatcounter.com", "")
 assert "goatcounter" not in _kon.lower() and "count.js" not in _kon and "ziyaretler" not in _kon, "Dış Kontrol sayfasında sayaç var"
 _yeni("/kontrol/", _kon)
+
+# ---------- /emin-misin/: Emin misin? dizisinin evi (g146; İdiye 12 Ara 22:05, X sohbeti 22:10). Bölümler, Dış Kontrol kartı, makale.
+_EM_AC = "Ödev hazırlarken bulduğunuz bilgiyi kaynağından kontrol etmek. Bölümler, Dış Kontrol kartı ve makale."
+_em_v = sorted([v for v in videolar if v.get("dizi") == "emin-misin"], key=lambda v: v.get("tarih") or "", reverse=True)
+def _em_li(v):
+    img = f'<img src="{E(v["kapak_w"])}" alt="" loading="lazy" width="420" height="746" style="width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:10px;margin-bottom:12px">' if v.get("kapak_w") and v.get("dik") else ""
+    return (f'<li><a href="{video_sayfa(v)}">{img}<small>{tarih_tr(v["tarih"])}</small><b>{E(v["kisa_ad"])}</b></a>'
+            f'<a class="iy-yt" href="https://www.youtube.com/watch?v={E(v["id"])}">YouTube\'da aç</a></li>')
+_yeni("/emin-misin/", sayfa("Emin misin? Ödevde bilgiyi kaynağından kontrol etmek | Herkese Eğitim", _EM_AC, "/emin-misin/",
+    f'''<section class="en-pbas"><h1>Emin misin?</h1><p>Ödev hazırlarken bulduğunuz bilgiyi kaynağından kontrol etmek. Yapay zekânın cevabını sökün, kaynağı kendiniz açın.</p></section>
+<ol class="soz-liste en-pl en-tw iy-liste">{"".join(_em_li(v) for v in _em_v)}</ol>
+<section class="soz-sayfa" style="margin-top:28px"><article class="makale"><h2 style="margin-top:0">Dış Kontrol kartı</h2>
+<p>Aç, Bul, Eşleştir. Açmadığın kaynaktan aktarma yok.</p>
+<p><a href="/en/outside-check/" hreflang="en"><img src="/en/outside-check/card.webp" alt="Dış Kontrol kartının İngilizcesi: Open, Find, Match" width="1200" height="1600" loading="lazy" style="display:block;width:100%;max-width:320px;height:auto;border-radius:10px"></a></p>
+<p class="ats-trs"><a href="/kontrol/">Dış Kontrol</a> · <a href="/en/outside-check/" hreflang="en" lang="en">The Outside Check</a></p>
+<h2>Makale</h2>
+<p class="ats-trs"><a href="https://x.com/cincinosos/status/2131735954746417383" lang="en">The Outside Check (İngilizce, X)</a></p>
+<p class="ats-trs"><a href="/en/are-you-sure/" hreflang="en" lang="en">In English: Are You Sure?</a></p></article></section>''',
+    [{"@context":"https://schema.org","@type":"CollectionPage","name":"Emin misin?","description":_EM_AC,"inLanguage":"tr","url":SITE+"/emin-misin/"}],
+    " / Emin misin?", og=next((v["kapak_w"] for v in _em_v if v.get("kapak_w")), None),
+    alt=[("tr", "/emin-misin/"), ("en", "/en/are-you-sure/")]))
