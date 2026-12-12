@@ -220,7 +220,7 @@ EN_SLOGAN = "Yesterday's wisdom, today's technology"
 EN_ALT_SL = "For using technology well, ethically and where it fits."
 def _kisalt(t, n):
     return t if len(t) <= n else t[:n-1].rsplit(' ',1)[0].rstrip(',;:') + '…'
-_EN_UST = f'<header class="ust koyu"><div class="w"><a class="logo" href="/en/"><img src="{LOGO}" alt="Herkese Eğitim, English home" width="200" height="46"></a><nav aria-label="Main"><a href="/en/#teachers">Tools</a><a href="/en/proverbs/">Turkish proverbs</a><a href="/en/unknown/">The Box of the Unknown</a><a href="/en/about/">About</a><a class="dil" href="/" hreflang="tr" lang="tr">Türkçe</a></nav></div></header>'
+_EN_UST = f'<header class="ust koyu"><div class="w"><a class="logo" href="/en/"><img src="{LOGO}" alt="Herkese Eğitim, English home" width="200" height="46"></a><nav aria-label="Main"><a href="/en/#teachers">Tools</a><a href="/en/proverbs/">Turkish proverbs</a><a href="/en/unknown/">The Box of the Unknown</a><a href="/en/inside/">What’s Inside?</a><a href="/en/about/">About</a><a class="dil" href="/" hreflang="tr" lang="tr">Türkçe</a></nav></div></header>'
 _soz_en = [a for a in atasozleri if a.get("en")]
 _bugun_en = max(_soz_en, key=lambda a: ((a.get("tarih") or ""), a.get("no") or 0)) if _soz_en else None
 # İngilizce sayfa sonu: Türkçe sayfa sonunun (ALT) aynısı, metinler İngilizce
@@ -269,7 +269,7 @@ _en_bsoz = (f'<section class="blm bsoz" aria-labelledby="en-bsoz"><div class="w"
   f'<h2 id="en-bsoz"><a href="{en_soz(_bugun_en["en"])}">{E(_bugun_en["en"]["literal"])}</a></h2>'
   f'<p class="bsoz-a"><span lang="tr">{E(_bugun_en["soz"])}</span></p>'
   f'<p class="bsoz-b"><a class="dugme acik" href="{en_soz(_bugun_en["en"])}">Meaning and video</a><a class="dugme acik" href="/en/proverbs/">All Turkish proverbs</a></p></div></section>') if _bugun_en else ""
-_EN_NAV = '<nav aria-label="Main"><a href="/en/#teachers">Tools</a><a href="/en/proverbs/">Turkish proverbs</a><a href="/en/unknown/">The Box of the Unknown</a><a href="/en/about/">About</a><a class="dil" href="/" hreflang="tr" lang="tr">Türkçe</a></nav>'
+_EN_NAV = '<nav aria-label="Main"><a href="/en/#teachers">Tools</a><a href="/en/proverbs/">Turkish proverbs</a><a href="/en/unknown/">The Box of the Unknown</a><a href="/en/inside/">What’s Inside?</a><a href="/en/about/">About</a><a class="dil" href="/" hreflang="tr" lang="tr">Türkçe</a></nav>'
 _bk = None
 if _bugun_en:
     _bv = VBY.get(_bugun_en.get("video")) or {}
@@ -399,7 +399,7 @@ _eb_dizi = "".join([
  _eb_satir(4, "/muze/", None, "The Museum of Lost Tools", "Kayıp Aletler Müzesi", "A small online museum of things we stopped using: the cassette, the telephone, the encyclopedia.", '<p class="prop">English name is a proposal</p>')])
 _en = bas("Herkese Eğitim: yesterday's wisdom, today's technology",
   EN_SLOGAN + ": free classroom tools and short videos from Türkiye, for using technology well, ethically and where it fits.",
-  "/en/", sema=_en_sema, dil="en", alt=DIL_ALT) + f'''<div class="eb"><header class="ebt"><a class="logo" href="/en/"><img src="{LOGO_ACIK}" alt="Herkese Eğitim, English home" width="200" height="46"></a><nav aria-label="Main"><a class="ebopt" href="#english">In English</a><a class="ebopt" href="#turkish">In Turkish</a><a href="/en/unknown/">The Box of the Unknown</a><a href="/en/about/">About</a><a class="dil" href="/" hreflang="tr" lang="tr">Türkçe</a></nav></header>
+  "/en/", sema=_en_sema, dil="en", alt=DIL_ALT) + f'''<div class="eb"><header class="ebt"><a class="logo" href="/en/"><img src="{LOGO_ACIK}" alt="Herkese Eğitim, English home" width="200" height="46"></a><nav aria-label="Main"><a class="ebopt" href="#english">In English</a><a class="ebopt" href="#turkish">In Turkish</a><a href="/en/unknown/">The Box of the Unknown</a><a href="/en/inside/">What’s Inside?</a><a href="/en/about/">About</a><a class="dil" href="/" hreflang="tr" lang="tr">Türkçe</a></nav></header>
 <main id="ana" class="ebw"><div class="ebhd"><div><h1>{E(EN_SLOGAN)}</h1><p class="ebsub">Free classroom tools and short videos from Türkiye. Nothing to install, no account.</p></div></div>
 <section class="ebst" aria-label="A Turkish proverb, word by word"><p class="ebk"><span>A Turkish proverb, word by word. Tap a word.</span><button id="eb-again" type="button">Start over</button></p>
 <p class="ebsw" lang="tr">{_eb_sw}</p><p class="eblit" id="eb-lit">In English: <b>A cheese ship doesn't move with talk</b></p>
@@ -520,12 +520,12 @@ yaz("/en/about/", bas("About: İdiye Ökten | Herkese Eğitim",
 _INV_YOL = os.path.join(KOK, "data", "icinde-ne-var", "bolumler.json")
 INV = json.load(open(_INV_YOL, encoding="utf-8")) if os.path.exists(_INV_YOL) else []
 INV_ADRES = "/icinde-ne-var/"
-def _inv_video(b):
+def _inv_video(b, dil_degis=False):  # dil_degis: İngilizceye geçebilen sayfada düğme yazıları html lang'a uyar (g137); tek dilli müze sayfaları bayt bayt aynı kalır
     if not b.get("video"): return ""
     return ('<style>#hev-ac{position:fixed;left:12px;bottom:80px;z-index:50;font:600 14px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;border:2px solid #2A2420;background:#FFC21A;color:#2A2420;cursor:pointer}@media (max-width:700px){#hev-ac{left:auto;right:10px;bottom:auto;top:132px;font-size:13px;padding:8px 12px}}</style>'
       '<button type="button" id="hev-ac">▶ Videosu</button>'
       '<dialog id="hev-d" style="position:fixed;inset:0;margin:auto;padding:0;border:0;background:#2A2420;border-radius:14px;max-width:96vw;max-height:96vh;height:fit-content;width:fit-content"><div style="display:flex;justify-content:flex-end;padding:6px"><button type="button" id="hev-k" style="font:600 14px system-ui,sans-serif;background:#F7F0E1;border:0;border-radius:999px;padding:8px 14px;cursor:pointer">Kapat</button></div><div id="hev-v" style="height:min(640px,82vh);aspect-ratio:9/16;max-width:92vw"></div></dialog>'
-      '<script>(function(){var d=document.getElementById("hev-d"),v=document.getElementById("hev-v");document.getElementById("hev-ac").onclick=function(){v.innerHTML=\'<iframe src="https://www.youtube-nocookie.com/embed/' + E(b["video"]) + '?autoplay=1&rel=0" title="Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="width:100%;height:100%;border:0"></iframe>\';d.showModal()};document.getElementById("hev-k").onclick=function(){d.close()};d.addEventListener("close",function(){v.innerHTML=""})})();</script>')
+      '<script>(function(){var d=document.getElementById("hev-d"),v=document.getElementById("hev-v");document.getElementById("hev-ac").onclick=function(){v.innerHTML=\'<iframe src="https://www.youtube-nocookie.com/embed/' + E(b["video"]) + '?autoplay=1&rel=0" title="Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="width:100%;height:100%;border:0"></iframe>\';d.showModal()};document.getElementById("hev-k").onclick=function(){d.close()};d.addEventListener("close",function(){v.innerHTML=""})' + (';var ab=document.getElementById("hev-ac"),kb=document.getElementById("hev-k"),de=document.documentElement;function dl(){var e=de.lang==="en";ab.textContent=e?"\\u25B6 Video (in Turkish)":"\\u25B6 Videosu";kb.textContent=e?"Close":"Kapat"}dl();new MutationObserver(dl).observe(de,{attributes:true,attributeFilter:["lang"]});' if dil_degis else '') + '})();</script>')
 def _inv_og(b):  # bağlantı önizlemesi: başlık, açıklama, görsel (bölüm kendi görselini og_gorsel ile verebilir)
     ad = b["ad"][:1].lower() + b["ad"][1:]
     return b.get("og_baslik") or f'{b["soru"]} | İçinde Ne Var?', b.get("og_aciklama") or f"Sayfada kendiniz sökün: {ad}, parça parça.", b.get("og_gorsel") or "/img/paylas-icinde-ne-var.png"
@@ -568,12 +568,14 @@ def _inv_vitrinler(b):
     return (f'<section class="inv-vb" aria-labelledby="inv-vb-b"><div class="inv-vb-bs"><h2 id="inv-vb-b">Müzenin vitrinleri</h2><span>Zaman koridorundan {["bir","iki","üç","dört","beş","altı","yedi","sekiz","dokuz","on"][len(vl)-1] if len(vl) <= 10 else len(vl)} vitrin</span></div>'
             f'<div class="inv-kor"><span class="inv-kor-tab" aria-hidden="true">Zaman koridoru</span><ol class="inv-vl">{li}</ol></div></section>')
 _inv_k = []; _inv_son = None; _inv_one = ""
+_EN_INV_B = {}
 for b in INV:
     assert re.fullmatch(r"[a-z0-9-]{3,60}", b["slug"]), "İçinde Ne Var: kötü slug"
     assert not b.get("video") or re.fullmatch(r"[A-Za-z0-9_-]{11}", b["video"]), "İçinde Ne Var: kötü video kimliği"
     if (b.get("tarih") or "9") > BUGUN.isoformat(): continue
+    _EN_INV_B[b["slug"]] = b  # İngilizce liste (/en/inside/) Türkçe listeyle aynı kural ve aynı veriden: bu satırdan sonrası listelenen bölümdür
     h = open(os.path.join(KOK, "data", b["sayfa"]), encoding="utf-8").read()
-    if b.get("video"): h = h.replace("</body>", _inv_video(b) + "\n</body>", 1)
+    if b.get("video"): h = h.replace("</body>", _inv_video(b, not b.get("tek_dil")) + "\n</body>", 1)
     if b.get("ek"): h = h.replace("</body>", _muze_ek(b) + "\n</body>", 1)
     if b.get("og_kapak"):
         _ok = Image.open(os.path.join(KOK, "data", b["kapak"])).convert("RGB"); assert _ok.size == (1200, 630), "İçinde Ne Var: og kapak 1200x630 olmalı"
@@ -611,6 +613,49 @@ if _inv_k:
       [{"@context":"https://schema.org","@type":"CollectionPage","name":"İçinde Ne Var?","url":SITE+INV_ADRES,"description":_inv_ac}], " / İçinde Ne Var?", og="/img/paylas-icinde-ne-var.png"))  # liste kendi önizlemesini taşır (bölümün başlığı ve görseli değil)
 
 # ---- Kayıp Aletler Müzesi: her vitrinin kendi sayfası (kurul v1, 13 Kas). bolumler.json, müze kaydı, "vitrinler" listesi.
+# ---- /en/inside/ (g137): İngilizce "What's Inside?" listesi. Kartlar bolumler.json'dan listelenen bölümlerle aynı (tarih kapısı aynı); metinler burada.
+# Her kart Türkçe sayfaya ?lang=en ile gider (müze tek dil: ?lang=en'siz). Paylaşım adresi /en/inside/<slug>/: İngilizce og'lu, noindex, sayfaya yönlendiren küçük sayfa (kısa adres yöntemi).
+EN_INV = [
+ ("disket-usb", dict(ad="Floppy & USB", soru="How many parts are inside a floppy disk?", kisa="Take a 3.5-inch floppy disk and a USB stick apart in 3D and tap the parts.", etk="Open it and take it apart", dil=True,
+   og_baslik="How many parts are inside a floppy disk? | What’s Inside?", og_aciklama="Take a 3.5-inch floppy disk and a USB stick apart on screen, part by part. Free, in your browser.")),
+ ("puff", dict(ad="Disposable vape", soru="What’s inside a disposable vape?", kisa="Take a representative model of a disposable e-cigarette apart on screen and tap the parts.", etk="Open it and take it apart", dil=True,
+   og_baslik="What’s inside a disposable vape? | What’s Inside?", og_aciklama="Take it apart on screen: a disposable e-cigarette, part by part. Not water vapor.")),
+ ("semaver-su-isiticisi", dict(ad="Samovar & kettle", soru="How does a kettle switch itself off when the water boils?", kisa="Take a samovar and an electric kettle apart in 3D. Press Boil and watch the disc snap.", etk="Open it and take it apart", dil=True,
+   og_baslik="How does a kettle switch itself off when the water boils? | What’s Inside?", og_aciklama="Take a coal samovar and a cordless kettle apart on screen. Press Boil and watch the bimetal disc click.")),
+ ("muze", dict(ad="Museum of Lost Tools", soru="Why is there a pencil next to this cassette?", kisa="Display cases: cassette, rotary phone, encyclopedia, ball mouse. Open each one up and compare it with today.", etk="Enter the museum", dil=False,
+   og_baslik="Why is there a pencil next to this cassette? | Museum of Lost Tools", og_aciklama="Open up the cassette, wind the tape with a pencil, and compare old with new.")),
+]
+_EN_INV_OG = "/img/paylas-2026-en.png"  # mevcut İngilizce paylaşım görseli; yeni görsel yok
+_en_in_li = ""; _en_in_ld = []
+for _slug, _d in EN_INV:
+    _b = _EN_INV_B.get(_slug)
+    if not _b: continue
+    _hd = INV_ADRES + _slug + "/" + ("?lang=en" if _d["dil"] else "")
+    _en_in_li += (f'<li class="kart inv"><a href="{E(_hd)}">' + (f'<img src="{_b["kapak_w"]}" alt="" loading="lazy">' if _b.get("kapak_w") else "")
+      + f'<b>{E(_d["ad"])}</b><span>{E(_d["soru"])}</span><span class="etk">{E(_d["etk"])}</span></a></li>')
+    _en_in_ld.append({"@type":"CreativeWork","name":_d["ad"],"description":_d["kisa"],"url":SITE+"/en/inside/"+_slug+"/","inLanguage":"en" if _d["dil"] else "tr"})
+    _sy = "/en/inside/" + _slug + "/"
+    _yedef = INV_ADRES + _slug + "/" + ("?lang=en" if _d["dil"] else "")
+    os.makedirs(os.path.join(OUT, "en", "inside", _slug), exist_ok=True)
+    open(os.path.join(OUT, "en", "inside", _slug, "index.html"), "w", encoding="utf-8").write(
+      f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{E(_d["og_baslik"])}</title><meta name="description" content="{E(_d["og_aciklama"])}"><meta name="robots" content="noindex">'
+      f'<link rel="canonical" href="{SITE}{INV_ADRES}{_slug}/"><meta property="og:type" content="website"><meta property="og:title" content="{E(_d["og_baslik"])}"><meta property="og:description" content="{E(_d["og_aciklama"])}">'
+      f'<meta property="og:url" content="{SITE}{_sy}"><meta property="og:image" content="{SITE}{_EN_INV_OG}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="Herkese Eğitim"><meta property="og:locale" content="en_US">'
+      f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(_d["og_baslik"])}"><meta name="twitter:description" content="{E(_d["og_aciklama"])}"><meta name="twitter:image" content="{SITE}{_EN_INV_OG}">'
+      f'<meta http-equiv="refresh" content="1; url={E(_yedef)}"><script>setTimeout(function(){{location.replace("{_yedef}")}},150)</script></head>'
+      f'<body style="font:18px/1.5 system-ui,sans-serif;padding:24px;background:#F7F0E1;color:#2A2420"><p><a href="{E(_yedef)}">{E(_d["ad"])}: open the page</a></p></body></html>\n')
+if _en_in_li:
+    _en_in_ac = "Everyday objects, taken apart in 3D in your browser. Tap a part to see what it does. No install, no account."
+    _en_in_og = "Floppy disk and USB stick, a disposable e-cigarette, a samovar and a kettle, and the Museum of Lost Tools. Take each one apart on screen."
+    yaz("/en/inside/", bas("What’s Inside? | Herkese Eğitim", _en_in_ac, "/en/inside/",
+      sema=[{"@context":"https://schema.org","@type":"CollectionPage","name":"What’s Inside?","description":_en_in_ac,"inLanguage":"en","url":SITE+"/en/inside/","hasPart":_en_in_ld}],
+      og=_EN_INV_OG, dil="en", alt=[("en","/en/inside/"),("tr",INV_ADRES)], og_baslik="What’s Inside? Everyday objects, taken apart in 3D", og_aciklama=_en_in_og) + _EN_UST + f"""
+<main id="ana" class="sayfa en"><div class="w">
+{_en_yol(("What’s Inside?", None))}
+<section class="en-pbas"><h1>What’s Inside?</h1>
+<p>{E(_en_in_ac)}</p></section>
+<ul class="kartlar">{_en_in_li}</ul>
+</div></main>{_EN_ALT}""")
 # /icinde-ne-var/muze/<vitrin>/ kendi kanonik adresi, og'si ve anıyla açılan başlığıyla; metin HTML'de durur (JavaScript'e bağlı değil).
 # "yayinda": false olan vitrin üretilmez. Yerel önizleme: VITRIN_TASLAK=telefon python build.py (Merkez yayına alırken bayrağı true yapar).
 # "sayfa" verilmişse vitrin müzenin kendi dosyasıyla açılır (etkileşim oradan), verilmemişse yalnız metinli etiket sayfası çıkar.
