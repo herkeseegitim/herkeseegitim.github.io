@@ -19,6 +19,8 @@ def son_ad(l):
     y=[u for u in l if u['durum']=='yayinda']
     y=sorted(y,key=lambda u:u.get('lansman') or '')
     return y[-1]['ad'] if y else '-'
+# g147 (İdiye 12 Ara 22:19 "öğretmen olabilir"): bağlantısız /ogretmenim/ Araçlar sayfasının altında görünür
+_OGR_NOT = '<h2 class="ara-b">Öğretmenler için</h2><p class="ats-trs"><a href="/ogretmenim/">Öğretmene hediye: isimli Öğretmenler Günü kartı, adından şarkı ve video</a></p>'
 # liste sayfaları
 for yol, turler, baslik, ac in [("/atolyeler/",("atolye","oyun"),"Atölyeler","MEB öğrenme çıktılarına bağlı atölyeler ve oyunlar. Sınıfa ya da branşa göre süzün."),
                                 ("/araclar/",("arac",),"Araçlar","Tahtada ve tarayıcıda açılan araçlar.")]:
@@ -29,7 +31,7 @@ for yol, turler, baslik, ac in [("/atolyeler/",("atolye","oyun"),"Atölyeler","M
     if len(l) > 3:
         suzgec = '<div class="suzgec" role="group" aria-label="Süz"><button type="button" data-s="" aria-pressed="true">Hepsi</button>' + "".join(f'<button type="button" data-s="sinif:{x}" aria-pressed="false">{x}. sınıf</button>' for x in sinif_) + "".join(f'<button type="button" data-s="brans:{x}" aria-pressed="false">{E(BRANS_AD.get(x,x))}</button>' for x in brans_) + '</div>'
     sema = [{"@context":"https://schema.org","@type":"CollectionPage","name":baslik,"url":SITE+yol,"hasPart":[{"@type":"CreativeWork","name":u["ad"],"url":SITE+urun_sayfa(u)} for u in l]}]
-    yaz(yol, sayfa(f"{baslik} | Herkese Eğitim", ac, yol, lbas(baslik, ac, [("Defter", baslik), ("İçinde", f"{len(l)} {baslik.lower()[:-3] if False else ('atölye ve oyun' if 'atolye' in turler else 'araç')}"), ("Son eklenen", E(son_ad(l)))]) + f'{suzgec}<ul class="kartlar">{"".join(kart(u) for u in l)}</ul>', sema, f" / {baslik}"))
+    yaz(yol, sayfa(f"{baslik} | Herkese Eğitim", ac, yol, lbas(baslik, ac, [("Defter", baslik), ("İçinde", f"{len(l)} {baslik.lower()[:-3] if False else ('atölye ve oyun' if 'atolye' in turler else 'araç')}"), ("Son eklenen", E(son_ad(l)))]) + f'{suzgec}<ul class="kartlar">{"".join(kart(u) for u in l)}</ul>' + (_OGR_NOT if yol == "/araclar/" else ""), sema, f" / {baslik}"))
 
 # sınıf ve branş sayfaları
 sinif_hepsi = sorted({x for u in urunler for x in u["siniflar"] if x!="hepsi"}, key=int)
