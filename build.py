@@ -643,6 +643,9 @@ arac_html = (f'<section class="arac-serit" id="araclar-serit" aria-labelledby="a
   f'<script type="application/json" id="arac-veri">{arac_veri}</script></section>')
 BILINMEYEN_KAPAK = resim(os.path.join(KOK,"bilinmeyen","og.png"),"bilinmeyenin-kutusu",640)  # ana sayfa vitrini: Bilinmeyenin Kutusu kartı (g121)
 IKI_YOL_KAPAK = resim(os.path.join(KOK,"data","kapak","iki-yol-vitrin.png"),"iki-yol-vitrin",640)  # ana sayfa vitrini: İki Yol kartı (g128, İdiye 5 Ara 18:20); görsel No. 2 kapağının iki yarısı yan yana
+_em_k = next((v.get("kapak_w") for v in videolar if v.get("dizi")=="emin-misin" and v.get("kapak_w")), None)
+EMIN_NOT = (f'<a class="cuma-not" href="/emin-misin/">' + (f'<img src="{_em_k}" alt="">' if _em_k else "")
+  + '<small>Kısa video dizisi</small><b>Emin misin?</b><span>Yapay zekânın cevabını kaynağından kontrol etmek.</span></a>') if _em_k else ""  # g146
 IKI_YOL_NOT = (f'<a class="cuma-not iy-not" href="/iki-yol/">' + (f'<img src="{IKI_YOL_KAPAK}" alt="">' if IKI_YOL_KAPAK else "")
   + '<small>Kısa video dizisi</small><b>İki Yol</b><span>Aynı çocuk, iki ayrı yol. Yıllar sonra ne oldu?</span></a>') if any(v.get("dizi")=="iki-yol" for v in videolar) else ""
 ana = bas("Herkese Eğitim: geçmişin bilgeliği, bugünün teknolojisi",
@@ -663,6 +666,7 @@ ana = bas("Herkese Eğitim: geçmişin bilgeliği, bugünün teknolojisi",
 <a class="cuma-not" href="#notebooklm">{f'<img src="{NOTEBOOKLM["kapak_w"]}" alt="">' if NOTEBOOKLM.get("kapak_w") else ""}<small>YouTube dizisi</small><b>{E(NOTEBOOKLM["ad"])}</b><span>{len(NOTEBOOKLM["bolumler"])} bölüm, 2026 arayüzü</span></a>
 <a class="cuma-not" href="{urun_sayfa(UR["atasozu-oyunu"])}">{f'<img src="{UR["atasozu-oyunu"]["kapak_w"]}" alt="">' if UR["atasozu-oyunu"].get("kapak_w") else ""}<small>Oyun</small><b>{E(UR["atasozu-oyunu"]["ad"])}</b><span>{E(UR["atasozu-oyunu"]["kisa"])}</span></a>
 {IKI_YOL_NOT}
+{EMIN_NOT}
 </div>
 <div class="cetvel" role="toolbar" aria-label="Tahta"><button type="button" id="t-kalem" aria-pressed="false">Kalem</button><button type="button" id="t-temizle">Temizle</button><button type="button" id="t-ses" aria-pressed="false">Ses</button><span class="ipucu" id="t-ipucu">Bu sayfa da bir tahta. Kalemi alın, yazın.</span></div>
 </section>
