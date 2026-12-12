@@ -409,7 +409,7 @@ if _IKI:
         [{"@context":"https://schema.org","@type":"CollectionPage","name":"İki Yol","description":_iyn,"inLanguage":"tr","url":SITE+"/iki-yol/"}],
         " / İki Yol", og=next((v["kapak_w"] for v in reversed(_IKI) if v.get("kapak_w")), None),
         alt=[("tr", "/iki-yol/"), ("en", "/en/two-ways/")] if _tw else None))
-_eb_ek = "".join(f'<a class="ebfr" href="https://www.youtube.com/watch?v={E(v["id"])}"><img src="{E(v["kapak_w"])}" alt="" loading="lazy" width="196" height="348"><b>{E(v["kisa_ad"])}</b><small>{"YazTahta" if v["dizi"]=="tools" else "What\'s Inside?"}</small><span class="ebl ebl-en">In English</span></a>' for v in videolar_en if v["dizi"] != "two-ways" and v.get("kapak_w"))
+_eb_ek = "".join(f'<a class="ebfr" href="https://www.youtube.com/watch?v={E(v["id"])}"><img src="{E(v["kapak_w"])}" alt="" loading="lazy" width="196" height="348"><b>{E(v["kisa_ad"])}</b><small>{E(v.get("etiket") or ("YazTahta" if v["dizi"]=="tools" else "What\'s Inside?"))}</small><span class="ebl ebl-en">In English</span></a>' for v in videolar_en if v["dizi"] != "two-ways" and v.get("kapak_w"))
 _eb_film = "".join([_eb_tw(),
  _eb_kare("/en/proverbs/a-cheese-ship-does-not-move-with-talk/", "xvpLaY3ABHM", "A cheese ship doesn't move with talk", "Turkish proverb No. 5", "English subtitles"),
  _eb_kare("/en/proverbs/stretch-your-feet-according-to-your-quilt/", "i782m2_LpRU", "Stretch your feet according to your quilt", "Turkish proverb No. 6", "English subtitles"),
