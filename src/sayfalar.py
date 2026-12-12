@@ -571,6 +571,7 @@ _oc = bas("The Outside Check | Herkese Eğitim", _OC_OG_A, _OC_YOL, ek_head=_OC_
 <p class="oc-kural">No source you opened, no repeat</p>
 <figure class="oc-kart"><a href="{_OC_YOL}card.webp"><img src="{_OC_YOL}card.webp" alt="{E(_OC_ALT)}" width="1200" height="1600" fetchpriority="high"></a></figure>
 <p class="oc-indir"><a class="dugme kir" href="{_OC_YOL}the-outside-check-print.pdf" download="the-outside-check-print.pdf">Download PDF</a><a class="dugme acik" href="{_OC_YOL}the-outside-check-print.png" download="the-outside-check-print.png">Download PNG</a></p>
+<p class="oc-makale" style="text-align:center;margin:22px 0 0;font-size:18px;font-weight:700"><a href="https://x.com/cincinosos/status/2131735954746417383">Read the article on X</a></p>
 </div></main>"""
 _oc_alt = re.sub(r'<script data-goatcounter="[^"]*" async src="/assets/count.js"></script>', "", _EN_ALT_OC)
 _oc_alt = _oc_alt.replace(" Visits are counted without collecting personal data. YouTube videos load only when you tap them.", "")
