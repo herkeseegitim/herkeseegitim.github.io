@@ -549,9 +549,9 @@ def _gece_kusu():
 _ORTU = ('<svg class="mb-ortu-s" viewBox="0 0 200 150" aria-hidden="true" focusable="false"><path d="M100 14 C70 18 38 40 22 80 L8 150 H192 L178 80 C162 40 130 18 100 14Z" fill="#4E3C30"/>'
   '<path d="M100 14 C88 50 74 100 60 150 M100 14 C104 60 104 110 100 150 M100 14 C114 50 128 100 142 150" stroke="#3A2C22" stroke-width="3" fill="none" stroke-linecap="round"/>'
   '<path d="M100 14 C70 18 38 40 22 80" stroke="#6B5444" stroke-width="2" fill="none"/><circle cx="100" cy="12" r="5" fill="#E8A35A"/></svg>')
-def _mb_vid(v):
-    return (f'<a class="mb-vid" href="https://www.youtube.com/shorts/{v["video"]}" aria-label="Vitrin {v["no"]:02d}, {E(v["ad"])}: videosunu YouTube\'da izleyin">'
-      '<i aria-hidden="true">▶</i> Videosu</a>') if v.get("video") else ""
+def _mb_vid(v):  # g154: planlı video (vitrin "video_yayin") saati gelince açılır, öncesinde aynı gün "Videosu bu akşam 17.30'da"
+    return yy_sar(f'<a class="mb-vid" href="https://www.youtube.com/shorts/{v["video"]}" aria-label="Vitrin {v["no"]:02d}, {E(v["ad"])}: videosunu YouTube\'da izleyin">'
+      '<i aria-hidden="true">▶</i> Videosu</a>', v.get("video_yayin"), "", "mb-vid") if v.get("video") else ""
 # Kaset (14 Kas): kart vitrine bağlı kalır; Videosu düğmesi kartın kardeşi (iç içe bağlantı yok), CSS ile kartın altına oturur.
 def _mb_vitrin(v):
     cam = f'<img src="{v["kapak_w"]}" alt="" loading="lazy" width="640" height="460">' if v.get("kapak_w") else ""
@@ -695,6 +695,7 @@ ana = bas("Herkese Eğitim: geçmişin bilgeliği, bugünün teknolojisi",
 {canta_html}
 </main>
 <script type="application/json" id="veri">{ana_veri}</script><script src="/nesne.js?v={NESNE_SURUM}"></script>{qr_gizli()}{ALT}'''
+ana = yy_ekle(ana)  # g154: müze bandında planlı video saati gelince açılır
 open(os.path.join(OUT,"index.html"),"w",encoding="utf-8").write(ana)
 
 # ---- ürün sayfaları
