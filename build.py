@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Herkese Eğitim sitesi: data/icerik.json + src/ -> out/"""
-import json, os, re, shutil, html, zipfile, datetime, sys, urllib.parse
+import json, os, re, shutil, html, zipfile, datetime, sys, urllib.parse, base64, hashlib
 import segno
 from PIL import Image
 
@@ -82,6 +82,7 @@ def kp(i):
 # Kayıt: {"id", "baslik" (YouTube başlığı aynen), "tarih" (YYYY-AA-GG), "no" (bölüm no), "tr" (aynı bölümün Türkçe video kimliği, varsa)}; kapak data/kapak/<id>.png (562x1000).
 # Dizi başlığın son " | " parçasından: "| Two Ways" -> two-ways. Tarihi gelmemiş kayıt sitede görünmez.
 DIZI_SON_EN = {"Two Ways":"two-ways"}
+IKI_LISTE = {"0sBRSeLuk8s", "ydp5nstgcnI"}  # g150: İngilizce sesli, Türkçe "dogru-bilinen-yanlislar" listesinde de duran video
 _tr_v, _en_v = [], list(veri.get("videolar_en", []))
 for v in veri.get("videolar", []):
     if re.split(r"\s+\|\s+", v.get("baslik") or "")[-1].strip() in DIZI_SON_EN:
@@ -92,7 +93,7 @@ veri["videolar"] = _tr_v
 _tr_id = {v["id"] for v in _tr_v}
 videolar_en = []
 for v in _en_v:
-    assert v["id"] not in _tr_id, ("aynı video iki dilde", v["id"])
+    assert v["id"] not in _tr_id or v["id"] in IKI_LISTE, ("aynı video iki dilde", v["id"])  # g150: IKI_LISTE: Türkçe listede kalan, İngilizce şeritte de gösterilen video
     v = dict(v); v["dizi"] = v.get("dizi") or DIZI_SON_EN.get(re.split(r"\s+\|\s+", v.get("baslik") or "")[-1].strip())  # kayıtta "dizi" yazılıysa (tools, whats-inside) o geçerli; yoksa başlık sonundan
     if not v["dizi"]: print(f"UYARI: videolar_en {v['id']}: başlık sonu bilinen bir İngilizce dizi değil, atlandı", file=sys.stderr); continue
     if not v.get("tarih") or v["tarih"] > BUGUN.isoformat(): continue
@@ -895,3 +896,60 @@ for _u in urunler:
 # ---- kart dosyası denetimi: kaynakla bayt bayt aynı (CSP hash bozulmasın)
 for _kt in KARTLAR:
     assert open(os.path.join(OUT,_kt,"index.html"),"rb").read() == open(os.path.join(KOK,_kt,"index.html"),"rb").read(), ("kart dosyası kaynaktan farklı", _kt)
+
+# ---- g150: Türkçe sayfadaki EN düğmesi sayfanın İngilizce karşılığına gider (yoksa /en/ kalır). Yalnız href değişir; out/en/ altına dokunulmaz.
+_EN_DUGME = '<a class="dil" href="/en/" hreflang="en" lang="en">'
+_EN_AYRI = {"/":"/en/","/icinde-ne-var/":"/en/inside/","/bilinmeyen/":"/en/unknown/","/emin-misin/":"/en/are-you-sure/","/hakkinda/":"/en/about/","/gizlilik/":"/en/privacy/","/iki-yol/":"/en/two-ways/","/kontrol/":"/en/outside-check/","/atasozleri/":"/en/proverbs/","/araclar/":"/en/tools/"}
+def _yol_dosya(y):  # sitedeki adres -> out altındaki dosya (yoksa None)
+    y = urllib.parse.urlparse(y).path
+    if not y.startswith("/"): return None
+    f = os.path.join(OUT, y.strip("/"), "index.html") if y.endswith("/") else os.path.join(OUT, y.lstrip("/"))
+    return f if os.path.isfile(f) else None
+def _yol_norm(h):  # tam adres ya da yol -> "/yol/" (sorgu ve kanca atılır)
+    y = urllib.parse.urlparse(h).path
+    return y if y.endswith("/") or "." in y.rsplit("/", 1)[-1] else y + "/"
+_ters = {}  # Türkçe yol -> {İngilizce sayfa yolları}
+_en_kok = os.path.join(OUT, "en")
+for _k, _d, _fs in os.walk(_en_kok):
+    if "index.html" not in _fs: continue
+    _r = os.path.relpath(_k, OUT).replace(os.sep, "/")
+    _ey = "/" + _r + "/"
+    if _ey == "/en/": continue
+    _s = open(os.path.join(_k, "index.html"), encoding="utf-8").read()
+    if 'http-equiv="refresh"' in _s: continue  # yönlendirme sayfası karşılık sayılmaz
+    for _m in re.finditer(r'<link rel="alternate" hreflang="tr" href="([^"]+)"', _s): _ters.setdefault(_yol_norm(_m.group(1)), set()).add(_ey)
+    for _m in re.finditer(r'<a [^>]*hreflang="tr"[^>]*>', _s):
+        _h = re.search(r'href="([^"]+)"', _m.group(0))
+        if _h and _h.group(1).startswith("/"): _ters.setdefault(_yol_norm(_h.group(1)), set()).add(_ey)
+_en_degisen = 0
+for _k, _d, _fs in os.walk(OUT):
+    if os.path.relpath(_k, OUT).replace(os.sep, "/").split("/")[0] == "en": _d[:] = []; continue
+    if "index.html" not in _fs: continue
+    _f = os.path.join(_k, "index.html"); _s = open(_f, encoding="utf-8").read()
+    if '<html lang="tr"' not in _s or _EN_DUGME not in _s: continue
+    _y = "/" + os.path.relpath(_k, OUT).replace(os.sep, "/") + "/"
+    if _y == "/./": _y = "/"
+    _h = _EN_AYRI.get(_y)
+    if not _h:
+        _m = re.search(r'<link rel="alternate" hreflang="en" href="([^"]+)"', _s)
+        if _m and _yol_dosya(_m.group(1)): _h = _yol_norm(_m.group(1))
+    if not _h and len(_ters.get(_y, ())) == 1: _h = next(iter(_ters[_y]))
+    if _h and _h != "/en/":
+        open(_f, "w", encoding="utf-8").write(_s.replace(_EN_DUGME, _EN_DUGME.replace('href="/en/"', f'href="{_h}"'), 1)); _en_degisen += 1
+print("EN düğmesi sayfaya özel:", _en_degisen)
+
+# ---- g150: korumalı sayfa bayt bayt aynı kalır: site.js değişince SURUM damgası değişir, bu sayfada eski damga sabit tutulur (g148 damgası)
+_KORUMALI_SURUM = {"en/outside-check/index.html": "f5a9bf84"}
+for _kp, _ks in _KORUMALI_SURUM.items():
+    _f = os.path.join(OUT, _kp); _s = open(_f, encoding="utf-8").read()
+    open(_f, "w", encoding="utf-8").write(_s.replace(f"?v={SURUM}", f"?v={_ks}"))
+
+# ---- g150: /bilinmeyen/ kartı kendi CSP'sine sahip (site.js yüklemez); ?lang=en için hash'li küçük yönlendirme betiği çıktıya eklenir (kaynak dosya değişmez)
+_KART_YON = {"bilinmeyen/index.html": "/en/unknown/"}
+for _kp, _ky in _KART_YON.items():
+    _f = os.path.join(OUT, _kp); _s = open(_f, encoding="utf-8").read()
+    _bt = 'try{if(/[?&](lang|dil)=en(&|$)/.test(location.search))location.replace("' + _ky + '"+location.hash)}catch(e){}'
+    _hs = "'sha256-" + base64.b64encode(hashlib.sha256(_bt.encode()).digest()).decode() + "'"
+    _m = re.search(r"script-src ('sha256-[^;]*)", _s); assert _m and "</head>" in _s, ("kart CSP", _kp)
+    _s = _s.replace(_m.group(0), "script-src " + _hs + " " + _m.group(1), 1).replace("</head>", "<script>" + _bt + "</script></head>", 1)
+    open(_f, "w", encoding="utf-8").write(_s)
