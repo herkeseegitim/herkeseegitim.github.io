@@ -435,7 +435,7 @@ _eb_dizi = "".join([
  _eb_satir(1, "/videolar/#d-bekleyis", "p5AF9Zlsnkc", "The Wait", "Bekleyiş", "How long did we wait for a home phone line, a song, a photo? One question, one number."),
  _eb_satir(2, "/videolar/#d-unutulmaya", "ClAZvVzsNaY", "Fading Words", "Unutulmaya yüz tutmuş sözcükler", "Old Turkish words few people use today. Guess the meaning, then see the word."),
  _eb_satir(3, "/iki-yol/", "l_whzqR34QI", "Stories", "Hikâye", "Short illustrated stories from the old neighbourhood: the grocer's ledger, and the same child on two different paths."),
- _eb_satir(4, "/icinde-ne-var/muze/?lang=en", None, "The Museum of Lost Tools", "Kayıp Aletler Müzesi", "A small online museum of things we stopped using: the cassette, the telephone, the encyclopedia, the ball mouse.", lab='<span class="ebl ebl-en">English page</span>')])
+ _eb_satir(4, "/en/museum/", None, "The Museum of Lost Tools", "Kayıp Aletler Müzesi", "A small online museum of things we stopped using: the cassette, the telephone, the encyclopedia, the ball mouse.", lab='<span class="ebl ebl-en">English page</span>')])
 _en = bas("Herkese Eğitim: yesterday's wisdom, today's technology",
   EN_SLOGAN + ": free classroom tools and short videos from Türkiye, for using technology well, ethically and where it fits.",
   "/en/", sema=_en_sema, dil="en", alt=DIL_ALT) + f'''<div class="eb"><header class="ebt"><a class="logo" href="/en/"><img src="{LOGO_ACIK}" alt="Herkese Eğitim, English home" width="200" height="46"></a><nav aria-label="Main"><a class="ebopt" href="#english">In English</a><a class="ebopt" href="#turkish">In Turkish</a><a href="/en/tools/">Tools</a><a href="/en/unknown/">The Box of the Unknown</a><a href="/en/inside/">What’s Inside?</a><a href="/en/about/">About</a><a class="dil" href="/" hreflang="tr" lang="tr">Türkçe</a></nav></header>
@@ -749,6 +749,12 @@ if _inv_k:
       [{"@context":"https://schema.org","@type":"CollectionPage","name":"İçinde Ne Var?","url":SITE+INV_ADRES,"description":_inv_ac}], " / İçinde Ne Var?", og="/img/paylas-icinde-ne-var.png", alt=[("tr", INV_ADRES), ("en", "/en/inside/")]))  # liste kendi önizlemesini taşır; g140: /en/inside/ hreflang (bölümün başlığı ve görseli değil)
 
 # ---- Kayıp Aletler Müzesi: her vitrinin kendi sayfası (kurul v1, 13 Kas). bolumler.json, müze kaydı, "vitrinler" listesi.
+# g155: müzenin İngilizce adresleri (İdiye 13 Ara 13:06 ve 19:58: ?lang=en bağlantısı X'te Türkçe kart çıkarıyordu). /en/museum/ ve /en/museum/<slug>/:
+# içerik ?lang=en modunun aynısı (Türkçe sayfanın kopyası, dil baştan İngilizce), og/başlık/açıklama İngilizce, kendi paylaşım görseli (data/icinde-ne-var/en-og-muze*.png, 1200x630).
+# Türkçe sayfa ile hreflang tr/en çifti; Türkçe sayfada ?lang=en (ya da ?dil=en) İngilizce adrese yönlenir (öbür sorgu korunur).
+EN_MUZE = "/en/museum/"
+EN_MUZE_SLUG = {"kaset": "cassette", "telefon": "phone", "ansiklopedi": "encyclopedia", "fare": "ball-mouse", "fotograf-filmi": "photo-film"}
+def en_muze_adres(vs=None): return EN_MUZE + (EN_MUZE_SLUG[vs] + "/" if vs else "")
 # ---- /en/inside/ (g137): İngilizce "What's Inside?" listesi. Kartlar bolumler.json'dan listelenen bölümlerle aynı (tarih kapısı aynı); metinler burada.
 # Her kart Türkçe sayfaya ?lang=en ile gider (g142: müze de ?lang=en; g141 sonrası). Paylaşım adresi /en/inside/<slug>/: İngilizce og'lu, noindex, sayfaya yönlendiren küçük sayfa (kısa adres yöntemi).
 EN_INV = [
@@ -777,6 +783,7 @@ for _slug, _d in EN_INV:
     _b = _EN_INV_B.get(_slug)
     if not _b: continue
     _hd = INV_ADRES + _slug + "/" + ("?lang=en" if _d["dil"] else "")
+    if _slug == "muze": _hd = en_muze_adres()  # g155
     _gw = resim(EN_INV_GORSEL.get(_slug), "en-inv-" + _slug, 420)
     if not _gw: _gw = _b.get("kapak_w") if _slug not in EN_INV_GORSEL else None  # görsel yoksa Türkçe kapağa düşme
     _vl = ""  # videosu olan karta düz bağlantı (g150)
@@ -788,6 +795,7 @@ for _slug, _d in EN_INV:
     _en_in_ld.append({"@type":"CreativeWork","name":_d["ad"],"description":_d["kisa"],"url":SITE+"/en/inside/"+_slug+"/","inLanguage":"en" if _d["dil"] else "tr"})
     _sy = "/en/inside/" + _slug + "/"
     _yedef = INV_ADRES + _slug + "/" + ("?lang=en" if _d["dil"] else "")
+    if _slug == "muze": _yedef = en_muze_adres()  # g155
     os.makedirs(os.path.join(OUT, "en", "inside", _slug), exist_ok=True)
     open(os.path.join(OUT, "en", "inside", _slug, "index.html"), "w", encoding="utf-8").write(
       f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{E(_d["og_baslik"])}</title><meta name="description" content="{E(_d["og_aciklama"])}"><meta name="robots" content="noindex">'
@@ -802,7 +810,7 @@ for _vs, _va, _vq, _vg in EN_INV_MUZE_VITRIN:
     _vv = _vt_by.get(_vs)
     if not _vv: continue
     _vw = resim(_vg, "en-vt-" + _vs, 420)
-    _vh = INV_ADRES + "muze/" + _vs + "/?lang=en"
+    _vh = en_muze_adres(_vs)  # g155 (önce INV_ADRES + "muze/<vitrin>/?lang=en")
     _vl = f'<a class="inv-vid" href="https://www.youtube.com/shorts/{E(_vv["video_en"])}" rel="noopener">Watch the video</a>' if _vv.get("video_en") else ""
     _en_vt_li += (f'<li class="kart inv"><a href="{E(_vh)}">' + (f'<img src="{_vw}" alt="" loading="lazy">' if _vw else "")
       + f'<b>Case {_vv["no"]:02d} · {E(_va)}</b><span>{E(_vq)}</span><span class="etk">Open the case</span></a>' + _vl + '</li>')
@@ -909,3 +917,61 @@ for v in VITRINLER:
 
 # g140: İngilizce ek sayfalar (araçlar, gizlilik, Are You Sure?, Dış Kontrol)
 exec(open(os.path.join(KOK, "src", "en_ekler.py"), encoding="utf-8").read())
+# ---- g155: müzenin İngilizce adresleri. Türkçe çıktı sayfası okunur; kopyası İngilizce baş bilgiyle /en/museum/... adresine yazılır.
+# Müze dosyalarında (hev-en) dil denetimi kalkar (sayfa hep İngilizce), iç bağlantılar İngilizce adreslere gider; etiket sayfasında html lang="en".
+_EN_MUZE_Y = {INV_ADRES + "muze/": en_muze_adres()}
+_EN_MUZE_Y.update({INV_ADRES + "muze/" + _v["slug"] + "/": en_muze_adres(_v["slug"]) for _v in VITRINLER if _v["slug"] in EN_MUZE_SLUG})
+_EN_MUZE_BILGI = {  # adres: (İngilizce başlık, og başlığı, açıklama, paylaşım görseli, vitrin adı)
+  "": ("Museum of Lost Tools · Cassette", "Why is there a pencil next to this cassette? | Museum of Lost Tools", None, "icinde-ne-var/en-og-muze.png", None),
+  "kaset": ("Why is there a pencil next to this cassette? | Museum of Lost Tools · Cassette", "Why is there a pencil next to this cassette? · Museum of Lost Tools", None, "icinde-ne-var/en-og-muze-cassette.png", "Cassette"),
+  "telefon": ("How long did it take to call someone you love? | Museum of Lost Tools · Rotary phone", "How long did it take to call someone you love? · Museum of Lost Tools", None, "icinde-ne-var/en-og-muze-phone.png", "Rotary phone"),
+  "ansiklopedi": ("How long did it take to find the answer to a question before Google? | Museum of Lost Tools · Encyclopedia", "How long did it take to find the answer to a question before Google? · Museum of Lost Tools", None, "icinde-ne-var/en-og-muze-encyclopedia.png", "Encyclopedia"),
+  "fare": ("How many times did you take a ball mouse apart before it worked? | Museum of Lost Tools · Ball mouse", "How many times did you take a ball mouse apart before it worked? · Museum of Lost Tools", None, "icinde-ne-var/en-og-muze-ball-mouse.png", "Ball mouse"),
+  "fotograf-filmi": ("How long did holiday photos take? | Museum of Lost Tools · Photo film", "How long did holiday photos take? · Museum of Lost Tools",
+    "Photo film display case: the last shot, the film wound back, the “Come Thursday” ticket and the envelope opened in the shop.", "icinde-ne-var/en-og-muze-photo-film.png", "Photo film"),
+}
+_EN_MUZE_YON = ('try{var s=location.search;if(/[?&](lang|dil)=en(&|$)/.test(s)){var r=s.replace(/[?&](lang|dil)=en(?=&|$)/g,"").replace(/^&/,"?");'
+  'location.replace("{Y}"+(r&&r!=="?"?r:"")+location.hash)}}catch(e){}')
+_YENI_LM = globals().get("_YENI_LM", {})
+def _en_muze_yaz(trs, vs):
+    f = os.path.join(OUT, trs.strip("/"), "index.html"); h = open(f, encoding="utf-8").read()
+    eny = _EN_MUZE_Y[trs]; tb, ob, ac, og_png, vad = _EN_MUZE_BILGI[vs or ""]
+    if not ac:
+        _m = re.search(r',DESC=("[^"\n]*")', h); assert _m, ("g155: DESC yok", trs); ac = json.loads(_m.group(1))
+    _og = Image.open(os.path.join(KOK, "data", og_png)).convert("RGB"); assert _og.size == (1200, 630), ("g155: EN paylaşım görseli 1200x630 olmalı", og_png)
+    _ogy = "/img/paylas-en-muze" + ("-" + EN_MUZE_SLUG[vs] if vs else "") + ".jpg"
+    _og.save(os.path.join(OUT, _ogy.lstrip("/")), quality=86, optimize=True, progressive=True)
+    _hl = f'<link rel="alternate" hreflang="tr" href="{SITE}{trs}"><link rel="alternate" hreflang="en" href="{SITE}{eny}">'
+    hb, hg = h.split("</head>", 1)
+    assert hb.count('<link rel="canonical"') == 1 and hb.count('property="og:title"') == 1 and 'hreflang=' not in hb, ("g155: Türkçe baş bilgi beklenen biçimde değil", trs)
+    # İngilizce kopya
+    e = re.sub(r'<link rel="canonical"[^>]*>|<meta (?:property="og:[^"]*"|name="twitter:[^"]*")[^>]*>\n?', "", hb)
+    assert e.count('<html lang="tr"') == 1; e = e.replace('<html lang="tr"', '<html lang="en"', 1)
+    e = re.sub(r"<title>.*?</title>", lambda m: f"<title>{E(tb)}</title>", e, count=1, flags=re.S)
+    e = re.sub(r'<meta name="description" content="[^"]*">', lambda m: f'<meta name="description" content="{E(_aciklama_kisa(ac))}">', e, count=1)
+    e = re.sub(r'<script type="application/ld\+json">.*?</script>', "", e, flags=re.S)
+    e += (f'<link rel="canonical" href="{SITE}{eny}">{_hl}<meta property="og:type" content="website"><meta property="og:title" content="{E(ob)}"><meta property="og:description" content="{E(ac)}">'
+      f'<meta property="og:url" content="{SITE}{eny}"><meta property="og:image" content="{SITE}{_ogy}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{E(ob)}">'
+      f'<meta property="og:site_name" content="Herkese Eğitim"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="tr_TR">'
+      f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(ob)}"><meta name="twitter:description" content="{E(ac)}"><meta name="twitter:image" content="{SITE}{_ogy}"><meta name="twitter:image:alt" content="{E(ob)}">'
+      '<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@type":"WebPage","name":ob.split(" · ")[0].split(" | ")[0],"description":ac,"url":SITE+eny,"inLanguage":"en",
+        "isPartOf":{"@type":"CollectionPage","name":"Museum of Lost Tools","url":SITE+EN_MUZE},"publisher":{"@id":SITE+"/#kurum"}}, ensure_ascii=False).replace("</","<\\/") + '</script>\n')
+    e = e + "</head>" + hg
+    for _ty, _ey in _EN_MUZE_Y.items():  # koridor verisi (hev-vitrin) ve düz bağlantılar İngilizce adreslere
+        e = e.replace(f'"url": "{_ty}"', f'"url": "{_ey}"').replace(f'href="{_ty}"', f'href="{_ey}"').replace(f'href="{_ty}?lang=en"', f'href="{_ey}"')
+    if "/*hev-en*/" in e:  # müze dosyası: dil denetimi kalkar, iç bağlantılar İngilizce adreslere
+        _q = 'if((Q.lang||Q.dil)!=="en")return;'; assert e.count(_q) == 1, ("g155: hev-en dil denetimi", trs); e = e.replace(_q, "", 1)
+        _fx = 'function fixHref(v){if(typeof v!=="string")return v;'; assert e.count(_fx) == 1, ("g155: fixHref", trs)
+        e = e.replace(_fx, "var ENY=" + json.dumps(_EN_MUZE_Y) + ";" + _fx + 'var _k=v.split("#")[0];if(ENY[_k])return ENY[_k]+v.slice(_k.length);', 1)
+    else:  # metinli etiket sayfası (g151): Türkçe blok gizli, İngilizce blok görünür
+        assert 'html[lang="en"] .vt-trb' in e, ("g155: etiket sayfası", trs)
+        e = e.replace('<a class="vt-gir" href="' + INV_ADRES + 'muze/?lang=en">', '<a class="vt-gir" href="' + EN_MUZE + '">')
+    yaz(eny, e); _YENI_LM[eny] = BUGUN.isoformat()
+    # Türkçe sayfa: hreflang çifti + ?lang=en yönlendirmesi (yalnız head'e eklenir)
+    _bt = "<script>" + _EN_MUZE_YON.replace("{Y}", eny) + "</script>"
+    assert hb.count("<head>") == 1, ("g155: <head>", trs)
+    open(f, "w", encoding="utf-8").write(hb.replace("<head>", "<head>" + _bt, 1) + _hl + "</head>" + hg)
+if _muze:
+    _en_muze_yaz(INV_ADRES + "muze/", None)
+    for _v in VITRINLER:
+        if _v["slug"] in EN_MUZE_SLUG and _v["slug"] not in _VT_TASLAK: _en_muze_yaz(vitrin_sayfa(_v), _v["slug"])
