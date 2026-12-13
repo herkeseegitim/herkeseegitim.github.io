@@ -621,6 +621,15 @@ def _inv_meta(b):
 # Taslak vitrinin ani/metin alanları sayfaya taşınmaz: yalnız no, mesgul.baslik, mesgul.alt ve video gider.
 def _mesgul_vitrinler(b):
     return [v for v in (b or {}).get("vitrinler") or [] if v.get("durum") == "mesgul" and not v.get("yayinda") and v.get("mesgul")]
+# g151: müze dosyalarının İngilizce sözlüğüne (var D={…}) vitrinlerin "en" adları derlemede eklenir; müze dosyaları değişmez.
+def _muze_d(h):
+    ek = {}
+    for _b in INV:
+        for _v in _b.get("vitrinler") or []:
+            if _v.get("en"): ek[_v["ad"]] = _v["en"]["ad"]; ek[_v.get("donem") or _v["ad"]] = _v["en"].get("donem") or _v["en"]["ad"]
+    if not ek or "var D={" not in h: return h
+    assert h.count("var D={") == 1, "Müze: D sözlüğü"
+    return h.replace("var D={", "var D={" + json.dumps(ek, ensure_ascii=False)[1:-1].replace("</", "<\\/") + ",", 1)
 def _muze_ek(b):
     h = open(os.path.join(KOK, "data", b["ek"]), encoding="utf-8").read()
     if "/*hev-mesgul*/" in h:
@@ -659,6 +668,7 @@ for b in INV:
     if (b.get("tarih") or "9") > BUGUN.isoformat(): continue
     _EN_INV_B[b["slug"]] = b  # İngilizce liste (/en/inside/) Türkçe listeyle aynı kural ve aynı veriden: bu satırdan sonrası listelenen bölümdür
     h = open(os.path.join(KOK, "data", b["sayfa"]), encoding="utf-8").read()
+    if b.get("vitrinler"): h = _muze_d(h)  # g151: yalnız müze dosyası
     if b.get("video"): h = h.replace("</body>", _inv_video(b, not b.get("tek_dil")) + "\n</body>", 1)
     if b.get("ek"): h = h.replace("</body>", _muze_ek(b) + "\n</body>", 1)
     if b.get("og_kapak"):
@@ -706,7 +716,7 @@ EN_INV = [
    og_baslik="What’s inside a disposable vape? | What’s Inside?", og_aciklama="Take it apart on screen: a disposable e-cigarette, part by part. Not water vapor.")),
  ("semaver-su-isiticisi", dict(ad="Samovar & kettle", soru="How does a kettle switch itself off when the water boils?", kisa="Take a samovar and an electric kettle apart in 3D. Press Boil and watch the disc snap.", etk="Open it and take it apart", dil=True,
    og_baslik="How does a kettle switch itself off when the water boils? | What’s Inside?", og_aciklama="Take a coal samovar and a cordless kettle apart on screen. Press Boil and watch the bimetal disc click.")),
- ("muze", dict(ad="Museum of Lost Tools", soru="Why is there a pencil next to this cassette?", kisa="Display cases: cassette, rotary phone, encyclopedia, ball mouse. Open each one up and compare it with today.", etk="Enter the museum", dil=True,
+ ("muze", dict(ad="Museum of Lost Tools", soru="Why is there a pencil next to this cassette?", kisa="Display cases: cassette, rotary phone, encyclopedia, ball mouse, photo film. Open each one up and compare it with today.", etk="Enter the museum", dil=True,
    og_baslik="Why is there a pencil next to this cassette? | Museum of Lost Tools", og_aciklama="Open up the cassette, wind the tape with a pencil, and compare old with new.")),
 ]
 # g150: /en/inside/ kartlarında Türkçe yazılı kapak görünmez (kural g148); İngilizce ya da yazısız 1200x675 görseller. Müze vitrin kartları sonra buraya eklenir.
@@ -717,6 +727,7 @@ EN_INV_MUZE_VITRIN = [
  ("telefon", "Rotary phone", "How long did it take to call someone you love?", "icinde-ne-var/en-vitrin-telefon.png"),
  ("ansiklopedi", "Encyclopedia", "How long did it take to find the answer to a question before Google?", "icinde-ne-var/en-vitrin-ansiklopedi.png"),
  ("fare", "Ball mouse", "How many times did you take a ball mouse apart before it worked?", "icinde-ne-var/en-vitrin-fare.png"),
+ ("fotograf-filmi", "Photo film", "How long did holiday photos take?", "icinde-ne-var/en-vitrin-fotograf-filmi.png"),  # g151
 ]
 _EN_INV_OG = "/img/paylas-2026-en.png"  # mevcut İngilizce paylaşım görseli; yeni görsel yok
 _en_in_li = ""; _en_in_ld = []
@@ -728,6 +739,7 @@ for _slug, _d in EN_INV:
     if not _gw: _gw = _b.get("kapak_w") if _slug not in EN_INV_GORSEL else None  # görsel yoksa Türkçe kapağa düşme
     _vl = ""  # videosu olan karta düz bağlantı (g150)
     if _b.get("video_en"): _vl = f'<a class="inv-vid" href="https://www.youtube.com/shorts/{E(_b["video_en"])}" rel="noopener">Watch the video</a>'
+    elif _b.get("video"): _vl = f'<a class="inv-vid" href="https://www.youtube.com/shorts/{E(_b["video"])}" rel="noopener">Watch the video (in Turkish)</a>'  # g151: İngilizce YouTube yoksa Türkçe video, etiketli (Semaver)
     elif _b.get("x_en"): _vl = f'<a class="inv-vid" href="{E(_b["x_en"])}" rel="noopener">Watch on X</a>'
     _en_in_li += (f'<li class="kart inv"><a href="{E(_hd)}">' + (f'<img src="{_gw}" alt="" loading="lazy">' if _gw else "")
       + f'<b>{E(_d["ad"])}</b><span>{E(_d["soru"])}</span><span class="etk">{E(_d["etk"])}</span></a>' + _vl + '</li>')
@@ -801,6 +813,15 @@ def _vt_etiket(v, muzede):
     return (f'<div class="vt-wrap"><section class="vt-etiket" aria-labelledby="vt-b"><p class="vt-k">{E(k)}</p><h1 id="vt-b">{E(v["baslik"])}</h1>'
       + "".join(f'<p class="vt-ani">{E(p)}</p>' for p in v.get("ani") or []) + "".join(f'<p>{E(p)}</p>' for p in v.get("metin") or [])
       + f'<p class="vt-l">{"".join(x for x in l if x)}</p></section></div>')
+def _vt_etiket_en(v):  # g151: metinli etiket sayfasının İngilizce bloğu (vitrin "en" alanı)
+    e = v["en"]; k = f'Museum of Lost Tools · Case {v["no"]:02d} · {e["ad"]}' + (f' · {e["donem"]}' if e.get("donem") else "")
+    l = ([f'<a class="vt-gir" href="{MUZE_ADRES}?lang=en">Enter the museum</a>'] if v.get("muzede") else [])
+    if v.get("video_en"): l.append(f'<a href="https://www.youtube.com/shorts/{v["video_en"]}" rel="noopener">Watch the short video on YouTube</a>')
+    elif v.get("video"): l.append(f'<a href="https://www.youtube.com/shorts/{v["video"]}" rel="noopener">Watch the short video on YouTube (in Turkish)</a>')
+    l.append('<a href="/en/inside/">What’s Inside? all sections</a>')
+    return (f'<div class="vt-wrap vt-enb" lang="en" style="border:0"><section class="vt-etiket" aria-labelledby="vt-b-en"><p class="vt-k">{E(k)}</p><h1 id="vt-b-en">{E(e["baslik"])}</h1>'
+      + "".join(f'<p class="vt-ani">{E(p)}</p>' for p in e.get("ani") or []) + "".join(f'<p>{E(p)}</p>' for p in e.get("metin") or [])
+      + f'<p class="vt-l">{"".join(l)}</p></section></div>')
 for v in VITRINLER:
     _y = vitrin_sayfa(v); _t = f'{v["baslik"]} | Kayıp Aletler Müzesi · {v["ad"]}'
     _ok = Image.open(os.path.join(KOK, "data", v["og_kapak"])).convert("RGB"); assert _ok.size == (1200, 630), "Müze: vitrin og kapağı 1200x630 olmalı"
@@ -811,7 +832,7 @@ for v in VITRINLER:
       + '<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@type":"WebPage","name":v["baslik"],"description":v["aciklama"],"url":SITE+_y,"inLanguage":"tr",
           "isPartOf":{"@type":"CollectionPage","name":"Kayıp Aletler Müzesi","url":SITE+MUZE_ADRES},"publisher":{"@id":SITE+"/#kurum"}}, ensure_ascii=False).replace("</","<\\/") + '</script>' + _VT_CSS)
     if v.get("sayfa"):  # müzenin kendi dosyası: vitrin sahnesi, kuş, defter aynı; üstüne bu vitrinin başlığı, açıklaması ve düz metni
-        h = open(os.path.join(KOK, "data", v["sayfa"]), encoding="utf-8").read()
+        h = _muze_d(open(os.path.join(KOK, "data", v["sayfa"]), encoding="utf-8").read())
         assert h.count("<title>") == 1 and h.count('<main id="root"></main>') == 1 and h.count('<html lang="tr">') == 1, "Müze: vitrin sayfası beklenen biçimde değil"
         h = re.sub(r"<title>.*?</title>", f"<title>{E(_t)}</title>", h, count=1)
         h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{E(_aciklama_kisa(v["aciklama"]))}">', h, count=1)
@@ -830,7 +851,13 @@ for v in VITRINLER:
           '.vt-ust{max-width:760px;margin:0 auto;padding:12px 16px 0}.vt-ust a{display:inline-flex;align-items:center;min-height:44px;color:#f5e6c8;font:600 15px/1 BG,system-ui,sans-serif;text-decoration:none}.vt-ust a:hover{text-decoration:underline}'
           '.vt-ust a:focus-visible{outline:3px solid #ffcb80;outline-offset:3px;border-radius:6px}</style></head><body>'
           f'<p class="vt-ust"><a href="{INV_ADRES}">← Herkese Eğitim · İçinde Ne Var?</a></p>'  # görsel yok: vitrin 02'nin kendi karesi gelince eklenir
-          + _vt_etiket(v, False).replace('class="vt-wrap"', 'class="vt-wrap" style="border:0"') + '</body></html>\n')
+          + (_vt_etiket(v, False).replace('class="vt-wrap"', 'class="vt-wrap" style="border:0"') if not v.get("en") else _vt_etiket(v, False).replace('class="vt-wrap"', 'class="vt-wrap vt-trb" style="border:0"') + _vt_etiket_en(v)) + '</body></html>\n')
+        if v.get("en"):  # g151: ?lang=en ya da ?dil=en ile İngilizce mod (html lang=en; Türkçe blok gizli, İngilizce blok görünür)
+            h = h.replace('<p class="vt-ust"><a href="' + INV_ADRES + '">← Herkese Eğitim · İçinde Ne Var?</a></p>', '<p class="vt-ust vt-trb"><a href="' + INV_ADRES + '">← Herkese Eğitim · İçinde Ne Var?</a></p><p class="vt-ust vt-enb" lang="en"><a href="/en/inside/">← Herkese Eğitim · What’s Inside?</a></p>'
+              + (f'<p class="vt-ust"><img src="{v["kapak_w"]}" alt="" width="640" height="464" style="display:block;width:100%;height:auto;border-radius:12px;margin-top:8px"></p>' if v.get("kapak_w") else ""), 1)
+            h = h.replace("</style></head>", 'html[lang="en"] .vt-trb,html:not([lang="en"]) .vt-enb{display:none}</style>'
+              + '<script>/* g151: ?lang=en ya da ?dil=en */(function(){var q={};location.search.replace(/[?&](?:lang|dil)=([^&#]*)/g,function(_,x){q.lang=x});if(q.lang==="en"){document.documentElement.lang="en";document.title='
+              + json.dumps(v["en"]["baslik"] + " | Museum of Lost Tools · " + v["en"]["ad"], ensure_ascii=False).replace("</", "<\\/") + '}})()</script></head>', 1)
     yaz(_y, h)
     if v.get("kisa_adres"):  # kısa adres: /muze/<kisa>/ -> vitrin sayfası; noindex, site haritasına girmez, sorgu korunur
         assert re.fullmatch(r"[a-z0-9-]{3,30}", v["kisa_adres"]), "Müze: kötü kısa adres"
