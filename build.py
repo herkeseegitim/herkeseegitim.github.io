@@ -362,7 +362,7 @@ DIZI = {"tahmin":("3 saniyede tahmin et","Günlük hayattan bir soru, 3 saniye d
         "nesnelerin-masallari":("Nesnelerin Masalları","Her bölümde bir nesne kendi hikâyesini anlatır."),
         "hikaye":("Hikâye","Kâğıt görünümlü, kodla çizilmiş kısa hikâyeler."),
         "dogru-bilinen-yanlislar":("Doğru bilinen yanlışlar","Doğru sanılan bir iddia, kaynaklarıyla birlikte incelenir."),
-        "muze":("Kayıp Aletler Müzesi","Kaset, çevirmeli telefon, ansiklopedi, bilyeli fare: kayıp aletlerin vitrinleri."),
+        "muze":("Kayıp Aletler Müzesi","Kaset, çevirmeli telefon, ansiklopedi, bilyeli fare, fotoğraf filmi: kayıp aletlerin vitrinleri."),
         "emin-misin":("Emin misin?","Ödev hazırlarken bulduğunuz bilgiyi kaynağından kontrol etmek."),
         "iki-yol":("İki Yol","Sözsüz kısa hikâyeler. Ekran ikiye bölünür, aynı çocuk iki ayrı yoldan büyür; yıllar sonra ne olduğunu görürsünüz.")}
 # yeni dizi anahtarı üç yere birden girer: DIZI (burada), VRENK ve VSIRA (src/sayfalar.py); eksikse sayfalar.py'deki denetim build'i durdurur
