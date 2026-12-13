@@ -57,9 +57,9 @@ function kur(){
   if(d.classList.contains("simdi")){
    Array.prototype.forEach.call(d.querySelectorAll("span"),function(s){if(/^Bu vitrin$/i.test(s.textContent.trim()))s.textContent="Buradasınız";});
    d.setAttribute("aria-current","page");
-  }else if(t==="Disket"&&d.tagName!=="A"){
-   var a=document.createElement("a");a.className=d.className;a.href=DISKET;a.innerHTML=d.innerHTML;
-   a.setAttribute("aria-label","Disket: İçinde Ne Var? disket sayfasını açın");d.parentNode.replaceChild(a,d);
+  }else if((t==="Disket"||t==="Floppy disk")&&d.tagName!=="A"){
+   var a=document.createElement("a");a.className=d.className;a.setAttribute("href",DISKET);a.innerHTML=d.innerHTML;
+   a.setAttribute("aria-label",document.documentElement.lang==="en"?"Floppy disk: open the What’s Inside? floppy disk page":"Disket: İçinde Ne Var? disket sayfasını açın");d.parentNode.replaceChild(a,d);
   }else if(d.classList.contains("bos")&&d.tagName!=="BUTTON"&&!d.querySelector("button,a")){
    var k=document.createElement("button");k.type="button";k.className=d.className;k.setAttribute("data-act","defter");k.innerHTML=d.innerHTML;
    k.setAttribute("aria-label","Sıradaki vitrin için öneri defterini açın");d.parentNode.replaceChild(k,d);
