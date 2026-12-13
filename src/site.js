@@ -1,3 +1,10 @@
+/* g150: ?lang=en ile gelen Türkçe sayfa, kendi İngilizce karşılığına geçer (EN düğmesi /en/'den başka yeri gösteriyorsa; ana sayfada hep) */
+(function(){try{
+var q=location.search;if(!/[?&](lang|dil)=en(&|$)/.test(q)||!/^tr/i.test(document.documentElement.lang||""))return;
+var a=document.querySelector('a.dil[hreflang="en"]');if(!a)return;
+var u=new URL(a.getAttribute("href"),location.href);
+if(u.pathname!=="/en/"||location.pathname==="/")location.replace(u.pathname+u.search+(location.hash||u.hash));
+}catch(e){}})();
 (function(){
 "use strict";
 var VERI={};try{var v=document.getElementById("veri");if(v)VERI=JSON.parse(v.textContent);}catch(e){}

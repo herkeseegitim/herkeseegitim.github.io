@@ -419,7 +419,8 @@ if _IKI:
         [{"@context":"https://schema.org","@type":"CollectionPage","name":"İki Yol","description":_iyn,"inLanguage":"tr","url":SITE+"/iki-yol/"}],
         " / İki Yol", og=next((v["kapak_w"] for v in reversed(_IKI) if v.get("kapak_w")), None),
         alt=[("tr", "/iki-yol/"), ("en", "/en/two-ways/")] if _tw else None))
-_eb_ek = "".join(f'<a class="ebfr" href="https://www.youtube.com/watch?v={E(v["id"])}"><img src="{E(v["kapak_w"])}" alt="" loading="lazy" width="196" height="348"><b>{E(v["kisa_ad"])}</b><small>{E(v.get("etiket") or ("YazTahta" if v["dizi"]=="tools" else "What\'s Inside?"))}</small><span class="ebl ebl-en">In English</span></a>' for v in sorted(videolar_en, key=lambda v: v.get("tarih") or "", reverse=True) if v["dizi"] != "two-ways" and v.get("kapak_w"))  # g145: en yeni önde (İdiye 12 Ara 21:41)
+_EB_FILM_ID = {"xvpLaY3ABHM", "i782m2_LpRU", "wnPAGstIWMA", "0sBRSeLuk8s"}  # g150: _eb_film'deki kimlikler şeritte ikinci kez çıkmaz
+_eb_ek = "".join(f'<a class="ebfr" href="https://www.youtube.com/watch?v={E(v["id"])}"><img src="{E(v["kapak_w"])}" alt="" loading="lazy" width="196" height="348"><b>{E(v["kisa_ad"])}</b><small>{E(v.get("etiket") or ("YazTahta" if v["dizi"]=="tools" else "What\'s Inside?"))}</small><span class="ebl ebl-en">In English</span></a>' for v in sorted(videolar_en, key=lambda v: v.get("tarih") or "", reverse=True) if v["dizi"] != "two-ways" and v["id"] not in _EB_FILM_ID and v.get("kapak_w"))  # g145: en yeni önde (İdiye 12 Ara 21:41)
 _eb_film = "".join([
  _eb_kare("/en/proverbs/a-cheese-ship-does-not-move-with-talk/", "xvpLaY3ABHM", "A cheese ship doesn't move with talk", "Turkish proverb No. 5", "English subtitles", tr="Lafla peynir gemisi yürümez"),
  _eb_kare("/en/proverbs/stretch-your-feet-according-to-your-quilt/", "i782m2_LpRU", "Stretch your feet according to your quilt", "Turkish proverb No. 6", "English subtitles", tr="Ayağını yorganına göre uzat"),
@@ -601,10 +602,13 @@ INV = json.load(open(_INV_YOL, encoding="utf-8")) if os.path.exists(_INV_YOL) el
 INV_ADRES = "/icinde-ne-var/"
 def _inv_video(b, dil_degis=False):  # dil_degis: İngilizceye geçebilen sayfada düğme yazıları html lang'a uyar (g137); tek dilli müze sayfaları bayt bayt aynı kalır
     if not b.get("video"): return ""
+    _en_v = bool(dil_degis and b.get("video_en"))  # g150: İngilizce videosu olan bölümde kimlik tıklayınca html lang'a göre seçilir; düğme "▶ Video"
+    _vid_js = ("'+(document.documentElement.lang===\"en\"?\"" + E(b["video_en"]) + "\":\"" + E(b["video"]) + "\")+'") if _en_v else E(b["video"])
+    _en_lab = "" if _en_v else " (in Turkish)"
     return ('<style>#hev-ac{position:fixed;left:12px;bottom:80px;z-index:50;font:600 14px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;border:2px solid #2A2420;background:#FFC21A;color:#2A2420;cursor:pointer}@media (max-width:700px){#hev-ac{left:auto;right:10px;bottom:auto;top:132px;font-size:13px;padding:8px 12px}}</style>'
       '<button type="button" id="hev-ac">▶ Videosu</button>'
       '<dialog id="hev-d" style="position:fixed;inset:0;margin:auto;padding:0;border:0;background:#2A2420;border-radius:14px;max-width:96vw;max-height:96vh;height:fit-content;width:fit-content"><div style="display:flex;justify-content:flex-end;padding:6px"><button type="button" id="hev-k" style="font:600 14px system-ui,sans-serif;background:#F7F0E1;border:0;border-radius:999px;padding:8px 14px;cursor:pointer">Kapat</button></div><div id="hev-v" style="height:min(640px,82vh);aspect-ratio:9/16;max-width:92vw"></div></dialog>'
-      '<script>(function(){var d=document.getElementById("hev-d"),v=document.getElementById("hev-v");document.getElementById("hev-ac").onclick=function(){v.innerHTML=\'<iframe src="https://www.youtube-nocookie.com/embed/' + E(b["video"]) + '?autoplay=1&rel=0" title="Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="width:100%;height:100%;border:0"></iframe>\';d.showModal()};document.getElementById("hev-k").onclick=function(){d.close()};d.addEventListener("close",function(){v.innerHTML=""})' + (';var ab=document.getElementById("hev-ac"),kb=document.getElementById("hev-k"),de=document.documentElement;function dl(){var e=de.lang==="en";ab.textContent=e?"\\u25B6 Video (in Turkish)":"\\u25B6 Videosu";kb.textContent=e?"Close":"Kapat"}dl();new MutationObserver(dl).observe(de,{attributes:true,attributeFilter:["lang"]});' if dil_degis else '') + '})();</script>')
+      '<script>(function(){var d=document.getElementById("hev-d"),v=document.getElementById("hev-v");document.getElementById("hev-ac").onclick=function(){v.innerHTML=\'<iframe src="https://www.youtube-nocookie.com/embed/' + _vid_js + '?autoplay=1&rel=0" title="Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="width:100%;height:100%;border:0"></iframe>\';d.showModal()};document.getElementById("hev-k").onclick=function(){d.close()};d.addEventListener("close",function(){v.innerHTML=""})' + (';var ab=document.getElementById("hev-ac"),kb=document.getElementById("hev-k"),de=document.documentElement;function dl(){var e=de.lang==="en";ab.textContent=e?"\\u25B6 Video' + _en_lab + '":"\\u25B6 Videosu";kb.textContent=e?"Close":"Kapat"}dl();new MutationObserver(dl).observe(de,{attributes:true,attributeFilter:["lang"]});' if dil_degis else '') + '})();</script>')
 def _inv_og(b):  # bağlantı önizlemesi: başlık, açıklama, görsel (bölüm kendi görselini og_gorsel ile verebilir)
     ad = b["ad"][:1].lower() + b["ad"][1:]
     return b.get("og_baslik") or f'{b["soru"]} | İçinde Ne Var?', b.get("og_aciklama") or f"Sayfada kendiniz sökün: {ad}, parça parça.", b.get("og_gorsel") or "/img/paylas-icinde-ne-var.png"
@@ -651,6 +655,7 @@ _EN_INV_B = {}
 for b in INV:
     assert re.fullmatch(r"[a-z0-9-]{3,60}", b["slug"]), "İçinde Ne Var: kötü slug"
     assert not b.get("video") or re.fullmatch(r"[A-Za-z0-9_-]{11}", b["video"]), "İçinde Ne Var: kötü video kimliği"
+    assert not b.get("video_en") or re.fullmatch(r"[A-Za-z0-9_-]{11}", b["video_en"]), "İçinde Ne Var: kötü İngilizce video kimliği"  # g150
     if (b.get("tarih") or "9") > BUGUN.isoformat(): continue
     _EN_INV_B[b["slug"]] = b  # İngilizce liste (/en/inside/) Türkçe listeyle aynı kural ve aynı veriden: bu satırdan sonrası listelenen bölümdür
     h = open(os.path.join(KOK, "data", b["sayfa"]), encoding="utf-8").read()
@@ -704,14 +709,28 @@ EN_INV = [
  ("muze", dict(ad="Museum of Lost Tools", soru="Why is there a pencil next to this cassette?", kisa="Display cases: cassette, rotary phone, encyclopedia, ball mouse. Open each one up and compare it with today.", etk="Enter the museum", dil=True,
    og_baslik="Why is there a pencil next to this cassette? | Museum of Lost Tools", og_aciklama="Open up the cassette, wind the tape with a pencil, and compare old with new.")),
 ]
+# g150: /en/inside/ kartlarında Türkçe yazılı kapak görünmez (kural g148); İngilizce ya da yazısız 1200x675 görseller. Müze vitrin kartları sonra buraya eklenir.
+EN_INV_GORSEL = {"disket-usb": "icinde-ne-var/en-disket-usb.png", "puff": "icinde-ne-var/en-puff.png", "semaver-su-isiticisi": "icinde-ne-var/en-semaver-su-isiticisi.png", "muze": "icinde-ne-var/en-muze.png"}
+# g150: müze vitrin kartları (/en/inside/ "Museum display cases"). Yalnız yayındaki vitrin çıkar; görsel yazısız kırpım; İngilizce videosu (vitrin "video_en") varsa bağlantı.
+EN_INV_MUZE_VITRIN = [
+ ("kaset", "Cassette", "Why is there a pencil next to this cassette?", "icinde-ne-var/en-vitrin-kaset.png"),
+ ("telefon", "Rotary phone", "How long did it take to call someone you love?", "icinde-ne-var/en-vitrin-telefon.png"),
+ ("ansiklopedi", "Encyclopedia", "How long did it take to find the answer to a question before Google?", "icinde-ne-var/en-vitrin-ansiklopedi.png"),
+ ("fare", "Ball mouse", "How many times did you take a ball mouse apart before it worked?", "icinde-ne-var/en-vitrin-fare.png"),
+]
 _EN_INV_OG = "/img/paylas-2026-en.png"  # mevcut İngilizce paylaşım görseli; yeni görsel yok
 _en_in_li = ""; _en_in_ld = []
 for _slug, _d in EN_INV:
     _b = _EN_INV_B.get(_slug)
     if not _b: continue
     _hd = INV_ADRES + _slug + "/" + ("?lang=en" if _d["dil"] else "")
-    _en_in_li += (f'<li class="kart inv"><a href="{E(_hd)}">' + (f'<img src="{_b["kapak_w"]}" alt="" loading="lazy">' if _b.get("kapak_w") else "")
-      + f'<b>{E(_d["ad"])}</b><span>{E(_d["soru"])}</span><span class="etk">{E(_d["etk"])}</span></a></li>')
+    _gw = resim(EN_INV_GORSEL.get(_slug), "en-inv-" + _slug, 420)
+    if not _gw: _gw = _b.get("kapak_w") if _slug not in EN_INV_GORSEL else None  # görsel yoksa Türkçe kapağa düşme
+    _vl = ""  # videosu olan karta düz bağlantı (g150)
+    if _b.get("video_en"): _vl = f'<a class="inv-vid" href="https://www.youtube.com/shorts/{E(_b["video_en"])}" rel="noopener">Watch the video</a>'
+    elif _b.get("x_en"): _vl = f'<a class="inv-vid" href="{E(_b["x_en"])}" rel="noopener">Watch on X</a>'
+    _en_in_li += (f'<li class="kart inv"><a href="{E(_hd)}">' + (f'<img src="{_gw}" alt="" loading="lazy">' if _gw else "")
+      + f'<b>{E(_d["ad"])}</b><span>{E(_d["soru"])}</span><span class="etk">{E(_d["etk"])}</span></a>' + _vl + '</li>')
     _en_in_ld.append({"@type":"CreativeWork","name":_d["ad"],"description":_d["kisa"],"url":SITE+"/en/inside/"+_slug+"/","inLanguage":"en" if _d["dil"] else "tr"})
     _sy = "/en/inside/" + _slug + "/"
     _yedef = INV_ADRES + _slug + "/" + ("?lang=en" if _d["dil"] else "")
@@ -723,6 +742,16 @@ for _slug, _d in EN_INV:
       f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(_d["og_baslik"])}"><meta name="twitter:description" content="{E(_d["og_aciklama"])}"><meta name="twitter:image" content="{SITE}{_EN_INV_OG}">'
       f'<meta http-equiv="refresh" content="1; url={E(_yedef)}"><script>setTimeout(function(){{location.replace("{_yedef}")}},150)</script></head>'
       f'<body style="font:18px/1.5 system-ui,sans-serif;padding:24px;background:#F7F0E1;color:#2A2420"><p><a href="{E(_yedef)}">{E(_d["ad"])}: open the page</a></p></body></html>\n')
+_en_vt_li = ""
+_vt_by = {v["slug"]: v for v in ((_EN_INV_B.get("muze") or {}).get("vitrinler") or []) if v.get("yayinda")}
+for _vs, _va, _vq, _vg in EN_INV_MUZE_VITRIN:
+    _vv = _vt_by.get(_vs)
+    if not _vv: continue
+    _vw = resim(_vg, "en-vt-" + _vs, 420)
+    _vh = INV_ADRES + "muze/" + _vs + "/?lang=en"
+    _vl = f'<a class="inv-vid" href="https://www.youtube.com/shorts/{E(_vv["video_en"])}" rel="noopener">Watch the video</a>' if _vv.get("video_en") else ""
+    _en_vt_li += (f'<li class="kart inv"><a href="{E(_vh)}">' + (f'<img src="{_vw}" alt="" loading="lazy">' if _vw else "")
+      + f'<b>Case {_vv["no"]:02d} · {E(_va)}</b><span>{E(_vq)}</span><span class="etk">Open the case</span></a>' + _vl + '</li>')
 if _en_in_li:
     _en_in_ac = "Everyday objects, taken apart in 3D in your browser. Tap a part to see what it does. No install, no account."
     _en_in_og = "Floppy disk and USB stick, a disposable e-cigarette, a samovar and a kettle, and the Museum of Lost Tools. Take each one apart on screen."
@@ -734,6 +763,7 @@ if _en_in_li:
 <section class="en-pbas"><h1>What’s Inside?</h1>
 <p>{E(_en_in_ac)}</p></section>
 <ul class="kartlar">{_en_in_li}</ul>
+{('<h2 class="inv-agb">Museum of Lost Tools: display cases</h2><ul class="kartlar">' + _en_vt_li + '</ul>') if _en_vt_li else ""}
 </div></main>{_EN_ALT}""")
 # /icinde-ne-var/muze/<vitrin>/ kendi kanonik adresi, og'si ve anıyla açılan başlığıyla; metin HTML'de durur (JavaScript'e bağlı değil).
 # "yayinda": false olan vitrin üretilmez. Yerel önizleme: VITRIN_TASLAK=telefon python build.py (Merkez yayına alırken bayrağı true yapar).
@@ -758,12 +788,15 @@ _VT_CSS = ('<style>.vt-etiket{box-sizing:border-box;max-width:760px;margin:0 aut
   '.vt-etiket .vt-l{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:22px;font-size:16px}'
   '.vt-etiket a{color:#ffcb80;text-underline-offset:3px}.vt-etiket a:focus-visible{outline:3px solid #ffcb80;outline-offset:3px;border-radius:6px}'
   '.vt-etiket .vt-l a{display:inline-flex;align-items:center;min-height:44px}'
+  'html:not([lang="en"]) .vt-etiket .vt-en,html[lang="en"] .vt-etiket .vt-tr{display:none}'  # g150
   '.vt-etiket .vt-gir{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#e8a35a;color:#231b1b;font-weight:650;text-decoration:none}'
   '</style>')
 def _vt_etiket(v, muzede):
     k = f'Kayıp Aletler Müzesi · Vitrin {v["no"]:02d} · {v["ad"]}' + (f' · {v["donem"]}' if v.get("donem") else "")
     l = ([f'<a class="vt-gir" href="{MUZE_ADRES}">Müzeye girin</a>'] if (not muzede and v.get("muzede")) else [])  # vitrin müzeye girmeden düğme çıkmaz
-    if v.get("video"): l.append(f'<a href="https://www.youtube.com/shorts/{v["video"]}" rel="noopener">Kısa videoyu YouTube\'da izleyin</a>')
+    if v.get("video") and v.get("video_en"):  # g150: İngilizce modda (html lang=en) İngilizce video bağlantısı görünür, Türkçesi gizlenir; Türkçe modda tersi
+        l.append(f'<a class="vt-tr" href="https://www.youtube.com/shorts/{v["video"]}" rel="noopener">Kısa videoyu YouTube\'da izleyin</a><a class="vt-en" lang="en" href="https://www.youtube.com/shorts/{v["video_en"]}" rel="noopener">Watch the short video on YouTube</a>')
+    elif v.get("video"): l.append(f'<a href="https://www.youtube.com/shorts/{v["video"]}" rel="noopener">Kısa videoyu YouTube\'da izleyin</a>')
     l += [f'<a href="{MUZE_ADRES}">Müzenin girişi</a>' if muzede else "", f'<a href="{INV_ADRES}">İçinde Ne Var? bütün bölümler</a>']
     return (f'<div class="vt-wrap"><section class="vt-etiket" aria-labelledby="vt-b"><p class="vt-k">{E(k)}</p><h1 id="vt-b">{E(v["baslik"])}</h1>'
       + "".join(f'<p class="vt-ani">{E(p)}</p>' for p in v.get("ani") or []) + "".join(f'<p>{E(p)}</p>' for p in v.get("metin") or [])
