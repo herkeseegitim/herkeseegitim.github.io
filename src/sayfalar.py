@@ -3,6 +3,7 @@ BRANS_AD = {"fen":"Fen bilimleri","matematik":"Matematik","bilisim":"Bilişim te
 EK_YOLLAR = []
 def yaz(yol, icerik):
     p = os.path.join(OUT, yol.strip("/"), "index.html") if yol.endswith("/") else os.path.join(OUT, yol.strip("/"))
+    if "yy_ekle" in globals(): icerik = yy_ekle(icerik)  # g154: planlı video saati gelince açılır
     os.makedirs(os.path.dirname(p), exist_ok=True); open(p,"w",encoding="utf-8").write(icerik)
     if yol.endswith("/"): EK_YOLLAR.append(yol)
 def sayfa(baslik, aciklama, yol, govde, sema=None, yolcuk="", og=None, og_baslik=None, og_aciklama=None, alt=None):
@@ -600,13 +601,54 @@ yaz(_OC_YOL, _oc)
 _INV_YOL = os.path.join(KOK, "data", "icinde-ne-var", "bolumler.json")
 INV = json.load(open(_INV_YOL, encoding="utf-8")) if os.path.exists(_INV_YOL) else []
 INV_ADRES = "/icinde-ne-var/"
+# g154: planlı video saati gelince açılır (İdiye 13 Ara 16:15 "saati gelince açılıyordu"). data/planli.json'u Araclar/planli_site.py Kayit/durum.json'dan yazar
+# ("yuklendi" kanıtındaki YouTube kimliği + bölümün yayın saati; elle yazılmaz). Yer "muze/<n>": Kayıp Aletler Müzesi n. vitrin (Muze No<n> -> "video", Muze EN No<n> -> "video_en").
+# Saati gelmemiş Türkçe video: bağlantı data-yayin ile gizli, aynı gün "bu akşam 17.30'da" yazısı; saat gelince sayfadaki küçük betik açar (site.js cikti() kuralı, İstanbul saati).
+# Derleme saati yayını geçmişse bağlantı düz çıkar. Veride başka kimlik varsa veri korunur (UYARI). Saati gelmemiş İngilizce video eklenmez (EN gizleme yok).
+_PL_YOL = os.path.join(KOK, "data", "planli.json")
+PLANLI = json.load(open(_PL_YOL, encoding="utf-8")) if os.path.exists(_PL_YOL) else []
+_yy_n = datetime.datetime.now()
+YY_SIMDI = os.environ.get("SIMDI") or (_yy_n.strftime("%Y-%m-%dT%H:%M") if _yy_n.date() == BUGUN else BUGUN.isoformat() + "T00:00")
+def yy_bekliyor(t): return bool(t) and (t if len(t) > 10 else t + "T00:00") > YY_SIMDI
+def _yy_ek(t):  # saat ve dakikanın okunuşuna göre 'da/'de/'ta/'te
+    h, m = int(t[11:13]), int(t[14:16]); n = m if m else h
+    if n == 0: return "'da"
+    return "'" + ({1:"de",2:"de",3:"te",4:"te",5:"te",6:"da",7:"de",8:"de",9:"da"}[n % 10] if n % 10 else {1:"da",2:"de",3:"da",4:"ta",5:"de"}[n // 10])
+def yy_sar(el, t, ad, sinif=""):  # el: tek öğe (<a ...> ya da <button ...>); planlıysa gizli + aynı gün yazısı
+    if not t: return el
+    el = re.sub(r"^<(\w+)", lambda m: f'<{m.group(1)} data-yayin="{t}" data-yy hidden', el, count=1)
+    if ad is None: return el  # düğme: yazı yok, yalnız gizli
+    sc = f' class="{sinif}"' if sinif else ""
+    return el + f'<span{sc} data-yayin="{t}" data-yy="once" hidden>{(ad + " " if ad else "")}{("bu akşam" if int(t[11:13]) >= 17 else "bugün") if ad else ("Bu akşam" if int(t[11:13]) >= 17 else "Bugün")} {t[11:13]}.{t[14:16]}{_yy_ek(t)}</span>'
+YY_JS = ('/*yy*/(function(){function f(){var s=new Date(Date.now()+3*36e5).toISOString().slice(0,16);'
+  '[].forEach.call(document.querySelectorAll("[data-yy]"),function(e){var t=e.getAttribute("data-yayin"),c=t<=s;e.hidden=e.getAttribute("data-yy")==="once"?(c||t.slice(0,10)!==s.slice(0,10)):!c;});}'
+  'f();setInterval(f,30000);})();')
+YY_EK = '<style>[data-yy][hidden]{display:none!important}</style><script>' + YY_JS + '</script>'
+def yy_ekle(h):  # planlı öğe olan sayfaya açılma betiği; sayfada CSP varsa yalnız bu sayfanın script-src'sine betiğin özeti eklenir (öbür sayfalar bayt bayt aynı)
+    if " data-yy" not in h or "/*yy*/" in h: return h
+    h = h.replace("</body>", YY_EK + "</body>", 1)
+    if "Content-Security-Policy" in h:
+        assert "script-src 'self' " in h, "planlı video: CSP script-src bulunamadı"
+        h = h.replace("script-src 'self' ", "script-src 'self' 'sha256-" + base64.b64encode(hashlib.sha256(YY_JS.encode()).digest()).decode() + "' ", 1)
+    return h
+for _p in PLANLI:
+    assert re.fullmatch(r"[A-Za-z0-9_-]{11}", _p["video"]) and re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d", _p["yayin"]) and _p["dil"] in ("tr", "en"), "planli.json: kötü satır"
+    _m = re.fullmatch(r"muze/(\d+)", _p["yer"]); assert _m, "planli.json: bilinmeyen yer"
+    _hv = next((v for _b in INV if _b.get("slug") == "muze" for v in _b.get("vitrinler") or [] if str(v.get("no")) == _m.group(1)), None)
+    _al = "video" if _p["dil"] == "tr" else "video_en"
+    if not _hv: print(f"UYARI planli: {_p['bolum']}: vitrin {_m.group(1)} yok"); continue
+    if _p["dil"] == "en" and _hv.get(_al) == _p["video"]: continue  # İngilizce video veride zaten var
+    if _hv.get(_al) and _hv[_al] != _p["video"]: print(f"UYARI planli: {_p['bolum']}: veride {_hv[_al]}, durum.json {_p['video']}; veri korunur"); continue
+    if _p["dil"] == "en" and yy_bekliyor(_p["yayin"]): print(f"UYARI planli: {_p['bolum']}: İngilizce video saati gelmedi, eklenmedi"); continue
+    _hv[_al] = _p["video"]
+    if yy_bekliyor(_p["yayin"]): _hv["video_yayin"] = _p["yayin"]
 def _inv_video(b, dil_degis=False):  # dil_degis: İngilizceye geçebilen sayfada düğme yazıları html lang'a uyar (g137); tek dilli müze sayfaları bayt bayt aynı kalır
     if not b.get("video"): return ""
     _en_v = bool(dil_degis and b.get("video_en"))  # g150: İngilizce videosu olan bölümde kimlik tıklayınca html lang'a göre seçilir; düğme "▶ Video"
     _vid_js = ("'+(document.documentElement.lang===\"en\"?\"" + E(b["video_en"]) + "\":\"" + E(b["video"]) + "\")+'") if _en_v else E(b["video"])
     _en_lab = "" if _en_v else " (in Turkish)"
     return ('<style>#hev-ac{position:fixed;left:12px;bottom:80px;z-index:50;font:600 14px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;border:2px solid #2A2420;background:#FFC21A;color:#2A2420;cursor:pointer}@media (max-width:700px){#hev-ac{left:auto;right:10px;bottom:auto;top:132px;font-size:13px;padding:8px 12px}}</style>'
-      '<button type="button" id="hev-ac">▶ Videosu</button>'
+      + yy_sar('<button type="button" id="hev-ac">▶ Videosu</button>', b.get("video_yayin"), None) +
       '<dialog id="hev-d" style="position:fixed;inset:0;margin:auto;padding:0;border:0;background:#2A2420;border-radius:14px;max-width:96vw;max-height:96vh;height:fit-content;width:fit-content"><div style="display:flex;justify-content:flex-end;padding:6px"><button type="button" id="hev-k" style="font:600 14px system-ui,sans-serif;background:#F7F0E1;border:0;border-radius:999px;padding:8px 14px;cursor:pointer">Kapat</button></div><div id="hev-v" style="height:min(640px,82vh);aspect-ratio:9/16;max-width:92vw"></div></dialog>'
       '<script>(function(){var d=document.getElementById("hev-d"),v=document.getElementById("hev-v");document.getElementById("hev-ac").onclick=function(){v.innerHTML=\'<iframe src="https://www.youtube-nocookie.com/embed/' + _vid_js + '?autoplay=1&rel=0" title="Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="width:100%;height:100%;border:0"></iframe>\';d.showModal()};document.getElementById("hev-k").onclick=function(){d.close()};d.addEventListener("close",function(){v.innerHTML=""})' + (';var ab=document.getElementById("hev-ac"),kb=document.getElementById("hev-k"),de=document.documentElement;function dl(){var e=de.lang==="en";ab.textContent=e?"\\u25B6 Video' + _en_lab + '":"\\u25B6 Videosu";kb.textContent=e?"Close":"Kapat"}dl();new MutationObserver(dl).observe(de,{attributes:true,attributeFilter:["lang"]});' if dil_degis else '') + '})();</script>')
 def _inv_og(b):  # bağlantı önizlemesi: başlık, açıklama, görsel (bölüm kendi görselini og_gorsel ile verebilir)
@@ -633,7 +675,7 @@ def _muze_d(h):
 def _muze_ek(b):
     h = open(os.path.join(KOK, "data", b["ek"]), encoding="utf-8").read()
     if "/*hev-mesgul*/" in h:
-        m = [dict(no=v["no"], baslik=v["mesgul"]["baslik"], alt=v["mesgul"]["alt"], video=v.get("video")) for v in _mesgul_vitrinler(b)]
+        m = [dict(no=v["no"], baslik=v["mesgul"]["baslik"], alt=v["mesgul"]["alt"], video=None if v.get("video_yayin") else v.get("video")) for v in _mesgul_vitrinler(b)]
         h = h.replace("null/*hev-mesgul*/", json.dumps(m, ensure_ascii=False).replace("</", "<\\/") + "/*hev-mesgul*/", 1)
     if "/*hev-vitrin*/" in h:  # yayındaki vitrinler: kapı, koridor kutularını bunlara bağlar (Kaset sayfasında telefon, telefon sayfasında Kaset)
         _t = set(filter(None, os.environ.get("VITRIN_TASLAK", "").split(",")))
@@ -653,7 +695,7 @@ def _inv_vitrinler(b):
     li = ""
     for v in vl:
         kw = resim(v.get("kapak"), "vk-" + v["slug"], 320)
-        vid = (f'<a class="ivk-vd" href="https://www.youtube.com/shorts/{v["video"]}" rel="noopener" aria-label="{v["no"]}. vitrin, {E(v["ad"])}: videosu">Videosu</a>' if v.get("video") else "")
+        vid = (yy_sar(f'<a class="ivk-vd" href="https://www.youtube.com/shorts/{v["video"]}" rel="noopener" aria-label="{v["no"]}. vitrin, {E(v["ad"])}: videosu">Videosu</a>', v.get("video_yayin"), "", "ivk-vd") if v.get("video") else "")
         li += (f'<li class="ivk"><span class="ivk-tb">{v["no"]}. vitrin · {E(v["ad"])}</span>'
                f'<a class="ivk-a" href="{INV_ADRES}muze/{v["slug"]}/">' + (f'<img src="{kw}" alt="" width="320" height="230" loading="lazy">' if kw else "")
                + f'<span class="ivk-m"><b>{E(v["baslik"])}</b><span class="ivk-dn">{E(v.get("donem") or "")}</span></span></a>{vid}</li>')
@@ -807,8 +849,8 @@ def _vt_etiket(v, muzede):
     k = f'Kayıp Aletler Müzesi · Vitrin {v["no"]:02d} · {v["ad"]}' + (f' · {v["donem"]}' if v.get("donem") else "")
     l = ([f'<a class="vt-gir" href="{MUZE_ADRES}">Müzeye girin</a>'] if (not muzede and v.get("muzede")) else [])  # vitrin müzeye girmeden düğme çıkmaz
     if v.get("video") and v.get("video_en"):  # g150: İngilizce modda (html lang=en) İngilizce video bağlantısı görünür, Türkçesi gizlenir; Türkçe modda tersi
-        l.append(f'<a class="vt-tr" href="https://www.youtube.com/shorts/{v["video"]}" rel="noopener">Kısa videoyu YouTube\'da izleyin</a><a class="vt-en" lang="en" href="https://www.youtube.com/shorts/{v["video_en"]}" rel="noopener">Watch the short video on YouTube</a>')
-    elif v.get("video"): l.append(f'<a href="https://www.youtube.com/shorts/{v["video"]}" rel="noopener">Kısa videoyu YouTube\'da izleyin</a>')
+        l.append(yy_sar(f'<a class="vt-tr" href="https://www.youtube.com/shorts/{v["video"]}" rel="noopener">Kısa videoyu YouTube\'da izleyin</a>', v.get("video_yayin"), "Kısa video", "vt-tr") + f'<a class="vt-en" lang="en" href="https://www.youtube.com/shorts/{v["video_en"]}" rel="noopener">Watch the short video on YouTube</a>')
+    elif v.get("video"): l.append(yy_sar(f'<a href="https://www.youtube.com/shorts/{v["video"]}" rel="noopener">Kısa videoyu YouTube\'da izleyin</a>', v.get("video_yayin"), "Kısa video"))
     l += [f'<a href="{MUZE_ADRES}">Müzenin girişi</a>' if muzede else "", f'<a href="{INV_ADRES}">İçinde Ne Var? bütün bölümler</a>']
     return (f'<div class="vt-wrap"><section class="vt-etiket" aria-labelledby="vt-b"><p class="vt-k">{E(k)}</p><h1 id="vt-b">{E(v["baslik"])}</h1>'
       + "".join(f'<p class="vt-ani">{E(p)}</p>' for p in v.get("ani") or []) + "".join(f'<p>{E(p)}</p>' for p in v.get("metin") or [])
@@ -817,7 +859,7 @@ def _vt_etiket_en(v):  # g151: metinli etiket sayfasının İngilizce bloğu (vi
     e = v["en"]; k = f'Museum of Lost Tools · Case {v["no"]:02d} · {e["ad"]}' + (f' · {e["donem"]}' if e.get("donem") else "")
     l = ([f'<a class="vt-gir" href="{MUZE_ADRES}?lang=en">Enter the museum</a>'] if v.get("muzede") else [])
     if v.get("video_en"): l.append(f'<a href="https://www.youtube.com/shorts/{v["video_en"]}" rel="noopener">Watch the short video on YouTube</a>')
-    elif v.get("video"): l.append(f'<a href="https://www.youtube.com/shorts/{v["video"]}" rel="noopener">Watch the short video on YouTube (in Turkish)</a>')
+    elif v.get("video") and not v.get("video_yayin"): l.append(f'<a href="https://www.youtube.com/shorts/{v["video"]}" rel="noopener">Watch the short video on YouTube (in Turkish)</a>')  # g154: saati gelmemiş Türkçe video İngilizce blokta yok
     l.append('<a href="/en/inside/">What’s Inside? all sections</a>')
     return (f'<div class="vt-wrap vt-enb" lang="en" style="border:0"><section class="vt-etiket" aria-labelledby="vt-b-en"><p class="vt-k">{E(k)}</p><h1 id="vt-b-en">{E(e["baslik"])}</h1>'
       + "".join(f'<p class="vt-ani">{E(p)}</p>' for p in e.get("ani") or []) + "".join(f'<p>{E(p)}</p>' for p in e.get("metin") or [])
