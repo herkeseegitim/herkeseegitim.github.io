@@ -681,6 +681,8 @@ def _muze_ek(b):
         _t = set(filter(None, os.environ.get("VITRIN_TASLAK", "").split(",")))
         vt = [dict(no=v["no"], slug=v["slug"], ad=v["ad"], donem=v.get("donem") or "", url=INV_ADRES + "muze/" + v["slug"] + "/") for v in b.get("vitrinler") or [] if v.get("yayinda") or v["slug"] in _t]
         h = h.replace("null/*hev-vitrin*/", json.dumps(vt, ensure_ascii=False).replace("</", "<\\/") + "/*hev-vitrin*/", 1)
+    if 'var DISKET="' in h:  # g156: koridordaki Disket kutusu bölüm sayfasına (İngilizce kopyada ENY ile /en/inside/disket-usb/)
+        h = re.sub(r'var DISKET="[^"]*";', lambda m: "var DISKET=" + json.dumps(INV_ADRES + "disket-usb/") + ";", h, count=1)
     return h
 # Kısa adres sayacı (İdiye 14 Kas: müze GoatCounter'da görünmüyordu). Bölüm ve vitrin dosyalarında sayaç yok (build.py denetimi);
 # yalnız videolarda yazılan kısa adres sayfası, yönlendirmeden önce tek bir GoatCounter pikseli yollar (çerez yok, kimlik yok).
@@ -969,7 +971,7 @@ def _en_kopya_yaz(trs, eny, tb, ob, ac, og_png, _ogy, ust_ad, ust_y):
     if "/*hev-en*/" in e:  # müze dosyası: dil denetimi kalkar, iç bağlantılar İngilizce adreslere
         _q = 'if((Q.lang||Q.dil)!=="en")return;'; assert e.count(_q) == 1, ("g155: hev-en dil denetimi", trs); e = e.replace(_q, "", 1)
         _fx = 'function fixHref(v){if(typeof v!=="string")return v;'; assert e.count(_fx) == 1, ("g155: fixHref", trs)
-        e = e.replace(_fx, "var ENY=" + json.dumps(_EN_MUZE_Y) + ";" + _fx + 'var _k=v.split("#")[0];if(ENY[_k])return ENY[_k]+v.slice(_k.length);', 1)
+        e = e.replace(_fx, "var ENY=" + json.dumps(dict(_EN_MUZE_Y, **{_k: _y for _k, _y in EN_INV_Y.items() if _k == INV_ADRES + "disket-usb/"})) + ";" + _fx + 'var _k=v.split("#")[0];if(ENY[_k])return ENY[_k]+v.slice(_k.length);', 1)
     elif trs in EN_INV_Y:  # İçinde Ne Var bölüm dosyası: sorguda dil yoksa İngilizce açılır (sayfanın kendi dil düğmesi çalışmaya devam eder)
         _m = re.search(r"location\.search\.replace\(/\^\\\?/,''\)\.split\('&'\)\.forEach\(function\(kv\)\{.*?\}\);", e)
         assert _m and e.count(_m.group(0)) == 1, ("g155: sorgu ayrıştırma", trs)
