@@ -966,6 +966,8 @@ def _en_kopya_yaz(trs, eny, tb, ob, ac, og_png, _ogy, ust_ad, ust_y):
         "isPartOf":{"@type":"CollectionPage","name":ust_ad,"url":SITE+ust_y},"publisher":{"@id":SITE+"/#kurum"}}, ensure_ascii=False).replace("</","<\\/") + '</script>\n')
     e = e + "</head>" + hg
     assert e.count("<head>") == 1; e = e.replace("<head>", "<head><script>" + _EN_MUZE_YON.split("catch(e){}", 1)[1].replace("{Y}", eny).replace("{T}", trs) + "</script>", 1)
+    for _vs, _va, *_ in EN_INV_MUZE_VITRIN:  # g157: koridor verisine İngilizce ad; kapı çevrilmiş kutuyu bununla tanır (vitrin iki kez görünmez)
+        e = e.replace(f'"slug": "{_vs}", "ad": ', f'"slug": "{_vs}", "en": {json.dumps(_va, ensure_ascii=False)}, "ad": ')
     for _ty, _ey in _EN_MUZE_Y.items():  # koridor verisi (hev-vitrin) ve düz bağlantılar İngilizce adreslere
         e = e.replace(f'"url": "{_ty}"', f'"url": "{_ey}"').replace(f'href="{_ty}"', f'href="{_ey}"').replace(f'href="{_ty}?lang=en"', f'href="{_ey}"')
     if "/*hev-en*/" in e:  # müze dosyası: dil denetimi kalkar, iç bağlantılar İngilizce adreslere
