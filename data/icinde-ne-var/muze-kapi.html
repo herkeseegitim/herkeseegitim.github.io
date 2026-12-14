@@ -29,7 +29,7 @@ function vitrinler(l){
  Array.prototype.forEach.call(l.querySelectorAll(".ki"),function(d){var b=d.querySelector("b");if(!ref&&(d.classList.contains("bos")||(b&&/^Disket/.test(b.textContent.trim()))))ref=d;});
  VITRIN.forEach(function(v){
   if(v.slug===ilk)return;
-  var var_=null;Array.prototype.forEach.call(l.querySelectorAll(".ki"),function(d){var b=d.querySelector("b");if(b&&b.textContent.trim()===v.ad)var_=d;});
+  var var_=null;Array.prototype.forEach.call(l.querySelectorAll(".ki"),function(d){var b=d.querySelector("b");if(b&&(b.textContent.trim()===v.ad||(v.en&&b.textContent.trim()===v.en)))var_=d;});
   if(var_&&(var_.classList.contains("simdi")||var_.tagName==="A"))return;
   var a=document.createElement("a");a.className="ki";a.href=v.url;a.setAttribute("aria-label","Vitrin "+("0"+v.no).slice(-2)+", "+v.ad+": vitrini açın");
   a.innerHTML='<svg viewBox="0 0 36 27" aria-hidden="true" focusable="false" fill="none">'+(VK[v.slug]||'<rect x="4" y="3" width="28" height="21" rx="2"/>')+'</svg><div><b></b><span></span></div>';
