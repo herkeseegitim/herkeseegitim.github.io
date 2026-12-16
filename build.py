@@ -167,12 +167,23 @@ js = open(os.path.join(KOK,"src","site.js"),encoding="utf-8").read()
 open(os.path.join(OUT,"site.css"),"w",encoding="utf-8").write(css)
 open(os.path.join(OUT,"site.js"),"w",encoding="utf-8").write(js)
 
+# ---- avatar yalnız 3B (g158, İdiye 16 Ara 18:38; Kural Kartı 14 Ara 22:38): data/marka/avatar.png 3B avatarın 400x400 kopyasıdır.
+# Eski kapaklara çizilmiş 2B avatarın yeri data/marka/avatar-yerleri.json'da (kaynak dosya: merkez x, y, çap); kaynak kapak değişmez, 3B avatar üretimde üstüne konur.
+from PIL import ImageDraw
+_AV3 = Image.open(os.path.join(KOK,"data","marka","avatar.png")).convert("RGB")
+assert hashlib.md5(open(os.path.join(KOK,"data","marka","avatar.png"),"rb").read()).hexdigest() != "3ea3448e45a98e98e906154c62b416a3", "2B avatar kullanılmaz"
+_AV_YER = json.load(open(os.path.join(KOK,"data","marka","avatar-yerleri.json"),encoding="utf-8"))
+def avatarla(p):
+    im = Image.open(p); yer = _AV_YER.get(os.path.relpath(p, os.path.join(KOK,"data")).replace(os.sep,"/"))
+    if not yer: return im
+    x, y, c = yer; im = im.convert("RGB"); m = Image.new("L",(c*4,c*4)); ImageDraw.Draw(m).ellipse((4,4,c*4-5,c*4-5), fill=255)
+    im.paste(_AV3.resize((c,c),Image.LANCZOS),(round(x-c/2),round(y-c/2)),m.resize((c,c),Image.LANCZOS)); return im
 def resim(kaynak, ad, en, oran=None):
     """data/kapak altındaki png'yi webp'ye çevirir; yoksa None"""
     if not kaynak: return None
     p = kaynak if os.path.isabs(kaynak) else os.path.join(KOK,"data",kaynak)
     if not os.path.exists(p): return None
-    im = Image.open(p).convert("RGB"); im.thumbnail((en, en*2))
+    im = avatarla(p).convert("RGB"); im.thumbnail((en, en*2))
     hedef = f"img/{ad}.webp"; im.save(os.path.join(OUT,hedef), quality=78, method=6)
     return "/"+hedef
 for f,ad in [("marka/imza-acik.png","imza-acik"),("marka/imza.png","imza"),("marka/avatar.png","avatar"),("marka/logo.png","logo"),("marka/my-finch.png","my-finch")]:
@@ -181,6 +192,7 @@ for f,ad in [("marka/imza-acik.png","imza-acik"),("marka/imza.png","imza"),("mar
         im = Image.open(p); im.thumbnail((600,600)); im.save(os.path.join(OUT,"img",ad+".png"), optimize=True)
 for _p in ["paylas.png","paylas-2026.png","paylas-2026-en.png","paylas-icinde-ne-var.png"]:  # eski gönderiler için paylas.png yerinde kalır
     shutil.copy(os.path.join(KOK,"data","marka",_p), os.path.join(OUT,"img",_p))
+    if "marka/"+_p in _AV_YER: avatarla(os.path.join(KOK,"data","marka",_p)).save(os.path.join(OUT,"img",_p), optimize=True)
 LOGO_ACIK, LOGO, AVATAR = "/img/imza-acik.png", "/img/imza.png", "/img/avatar.png"
 
 for u in urunler: u["kapak_w"] = resim(u["kapak"], "urun-"+u["id"], 960)
@@ -218,7 +230,7 @@ def kisa_adres(url):
 DIL_ALT = [("tr","/"),("en","/en/"),("x-default","/")]
 import hashlib as _h
 SURUM = _h.sha1((open(os.path.join(KOK,"src","site.css"),encoding="utf-8").read()+open(os.path.join(KOK,"src","site.js"),encoding="utf-8").read()).encode()).hexdigest()[:8]
-OG_BOYLU = {"/img/paylas-2026.png","/img/paylas-2026-en.png"}  # varsayılan paylaşım görselleri 1200x630; sayfaya özgü görselin ölçüsü yazılmaz
+OG_BOYLU = {"/img/paylas-2026.png","/img/paylas-2026-en.png","/img/paylas-vitrin.jpg","/img/paylas-en-vitrin.jpg"}  # varsayılan paylaşım görselleri 1200x630; sayfaya özgü görselin ölçüsü yazılmaz
 OG_BOY = '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
 def _baslik_kisa(t, n=70):  # <title> için: çok uzunsa sondaki " | ..." parçaları atılır (og:title tam kalır)
     while len(t) > n and " | " in t: t = t.rsplit(" | ", 1)[0]
@@ -241,7 +253,7 @@ def bas(baslik, aciklama, yol, ek_head="", sema=None, og=None, dil="tr", alt=Non
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(og_baslik or baslik)}"><meta name="twitter:description" content="{E(og_aciklama or aciklama)}"><meta name="twitter:image" content="{SITE}{og}"><link rel="icon" href="/img/logo.png">
 <script>document.documentElement.className+=" js"</script><link rel="stylesheet" href="/site.css?v={SURUM}"><link rel="alternate" type="application/rss+xml" title="{"Herkese Eğitim updates" if dil=="en" else "Herkese Eğitim yenilikler"}" href="/yenilikler.xml">{ek_head}{s}</head><body><a class="atla" href="#ana">{"Skip to content" if dil=="en" else "İçeriğe geç"}</a>"""
 
-NAV = '<nav aria-label="Ana menü"><a href="/atolyeler/">Atölyeler</a><a href="/araclar/">Araçlar</a><a href="/videolar/">Videolar</a><a href="/atasozleri/">Atasözleri</a><a href="/icinde-ne-var/">İçinde Ne Var?</a><a href="/bilinmeyen/">Bilinmeyenin Kutusu</a><a href="/canta/">Çanta</a><a href="/hakkinda/">Hakkında</a><a class="dil" href="/en/" hreflang="en" lang="en">EN</a></nav>'
+NAV = '<nav aria-label="Ana menü"><a href="/araclar/">Araçlar</a><a href="/icinde-ne-var/">Müze</a><a href="/bilinmeyen/">Bilinmeyenin Kutusu</a><a href="/atasozleri/">Atasözleri</a><a href="/videolar/">Videolar</a><a href="/hakkinda/">Hakkında</a><a class="dil" href="/en/" hreflang="en" lang="en">EN</a></nav>'
 def ust_koyu():
     return f'<header class="ust koyu"><div class="w"><a class="logo" href="/"><img src="{LOGO}" alt="Herkese Eğitim ana sayfa" width="200" height="46"></a>{NAV}</div></header>'
 ALT = f"""<footer class="cikis"><div class="w">
@@ -260,7 +272,7 @@ __ODEV__
 <p class="miknatis-not" aria-hidden="true">Mıknatısları tahtada gezdirebilirsiniz.</p></div></div>
 
 <div class="cikis-alt"><img class="imza" src="{LOGO_ACIK}" alt="Herkese Eğitim" width="200" height="46">
-<ul><li><a href="mailto:herkeseegitimtek@gmail.com">herkeseegitimtek@gmail.com</a></li><li><a href="/konu/">Konu önerin</a></li><li><a href="/hakkinda/">Hakkında</a></li><li><a href="/gizlilik/">Gizlilik</a></li></ul></div>
+<ul><li><a href="mailto:herkeseegitimtek@gmail.com">herkeseegitimtek@gmail.com</a></li><li><a href="/atolyeler/">Atölyeler</a></li><li><a href="/canta/">Çanta</a></li><li><a href="/konu/">Konu önerin</a></li><li><a href="/hakkinda/">Hakkında</a></li><li><a href="/gizlilik/">Gizlilik</a></li></ul></div>
 <p class="kucuk finch-not"><span style="display:inline-flex;gap:8px;align-items:center"><img src="/img/my-finch.png" alt="" width="24" height="24" style="border-radius:50%">Claude ile birlikte hazırlandı</span></p>
 <p class="kucuk">Bu site çerez kullanmaz; ziyaretler kişisel veri toplanmadan sayılır. YouTube videoları siz dokunana kadar yüklenmez. © 2026 Herkese Eğitim</p></div></footer>
 <dialog class="kare" id="kare" aria-labelledby="kare-b"><div class="ic"><h2 id="kare-b">Tahtada aç</h2><div class="qr"></div><p class="adres"></p><p>Adresi tahtadaki tarayıcıya yazın. Öğrenciler karekodu kendi cihazıyla okutabilir.</p><div class="eyl"><a class="dugme kir ac" href="#">Bu cihazda aç</a><button class="dugme acik kapat" type="button">Kapat</button></div></div></dialog>
@@ -369,6 +381,7 @@ DIZI = {"tahmin":("3 saniyede tahmin et","Günlük hayattan bir soru, 3 saniye d
 
 # ---- arama dizini
 ara = []
+ara.append(dict(t="arac", tl="Araç", b="Vitrin", a="Chrome eklentisi", k="araç X kaydedilenler yer işaretleri bookmark arama raf", u="/vitrin/"))  # g158
 for u in urunler:
     ara.append(dict(t="atolye" if u["tur"]=="atolye" else "arac", tl={"atolye":"Atölye","arac":"Araç","oyun":"Oyun"}[u["tur"]], b=u["ad"], a=u["sinif"]+(" · yakında" if u["durum"]!="yayinda" else ""), k=("atölye " if u["tur"]=="atolye" else "araç ")+u["kisa"]+" "+u["ne"]+" "+" ".join(u["kazanim"]), u=urun_sayfa(u)))
 for a in atasozleri:
@@ -433,7 +446,9 @@ cumalar = "".join(
     f'<li class="{"simdi" if t is cuma else ("gelecek" if datetime.date.fromisoformat(t["tarih"])>BUGUN else "")}"><time datetime="{t["tarih"]}">{tarih_tr(t["tarih"])}</time><b>{E(t["baslik"])}</b><span>{E(t.get("not") or "")}</span></li>'
     for t in takvim)
 
+exec(open(os.path.join(KOK,"src","vitrin.py"),encoding="utf-8").read())  # g158: Vitrin eklentisi verisi ve sayfaları
 exec(open(os.path.join(KOK,"src","sayfalar.py"),encoding="utf-8").read())
+vitrin_sayfalari()
 canta_dosyalar = [u for u in urunler if u.get("canta") and u["durum"]=="yayinda"]
 canta_ad = "Herkese Egitim cantasi.zip"
 if canta_dosyalar:
@@ -479,7 +494,7 @@ def yol_band(k):
     return f'<div class="yol-band yb-{k}" id="{k}"><div class="w"><h2>{ad}</h2><p>{ne}</p></div></div>'
 _kapilar = [
  ("merak", [("Bugünün atasözü", soz_sayfa(bugun_soz) if bugun_soz else "/atasozleri/"), ("Günün sorusu", "#gunun")] + ([("Kayıp Aletler Müzesi", "#muze")] if VITRINLER else ([("İçinde Ne Var?", INV_ADRES)] if globals().get("_inv_k") else []))),
- ("ogretmen", [("NotebookLM adım adım", "#notebooklm"), ("Padlet ve Padlet Arcade adım adım", "#padlet"), ("Wordwall adım adım", "#wordwall"), ("Kitaplık", "#kitaplik"), ("Size uygun olanı seçin", "#kapi")]),
+ ("ogretmen", [("ÇizTahta eklentisi", "#eklentiler"), ("NotebookLM adım adım", "#notebooklm"), ("Padlet ve Padlet Arcade adım adım", "#padlet"), ("Wordwall adım adım", "#wordwall"), ("Kitaplık", "#kitaplik"), ("Size uygun olanı seçin", "#kapi")]),
  ("ogrenci", [("Atölyeler", "#atolyeler"), ("Velilere not", "#ogr-not")]),
 ]
 yollar_html = '<nav class="yollar" aria-label="Kimin için"><div class="w">' + "".join(
@@ -525,7 +540,7 @@ sema_ana[0]["@graph"].extend({"@type":"CreativeWorkSeries","name":D["ad"],"alter
   for D,alt in [(NOTEBOOKLM,["Gemini Notebook adım adım","NotebookLM nasıl kullanılır"]),(PADLET,["Padlet adım adım","Padlet Arcade adım adım"]),(WORDWALL,["Wordwall nasıl kullanılır"])])
 # ---- Maaşım Ne Olacak? (tek dosyalık araç, data/maasim/; İdiye 7 Kas 18:23 "siteye yükle"). İndirme bağlantısı yok (İdiye kararı); sayaçsız.
 os.makedirs(os.path.join(OUT,"maasim"), exist_ok=True)
-for _k,_f in [("maasim-onizleme-memur.png","onizleme-memur.png"),("maasim-onizleme-memur.png","onizleme.png")]: shutil.copy(os.path.join(KOK,"data",_k), os.path.join(OUT,"maasim",_f))
+for _k,_f in [("maasim-onizleme-memur.png","onizleme-memur.png"),("maasim-onizleme-memur.png","onizleme.png")]: avatarla(os.path.join(KOK,"data",_k)).save(os.path.join(OUT,"maasim",_f), optimize=True)
 # İdiye 11 Kas: önizleme "SSK, Bağ-Kur ve memur emeklileri için"; yeni adla (paylaşım önbelleği eskiyi tutmasın), eski adres de yeni resmi verir
 _mh = open(os.path.join(KOK,"data","maasim.html"),encoding="utf-8").read()
 assert _mh.count("https://herkeseegitim.com/maasim/onizleme.png") == 1
@@ -643,14 +658,8 @@ arac_html = (f'<section class="arac-serit" id="araclar-serit" aria-labelledby="a
   f'<div class="as-kartlar">{"".join(_kartlar)}</div></div>'
   f'<script type="application/json" id="arac-veri">{arac_veri}</script></section>')
 BILINMEYEN_KAPAK = resim(os.path.join(KOK,"bilinmeyen","og.png"),"bilinmeyenin-kutusu",640)  # ana sayfa vitrini: Bilinmeyenin Kutusu kartı (g121)
-IKI_YOL_KAPAK = resim(os.path.join(KOK,"data","kapak","iki-yol-vitrin.png"),"iki-yol-vitrin",640)  # ana sayfa vitrini: İki Yol kartı (g128, İdiye 5 Ara 18:20); görsel No. 2 kapağının iki yarısı yan yana
-_em_k = next((v.get("kapak_w") for v in videolar if v.get("dizi")=="emin-misin" and v.get("kapak_w")), None)
-EMIN_NOT = (f'<a class="cuma-not" href="/emin-misin/">' + (f'<img src="{_em_k}" alt="">' if _em_k else "")
-  + '<small>Kısa video dizisi</small><b>Emin misin?</b><span>Yapay zekânın cevabını kaynağından kontrol etmek.</span></a>') if _em_k else ""  # g146
-IKI_YOL_NOT = (f'<a class="cuma-not iy-not" href="/iki-yol/">' + (f'<img src="{IKI_YOL_KAPAK}" alt="">' if IKI_YOL_KAPAK else "")
-  + '<small>Kısa video dizisi</small><b>İki Yol</b><span>Aynı çocuk, iki ayrı yol. Yıllar sonra ne oldu?</span></a>') if any(v.get("dizi")=="iki-yol" for v in videolar) else ""
 ana = bas("Herkese Eğitim: geçmişin bilgeliği, bugünün teknolojisi",
-  ACIKLAMA+" Eskinin bekleyişleri, unutulan sözcükler, eski aletler, kâğıt hikâyeler ve iki ayrı yoldan büyüyen aynı çocuk.", "/", sema=sema_ana, alt=DIL_ALT) + f'''
+  ACIKLAMA+" Eskinin bekleyişleri, unutulan sözcükler, eski aletler, kâğıt hikâyeler ve iki ayrı yoldan büyüyen aynı çocuk.", "/", sema=sema_ana, alt=DIL_ALT, ek_head=ANA_KART_CSS) + f'''
 <header class="ust"><div class="w"><a class="logo" href="/"><img src="{LOGO_ACIK}" alt="Herkese Eğitim ana sayfa" width="200" height="46"></a>{NAV}</div></header>
 <main id="ana">
 <section class="sahne" aria-labelledby="h1"><div class="arka" aria-hidden="true"><div class="duvar gece">{"".join(duvar)}</div><div class="gunkat"><div class="duvar gun">{"".join(duvar).replace(' loading="lazy"',"")}</div></div><div class="ortu"></div></div>
@@ -663,11 +672,11 @@ ana = bas("Herkese Eğitim: geçmişin bilgeliği, bugünün teknolojisi",
 <a class="izledin" id="izledin" href="#" hidden><img src="{AVATAR}" alt=""><div><small class="iz-k"></small><b class="iz-b"></b><span class="iz-i"></span></div></a>
 </div></div>
 <div class="cuma-grup">
-<a class="cuma-not" href="/bilinmeyen/">{f'<img src="{BILINMEYEN_KAPAK}" alt="">' if BILINMEYEN_KAPAK else ""}<small>Web sayfası</small><b>Bilinmeyenin Kutusu</b><span>Bir konu yazın, insanlığın o konuda hâlâ bilmediğini öğrenin.</span><span class="bul">Buldunuz. Kutuyu açabilirsiniz.</span></a>
-<a class="cuma-not" href="#notebooklm">{f'<img src="{NOTEBOOKLM["kapak_w"]}" alt="">' if NOTEBOOKLM.get("kapak_w") else ""}<small>YouTube dizisi</small><b>{E(NOTEBOOKLM["ad"])}</b><span>{len(NOTEBOOKLM["bolumler"])} bölüm, 2026 arayüzü</span></a>
+{VITRIN_NOT}
+{MUZE_NOT}
+<a class="cuma-not" href="/bilinmeyen/">{f'<img src="{BILINMEYEN_KAPAK}" alt="">' if BILINMEYEN_KAPAK else ""}<small>Web sayfası</small><b>Bilinmeyenin Kutusu</b><span>Bir konu yazın, insanlığın o konuda hâlâ bilmediğini öğrenin.</span></a>
 <a class="cuma-not" href="{urun_sayfa(UR["atasozu-oyunu"])}">{f'<img src="{UR["atasozu-oyunu"]["kapak_w"]}" alt="">' if UR["atasozu-oyunu"].get("kapak_w") else ""}<small>Oyun</small><b>{E(UR["atasozu-oyunu"]["ad"])}</b><span>{E(UR["atasozu-oyunu"]["kisa"])}</span></a>
-{IKI_YOL_NOT}
-{EMIN_NOT}
+<a class="cuma-not" href="#notebooklm">{f'<img src="{NOTEBOOKLM["kapak_w"]}" alt="">' if NOTEBOOKLM.get("kapak_w") else ""}<small>YouTube dizisi</small><b>{E(NOTEBOOKLM["ad"])}</b><span>{len(NOTEBOOKLM["bolumler"])} bölüm, 2026 arayüzü</span></a>
 </div>
 <div class="cetvel" role="toolbar" aria-label="Tahta"><button type="button" id="t-kalem" aria-pressed="false">Kalem</button><button type="button" id="t-temizle">Temizle</button><button type="button" id="t-ses" aria-pressed="false">Ses</button><span class="ipucu" id="t-ipucu">Bu sayfa da bir tahta. Kalemi alın, yazın.</span></div>
 </section>
@@ -680,6 +689,7 @@ ana = bas("Herkese Eğitim: geçmişin bilgeliği, bugünün teknolojisi",
 {yol_band("ogrenci")}
 {ogrenci_html}
 {yol_band("ogretmen")}
+{eklenti_html}
 {padlet_html}
 {kapi_html}
 {hafta_html}
@@ -810,6 +820,7 @@ open(os.path.join(OUT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="U
 L = [f"# Herkese Eğitim\n\n> {ACIKLAMA}\n\n{MISYON}\n\nİdiye Ökten'in ücretsiz paylaşımları: tahtada açılan araçlar, MEB öğrenme çıktılarına bağlı atölyeler, tahmin soruları, atasözleri ve özel gün videoları. Site: {SITE}/\n\nİdiye Ökten eğitim teknolojileri alanında çalışır. İletişim: herkeseegitimtek@gmail.com. YouTube: @egitimtek.\n\n## Araçlar, atölyeler, oyunlar\n"]
 for u in urunler:
     L.append(f"- [{u['ad']}]({SITE}{urun_sayfa(u)}): {u['kisa']} Kimin için: {u['sinif']}." + (f" Öğrenme çıktısı: {', '.join(u['kazanim'])}." if u['kazanim'] else "") + (f" Adres: {u['url']}" if u['durum']=='yayinda' and u['url'] else f" Tarayıcıda oynayın: {SITE}{u['oyna']}" if u.get('oyna') else ("" if u['durum']=='yayinda' else f" Yayın: {u['lansman']}." if u.get('lansman') else " Yakında.")))
+L.append(f"- [Vitrin]({SITE}/vitrin/): {VITRIN_TR['kisa']} Chrome eklentisi, ücretsiz. İngilizce sayfa: {SITE}/en/vitrin/. Mağaza: {VITRIN_URL}")
 L.append("\n## YouTube dizileri\n")
 for D in (NOTEBOOKLM, PADLET, WORDWALL):
     L.append(f"- {D['ad']}: {D['kisa']}" + (f" Liste: {D['liste']}" if D['liste'] else ""))
@@ -826,6 +837,14 @@ for v in videolar: L.append(f"- {v.get('baslik')} ({DIZI.get(v.get('dizi'),('Vid
 L.append("\n## Takvim\n")
 for t in takvim: L.append(f"- {t['tarih']}: {t['baslik']}" + (f" ({t['not']})" if t.get('not') else ""))
 open(os.path.join(OUT,"llms.txt"),"w",encoding="utf-8").write("\n".join(L)+"\n")
+# g158: sayfanın içine gömülü 2B avatar (İçinde Ne Var? sayfaları 112 px PNG, Maaşım 96 ve 192 px JPEG) 3B olur; base64 metninin md5'iyle tanınır
+_AV_GOMULU = {}; _AV_ESKI = {'43eccc9d92ebeea47e1dc116a5f11768': 112, '413e7d1d32247bfa40fbe472a6535097': 96, 'e6800c95cefa7f9f88d2943c33752e7e': 192}
+def _av_gomulu(m):
+    t, k = m.group(1), hashlib.md5(m.group(2).encode()).hexdigest()
+    if k not in _AV_ESKI: return m.group(0)
+    if k not in _AV_GOMULU:
+        import io; b = io.BytesIO(); n = _AV_ESKI[k]; _AV3.resize((n,n),Image.LANCZOS).save(b, "PNG" if t=="png" else "JPEG", **({"optimize":True} if t=="png" else {"quality":88})); _AV_GOMULU[k] = base64.b64encode(b.getvalue()).decode()
+    return f"data:image/{t};base64,{_AV_GOMULU[k]}"
 def _yol_cevir(m):
     parca = m.group(1).split(" / ")
     ic = []
@@ -848,6 +867,7 @@ for _k,_d,_ds in os.walk(OUT):
             _p = os.path.join(_k,_f); _h = open(_p,encoding="utf-8").read()
             _y = re.sub(r'<p class="yol">(.*?)</p>', _yol_cevir, _h)
             _y = re.sub(r'<a ([^>]*?)>', _dis_sekme, _y)
+            if "base64," in _y: _y = re.sub(r"data:image/(png|jpeg);base64,([A-Za-z0-9+/=]{800,60000})(?=[^A-Za-z0-9+/=])", _av_gomulu, _y)
             if _y != _h: open(_p,"w",encoding="utf-8").write(_y)
 open(os.path.join(OUT,".nojekyll"),"w").write("")
 # ---- arama dizini eki (g129): dizinde olmayan Türkçe içerik sayfaları (sınıf, branş, İçinde Ne Var?) ve İngilizce sayfalar; noindex sayfalar girmez
