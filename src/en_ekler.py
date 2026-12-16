@@ -45,19 +45,19 @@ EN_TOOLS = {
 _EN_TOOLS_KARTLI = [k for k in EN_TOOLS_SIRA if UR[k]["durum"] == "yayinda"]
 _en_vsrc = {v["id"]: v for v in videolar_en}; _en_vsrc.update({k: v for k, v in VBY.items() if k not in _en_vsrc})
 def _en_tool_yol(k): return f"/en/tools/{EN_TOOLS[k]['slug']}/"
-_EN_TOOLS_AC = "Free classroom tools, workshops and games from Türkiye. They open in your browser. Nothing to install, no account."
+_EN_TOOLS_AC = "Free classroom tools, workshops and games from Türkiye. They open in your browser. Most need no install, none asks for an account."
 _en_t_li = "".join(
   f'<li class="kart"><a href="{_en_tool_yol(k)}"><span class="kart-soru">{E(EN_TOOLS[k]["kisa"])}</span><b>{E(EN_TOOLS[k]["ad"])}</b><span>{E(EN_TOOLS[k]["sinif"])}</span><span class="etk">{E(EN_TOOLS[k]["etk"])}</span></a></li>'
   for k in _EN_TOOLS_KARTLI)
 _yeni("/en/tools/", bas("Tools | Herkese Eğitim", _EN_TOOLS_AC, "/en/tools/",
   sema=[{"@context":"https://schema.org","@type":"CollectionPage","name":"Tools","description":_EN_TOOLS_AC,"inLanguage":"en","url":SITE+"/en/tools/",
-         "hasPart":[{"@type":"CreativeWork","name":EN_TOOLS[k]["ad"],"url":SITE+_en_tool_yol(k),"inLanguage":"en"} for k in _EN_TOOLS_KARTLI]}],
+         "hasPart":[{"@type":"CreativeWork","name":EN_TOOLS[k]["ad"],"url":SITE+_en_tool_yol(k),"inLanguage":"en"} for k in _EN_TOOLS_KARTLI] + [{"@type":"CreativeWork","name":"Vitrin","url":SITE+"/en/vitrin/","inLanguage":"en"}]}],
   dil="en", alt=[("en", "/en/tools/")]) + _EN_UST + f"""
 <main id="ana" class="sayfa en"><div class="w">
 {_en_yol(("Tools", None))}
 <section class="en-pbas"><h1>Tools</h1>
 <p>{E(_EN_TOOLS_AC)}</p></section>
-<ul class="kartlar">{_en_t_li}</ul>
+<ul class="kartlar">{VITRIN_EN_LI}{_en_t_li}</ul>
 </div></main>{_EN_ALT}""")
 for k in _EN_TOOLS_KARTLI:
     u = UR[k]; d = EN_TOOLS[k]; yol = _en_tool_yol(k)

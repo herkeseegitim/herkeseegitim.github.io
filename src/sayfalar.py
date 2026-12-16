@@ -22,6 +22,8 @@ def son_ad(l):
     return y[-1]['ad'] if y else '-'
 # g147 (İdiye 12 Ara 22:19 "öğretmen olabilir"): bağlantısız /ogretmenim/ Araçlar sayfasının altında görünür
 _OGR_NOT = '<h2 class="ara-b">Öğretmenler için</h2><p class="ats-trs"><a href="/ogretmenim/">Öğretmene hediye: isimli Öğretmenler Günü kartı, adından şarkı ve video</a></p>'
+# g158: menüde Atölyeler ayrı durmaz, Araçlar sayfasının içinde
+_ARAC_ATL = '<h2 class="ara-b">Atölyeler ve oyunlar</h2><ul class="kartlar">' + "".join(kart(u) for u in urunler if u["tur"] in ("atolye","oyun")) + '</ul><p class="ats-trs"><a href="/atolyeler/">Sınıfa ya da branşa göre süzün</a></p>'
 # liste sayfaları
 for yol, turler, baslik, ac in [("/atolyeler/",("atolye","oyun"),"Atölyeler","MEB öğrenme çıktılarına bağlı atölyeler ve oyunlar. Sınıfa ya da branşa göre süzün."),
                                 ("/araclar/",("arac",),"Araçlar","Tahtada ve tarayıcıda açılan araçlar.")]:
@@ -32,7 +34,7 @@ for yol, turler, baslik, ac in [("/atolyeler/",("atolye","oyun"),"Atölyeler","M
     if len(l) > 3:
         suzgec = '<div class="suzgec" role="group" aria-label="Süz"><button type="button" data-s="" aria-pressed="true">Hepsi</button>' + "".join(f'<button type="button" data-s="sinif:{x}" aria-pressed="false">{x}. sınıf</button>' for x in sinif_) + "".join(f'<button type="button" data-s="brans:{x}" aria-pressed="false">{E(BRANS_AD.get(x,x))}</button>' for x in brans_) + '</div>'
     sema = [{"@context":"https://schema.org","@type":"CollectionPage","name":baslik,"url":SITE+yol,"hasPart":[{"@type":"CreativeWork","name":u["ad"],"url":SITE+urun_sayfa(u)} for u in l]}]
-    yaz(yol, sayfa(f"{baslik} | Herkese Eğitim", ac, yol, lbas(baslik, ac, [("Defter", baslik), ("İçinde", f"{len(l)} {baslik.lower()[:-3] if False else ('atölye ve oyun' if 'atolye' in turler else 'araç')}"), ("Son eklenen", E(son_ad(l)))]) + f'{suzgec}<ul class="kartlar">{"".join(kart(u) for u in l)}</ul>' + (_OGR_NOT if yol == "/araclar/" else ""), sema, f" / {baslik}"))
+    yaz(yol, sayfa(f"{baslik} | Herkese Eğitim", ac, yol, lbas(baslik, ac, [("Defter", baslik), ("İçinde", f"{len(l) + (yol == '/araclar/')} {baslik.lower()[:-3] if False else ('atölye ve oyun' if 'atolye' in turler else 'araç')}"), ("Son eklenen", "Vitrin" if yol == "/araclar/" else E(son_ad(l)))]) + f'{suzgec}<ul class="kartlar">{VITRIN_LI if yol == "/araclar/" else ""}{"".join(kart(u) for u in l)}</ul>' + (_ARAC_ATL + _OGR_NOT if yol == "/araclar/" else ""), sema, f" / {baslik}"))
 
 # sınıf ve branş sayfaları
 sinif_hepsi = sorted({x for u in urunler for x in u["siniflar"] if x!="hepsi"}, key=int)
@@ -238,7 +240,7 @@ for _a, _b in [("<p class=\"cikis-b\">Zil çaldı</p>", "<p class=\"cikis-b\">Th
                ("Yarın yine buradayız. Çıkmadan bir ödev:", "See you tomorrow. One piece of homework before you go:"),
                ('aria-label="Sosyal medya"', 'aria-label="Social media"'),
                ("Mıknatısları tahtada gezdirebilirsiniz.", "You can move the magnets around the board."),
-               ('<li><a href="/konu/">Konu önerin</a></li><li><a href="/hakkinda/">Hakkında</a></li><li><a href="/gizlilik/">Gizlilik</a></li>',
+               ('<li><a href="/atolyeler/">Atölyeler</a></li><li><a href="/canta/">Çanta</a></li><li><a href="/konu/">Konu önerin</a></li><li><a href="/hakkinda/">Hakkında</a></li><li><a href="/gizlilik/">Gizlilik</a></li>',
                 '<li><a href="/en/about/">About</a></li><li><a href="/" hreflang="tr" lang="tr">Türkçe</a></li>'),
                ("Bu site çerez kullanmaz; ziyaretler kişisel veri toplanmadan sayılır. YouTube videoları siz dokunana kadar yüklenmez.", "No cookies. Visits are counted without collecting personal data. YouTube videos load only when you tap them.")]:
     assert _a in _EN_ALT, ("EN sayfa sonu", _a)
@@ -735,7 +737,7 @@ for b in INV:
         open(_ky, "w", encoding="utf-8").write(f'<!DOCTYPE html>\n<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{E(b["ad"])} | İçinde Ne Var?</title><meta name="robots" content="noindex"><link rel="canonical" href="{SITE}{_hd}"><script>{_kisa_sayac("/" + b["kisa_adres"] + "/")}(function(){{var q=location.search.replace(/([?&])lang=/,"$1dil=");if(!/[?&]dil=/.test(q)&&!/^tr/i.test(navigator.language||""))q=(q?q+"&":"?")+"dil=en";setTimeout(function(){{location.replace("{_hd}"+q)}},150)}})()</script><meta http-equiv="refresh" content="1; url={_hd}"></head><body style="font:18px/1.5 system-ui,sans-serif;padding:24px;background:#F7F0E1;color:#2A2420"><p><a href="{_hd}">{E(b["ad"])}: sayfayı açın</a>{_en}</p></body></html>\n')
     b["kapak_w"] = resim(b.get("kapak"), "inv-" + b["slug"], 420)
     if b.get("one_cikan"):  # öne çıkan giriş: liste sayfasında en üstte büyük kart
-        _bw = resim(b.get("kapak"), "inv-" + b["slug"] + "-b", 960)
+        _bw = resim("icinde-ne-var/muze-koridor-genis.png" if b["slug"] == "muze" else b.get("kapak"), "inv-" + b["slug"] + ("-koridor" if b["slug"] == "muze" else "-b"), 960)  # g158: kartta tek alet değil, müzenin kendisi
         _inv_one = (f'<a class="inv-one" href="{INV_ADRES}{b["slug"]}/">' + (f'<img src="{_bw}" alt="" width="960" height="504">' if _bw else "")
           + f'<span class="inv-one-m"><span class="inv-one-no">{b["no"]:02d} · İçinde Ne Var?</span><b>{E(b["ad"])}</b><span class="inv-one-a">{E(b["kisa"])}</span><span class="dugme">{E(b.get("etiket") or "Sayfayı açın")}</span></span></a>'
           + _inv_vitrinler(b))
