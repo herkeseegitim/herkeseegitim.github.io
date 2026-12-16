@@ -438,10 +438,19 @@ _eb_dizi = "".join([
  _eb_satir(2, "/videolar/#d-unutulmaya", "ClAZvVzsNaY", "Fading Words", "Unutulmaya yüz tutmuş sözcükler", "Old Turkish words few people use today. Guess the meaning, then see the word."),
  _eb_satir(3, "/iki-yol/", "l_whzqR34QI", "Stories", "Hikâye", "Short illustrated stories from the old neighbourhood: the grocer's ledger, and the same child on two different paths."),
  _eb_satir(4, "/en/museum/", None, "The Museum of Lost Tools", "Kayıp Aletler Müzesi", "A small online museum of things we stopped using: the cassette, the telephone, the encyclopedia, the ball mouse.", lab='<span class="ebl ebl-en">English page</span>')])
+# g159 (İdiye 16 Ara 19:30): Vitrin kartı ve menü bağlantısı. Biçim yalnız bu sayfada; site.css değişmez (bütün sayfaların ?v= sürümü aynı kalır).
+_EB_VT_CSS = ("<style>.ebvt{display:grid;grid-template-columns:220px minmax(0,1fr) auto;gap:8px 24px;align-items:center;margin-top:22px;padding:16px 24px 16px 16px;border-radius:14px;background:#FFF4DE;color:#2A1C10}"
+  ".ebvt img{width:100%;height:auto;display:block;border-radius:10px}.ebvt small{display:block;font-size:15px;font-weight:700;color:#6B4A00}.ebvt h2{font-size:30px;font-weight:800;line-height:1.1;margin:2px 0 6px;color:#2A1C10}.ebvt p{font-size:18px;line-height:1.4;max-width:46ch}"
+  ".ebvt .ebvd{display:flex;flex-direction:column;align-items:center;gap:4px}.eb .ebvt .ebd{background:#1F5A73;color:#FFF4DE;white-space:nowrap}.ebvt .ebvs{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;font-size:17px;font-weight:700;color:#1F5A73}"
+  "@media (max-width:900px){.ebvt{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px 16px;padding:16px}.ebvt .ebvd{grid-column:1/-1;align-items:stretch}.ebvt .ebvs{justify-content:center}}</style>")
+_eb_vitrin = (f'<section class="ebvt" aria-labelledby="eb-vt"><img src="{_VT_G["kart"]}" alt="" width="440" height="280"><div><small>New. Free Chrome extension</small><h2 id="eb-vt">Vitrin</h2>'
+  f'<p>{E(VITRIN_EN["kisa"])} Vitrin sorts your bookmarks onto shelves by topic.</p></div>'
+  f'<div class="ebvd"><a class="ebd" href="{VITRIN_URL}">Get it on Chrome Web Store</a><a class="ebvs" href="/en/vitrin/">See how it works</a></div></section>')
 _en = bas("Herkese Eğitim: yesterday's wisdom, today's technology",
   EN_SLOGAN + ": free classroom tools and short videos from Türkiye, for using technology well, ethically and where it fits.",
-  "/en/", sema=_en_sema, dil="en", alt=DIL_ALT) + f'''<div class="eb"><header class="ebt"><a class="logo" href="/en/"><img src="{LOGO_ACIK}" alt="Herkese Eğitim, English home" width="200" height="46"></a><nav aria-label="Main"><a class="ebopt" href="#english">In English</a><a class="ebopt" href="#turkish">In Turkish</a><a href="/en/tools/">Tools</a><a href="/en/unknown/">The Box of the Unknown</a><a href="/en/inside/">What’s Inside?</a><a href="/en/about/">About</a><a class="dil" href="/" hreflang="tr" lang="tr">Türkçe</a></nav></header>
-<main id="ana" class="ebw"><div class="ebhd"><div><h1>{E(EN_SLOGAN)}</h1><p class="ebsub">Free classroom tools and short videos from Türkiye. Nothing to install, no account.</p></div></div>
+  "/en/", ek_head=_EB_VT_CSS, sema=_en_sema, dil="en", alt=DIL_ALT) + f'''<div class="eb"><header class="ebt"><a class="logo" href="/en/"><img src="{LOGO_ACIK}" alt="Herkese Eğitim, English home" width="200" height="46"></a><nav aria-label="Main"><a href="/en/tools/">Tools</a><a href="/en/vitrin/">Vitrin</a><a href="/en/inside/">Museum</a><a href="/en/unknown/">The Box of the Unknown</a><a href="#english">Videos</a><a href="/en/about/">About</a><a class="dil" href="/" hreflang="tr" lang="tr">Türkçe</a></nav></header>
+<main id="ana" class="ebw"><div class="ebhd"><div><h1>{E(EN_SLOGAN)}</h1><p class="ebsub">Free classroom tools and short videos from Türkiye. Most need no install, none asks for an account.</p></div></div>
+{_eb_vitrin}
 <section class="ebst" aria-label="A Turkish proverb, word by word"><p class="ebk"><span>A Turkish proverb, word by word. Tap a word.</span><button id="eb-again" type="button">Start over</button></p>
 <p class="ebsw" lang="tr">{_eb_sw}</p><p class="eblit" id="eb-lit">In English: <b>A cheese ship doesn't move with talk</b></p>
 <p class="ebeq">Closest English saying: {E(_a5["en"]["equivalent"])} <a href="/en/proverbs/">More Turkish proverbs</a></p></section>

@@ -4,14 +4,16 @@ VITRIN_URL = "https://chromewebstore.google.com/detail/vitrin-x-kaydedilenleri/m
 os.makedirs(os.path.join(OUT, "vitrin"), exist_ok=True)
 shutil.copy(os.path.join(KOK, "data", "vitrin", "vitrin-en.mp4"), os.path.join(OUT, "vitrin", "vitrin-en.mp4"))
 shutil.copy(os.path.join(KOK, "data", "vitrin", "icon-128.png"), os.path.join(OUT, "img", "vitrin-simge.png"))
-for _a, _b in (("og-tr.png", "paylas-vitrin.jpg"), ("og-en.png", "paylas-en-vitrin.jpg")):
-    Image.open(os.path.join(KOK, "data", "vitrin", _a)).convert("RGB").save(os.path.join(OUT, "img", _b), quality=88, optimize=True, progressive=True)
-_VT_G = {k: resim(f"vitrin/{f}.png", "vitrin-eklenti-" + k, 1280) for k, f in (("raflar", "1-shelves"), ("muze", "2-museum-room"), ("arama", "3-search"), ("gonderi", "4-post"), ("poster", "poster"))}
+# g159 (İdiye 16 Ara 19:32): Vitrin görselleri yalnız mağaza görselleri (X Kaydet Ext). Paylaşım görseli: marquee kırpılmadan 1200x630'a, boşluk kendi zemin rengiyle.
+_vt_m = Image.open(os.path.join(KOK, "data", "vitrin", "marquee.png")).convert("RGB"); assert _vt_m.size == (1400, 560), "Vitrin: marquee 1400x560 olmalı"
+_vt_og = Image.new("RGB", (1200, 630), _vt_m.getpixel((2, 2))); _vt_og.paste(_vt_m.resize((1200, 480), Image.LANCZOS), (0, 75))
+for _b in ("paylas-vitrin.jpg", "paylas-en-vitrin.jpg"): _vt_og.save(os.path.join(OUT, "img", _b), quality=92, optimize=True, progressive=True)
+_VT_G = {k: resim(f"vitrin/{f}.png", "vitrin-eklenti-" + k, 1280) for k, f in (("raflar", "1-shelves"), ("muze", "2-museum-room"), ("arama", "3-search"), ("gonderi", "4-post"), ("poster", "poster"), ("kart", "small-promo"), ("ust", "marquee"))}
 VITRIN_TR = dict(kisa="X’te kaydettiklerinizi saniyede bulun.",
   ne="Beğendiğiniz gönderiyi kaydedersiniz, sonra uzun bir listede kaybolur. Vitrin, X’te kaydettiklerinizi konularına göre raflara dizer ve aranabilir yapar.")
 VITRIN_EN = dict(kisa="Find anything you saved on X in a second.",
   ne="You save posts on X because they matter. Then they disappear into a long list. Vitrin turns your X bookmarks into a small library you can search.")
-VITRIN_NOT = (f'<a class="cuma-not iy-not" href="/vitrin/"><img src="{_VT_G["raflar"]}" alt=""><small>Yeni · Chrome eklentisi</small><b>Vitrin</b>'
+VITRIN_NOT = (f'<a class="cuma-not iy-not" href="/vitrin/"><img src="{_VT_G["kart"]}" alt=""><small>Yeni · Chrome eklentisi</small><b>Vitrin</b>'
   f'<span>{E(VITRIN_TR["kisa"])}</span><span class="bul">Buldunuz. Vitrin’i açabilirsiniz.</span></a>')
 _mz_k = resim("icinde-ne-var/muze-koridor.png", "muze-koridor", 640)
 MUZE_NOT = f'<a class="cuma-not" href="/icinde-ne-var/muze/"><img src="{_mz_k}" alt=""><small>Çevrimiçi müze</small><b>Kayıp Aletler Müzesi</b><span>Vitrine girin, aletin içini açın, bugünküyle karşılaştırın.</span></a>'
@@ -25,7 +27,8 @@ eklenti_html = (f'<section class="blm" id="eklentiler" aria-labelledby="ek-b" st
   + f'<div style="flex:1 1 260px;min-width:0"><small>Chrome eklentisi</small><h3 id="ek-b" style="font-size:1.5em;margin:4px 0 6px"><a href="{urun_sayfa(_ek_u)}">{E(_ek_u["ad"])}</a></h3><p style="margin:0 0 14px">{E(_ek_u["kisa"])}</p>'
   + f'<p style="display:flex;gap:12px;flex-wrap:wrap;margin:0"><a class="dugme kir" href="{E(_ek_u["url"])}">Chrome’a ekleyin</a><a class="dugme acik" href="{urun_sayfa(_ek_u)}">Nasıl kullanılır</a></p></div></div></div></section>')
 
-_VT_CSS_S = ("<style>.vx-bas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;margin:0 0 56px}"
+_VT_CSS_S = ("<style>.vx-ust{margin:0 0 24px;background:#0F1419;border-radius:14px;overflow:hidden}.vx-ust img{display:block;width:100%;max-width:740px;height:auto;margin:0 auto}@media (min-width:901px){.vx-bas{align-items:start!important}}"
+  ".vx-bas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;margin:0 0 56px}"
   ".vx-ad{display:flex;align-items:center;gap:16px;margin:0 0 14px}.vx-ad img{width:64px;height:64px}.vx-ad h1{margin:0}"
   ".vx-k{font-size:clamp(22px,2.4vw,28px);line-height:1.25;font-weight:650;margin:0 0 12px;max-width:22em}.vx-bas p{max-width:34em}"
   ".vx-d{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 10px}.vx-n{font-size:16px;color:var(--yum);margin:0}"
@@ -37,23 +40,24 @@ _VT_CSS_S = ("<style>.vx-bas{display:grid;grid-template-columns:minmax(0,1fr) mi
 def _vx_govde(d):
     li = "".join(f'<li><img src="{_VT_G[k]}" alt="{E(alt)}" width="1280" height="800" loading="lazy"><h2>{E(b)}</h2><p>{E(p)}</p></li>' for k, b, p, alt in d["gorsel"])
     ad = "".join(f"<li>{x}</li>" for x in d["baslama"]); gz = "".join(f"<p>{E(x)}</p>" for x in d["gizli"])
-    return f'''<section class="vx-bas"><div><div class="vx-ad"><img src="/img/vitrin-simge.png" alt="" width="64" height="64"><h1>Vitrin</h1></div>
+    return f'''<p class="vx-ust"><img src="{_VT_G["ust"]}" alt="{E(d["ust_alt"])}" width="1400" height="560"></p>
+<section class="vx-bas"><div><div class="vx-ad"><img src="/img/vitrin-simge.png" alt="" width="64" height="64"><h1>Vitrin</h1></div>
 <p class="vx-k">{E(d["kisa"].rstrip("."))}</p><p>{E(d["ne"])}</p>
 <p class="vx-d"><a class="dugme kir" href="{VITRIN_URL}">{E(d["dugme"])}</a></p><p class="vx-n">{E(d["altnot"])}</p></div>
 <figure class="vx-v"><video controls playsinline preload="none" poster="{_VT_G["poster"]}" width="1080" height="1080" aria-label="{E(d["video_ad"])}"><source src="/vitrin/vitrin-en.mp4" type="video/mp4"></video><figcaption>{E(d["video_alt"])}</figcaption></figure></section>
 <ul class="vx-l">{li}</ul>
 <div class="vx-a"><div class="kutu"><h2>{E(d["b_bas"])}</h2><ul>{ad}</ul></div><div class="kutu"><h2>{E(d["b_giz"])}</h2>{gz}</div></div>
 <p style="margin-top:28px;font-size:16px">{E(d["xcorp"])}</p>'''
-_VX_TR = dict(VITRIN_TR, dugme="Chrome’a ekleyin", altnot="Ücretsiz. Bilgisayardaki Chrome için.", video_ad="Vitrin tanıtım videosu", video_alt="Tanıtım, 33 saniye. Sesi ve yazıları İngilizce.",
+_VX_TR = dict(VITRIN_TR, ust_alt="Vitrin mağaza görseli: solda Vitrin adı, sağda raf görünümü", dugme="Chrome’a ekleyin", altnot="Ücretsiz. Bilgisayardaki Chrome için.", video_ad="Vitrin tanıtım videosu", video_alt="Tanıtım, 33 saniye. Sesi ve yazıları İngilizce.",
   gorsel=[("raflar", "Raflar kendiliğinden dizilir", "Her zamanki gibi X’te kaydedersiniz. Vitrin yeni kaydı konusuna göre bir rafa koyar; uygun raf yoksa yenisini açar.", "Vitrin’in raf görünümü: Müzeler, Öğretim fikirleri ve öbür raflar"),
-    ("arama", "Kaydettiğiniz her sözcükte arar", "Kişiye, tarihe, videolu ya da bağlantılı gönderiye göre daraltabilirsiniz.", "Arama kutusunda mosaic yazılı, altında iki sonuç"),
+    ("arama", "Kaydettiğiniz her sözcükte arar", "Kişiye, tarihe, videolu ya da bağlantılı gönderiye göre daraltabilirsiniz.", "Arama kutusunda mosaic yazılı, altında 14 sonuç yazıyor"),
     ("muze", "Her raf bir oda", "Müze görünümünde rafların içinde gezersiniz. İsterseniz listeye geçersiniz.", "Müze görünümünde Museums rafı, duvarda üç gönderi"),
     ("gonderi", "Gönderiye not eklenir", "Kullandığınız gönderiyi işaretler, tek dokunuşla X’te açarsınız.", "Açılmış gönderi: raf seçimi, not alanı, X’te aç düğmesi")],
   b_bas="Nasıl başlanır", baslama=["Eklentiyi Chrome’a ekleyin.", "X’te Yer İşaretleri sayfasını açın, “Tümünü Vitrin’e al” düğmesine basın.", "Yeni kaydettiklerinizi Vitrin kendisi alır. Kütüphaneyi açmak için araç çubuğundaki simgesine tıklayın.", "Menüden yedek dosyası alıp başka bir cihaza taşıyabilirsiniz.", "Türkçe dahil dokuz dilde kullanılır."],
   b_giz="Gizlilik", gizli=["Vitrin X sayfasını okur ve kaydettiklerinizi bu bilgisayardaki tarayıcınızda tutar. Hesap, sunucu, reklam ve takip yok. X’te sizin adınıza bir şey paylaşmaz, beğenmez, değiştirmez.",
     "Kaydettiğiniz bir gönderinin metni ya da görseli eksikse Vitrin onu api.fxtwitter.com adresinden ister. Yalnız gönderiyi paylaşan hesabın adı ve gönderinin numarası gider."],
   xcorp="Vitrin bağımsız bir projedir; X Corp ile bağlantılı değildir.")
-_VX_EN = dict(VITRIN_EN, dugme="Add to Chrome", altnot="Free. For Chrome on a computer.", video_ad="Vitrin intro video", video_alt="A 33-second tour, with sound.",
+_VX_EN = dict(VITRIN_EN, ust_alt="Vitrin. Your X bookmarks, on shelves. One search away.", dugme="Add to Chrome", altnot="Free. For Chrome on a computer.", video_ad="Vitrin intro video", video_alt="A 33-second tour, with sound.",
   gorsel=[("raflar", "Shelves are made for you", "Save on X, like always. Vitrin puts each new bookmark on the right shelf by topic. If nothing fits, it opens a new shelf.", "Vitrin shelf view with Museums, Teaching ideas, AI in class and Coding shelves"),
     ("arama", "Search every word you saved", "Narrow it down by person, date, video or link.", "Searching for mosaic: 14 results, the word highlighted in each post"),
     ("muze", "Every shelf is a room", "In Museum view you walk through your shelves. Prefer rows? Switch to List.", "Museum view: the Museums shelf with three posts on the wall"),
