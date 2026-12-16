@@ -429,8 +429,9 @@ _eb_film = "".join([
  _eb_kare("/en/proverbs/stretch-your-feet-according-to-your-quilt/", "i782m2_LpRU", "Stretch your feet according to your quilt", "Turkish proverb No. 6", "English subtitles", tr="Ayağını yorganına göre uzat"),
  _eb_kare("/en/proverbs/in-a-village-with-many-roosters/", "wnPAGstIWMA", "In a village with many roosters, morning comes late", "Turkish proverb No. 1", "English subtitles", tr="Horozu çok olan köyde sabah geç olur"),
  _eb_kare("https://www.youtube.com/watch?v=0sBRSeLuk8s", "0sBRSeLuk8s", "Who made this proof? Superintelligence?", "Sounds true, isn't it No. 1", "In English")])
+_eb_mzk = resim("icinde-ne-var/muze-koridor-en.png", "muze-koridor-en", 640)  # g161: kartta tek alet değil, müzenin kendisi; tabela İngilizce (vitrinler /en/museum/ sahnelerinden)
 def _eb_satir(n, href, vid, ad, tr, ne, ek="", lab='<span class="ebl ebl-tr">in Turkish</span>'):
-    k = (VBY.get(vid) or {}).get("kapak_w") if vid else "/img/inv-muze.webp"
+    k = (VBY.get(vid) or {}).get("kapak_w") if vid else _eb_mzk
     assert k, vid
     return f'<a class="ebrow" href="{E(href)}"><span class="n">{n}</span><img src="{E(k)}" alt="" loading="lazy" width="120" height="90"><div><h3>{E(ad)}</h3><div class="t" lang="tr">{E(tr)}</div><p>{E(ne)}</p>{ek}</div>{lab}</a>'
 _eb_dizi = "".join([
