@@ -35,6 +35,11 @@ def _dogrula(v):
         if x.get("slug"): assert re.fullmatch(r"[a-z0-9-]+", x["slug"]), x["slug"]
         if x.get("video"): assert re.fullmatch(r"[\w-]{6,20}", x["video"]), x["video"]
 _dogrula(veri)
+# g163: "acilis" (YYYY-AA-GGTSS:DD, İstanbul) yazılı planlı video ve atasözü, saati gelmeden hiçbir sayfaya girmez; saatten sonraki ilk üretimde (en geç gece 00:10) kendisi girer.
+_an = datetime.datetime.now(); _an = os.environ.get("SIMDI") or (_an.strftime("%Y-%m-%dT%H:%M") if _an.date() == BUGUN else BUGUN.isoformat() + "T00:00")
+for _l in ("videolar", "atasozleri"):
+    for _x in veri.get(_l, []): assert not _x.get("acilis") or re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d", _x["acilis"]), ("acilis biçimi", _x)
+    veri[_l] = [_x for _x in veri.get(_l, []) if not _x.get("acilis") or _x["acilis"] <= _an]
 
 # ---- ürünler: anlatım ve kapı eşlemesi burada; adres, video, tarih veriden gelir
 URUN = {
@@ -82,7 +87,7 @@ def kp(i):
 # Kayıt: {"id", "baslik" (YouTube başlığı aynen), "tarih" (YYYY-AA-GG), "no" (bölüm no), "tr" (aynı bölümün Türkçe video kimliği, varsa)}; kapak data/kapak/<id>.png (562x1000).
 # Dizi başlığın son " | " parçasından: "| Two Ways" -> two-ways. Tarihi gelmemiş kayıt sitede görünmez.
 DIZI_SON_EN = {"Two Ways":"two-ways"}
-IKI_LISTE = {"0sBRSeLuk8s", "ydp5nstgcnI"}  # g150: İngilizce sesli, Türkçe "dogru-bilinen-yanlislar" listesinde de duran video
+IKI_LISTE = {"0sBRSeLuk8s", "ydp5nstgcnI", "zeDfP75mf7o"}  # g150: İngilizce sesli, Türkçe "dogru-bilinen-yanlislar" listesinde de duran video
 _tr_v, _en_v = [], list(veri.get("videolar_en", []))
 for v in veri.get("videolar", []):
     if re.split(r"\s+\|\s+", v.get("baslik") or "")[-1].strip() in DIZI_SON_EN:
