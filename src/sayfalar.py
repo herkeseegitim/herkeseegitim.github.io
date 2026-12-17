@@ -249,6 +249,8 @@ _EN_ALT = _EN_ALT.replace(">Claude ile birlikte hazırlandı</a>", ">Made togeth
 if _oh: _EN_ALT = _EN_ALT.replace(_oh, _en_odev)
 assert "Bugünün ödevi" not in _EN_ALT and "Zil çaldı" not in _EN_ALT
 _EN_ALT_OC = _EN_ALT  # /en/outside-check/ sayfasına dokunulmaz (g140): eski altbilgi
+_oc49 = next((x["en"] for x in _soz_en if x.get("no") == 49), None)  # g160: o sayfanın altındaki günün sözü No. 49'da sabit; yeni söz eklenince sayfa bayt bayt aynı kalır
+if _bugun_en and _oc49: _EN_ALT_OC = _EN_ALT_OC.replace(en_soz(_bugun_en["en"]), en_soz(_oc49)).replace(E(_bugun_en["en"]["literal"]), E(_oc49["literal"]))
 _EN_ALT = _EN_ALT.replace('<li><a href="/en/about/">About</a></li>', '<li><a href="/en/about/">About</a></li><li><a href="/en/privacy/">Privacy</a></li>')  # g140: gizlilik bağlantısı (Türkçe altbilgide de var)
 assert "/en/privacy/" in _EN_ALT
 _EV_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg>'
@@ -779,11 +781,11 @@ EN_INV = [
    og_baslik="What’s inside a disposable vape? | What’s Inside?", og_aciklama="Take it apart on screen: a disposable e-cigarette, part by part. Not water vapor.")),
  ("semaver-su-isiticisi", dict(ad="Samovar & kettle", soru="How does a kettle switch itself off when the water boils?", kisa="Take a samovar and an electric kettle apart in 3D. Press Boil and watch the disc snap.", etk="Open it and take it apart", dil=True,
    og_baslik="How does a kettle switch itself off when the water boils? | What’s Inside?", og_aciklama="Take a coal samovar and a cordless kettle apart on screen. Press Boil and watch the bimetal disc click.")),
- ("muze", dict(ad="Museum of Lost Tools", soru="Why is there a pencil next to this cassette?", kisa="Display cases: cassette, rotary phone, encyclopedia, ball mouse, photo film. Open each one up and compare it with today.", etk="Enter the museum", dil=True,
+ ("muze", dict(ad="Museum of Lost Tools", soru="A cassette, a rotary phone, a ball mouse: open each one up.", kisa="Display cases: cassette, rotary phone, encyclopedia, ball mouse, photo film. Open each one up and compare it with today.", etk="Enter the museum", dil=True,
    og_baslik="Why is there a pencil next to this cassette? | Museum of Lost Tools", og_aciklama="Open up the cassette, wind the tape with a pencil, and compare old with new.")),
 ]
 # g150: /en/inside/ kartlarında Türkçe yazılı kapak görünmez (kural g148); İngilizce ya da yazısız 1200x675 görseller. Müze vitrin kartları sonra buraya eklenir.
-EN_INV_GORSEL = {"disket-usb": "icinde-ne-var/en-disket-usb.png", "puff": "icinde-ne-var/en-puff.png", "semaver-su-isiticisi": "icinde-ne-var/en-semaver-su-isiticisi.png", "muze": "icinde-ne-var/en-muze.png"}
+EN_INV_GORSEL = {"disket-usb": "icinde-ne-var/en-disket-usb.png", "puff": "icinde-ne-var/en-puff.png", "semaver-su-isiticisi": "icinde-ne-var/en-semaver-su-isiticisi.png", "muze": "icinde-ne-var/muze-koridor-en.png"}
 # g150: müze vitrin kartları (/en/inside/ "Museum display cases"). Yalnız yayındaki vitrin çıkar; görsel yazısız kırpım; İngilizce videosu (vitrin "video_en") varsa bağlantı.
 EN_INV_MUZE_VITRIN = [
  ("kaset", "Cassette", "Why is there a pencil next to this cassette?", "icinde-ne-var/en-vitrin-kaset.png"),
@@ -985,6 +987,7 @@ def _en_kopya_yaz(trs, eny, tb, ob, ac, og_png, _ogy, ust_ad, ust_y):
     if "/*hev-en*/" in e:  # müze dosyası: dil denetimi kalkar, iç bağlantılar İngilizce adreslere
         _q = 'if((Q.lang||Q.dil)!=="en")return;'; assert e.count(_q) == 1, ("g155: hev-en dil denetimi", trs); e = e.replace(_q, "", 1)
         _fx = 'function fixHref(v){if(typeof v!=="string")return v;'; assert e.count(_fx) == 1, ("g155: fixHref", trs)
+        if eny == EN_MUZE: _dn = 'var DON="/icinde-ne-var/";'; assert e.count(_dn) == 1, ("g163: müze geri bağlantısı", trs); e = e.replace(_dn, 'var DON="/en/inside/";', 1)  # g163: /en/museum/ sol üst geri bağlantısı İngilizce sayfaya (betik a.href ile yazdığı için fixHref görmüyordu)
         e = e.replace(_fx, "var ENY=" + json.dumps(dict(_EN_MUZE_Y, **{_k: _y for _k, _y in EN_INV_Y.items() if _k == INV_ADRES + "disket-usb/"})) + ";" + _fx + 'var _k=v.split("#")[0];if(ENY[_k])return ENY[_k]+v.slice(_k.length);', 1)
     elif trs in EN_INV_Y:  # İçinde Ne Var bölüm dosyası: sorguda dil yoksa İngilizce açılır (sayfanın kendi dil düğmesi çalışmaya devam eder)
         _m = re.search(r"location\.search\.replace\(/\^\\\?/,''\)\.split\('&'\)\.forEach\(function\(kv\)\{.*?\}\);", e)
