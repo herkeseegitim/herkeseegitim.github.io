@@ -987,7 +987,10 @@ def _en_kopya_yaz(trs, eny, tb, ob, ac, og_png, _ogy, ust_ad, ust_y):
     if "/*hev-en*/" in e:  # müze dosyası: dil denetimi kalkar, iç bağlantılar İngilizce adreslere
         _q = 'if((Q.lang||Q.dil)!=="en")return;'; assert e.count(_q) == 1, ("g155: hev-en dil denetimi", trs); e = e.replace(_q, "", 1)
         _fx = 'function fixHref(v){if(typeof v!=="string")return v;'; assert e.count(_fx) == 1, ("g155: fixHref", trs)
-        if eny == EN_MUZE: _dn = 'var DON="/icinde-ne-var/";'; assert e.count(_dn) == 1, ("g163: müze geri bağlantısı", trs); e = e.replace(_dn, 'var DON="/en/inside/";', 1)  # g163: /en/museum/ sol üst geri bağlantısı İngilizce sayfaya (betik a.href ile yazdığı için fixHref görmüyordu)
+        _dn = 'var DON="/icinde-ne-var/";'; assert e.count(_dn) == 1, ("g163: müze geri bağlantısı", trs); e = e.replace(_dn, 'var DON="/en/inside/";', 1)  # g163, g165: bütün İngilizce müze sayfalarında sol üst geri bağlantısı İngilizce sayfaya (betik a.href ile yazdığı için fixHref görmüyordu)
+        e = re.sub(r'<a class="vt-tr"[^>]*>.*?</a>', "", e, flags=re.S)  # g165: gizli Türkçe video bağlantısı İngilizce kopyada yok
+        for _vv in (_muze or {}).get("vitrinler") or []:  # g165: kalan Türkçe video bağlantıları (Kaset öneri defteri) İngilizcesine
+            if _vv.get("video") and _vv.get("video_en"): e = e.replace("youtube.com/shorts/" + _vv["video"], "youtube.com/shorts/" + _vv["video_en"])
         e = e.replace(_fx, "var ENY=" + json.dumps(dict(_EN_MUZE_Y, **{_k: _y for _k, _y in EN_INV_Y.items() if _k == INV_ADRES + "disket-usb/"})) + ";" + _fx + 'var _k=v.split("#")[0];if(ENY[_k])return ENY[_k]+v.slice(_k.length);', 1)
     elif trs in EN_INV_Y:  # İçinde Ne Var bölüm dosyası: sorguda dil yoksa İngilizce açılır (sayfanın kendi dil düğmesi çalışmaya devam eder)
         _m = re.search(r"location\.search\.replace\(/\^\\\?/,''\)\.split\('&'\)\.forEach\(function\(kv\)\{.*?\}\);", e)
