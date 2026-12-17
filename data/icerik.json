@@ -2967,6 +2967,139 @@
     "tt": null,
     "x": null
    }
+  },
+  {
+   "id": "Wi7FREZ7eE0",
+   "baslik": "Başka bir çocukla oynarken bu çocuk ne yaptı? | İki Yol",
+   "dizi": "iki-yol",
+   "urun": null,
+   "tarih": "2026-12-13",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "dYpCkFlqXdM",
+   "baslik": "Torba neden açılmıyor? | Atasözlerimizi Yaşatalım No. 50",
+   "dizi": "atasozu",
+   "urun": null,
+   "tarih": "2026-12-13",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "QKLkGOZRCU8",
+   "baslik": "ChatGPT'nin Kaşağı özetinde neler yanlış? | Emin misin? No. 2",
+   "dizi": "emin-misin",
+   "urun": null,
+   "tarih": "2026-12-13",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "huqdgBKFvLc",
+   "baslik": "Mikrofon eline gelince bu çocuk ne yaptı? | İki Yol",
+   "dizi": "iki-yol",
+   "urun": null,
+   "tarih": "2026-12-14",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "p_LhiNWDkJc",
+   "baslik": "Söküğü kim dikecek? | Atasözlerimizi Yaşatalım No. 51",
+   "dizi": "atasozu",
+   "urun": null,
+   "tarih": "2026-12-14",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "4zbFUxC-OXw",
+   "baslik": "Tespit aracı \"%90 yapay zekâ\" dedi. Kesin mi? | Hangisi Gerçek? No. 3",
+   "dizi": "dogru-bilinen-yanlislar",
+   "urun": null,
+   "tarih": "2026-12-15",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "UdXui86WvHg",
+   "baslik": "Kulesi devrilince bu çocuk ne yaptı? | İki Yol",
+   "dizi": "iki-yol",
+   "urun": null,
+   "tarih": "2026-12-15",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "1qRzufwnmqc",
+   "baslik": "Bu baca neden eğri? | Atasözlerimizi Yaşatalım No. 52",
+   "dizi": "atasozu",
+   "urun": null,
+   "tarih": "2026-12-15",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "-LPf-SDBeCQ",
+   "baslik": "Gitar cızırdayınca bu çocuk ne yaptı? | İki Yol",
+   "dizi": "iki-yol",
+   "urun": null,
+   "tarih": "2026-12-16",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "OEbpfFxlkts",
+   "baslik": "Bu kıvılcım ne yapacak? | Atasözlerimizi Yaşatalım No. 53",
+   "dizi": "atasozu",
+   "urun": null,
+   "tarih": "2026-12-16",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "SWaVhj3arkM",
+   "baslik": "Rüzgâr bu taşı oynatabilir mi? | Atasözlerimizi Yaşatalım No. 54",
+   "dizi": "atasozu",
+   "urun": null,
+   "tarih": "2026-12-17",
+   "acilis": "2026-12-17T20:30",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
   }
  ],
  "videolar_en": [
@@ -3093,6 +3226,13 @@
    "baslik": "A free app that builds keyboard skills in primary school | YazTahta",
    "tarih": "2026-10-21",
    "dizi": "tools"
+  },
+  {
+   "id": "zeDfP75mf7o",
+   "baslik": "Claude updates this site every morning | Herkese Eğitim",
+   "tarih": "2026-11-01",
+   "dizi": "tools",
+   "etiket": "Herkese Eğitim"
   }
  ],
  "atasozleri": [
@@ -3591,6 +3731,52 @@
    "sozcuk": null,
    "video": "OpxfH-f7fkw",
    "tarih": "2026-12-12"
+  },
+  {
+   "no": 50,
+   "soz": "Serçeden korkan darı ekmez.",
+   "soru": "Torba neden açılmıyor?",
+   "anlam": "Tehlikeleri gözde büyüterek işe girişmekte çekingen davrananlar amaçlarına ulaşamazlar.",
+   "sozcuk": null,
+   "video": "dYpCkFlqXdM",
+   "tarih": "2026-12-13"
+  },
+  {
+   "no": 51,
+   "soz": "Terzi kendi söküğünü dikemez.",
+   "soru": "Söküğü kim dikecek?",
+   "anlam": "İnsanlar başkalarına yaptıkları hizmetleri kendilerine yapamazlar.",
+   "sozcuk": null,
+   "video": "p_LhiNWDkJc",
+   "tarih": "2026-12-14"
+  },
+  {
+   "no": 52,
+   "soz": "Baca eğri de olsa duman doğru çıkar.",
+   "soru": "Bu baca neden eğri?",
+   "anlam": "Yaradılıştan iyi ve doğru olan kimse, ne denli elverişsiz ortam içinde bulunursa bulunsun niteliğini yitirmez.",
+   "sozcuk": null,
+   "video": "1qRzufwnmqc",
+   "tarih": "2026-12-15"
+  },
+  {
+   "no": 53,
+   "soz": "Az ateş çok odunu yakar.",
+   "soru": "Bu kıvılcım ne yapacak?",
+   "anlam": "Az sayıda kötü insan, çok sayıda iyi insanın başını belaya sokabilir.",
+   "sozcuk": null,
+   "video": "OEbpfFxlkts",
+   "tarih": "2026-12-16"
+  },
+  {
+   "no": 54,
+   "soz": "Taş yerinde ağırdır.",
+   "soru": "Rüzgâr bu taşı oynatabilir mi?",
+   "anlam": "Herkesin, her şeyin kendi çevresinde önem taşıdığını anlatan bir söz.",
+   "sozcuk": null,
+   "video": "SWaVhj3arkM",
+   "tarih": "2026-12-17",
+   "acilis": "2026-12-17T20:30"
   }
  ],
  "takvim": [
