@@ -769,7 +769,7 @@ if _inv_k:
 # içerik ?lang=en modunun aynısı (Türkçe sayfanın kopyası, dil baştan İngilizce), og/başlık/açıklama İngilizce, kendi paylaşım görseli (data/icinde-ne-var/en-og-muze*.png, 1200x630).
 # Türkçe sayfa ile hreflang tr/en çifti; Türkçe sayfada ?lang=en (ya da ?dil=en) İngilizce adrese yönlenir (öbür sorgu korunur).
 EN_MUZE = "/en/museum/"
-EN_MUZE_SLUG = {"kaset": "cassette", "telefon": "phone", "ansiklopedi": "encyclopedia", "fare": "ball-mouse", "fotograf-filmi": "photo-film"}
+EN_MUZE_SLUG = {"kaset": "cassette", "telefon": "phone", "ansiklopedi": "encyclopedia", "fare": "ball-mouse", "fotograf-filmi": "photo-film", "video-kaset": "video-tape"}
 EN_INV_SAYFA = {"disket-usb": "icinde-ne-var/en-og-inside.png", "puff": "icinde-ne-var/en-og-inside.png", "semaver-su-isiticisi": "icinde-ne-var/en-og-inside.png"}  # g155 2/2: /en/inside/<slug>/ gerçek İngilizce sayfa
 def en_muze_adres(vs=None): return EN_MUZE + (EN_MUZE_SLUG[vs] + "/" if vs else "")
 # ---- /en/inside/ (g137): İngilizce "What's Inside?" listesi. Kartlar bolumler.json'dan listelenen bölümlerle aynı (tarih kapısı aynı); metinler burada.
@@ -781,7 +781,7 @@ EN_INV = [
    og_baslik="What’s inside a disposable vape? | What’s Inside?", og_aciklama="Take it apart on screen: a disposable e-cigarette, part by part. Not water vapor.")),
  ("semaver-su-isiticisi", dict(ad="Samovar & kettle", soru="How does a kettle switch itself off when the water boils?", kisa="Take a samovar and an electric kettle apart in 3D. Press Boil and watch the disc snap.", etk="Open it and take it apart", dil=True,
    og_baslik="How does a kettle switch itself off when the water boils? | What’s Inside?", og_aciklama="Take a coal samovar and a cordless kettle apart on screen. Press Boil and watch the bimetal disc click.")),
- ("muze", dict(ad="Museum of Lost Tools", soru="A cassette, a rotary phone, a ball mouse: open each one up.", kisa="Display cases: cassette, rotary phone, encyclopedia, ball mouse, photo film. Open each one up and compare it with today.", etk="Enter the museum", dil=True,
+ ("muze", dict(ad="Museum of Lost Tools", soru="A cassette, a rotary phone, a ball mouse: open each one up.", kisa="Display cases: cassette, rotary phone, encyclopedia, ball mouse, photo film, video tape. Open each one up and compare it with today.", etk="Enter the museum", dil=True,
    og_baslik="Why is there a pencil next to this cassette? | Museum of Lost Tools", og_aciklama="Open up the cassette, wind the tape with a pencil, and compare old with new.")),
 ]
 # g150: /en/inside/ kartlarında Türkçe yazılı kapak görünmez (kural g148); İngilizce ya da yazısız 1200x675 görseller. Müze vitrin kartları sonra buraya eklenir.
@@ -793,6 +793,7 @@ EN_INV_MUZE_VITRIN = [
  ("ansiklopedi", "Encyclopedia", "How long did it take to find the answer to a question before Google?", "icinde-ne-var/en-vitrin-ansiklopedi.png"),
  ("fare", "Ball mouse", "How many times did you take a ball mouse apart before it worked?", "icinde-ne-var/en-vitrin-fare.png"),
  ("fotograf-filmi", "Photo film", "How long did holiday photos take?", "icinde-ne-var/en-vitrin-fotograf-filmi.png"),  # g151
+ ("video-kaset", "Video tape", "How many days would you wait for a new movie?", "icinde-ne-var/en-vitrin-video-kaset.png"),  # g167
 ]
 _EN_INV_OG = "/img/paylas-2026-en.png"  # mevcut İngilizce paylaşım görseli; yeni görsel yok
 _en_in_li = ""; _en_in_ld = []
@@ -947,6 +948,8 @@ _EN_MUZE_BILGI = {  # adres: (İngilizce başlık, og başlığı, açıklama, p
   "fare": ("How many times did you take a ball mouse apart before it worked? | Museum of Lost Tools · Ball mouse", "How many times did you take a ball mouse apart before it worked? · Museum of Lost Tools", None, "icinde-ne-var/en-og-muze-ball-mouse.png", "Ball mouse"),
   "fotograf-filmi": ("How long did holiday photos take? | Museum of Lost Tools · Photo film", "How long did holiday photos take? · Museum of Lost Tools",
     "Photo film display case: the last shot, the film wound back, the “Come Thursday” ticket and the envelope opened in the shop.", "icinde-ne-var/en-og-muze-photo-film.png", "Photo film"),
+  "video-kaset": ("How many days would you wait for a new movie? | Museum of Lost Tools · Video tape", "How many days would you wait for a new movie? · Museum of Lost Tools",
+    "Video tape display case: the empty box on the shelf, the waiting list, “Still not back?” and the rewinder.", "icinde-ne-var/en-og-muze-video-tape.png", "Video tape"),  # g167
 }
 _EN_MUZE_YON = ('try{var s=location.search;if(/[?&](lang|dil)=en(&|$)/.test(s)){var r=s.replace(/[?&](lang|dil)=en(?=&|$)/g,"").replace(/^&/,"?");'
   'location.replace("{Y}"+(r&&r!=="?"?r:"")+location.hash)}}catch(e){}'
