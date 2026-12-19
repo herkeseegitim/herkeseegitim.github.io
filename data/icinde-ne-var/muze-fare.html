@@ -1233,8 +1233,7 @@ document.getElementById('root').innerHTML=
    '<div class="ctl"><div class="ipsat"><p class="ipucu" id="ipucu"></p></div>'+
     '<button class="sarb" id="sarb" data-act="sur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+IC.fare+'"/></svg><span>Fareyi sür</span></button>'+
     '<button class="sarb sarb2" id="sarb2" data-act="vur"><span>Masaya vur</span></button>'+
-    '<div class="hal" role="group" aria-label="İki hâl: o zamanın bilyeli faresi ve bugünün optik faresi"><button data-hal="old" class="on" aria-pressed="true">O zaman</button><button data-hal="new" aria-pressed="false" aria-disabled="true" aria-describedby="hal-a">Şimdi</button></div>'+
-    '<span id="hal-a" class="gzl">Saklanan şey bulununca açılır</span></div>'+
+    '<div class="hal" role="group" aria-label="İki hâl: o zamanın bilyeli faresi ve bugünün optik faresi"><button data-hal="old" class="on" aria-pressed="true">O zaman</button><button data-hal="new" aria-pressed="false">Şimdi</button></div></div>'+
   '</div></div>'+
  '<aside class="panel" aria-label="Bilgi"><div class="ph"><div class="tabs" role="tablist"><button role="tab" data-tab="etiket" class="on">Etiket</button><button role="tab" data-tab="parca">Parçalar</button><button role="tab" data-tab="nasil">Nasıl çalışır</button><button role="tab" data-tab="eskiyeni">O zaman ↔ Şimdi</button></div><button class="kapat" data-act="panel" aria-label="Bilgi panelini daralt ya da aç">›</button></div>'+
  '<div class="pb"><div class="tpn" data-t="etiket"><div class="etk old-only"><span class="muhur" aria-hidden="true">04</span><h3>Bilyeli fare</h3><p class="donem">1980\'lerden 2000\'lere</p><p>Masadaki her hareketi altındaki top taşırdı. Top kirlenince imleç takılır, fare ters çevrilirdi.</p><p>Kapak çevrilir, top çıkar, makaralar tırnakla temizlenirdi. Bazen bir kez yetmezdi.</p><dl><dt>Vitrin</dt><dd>04</dd><dt>Malzeme</dt><dd>Plastik kabuk, kauçuk kaplı top, üç makara</dd><dt>Yanında</dt><dd>Kumaş altlık, bir kürdan</dd></dl></div>'+
@@ -1328,9 +1327,8 @@ function uygula(){var S=st.simdi;
  sarb.querySelector('svg').style.display=(sarb.dataset.act==='sur')?'':'none';
  var b2=st.faz==='takildi'&&anaEylem()==='ters'&&!st.ic;sarb2.style.display=b2?'':'none';
  sarb.setAttribute('aria-disabled',String(mg));
- var hb=$$('.hal button'),ok=st.ilkBitti;hb[1].setAttribute('aria-disabled',String(!ok));hb[0].classList.toggle('on',!S);hb[1].classList.toggle('on',S);hb[0].setAttribute('aria-pressed',String(!S));hb[1].setAttribute('aria-pressed',String(S));
+ var hb=$$('.hal button');hb[0].setAttribute('aria-disabled','false');hb[1].setAttribute('aria-disabled','false');hb[0].classList.toggle('on',!S);hb[1].classList.toggle('on',S);hb[0].setAttribute('aria-pressed',String(!S));hb[1].setAttribute('aria-pressed',String(S));
  hb[1].classList.toggle('nef',st.faz==='bitti'&&!st.serb&&!S&&!RM);
- var mesgul=st.faz==='mesgul';el.querySelector('.hal').style.opacity=mesgul?.4:1;hb[0].setAttribute('aria-disabled',String(mesgul));if(mesgul)hb[1].setAttribute('aria-disabled','true');
  $('cubuk').classList.toggle('gor',!!st.et.cubuk&&!st.ic&&!st.yak);
  var icb=el.querySelector('.rail [data-act=ic]'),sb=el.querySelector('.rail [data-act=sur]'),icok=st.ic||['kapi','takildi','bitti','simdi'].indexOf(st.faz)>=0;
  icb.setAttribute('aria-disabled',String(!icok));icb.classList.toggle('on',st.ic);icb.setAttribute('aria-pressed',String(st.ic));icb.querySelector('span').textContent=st.ic?'Kapat':'İçini aç';
@@ -1490,7 +1488,10 @@ async function ikonaVar(){if(st.et.pencere)return;st.faz='mesgul';cal('akis',.6)
 function odakla(id){if(!yak)return;setTimeout(function(){var n=id?$(id):sarb;if(!n)n=sarb;if(el.classList.contains('klv')){try{n.focus({preventScroll:true});}catch(_){}}},60);}
 
 /* ---------- iki hâl ve başka bir fare ---------- */
-function halGec(yeni){if(yeni===st.simdi)return;if(!st.ilkBitti)return;if(st.faz==='mesgul')return;
+function halGec(yeni){if(yeni===st.simdi)return;
+ if(!yeni&&!st.ilkBitti){tok++;st.ic=false;st.yak=false;st.pk=null;st.simdi=false;st.oto=false;hat.classList.remove('gor');hat.setAttribute('aria-hidden','true');
+  st.k=0;st.toplam=0;st.aksam=0;st.bulundu=false;st.vur=0;st.cur=[CUR0[0],CUR0[1]];st.akis=0;st.fare=[0,0];st.halka=0;st.halkaDis=false;st.topDis=false;st.sil=0;st.kir={yatay:1,dikey:1,baski:1};st.lamba=0;st.cek=0;st.cekP=null;st.gan=[];st.sat=[];st.kusy=0;st.et={};st.hayal=[];st.faz='kapi';
+  kur();sozle(SORU);ipucu('Defteri açmak için imleci simgeye götürün');uygula();yerles();duyur('O zaman: bilyeli fare.');return;}
  tok++;st.ic=false;st.yak=false;st.pk=null;st.simdi=yeni;st.kusy=0;st.oto=false;hat.classList.remove('gor');hat.setAttribute('aria-hidden','true');
  st.cur=[CUR0[0],CUR0[1]];st.fare=[0,0];st.hayal=[];st.et.pencere=false;st.lamba=0;cizLamba();
  if(yeni){st.faz='simdi';sozle('Şimdi aynı masa<i>optik fare</i>','son');ipucu('Fareyi sürün: imleç her yöne akar');}

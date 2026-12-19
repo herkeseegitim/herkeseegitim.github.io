@@ -1207,8 +1207,7 @@ document.getElementById('root').innerHTML=
     '<button class="sarb" id="sarb" data-act="ac"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+IC.oyn+'"/></svg><span>Kutuyu aç</span></button>'+
     '<button class="sarb sarb2" id="sarb2" data-act="sor"><span>Getirmedi mi hâlâ?</span></button>'+
     '<button class="sarb sarb2" id="sarb3" data-act="gec" style="display:none"><span>Yerine ne geldi?</span></button>'+
-    '<div class="hal" role="group" aria-label="İki hâl: o zamanın video kaseti ve bugünün telefonu"><button data-hal="old" class="on" aria-pressed="true">O zaman</button><button data-hal="new" aria-pressed="false" aria-disabled="true" aria-describedby="hal-a">Şimdi</button></div>'+
-    '<span id="hal-a" class="gzl">Kaset gelince açılır</span></div>'+
+    '<div class="hal" role="group" aria-label="İki hâl: o zamanın video kaseti ve bugünün telefonu"><button data-hal="old" class="on" aria-pressed="true">O zaman</button><button data-hal="new" aria-pressed="false">Şimdi</button></div></div>'+
   '</div></div>'+
  '<aside class="panel" aria-label="Bilgi"><div class="ph"><div class="tabs" role="tablist"><button role="tab" data-tab="etiket" class="on">Etiket</button><button role="tab" data-tab="parca">Parçalar</button><button role="tab" data-tab="nasil">Nasıl çalışır</button><button role="tab" data-tab="eskiyeni">O zaman ↔ Şimdi</button></div><button class="kapat" data-act="panel" aria-label="Bilgi panelini daralt ya da aç">›</button></div>'+
  '<div class="pb"><div class="tpn" data-t="etiket"><div class="etk old-only"><span class="muhur" aria-hidden="true">06</span><h3>Video kaset</h3><p class="donem">Sıra gelene kadar</p><p>Yeni film gelince kutusu rafta dururdu, kaseti hep başkasındaydı. Adınızı listeye yazdırırdınız.</p><p>Sıra gelince kaseti eve götürür, izler, başa sarıp geri verirdiniz.</p><dl><dt>Vitrin</dt><dd>06</dd><dt>Malzeme</dt><dd>Plastik kabuk, manyetik bant</dd><dt>Yanında</dt><dd>Boş bir kutu, sıra listesi, geri sarma makinesi</dd></dl></div>'+
@@ -1298,7 +1297,7 @@ function uygula(){var S=st.simdi,mg=st.faz==='mesgul';
  var b3=$('sarb3'),g3=st.ic&&st.ilkBitti&&!mg;b3.style.display=g3?'':'none';if(g3)b3.querySelector('span').textContent=S?'Kasete dön':'Yerine ne geldi?';el.querySelector('.hal').style.display=g3?'none':'';
  var b=ikinci();sarb2.style.display=b?'':'none';if(b){sarb2.dataset.act=b[0];sarb2.querySelector('span').textContent=b[1];}
  sarb.setAttribute('aria-disabled',String(mg));
- var hb=$$('.hal button'),ok=st.ilkBitti&&!mg;hb[0].setAttribute('aria-disabled',String(mg));hb[1].setAttribute('aria-disabled',String(!ok));hb[0].classList.toggle('on',!S);hb[1].classList.toggle('on',S);hb[0].setAttribute('aria-pressed',String(!S));hb[1].setAttribute('aria-pressed',String(S));
+ var hb=$$('.hal button');hb[0].setAttribute('aria-disabled','false');hb[1].setAttribute('aria-disabled','false');hb[0].classList.toggle('on',!S);hb[1].classList.toggle('on',S);hb[0].setAttribute('aria-pressed',String(!S));hb[1].setAttribute('aria-pressed',String(S));
  hb[1].classList.toggle('nef',st.faz==='bitti'&&!st.serb&&!RM);
  $('cubuk').classList.toggle('gor',st.cubuk&&!st.ic&&!st.yak);
  var icb=el.querySelector('.rail [data-act=ic]'),sb=el.querySelector('.rail [data-act=sur]'),icok=st.ic||ICF.indexOf(st.faz)>=0;
@@ -1458,7 +1457,8 @@ async function oyna(){if(st.faz!=='simdi')return;var ilk=!st.oyn;st.faz='mesgul'
 /* panel açılıp kapanınca sahne ve düğmeler yeniden yerleşir */
 function yerSon(){yerles();setTimeout(yerles,RM?30:380);}
 function odakla(id){if(!yak)return;setTimeout(function(){var n=id?$(id):sarb;if(!n)n=sarb;if(el.classList.contains('klv')){try{n.focus({preventScroll:true});}catch(_){}}},60);}
-function halGec(yeni){if(yeni===st.simdi||!st.ilkBitti||st.faz==='mesgul')return;
+function halGec(yeni){if(yeni===st.simdi)return;
+ if(!yeni&&!st.ilkBitti){tok++;barT++;if(st.ic){st.ic=false;KR.ac=0;kat.classList.remove('ac');kst.innerHTML='';}var y=sifir();y.seen=st.seen;y.serb=st.serb;st=y;window.__v5.st=st;hat.classList.remove('gor');hat.setAttribute('aria-hidden','true');kur();sozle(SORU);ipucu(dar?'Kutuyu açın':'Kutuyu açın: kapağı yana çekin ya da Kutuyu aç düğmesine basın');uygula();yerles();duyur('O zaman: video kaset.');return;}
  tok++;barT++;if(st.ic){st.ic=false;KR.ac=0;kat.classList.remove('ac');kst.innerHTML='';}st.yak=false;st.pk=null;st.simdi=yeni;st.kusy=0;st.mek='dukkan';hat.classList.remove('gor');hat.setAttribute('aria-hidden','true');
  if(yeni){st.faz='simdi';st.oyn=0;gor('oyn',true);at('tisik','opacity','0');at('tparl','opacity','0');at('tbar','width','0');sozle('Şimdi aynı rafın önünde<i>bir telefon</i>','son');ipucu('Oynat\'a basın');}
  else{st.faz='bitti';sozle(CEVAP,'son cvp4');ipucu(st.serb?'Başka bir film deneyin':'');}
