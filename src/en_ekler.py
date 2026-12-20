@@ -57,7 +57,7 @@ _yeni("/en/tools/", bas("Tools | Herkese Eğitim", _EN_TOOLS_AC, "/en/tools/",
 {_en_yol(("Tools", None))}
 <section class="en-pbas"><h1>Tools</h1>
 <p>{E(_EN_TOOLS_AC)}</p></section>
-<ul class="kartlar">{VITRIN_EN_LI}{_en_t_li}</ul>
+<ul class="kartlar">{VITRIN_EN_LI}{_en_t_li}{VAPUR_EN_LI}</ul>
 </div></main>{_EN_ALT}""")
 for k in _EN_TOOLS_KARTLI:
     u = UR[k]; d = EN_TOOLS[k]; yol = _en_tool_yol(k)

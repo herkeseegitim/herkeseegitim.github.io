@@ -22,8 +22,37 @@ def son_ad(l):
     return y[-1]['ad'] if y else '-'
 # g147 (İdiye 12 Ara 22:19 "öğretmen olabilir"): bağlantısız /ogretmenim/ Araçlar sayfasının altında görünür
 _OGR_NOT = '<h2 class="ara-b">Öğretmenler için</h2><p class="ats-trs"><a href="/ogretmenim/">Öğretmene hediye: isimli Öğretmenler Günü kartı, adından şarkı ve video</a></p>'
+# g175: Vapur kalkıyor (3B oyun) Araçlar sayfasında Atölyeler ve oyunlar altında tek kart; İngilizcesi /en/tools/ içinde (src/en_ekler.py)
+_VP_TR, _VP_EN = resim("vapur/vapur-onizleme-tr.jpg", "vapur-kart-tr", 960), resim("vapur/vapur-onizleme-en.jpg", "vapur-kart-en", 960)
+VAPUR_LI = f'<li class="kart" data-sinif="hepsi" data-brans="hepsi"><a href="/oyna/vapur/"><img src="{_VP_TR}" alt="" loading="lazy"><b>Vapur kalkıyor</b><span>Tarayıcıda oynanır, sesli</span><span class="etk">Yeni</span></a></li>'
+VAPUR_EN_LI = f'<li class="kart"><a href="/en/play/ferry/"><img src="{_VP_EN}" alt="" loading="lazy"><b>All aboard the Istanbul ferry</b><span>Plays in your browser, with sound</span><span class="etk">New</span></a></li>'
+# g175 v3 (İdiye 20 Ara 11:21 "ana sayfaya, müzeye de link"): üç yer daha. 1) ana sayfa sarı yığının en üstü (VAPUR_NOT, telefonda Vitrin gibi tam genişlik);
+# 2) ana sayfa müze bandının sonu, örtülü vitrinden sonra İskele kartı (VAPUR_ISKELE, vitrin sayılmaz); 3) müze sayfaları: data/icinde-ne-var/muze-kapi.html koridorun sonuna İskele.
+# İngilizce ana sayfada sarı yığın ve müze bandı yok: bilet şeridinin başına bilet (_EB_BILET). Biçim yalnız ana sayfanın başında (ANA_KART_CSS); site.css değişmez.
+_VP_YG, _VP_BT = resim("vapur/vapur-yigin.jpg", "vapur-yigin", 640), resim("vapur/vapur-jeton-bant.jpg", "vapur-jeton-bant", 640)
+VAPUR_NOT = (f'<a class="cuma-not iy-not vp-not" href="/oyna/vapur/"><img src="{_VP_YG}" alt=""><small>Yeni · Oyun</small><b>Vapur kalkıyor</b>'
+  '<span>Jetonunu at, güverteye çık, martıları doyur.</span><span class="bul">Buldunuz. Jetonunuz hazır.</span></a>')
+VAPUR_ISKELE = (f'<li class="mb-vk mb-isk"><a class="mb-v mb-iskele" href="/oyna/vapur/"><span class="mb-cam"><img src="{_VP_BT}" alt="" loading="lazy" width="640" height="460"></span>'
+  '<span class="mb-no">İskele</span><b>Vapur jetonu</b><span class="mb-s">Jeton cebinizde. Vapur kalkmadan yetişir misiniz?</span></a>'
+  '<a class="mb-vid" href="/oyna/vapur/" aria-label="Vapur kalkıyor oyununu oynayın"><i aria-hidden="true">▶</i> Oyna</a></li>')
+ANA_KART_CSS += ("<style>"
+  # yığında altı kart (1001 px ve üstü): kartlar biraz incelir, yığın biraz genişler, ekrana sığar
+  "@media (min-width:1241px){.cuma-grup:has(>.cuma-not:nth-child(6)){width:460px}}"
+  "@media (min-width:1001px){.cuma-grup:has(>.cuma-not:nth-child(6)){gap:9px;top:54%}.cuma-grup:has(>.cuma-not:nth-child(6)) .cuma-not{padding:7px 12px;grid-template-columns:104px 1fr;gap:0 14px}"
+  ".cuma-grup:has(>.cuma-not:nth-child(6)) .cuma-not small{font-size:13.5px}.cuma-grup:has(>.cuma-not:nth-child(6)) .cuma-not b{font-size:17.5px}.cuma-grup:has(>.cuma-not:nth-child(6)) .cuma-not span{font-size:13.5px;line-height:1.25}"
+  ".cuma-grup .cuma-not:nth-child(6){transform:rotate(-1.5deg)}}"
+  "@media (min-width:901px) and (max-width:1000px){.cuma-grup:has(>.cuma-not:nth-child(6)){gap:10px;top:55%}.cuma-grup:has(>.cuma-not:nth-child(6)) .cuma-not{padding:8px 12px}.cuma-grup:has(>.cuma-not:nth-child(6)) .cuma-not b{font-size:18px}}"
+  "@media (min-width:901px) and (max-height:720px){.cuma-grup:has(>.cuma-not:nth-child(6)){gap:7px;top:56%}.cuma-grup:has(>.cuma-not:nth-child(6)) .cuma-not span:not(.bul){display:none}.cuma-grup:has(>.cuma-not:nth-child(6)) .cuma-not img{width:96px}}"
+  # telefonda iki "Yeni" kart (Vapur, Vitrin) tam genişlik, altında ikişerli dört kart
+  "@media (max-width:900px){.cuma-grup .vp-not{transform:rotate(-.8deg)}.cuma-grup .vp-not+.iy-not{transform:rotate(.7deg)}}"
+  # müze bandı: İskele kartı vitrinlerden ayrışır (deniz mavisi çerçeve), aynı kart yapısı; telefonda tam genişlik
+  ".mb-iskele{border-color:rgba(122,184,214,.6);background:linear-gradient(180deg,rgba(150,205,235,.12),rgba(150,205,235,0) 40%),var(--mg2)}"
+  ".mb-isk:hover .mb-iskele{border-color:#7AB8D6}.mb-iskele .mb-no{color:#8CC4E0}.mb-isk .mb-vid{background:#8CC4E0}"
+  "@media (max-width:520px){.mb-isk{grid-column:1/-1}.mb-isk .mb-iskele{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:3px 12px;align-items:start;padding-bottom:12px;min-height:178px}"
+  ".mb-isk .mb-iskele .mb-cam{grid-row:1/span 3;margin:0}.mb-isk .mb-iskele .mb-s{padding-bottom:52px}.mb-isk .mb-vid{left:calc(46% + 16px)}}"
+  "</style>")
 # g158: menüde Atölyeler ayrı durmaz, Araçlar sayfasının içinde
-_ARAC_ATL = '<h2 class="ara-b">Atölyeler ve oyunlar</h2><ul class="kartlar">' + "".join(kart(u) for u in urunler if u["tur"] in ("atolye","oyun")) + '</ul><p class="ats-trs"><a href="/atolyeler/">Sınıfa ya da branşa göre süzün</a></p>'
+_ARAC_ATL = '<h2 class="ara-b">Atölyeler ve oyunlar</h2><ul class="kartlar">' + "".join(kart(u) for u in urunler if u["tur"] in ("atolye","oyun")) + VAPUR_LI + '</ul><p class="ats-trs"><a href="/atolyeler/">Sınıfa ya da branşa göre süzün</a></p>'
 # liste sayfaları
 for yol, turler, baslik, ac in [("/atolyeler/",("atolye","oyun"),"Atölyeler","MEB öğrenme çıktılarına bağlı atölyeler ve oyunlar. Sınıfa ya da branşa göre süzün."),
                                 ("/araclar/",("arac",),"Araçlar","Tahtada ve tarayıcıda açılan araçlar.")]:
@@ -313,15 +342,17 @@ _EB_KELIME = [("Lafla", "with talk"), ("peynir", "cheese"), ("gemisi", "ship (of
 _eb_sw = "".join(f'<button class="ebwd" type="button" aria-pressed="false"><span class="wt" lang="tr">{E(t)}</span><span class="we">{E(e)}</span></button>' for t, e in _EB_KELIME)
 def _eb_svg(p): return f'<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">{p}</svg>'
 _EB_BILET = [
- ("1", "/en/unknown/", "Web page", "The Box of the Unknown", "Type a topic. The box tells you what humanity still does not know about it, with sources.",
+ ("1", "/en/play/ferry/", "New · Game", "All aboard the Istanbul ferry", "Drop the token, go on deck, feed the gulls. Plays in your browser, with sound.",
+  '<path d="M6 40h52l-7 11H13z"/><path d="M14 40v-9h34v9"/><path d="M24 31V20h8v11"/><path d="M20 35h2M30 35h2M40 35h2"/><path d="M4 59c5-3 9-3 14 0s9 3 14 0 9-3 14 0 9 3 14 0"/>'),  # g175 v3: ilk bilet; İngilizce ana sayfada sarı yığın ve müze bandı yok
+ ("2", "/en/unknown/", "Web page", "The Box of the Unknown", "Type a topic. The box tells you what humanity still does not know about it, with sources.",
   '<path d="M10 26h44v28H10z"/><path d="M8 26l6-10h36l6 10"/><path d="M32 14V4M20 12l-5-7M44 12l5-7"/><path d="M24 38h16"/>'),
- ("2", "/en/holidays-around-the-world/", "Classroom game, free", "Holidays Around the World", "Teams take turns. A right answer opens one square. Play all 36 questions in your browser.",
+ ("3", "/en/holidays-around-the-world/", "Classroom game, free", "Holidays Around the World", "Teams take turns. A right answer opens one square. Play all 36 questions in your browser.",
   '<circle cx="32" cy="32" r="24"/><ellipse cx="32" cy="32" rx="10" ry="24"/><path d="M8 32h48M12 20h40M12 44h40"/>'),
- ("3", "/en/tools/ciztahta/", "Browser tool", "ÇizTahta", "A whiteboard that opens in your browser. Open a PDF and write on every page. No account.",
+ ("4", "/en/tools/ciztahta/", "Browser tool", "ÇizTahta", "A whiteboard that opens in your browser. Open a PDF and write on every page. No account.",
   '<rect x="6" y="10" width="52" height="36" rx="4"/><path d="M14 34c6-12 10 6 16-4s8 2 14-6"/><path d="M22 56h20M32 46v10"/>'),
- ("4", "/en/tools/yaztahta/", "Browser tool", "YazTahta", "Keyboard skills for grades 1 to 4. Where each key is and what it does. English interface, US layout.",
+ ("5", "/en/tools/yaztahta/", "Browser tool", "YazTahta", "Keyboard skills for grades 1 to 4. Where each key is and what it does. English interface, US layout.",
   '<rect x="4" y="18" width="56" height="30" rx="4"/><path d="M12 27h4M22 27h4M32 27h4M42 27h4M52 27h0M12 35h4M22 35h4M32 35h4M42 35h6M18 42h28"/>'),
- ("5", "/en/tools/rhythm-fruits/", "Classroom game", "Rhythm Fruits", "Tap a fruit and hear its name as a beat, one syllable per sound. Line fruits up and play your own rhythm. Has an English tab.",
+ ("6", "/en/tools/rhythm-fruits/", "Classroom game", "Rhythm Fruits", "Tap a fruit and hear its name as a beat, one syllable per sound. Line fruits up and play your own rhythm. Has an English tab.",
   '<circle cx="24" cy="38" r="14"/><path d="M24 24c0-6 4-10 10-12"/><path d="M44 14v28M52 14v28"/><path d="M44 14l8-4"/>')]
 _eb_bilet = "".join(f'<a class="ebtk" href="{E(h)}"><span class="no">{n}</span><span class="bd">{_eb_svg(s)}<small>{E(k)}</small><h3>{E(b)}</h3><p>{E(t)}</p></span></a>' for n, h, k, b, t, s in _EB_BILET)
 def _eb_kare(href, vid, ad, alt, et, tr=None):
