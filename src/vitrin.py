@@ -13,14 +13,17 @@ VITRIN_TR = dict(kisa="X’te kaydettiklerinizi saniyede bulun.",
   ne="Beğendiğiniz gönderiyi kaydedersiniz, sonra uzun bir listede kaybolur. Vitrin, X’te kaydettiklerinizi konularına göre raflara dizer ve aranabilir yapar.")
 VITRIN_EN = dict(kisa="Find anything you saved on X in a second.",
   ne="You save posts on X because they matter. Then they disappear into a long list. Vitrin turns your X bookmarks into a small library you can search.")
-VITRIN_NOT = (f'<a class="cuma-not iy-not" href="/vitrin/"><img src="{_VT_G["kart"]}" alt=""><small>Yeni · Chrome eklentisi</small><b>Vitrin</b>'
+# Merkez 20 Ara 11:58: "Yeni"/"New" etiketi 23 Ara dahil durur, 24 Ara 00:10 gece derlemesinde kendiliğinden kalkar (sitenin 7 gün kuralı).
+_VT_YENI = BUGUN <= datetime.date(2026, 12, 23)
+_VT_ETK_TR, _VT_ETK_EN, _VT_YENI_ON = (('<span class="etk">Yeni</span>', '<span class="etk">New</span>', 'Yeni · ') if _VT_YENI else ('', '', ''))
+VITRIN_NOT = (f'<a class="cuma-not iy-not" href="/vitrin/"><img src="{_VT_G["kart"]}" alt=""><small>{_VT_YENI_ON}Chrome eklentisi</small><b>Vitrin</b>'
   f'<span>{E(VITRIN_TR["kisa"])}</span><span class="bul">Buldunuz. Vitrin’i açabilirsiniz.</span></a>')
 _mz_k = resim("icinde-ne-var/muze-koridor.png", "muze-koridor", 640)
 MUZE_NOT = f'<a class="cuma-not" href="/icinde-ne-var/muze/"><img src="{_mz_k}" alt=""><small>Çevrimiçi müze</small><b>Kayıp Aletler Müzesi</b><span>Vitrine girin, aletin içini açın, bugünküyle karşılaştırın.</span></a>'
 # telefonda: Vitrin üstte tam genişlik, altında ikişerli dört kart (site.css değişmez; bütün sayfaların ?v= sürümü aynı kalır)
 ANA_KART_CSS = "<style>@media (max-width:900px){.cuma-grup{grid-template-columns:repeat(2,minmax(0,1fr))}.cuma-grup .iy-not .bul{display:none}.cuma-grup .iy-not.buldu .bul{display:block}}</style>"
-VITRIN_LI = f'<li class="kart" data-sinif="hepsi" data-brans="hepsi"><a href="/vitrin/"><img src="{_VT_G["raflar"]}" alt="" loading="lazy"><b>Vitrin</b><span>Chrome, bilgisayarda</span><span class="etk">Yeni</span></a></li>'
-VITRIN_EN_LI = f'<li class="kart"><a href="/en/vitrin/"><span class="kart-soru">{E(VITRIN_EN["kisa"])}</span><b>Vitrin: X bookmarks</b><span>Chrome extension</span><span class="etk">New</span></a></li>'
+VITRIN_LI = f'<li class="kart" data-sinif="hepsi" data-brans="hepsi"><a href="/vitrin/"><img src="{_VT_G["raflar"]}" alt="" loading="lazy"><b>Vitrin</b><span>Chrome, bilgisayarda</span>{_VT_ETK_TR}</a></li>'
+VITRIN_EN_LI = f'<li class="kart"><a href="/en/vitrin/"><span class="kart-soru">{E(VITRIN_EN["kisa"])}</span><b>Vitrin: X bookmarks</b><span>Chrome extension</span>{_VT_ETK_EN}</a></li>'
 _ek_u = UR["eklenti"]
 eklenti_html = (f'<section class="blm" id="eklentiler" aria-labelledby="ek-b" style="padding-bottom:28px"><div class="w"><div style="display:flex;gap:22px;align-items:center;flex-wrap:wrap;border:2px solid currentColor;border-radius:16px;padding:16px 18px">'
   + (f'<a href="{urun_sayfa(_ek_u)}" style="flex:0 1 250px" tabindex="-1" aria-hidden="true"><img src="{_ek_u["kapak_w"]}" alt="" loading="lazy" style="display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%;border-radius:10px"></a>' if _ek_u.get("kapak_w") else "")
