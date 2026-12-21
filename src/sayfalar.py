@@ -671,7 +671,7 @@ YY_JS = ('/*yy*/(function(){function f(){var s=new Date(Date.now()+3*36e5).toISO
 YY_EK = '<style>[data-yy][hidden]{display:none!important}</style><script>' + YY_JS + '</script>'
 def yy_ekle(h):  # planlı öğe olan sayfaya açılma betiği; sayfada CSP varsa yalnız bu sayfanın script-src'sine betiğin özeti eklenir (öbür sayfalar bayt bayt aynı)
     if " data-yy" not in h or "/*yy*/" in h: return h
-    h = h.replace("</body>", YY_EK + "</body>", 1)
+    _a, _b, _c = h.rpartition("</body>"); assert _b, "planlı video: </body> yok"; h = _a + YY_EK + _b + _c  # g179: son </body>; müze kapısının açıklama satırında da "</body>" geçiyor, betik oraya düşüp çalışmıyordu
     if "Content-Security-Policy" in h:
         assert "script-src 'self' " in h, "planlı video: CSP script-src bulunamadı"
         h = h.replace("script-src 'self' ", "script-src 'self' 'sha256-" + base64.b64encode(hashlib.sha256(YY_JS.encode()).digest()).decode() + "' ", 1)
@@ -938,6 +938,8 @@ for v in VITRINLER:
         h = re.sub(r"<title>.*?</title>", f"<title>{E(_t)}</title>", h, count=1)
         h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{E(_aciklama_kisa(v["aciklama"]))}">', h, count=1)
         h = h.replace('<html lang="tr">', f'<html lang="tr" data-ilk="{v["slug"]}">', 1)
+        if v.get("video_en") and "/*hev-ev*/var EV={" in h and not re.search(r'/\*hev-ev\*/var EV=\{[^}]*"' + v["slug"] + '":', h):  # g179: dosyadaki İngilizce video eşlemesinde bu vitrin yoksa veriden eklenir
+            h = h.replace("/*hev-ev*/var EV={", "/*hev-ev*/var EV={" + json.dumps(v["slug"]) + ":" + json.dumps(v["video_en"]) + ",", 1)
         h = h.replace('<main id="root"></main>', '<main id="root"></main>' + _vt_etiket(v, True), 1)
         if v.get("video"): h = h.replace("</body>", _inv_video(v) + "\n</body>", 1)
         if _muze.get("ek"): h = h.replace("</body>", _muze_ek(_muze) + "\n</body>", 1)
@@ -990,6 +992,7 @@ _EN_MUZE_YON = ('try{var s=location.search;if(/[?&](lang|dil)=en(&|$)/.test(s)){
   # sayfanın kendi TR/EN düğmesi dili değiştirince adres çubuğu o dilin adresine geçer (yeniden yükleme yok; kopyalanan bağlantı doğru kartı verir; öbür sorgu korunur)
   'try{var Y={en:"{Y}",tr:"{T}"},de=document.documentElement;new MutationObserver(function(){var y=Y[de.lang];if(y&&location.pathname!==y){var r=location.search.replace(/[?&](lang|dil)=[^&]*/g,"").replace(/^&/,"?");history.replaceState(history.state,"",y+(r&&r!=="?"?r:"")+location.hash)}}).observe(de,{attributes:true,attributeFilter:["lang"]})}catch(e){}')
 _YENI_LM = globals().get("_YENI_LM", {})
+_EN_VIDEOLU = {INV_ADRES + "muze/" + _v["slug"] + "/" for _v in VITRINLER if _v.get("video_en")}  # g179
 def _en_muze_yaz(trs, vs):
     f = os.path.join(OUT, trs.strip("/"), "index.html"); h = open(f, encoding="utf-8").read()
     eny = _EN_MUZE_Y[trs]; tb, ob, ac, og_png, vad = _EN_MUZE_BILGI[vs or ""]
@@ -1025,7 +1028,9 @@ def _en_kopya_yaz(trs, eny, tb, ob, ac, og_png, _ogy, ust_ad, ust_y):
         _q = 'if((Q.lang||Q.dil)!=="en")return;'; assert e.count(_q) == 1, ("g155: hev-en dil denetimi", trs); e = e.replace(_q, "", 1)
         _fx = 'function fixHref(v){if(typeof v!=="string")return v;'; assert e.count(_fx) == 1, ("g155: fixHref", trs)
         _dn = 'var DON="/icinde-ne-var/";'; assert e.count(_dn) == 1, ("g163: müze geri bağlantısı", trs); e = e.replace(_dn, 'var DON="/en/inside/";', 1)  # g163, g165: bütün İngilizce müze sayfalarında sol üst geri bağlantısı İngilizce sayfaya (betik a.href ile yazdığı için fixHref görmüyordu)
-        e = re.sub(r'<a class="vt-tr"[^>]*>.*?</a>', "", e, flags=re.S)  # g165: gizli Türkçe video bağlantısı İngilizce kopyada yok
+        e = re.sub(r'<(a|span)(?: data-yayin="[^"]*" data-yy(?:="once")? hidden)?(?: hidden)? class="vt-tr"[^>]*>.*?</\1>', "", e, flags=re.S)  # g179: planlı (data-yayin) Türkçe bağlantı ve saat yazısı da çıkar
+        if trs in _EN_VIDEOLU: e = re.sub(r'<button data-yayin="[^"]*" data-yy hidden (type="button" id="hev-ac")', r'<button \1', e)  # g179: İngilizce video yayındaysa düğme Türkçe videonun saatini beklemez
+        # g165: gizli Türkçe video bağlantısı İngilizce kopyada yok
         for _vv in (_muze or {}).get("vitrinler") or []:  # g165: kalan Türkçe video bağlantıları (Kaset öneri defteri) İngilizcesine
             if _vv.get("video") and _vv.get("video_en"): e = e.replace("youtube.com/shorts/" + _vv["video"], "youtube.com/shorts/" + _vv["video_en"])
         e = e.replace(_fx, "var ENY=" + json.dumps(dict(_EN_MUZE_Y, **{_k: _y for _k, _y in EN_INV_Y.items() if _k == INV_ADRES + "disket-usb/"})) + ";" + _fx + 'var _k=v.split("#")[0];if(ENY[_k])return ENY[_k]+v.slice(_k.length);', 1)
