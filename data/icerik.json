@@ -3124,6 +3124,80 @@
     "tt": null,
     "x": null
    }
+  },
+  {
+   "id": "InIUmJYX5lU",
+   "baslik": "Bu ağaç ayakta kalır mı? | Atasözlerimizi Yaşatalım No. 55",
+   "dizi": "atasozu",
+   "urun": null,
+   "tarih": "2026-12-18",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "3wXmXnxdmjY",
+   "baslik": "Bıçak bu eli neden kesmiyor? | Atasözlerimizi Yaşatalım No. 56",
+   "dizi": "atasozu",
+   "urun": null,
+   "tarih": "2026-12-19",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "m4apIoJGha8",
+   "baslik": "Bu fırça neden eğri boyuyor? | Atasözlerimizi Yaşatalım No. 57",
+   "dizi": "atasozu",
+   "urun": null,
+   "tarih": "2026-12-20",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "prktT0RTbuo",
+   "baslik": "Yeni film için kaç gün sıra beklerdiniz? | Kayıp Aletler Müzesi",
+   "dizi": "muze",
+   "urun": null,
+   "tarih": "2026-12-20",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "b8IO88xXQVc",
+   "baslik": "En son ne zaman vapura jetonla bindiniz? | Vapur kalkıyor",
+   "dizi": "tanitim",
+   "urun": null,
+   "tarih": "2026-12-21",
+   "acilis": "2026-12-21T18:00",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "mtNB7Dkgxu0",
+   "baslik": "İnternete bağlanırken evde neden kimse telefonu kaldırmazdı? | Kayıp Aletler Müzesi",
+   "dizi": "muze",
+   "urun": null,
+   "tarih": "2026-12-22",
+   "acilis": "2026-12-22T17:30",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
   }
  ],
  "videolar_en": [
@@ -3257,6 +3331,20 @@
    "tarih": "2026-11-01",
    "dizi": "tools",
    "etiket": "Herkese Eğitim"
+  },
+  {
+   "id": "q1nvlle4aDk",
+   "baslik": "Why did no one at home pick up the phone while you were going online? | Museum of Lost Tools 07",
+   "tarih": "2026-12-20",
+   "dizi": "whats-inside",
+   "etiket": "Museum of Lost Tools"
+  },
+  {
+   "id": "giL_dFIVpBg",
+   "baslik": "CizTahta Extension Promo",
+   "tarih": "2026-12-19",
+   "dizi": "tools",
+   "etiket": "ÇizTahta"
   }
  ],
  "atasozleri": [
@@ -3801,6 +3889,33 @@
    "video": "SWaVhj3arkM",
    "tarih": "2026-12-17",
    "acilis": "2026-12-17T20:30"
+  },
+  {
+   "no": 55,
+   "soz": "Ağaç kökünden yıkılır.",
+   "soru": "Bu ağaç ayakta kalır mı?",
+   "anlam": "Bir düzen, ayrıntıların değişmesiyle değil temelinin bozulmasıyla yıkılır.",
+   "sozcuk": null,
+   "video": "InIUmJYX5lU",
+   "tarih": "2026-12-18"
+  },
+  {
+   "no": 56,
+   "soz": "Altın eli bıçak kesmez.",
+   "soru": "Bıçak bu eli neden kesmiyor?",
+   "anlam": "Varlıklı veya değerli kişilerin elini kimse bükemez. Herhangi bir işte usta olan her zorluğun üstesinden gelir.",
+   "sozcuk": null,
+   "video": "3wXmXnxdmjY",
+   "tarih": "2026-12-19"
+  },
+  {
+   "no": 57,
+   "soz": "Akşamın hayrından sabahın şerri iyidir.",
+   "soru": "Bu fırça neden eğri boyuyor?",
+   "anlam": "İşinizi akşamüzeri veya gece yapmayın, sabaha bırakın; çünkü gece iş yapmanın kötü yönleri daha çoktur.",
+   "sozcuk": null,
+   "video": "m4apIoJGha8",
+   "tarih": "2026-12-20"
   }
  ],
  "takvim": [
