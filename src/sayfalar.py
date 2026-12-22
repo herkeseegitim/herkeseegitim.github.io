@@ -51,6 +51,18 @@ ANA_KART_CSS += ("<style>"
   "@media (max-width:520px){.mb-isk{grid-column:1/-1}.mb-isk .mb-iskele{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:3px 12px;align-items:start;padding-bottom:12px;min-height:178px}"
   ".mb-isk .mb-iskele .mb-cam{grid-row:1/span 3;margin:0}.mb-isk .mb-iskele .mb-s{padding-bottom:52px}.mb-isk .mb-vid{left:calc(46% + 16px)}}"
   "</style>")
+# g181 (İdiye 23 Ara 00:47 "onaylıyorum"): Eşyası gitti, sözü kaldı (ses oyuncağı, Duet). Müze bandında İskele'nin önünde kapı; vitrin sayılmaz (numarası yok).
+# Koridordaki eşi data/icinde-ne-var/muze-kapi.html esya(). Sayfalar kökte: oyna/esyasi-gitti, en/play/the-word-stayed (build.py KARTLAR).
+_ES_BT = resim("esya/esyasi-gitti-bant.jpg", "esyasi-gitti-bant", 640)
+ESYA_KAPI = (f'<li class="mb-vk mb-esk"><a class="mb-v mb-esya" href="/oyna/esyasi-gitti/"><span class="mb-cam"><img src="{_ES_BT}" alt="" loading="lazy" width="640" height="460"></span>'
+  '<span class="mb-no">Sözler</span><b>Eşyası gitti, sözü kaldı</b><span class="mb-s">Sıradan bir mesajda yedi müze eşyası saklı. Hangisini bulursunuz?</span></a>'
+  '<a class="mb-vid" href="/oyna/esyasi-gitti/" aria-label="Eşyası gitti, sözü kaldı oyununu oynayın"><i aria-hidden="true">▶</i> Oyna</a></li>')
+ANA_KART_CSS += ("<style>"
+  ".mb-esya{border-color:rgba(240,236,226,.55);background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 40%),var(--mg2)}"
+  ".mb-esk:hover .mb-esya{border-color:#F0ECE2}.mb-esya .mb-no{color:#F0ECE2}.mb-esk .mb-vid{background:#F0ECE2}"
+  "@media (max-width:520px){.mb-esk{grid-column:1/-1}.mb-esk .mb-esya{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:3px 12px;align-items:start;padding-bottom:12px;min-height:178px}"
+  ".mb-esk .mb-esya .mb-cam{grid-row:1/span 3;margin:0}.mb-esk .mb-esya .mb-s{padding-bottom:52px}.mb-esk .mb-vid{left:calc(46% + 16px)}}"
+  "</style>")
 # g158: menüde Atölyeler ayrı durmaz, Araçlar sayfasının içinde
 _ARAC_ATL = '<h2 class="ara-b">Atölyeler ve oyunlar</h2><ul class="kartlar">' + "".join(kart(u) for u in urunler if u["tur"] in ("atolye","oyun")) + VAPUR_LI + '</ul><p class="ats-trs"><a href="/atolyeler/">Sınıfa ya da branşa göre süzün</a></p>'
 # liste sayfaları
