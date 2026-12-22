@@ -53,7 +53,7 @@ ANA_KART_CSS += ("<style>"
   "</style>")
 # g181 (İdiye 23 Ara 00:47 "onaylıyorum"): Eşyası gitti, sözü kaldı (ses oyuncağı, Duet). Müze bandında İskele'nin önünde kapı; vitrin sayılmaz (numarası yok).
 # Koridordaki eşi data/icinde-ne-var/muze-kapi.html esya(). Sayfalar kökte: oyna/esyasi-gitti, en/play/the-word-stayed (build.py KARTLAR).
-_ES_BT = resim("esya/esyasi-gitti-bant.jpg", "esyasi-gitti-bant", 640)
+_ES_BT = resim("esya/esyasi-gitti-bant-v2.jpg", "esyasi-gitti-bant-v2", 640)  # v2: yalnız ilk söz açık (23 Ara, k24)
 ESYA_KAPI = (f'<li class="mb-vk mb-esk"><a class="mb-v mb-esya" href="/oyna/esyasi-gitti/"><span class="mb-cam"><img src="{_ES_BT}" alt="" loading="lazy" width="640" height="460"></span>'
   '<span class="mb-no">Sözler</span><b>Eşyası gitti, sözü kaldı</b><span class="mb-s">Sıradan bir mesajda yedi müze eşyası saklı. Hangisini bulursunuz?</span></a>'
   '<a class="mb-vid" href="/oyna/esyasi-gitti/" aria-label="Eşyası gitti, sözü kaldı oyununu oynayın"><i aria-hidden="true">▶</i> Oyna</a></li>')
