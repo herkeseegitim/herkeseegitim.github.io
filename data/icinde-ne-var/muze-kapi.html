@@ -39,6 +39,14 @@ function vitrinler(l){
   if(var_)var_.parentNode.replaceChild(a,var_);else l.insertBefore(a,ref);
  });
 }
+function v2050(l){ /* k25: 2050 Vitrini giriş sayfası; vitrin sayılmaz, Eşyası gitti'nin önünde */
+ if(l.querySelector(".hev-2050"))return;
+ var de=document.documentElement,a=document.createElement("a");a.className="ki hev-2050";
+ a.innerHTML='<svg viewBox="0 0 36 27" aria-hidden="true" focusable="false"><path d="M18 1.5c6 0 9 4 9 11.5S24 25.5 18.5 25.5 9 21 9 13.5 12 1.5 18 1.5z" fill="#e88a24" stroke="#8a3d08" stroke-width="1.4"/><rect x="13.6" y="6" width="9" height="15.5" rx="1.8" fill="#3a1c0a"/><path d="M12 8c.6-2 1.6-3.2 3-4" fill="none" stroke="#fff1cf" stroke-width="1.5" stroke-linecap="round"/></svg><div><b></b><span></span></div>';
+ function yaz(){var e=de.lang==="en";a.setAttribute("href",e?"/en/2050/":"/2050/");a.querySelector("b").textContent=e?"The 2050 Case":"2050 Vitrini";a.querySelector("span").textContent=e?"Year 2050":"Yıl 2050";}
+ yaz();l.appendChild(a);
+ try{new MutationObserver(yaz).observe(de,{attributes:true,attributeFilter:["lang"]});}catch(_){}
+}
 function esya(l){ /* g181: Eşyası gitti, sözü kaldı; vitrin sayılmaz, İskele'nin önünde */
  if(l.querySelector(".hev-esya"))return;
  var de=document.documentElement,a=document.createElement("a");a.className="ki hev-esya";
@@ -83,7 +91,7 @@ function kur(){
    k.setAttribute("aria-label","Sıradaki vitrin için öneri defterini açın");d.parentNode.replaceChild(k,d);
   }
  });
- esya(l);iskele(l);
+ v2050(l);esya(l);iskele(l);
  defter();
 }
 function defter(){ /* ?defter=1: ana sayfadaki örtülü vitrin buraya gelir, öneri defteri açık başlar (?cekim=1 gibi) */
