@@ -49,6 +49,7 @@ _EN_TOOLS_AC = "Free classroom tools, workshops and games from Türkiye. They op
 _en_t_li = "".join(
   f'<li class="kart"><a href="{_en_tool_yol(k)}"><span class="kart-soru">{E(EN_TOOLS[k]["kisa"])}</span><b>{E(EN_TOOLS[k]["ad"])}</b><span>{E(EN_TOOLS[k]["sinif"])}</span><span class="etk">{E(EN_TOOLS[k]["etk"])}</span></a></li>'
   for k in _EN_TOOLS_KARTLI)
+# the-word-stayed-kapi-23-ara (k35): İngilizce kapılar src/sayfalar.py içinde (_EB_BILET 2. bilet: /en/ ana sayfa; _ES_INV_EN: /en/inside/; TR eşi _ES_INV: /icinde-ne-var/). Bu listeye kart eklenmedi.
 _yeni("/en/tools/", bas("Tools | Herkese Eğitim", _EN_TOOLS_AC, "/en/tools/",
   sema=[{"@context":"https://schema.org","@type":"CollectionPage","name":"Tools","description":_EN_TOOLS_AC,"inLanguage":"en","url":SITE+"/en/tools/",
          "hasPart":[{"@type":"CreativeWork","name":EN_TOOLS[k]["ad"],"url":SITE+_en_tool_yol(k),"inLanguage":"en"} for k in _EN_TOOLS_KARTLI] + [{"@type":"CreativeWork","name":"Vitrin","url":SITE+"/en/vitrin/","inLanguage":"en"}]}],

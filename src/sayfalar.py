@@ -57,6 +57,9 @@ _ES_BT = resim("esya/esyasi-gitti-bant-v2.jpg", "esyasi-gitti-bant-v2", 640)  # 
 ESYA_KAPI = (f'<li class="mb-vk mb-esk"><a class="mb-v mb-esya" href="/oyna/esyasi-gitti/"><span class="mb-cam"><img src="{_ES_BT}" alt="" loading="lazy" width="640" height="460"></span>'
   '<span class="mb-no">Sözler</span><b>Eşyası gitti, sözü kaldı</b><span class="mb-s">Sıradan bir mesajda yedi müze eşyası saklı. Hangisini bulursunuz?</span></a>'
   '<a class="mb-vid" href="/oyna/esyasi-gitti/" aria-label="Eşyası gitti, sözü kaldı oyununu oynayın"><i aria-hidden="true">▶</i> Oyna</a></li>')
+# the-word-stayed-kapi-23-ara (İdiye 23 Ara 17:21 "göremedim", k35): /icinde-ne-var/ listesinde müze vitrinlerinin altında tek kart. Metin ve görsel ana sayfa bandıyla aynı.
+_ES_INV = (f'<ul class="kartlar" style="margin-top:28px"><li class="kart"><a href="/oyna/esyasi-gitti/"><img src="{_ES_BT}" alt="" loading="lazy" width="640" height="460" style="height:auto;aspect-ratio:640/460">'
+  '<b>Eşyası gitti, sözü kaldı</b><span>Sıradan bir mesajda yedi müze eşyası saklı. Hangisini bulursunuz?</span><span class="etk">Oyna</span></a></li></ul>')
 ANA_KART_CSS += ("<style>"
   ".mb-esya{border-color:rgba(240,236,226,.55);background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 40%),var(--mg2)}"
   ".mb-esk:hover .mb-esya{border-color:#F0ECE2}.mb-esya .mb-no{color:#F0ECE2}.mb-esk .mb-vid{background:#F0ECE2}"
@@ -367,15 +370,18 @@ def _eb_svg(p): return f'<svg viewBox="0 0 64 64" aria-hidden="true" fill="none"
 _EB_BILET = [
  ("1", "/en/play/ferry/", "New · Game", "All aboard the Istanbul ferry", "Drop the token, go on deck, feed the gulls. Plays in your browser, with sound.",
   '<path d="M6 40h52l-7 11H13z"/><path d="M14 40v-9h34v9"/><path d="M24 31V20h8v11"/><path d="M20 35h2M30 35h2M40 35h2"/><path d="M4 59c5-3 9-3 14 0s9 3 14 0 9-3 14 0 9 3 14 0"/>'),  # g175 v3: ilk bilet; İngilizce ana sayfada sarı yığın ve müze bandı yok
- ("2", "/en/unknown/", "Web page", "The Box of the Unknown", "Type a topic. The box tells you what humanity still does not know about it, with sources.",
+ # the-word-stayed-kapi-23-ara (k35): Vapur biletinin yanında. Başlık ve satır müze koridorundaki onaylı kayıttan, simge de koridordaki simge.
+ ("2", "/en/play/the-word-stayed/", "New · Game", "The object is gone. The word stayed.", "Seven museum pieces in one text",
+  '<g transform="translate(.5 8.4) scale(1.75)"><path d="M3 4.5h30v14H14l-7 5v-5H3z" fill="#fff" stroke="#1b1a20" stroke-width="1.8"/><rect x="7" y="8.5" width="9" height="5.5" rx="1.2" fill="#2f6fae" stroke="none"/><rect x="18.5" y="8.5" width="10.5" height="5.5" rx="1.2" fill="#e3b23c" stroke="none"/></g>'),
+ ("3", "/en/unknown/", "Web page", "The Box of the Unknown", "Type a topic. The box tells you what humanity still does not know about it, with sources.",
   '<path d="M10 26h44v28H10z"/><path d="M8 26l6-10h36l6 10"/><path d="M32 14V4M20 12l-5-7M44 12l5-7"/><path d="M24 38h16"/>'),
- ("3", "/en/holidays-around-the-world/", "Classroom game, free", "Holidays Around the World", "Teams take turns. A right answer opens one square. Play all 36 questions in your browser.",
+ ("4", "/en/holidays-around-the-world/", "Classroom game, free", "Holidays Around the World", "Teams take turns. A right answer opens one square. Play all 36 questions in your browser.",
   '<circle cx="32" cy="32" r="24"/><ellipse cx="32" cy="32" rx="10" ry="24"/><path d="M8 32h48M12 20h40M12 44h40"/>'),
- ("4", "/en/tools/ciztahta/", "Browser tool", "ÇizTahta", "A whiteboard that opens in your browser. Open a PDF and write on every page. No account.",
+ ("5", "/en/tools/ciztahta/", "Browser tool", "ÇizTahta", "A whiteboard that opens in your browser. Open a PDF and write on every page. No account.",
   '<rect x="6" y="10" width="52" height="36" rx="4"/><path d="M14 34c6-12 10 6 16-4s8 2 14-6"/><path d="M22 56h20M32 46v10"/>'),
- ("5", "/en/tools/yaztahta/", "Browser tool", "YazTahta", "Keyboard skills for grades 1 to 4. Where each key is and what it does. English interface, US layout.",
+ ("6", "/en/tools/yaztahta/", "Browser tool", "YazTahta", "Keyboard skills for grades 1 to 4. Where each key is and what it does. English interface, US layout.",
   '<rect x="4" y="18" width="56" height="30" rx="4"/><path d="M12 27h4M22 27h4M32 27h4M42 27h4M52 27h0M12 35h4M22 35h4M32 35h4M42 35h6M18 42h28"/>'),
- ("6", "/en/tools/rhythm-fruits/", "Classroom game", "Rhythm Fruits", "Tap a fruit and hear its name as a beat, one syllable per sound. Line fruits up and play your own rhythm. Has an English tab.",
+ ("7", "/en/tools/rhythm-fruits/", "Classroom game", "Rhythm Fruits", "Tap a fruit and hear its name as a beat, one syllable per sound. Line fruits up and play your own rhythm. Has an English tab.",
   '<circle cx="24" cy="38" r="14"/><path d="M24 24c0-6 4-10 10-12"/><path d="M44 14v28M52 14v28"/><path d="M44 14l8-4"/>')]
 _eb_bilet = "".join(f'<a class="ebtk" href="{E(h)}"><span class="no">{n}</span><span class="bd">{_eb_svg(s)}<small>{E(k)}</small><h3>{E(b)}</h3><p>{E(t)}</p></span></a>' for n, h, k, b, t, s in _EB_BILET)
 def _eb_kare(href, vid, ad, alt, et, tr=None):
@@ -815,7 +821,8 @@ if _inv_k:
     _inv_ac = "Gündelik aletleri 3B olarak açıyoruz. Sayfayı tarayıcıda açın, parçaları ekranda kendiniz ayırın; kurulum yok."
     yaz(INV_ADRES, sayfa("İçinde Ne Var? | Herkese Eğitim", _inv_ac, INV_ADRES,
       lbas("İçinde Ne Var?", E(_inv_ac), [("Defter", "İçinde Ne Var?"), ("İçinde", f"{len(_inv_k) + bool(_inv_one)} bölüm"), ("Konu", "gündelik aletlerin içi")])
-      + _inv_one + f'<h2 class="inv-agb">İçinde Ne Var? bölümleri</h2><ul class="kartlar">{"".join(_inv_k)}</ul>',
+      + _inv_one + _ES_INV  # the-word-stayed-kapi-23-ara
+      + f'<h2 class="inv-agb">İçinde Ne Var? bölümleri</h2><ul class="kartlar">{"".join(_inv_k)}</ul>',
       [{"@context":"https://schema.org","@type":"CollectionPage","name":"İçinde Ne Var?","url":SITE+INV_ADRES,"description":_inv_ac}], " / İçinde Ne Var?", og="/img/paylas-icinde-ne-var.png", alt=[("tr", INV_ADRES), ("en", "/en/inside/")]))  # liste kendi önizlemesini taşır; g140: /en/inside/ hreflang (bölümün başlığı ve görseli değil)
 
 # ---- Kayıp Aletler Müzesi: her vitrinin kendi sayfası (kurul v1, 13 Kas). bolumler.json, müze kaydı, "vitrinler" listesi.
@@ -851,6 +858,10 @@ EN_INV_MUZE_VITRIN = [
  ("modem", "Dial-up modem", "Why did no one at home pick up the phone while you were going online?", "icinde-ne-var/en-vitrin-modem.png"),  # g171
  ("gaz-lambasi", "Kerosene lamp", "Why did oil lamp glass turn black?", "icinde-ne-var/en-vitrin-gaz-lambasi.png"),  # g180
 ]
+# the-word-stayed-kapi-23-ara (k35): /en/inside/ müze vitrinlerinin altında tek kart. İngilizce sayfada Türkçe yazılı görsel olmaz (g150): oyunun İngilizce -v2 önizlemesi.
+_ES_EN = resim(os.path.join(KOK, "en", "play", "the-word-stayed", "the-word-stayed-preview-en-v2.jpg"), "the-word-stayed-kart-en", 640)
+_ES_INV_EN = (f'<ul class="kartlar" style="margin-top:28px"><li class="kart"><a href="/en/play/the-word-stayed/"><img src="{_ES_EN}" alt="" loading="lazy">'
+  '<b>The object is gone. The word stayed.</b><span>Seven museum pieces in one text</span><span class="etk">Play in your browser</span></a></li></ul>')
 _EN_INV_OG = "/img/paylas-2026-en.png"  # mevcut İngilizce paylaşım görseli; yeni görsel yok
 _en_in_li = ""; _en_in_ld = []
 for _slug, _d in EN_INV:
@@ -901,6 +912,7 @@ if _en_in_li:
 <p>{E(_en_in_ac)}</p></section>
 <ul class="kartlar">{_en_in_li}</ul>
 {('<h2 class="inv-agb">Museum of Lost Tools: display cases</h2><ul class="kartlar">' + _en_vt_li + '</ul>') if _en_vt_li else ""}
+{_ES_INV_EN}
 </div></main>{_EN_ALT}""")
 # /icinde-ne-var/muze/<vitrin>/ kendi kanonik adresi, og'si ve anıyla açılan başlığıyla; metin HTML'de durur (JavaScript'e bağlı değil).
 # "yayinda": false olan vitrin üretilmez. Yerel önizleme: VITRIN_TASLAK=telefon python build.py (Merkez yayına alırken bayrağı true yapar).
