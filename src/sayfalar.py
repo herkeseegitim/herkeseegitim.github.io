@@ -63,6 +63,17 @@ ANA_KART_CSS += ("<style>"
   "@media (max-width:520px){.mb-esk{grid-column:1/-1}.mb-esk .mb-esya{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:3px 12px;align-items:start;padding-bottom:12px;min-height:178px}"
   ".mb-esk .mb-esya .mb-cam{grid-row:1/span 3;margin:0}.mb-esk .mb-esya .mb-s{padding-bottom:52px}.mb-esk .mb-vid{left:calc(46% + 16px)}}"
   "</style>")
+# 2050 Vitrini (k25, 23 Ara): müze bandında TEK kart, giriş sayfasına gider; vitrin sayılmaz. Koridordaki eşi muze-kapi.html v2050().
+_V50 = resim("2050/vitrin-2050-bant.jpg", "vitrin-2050-bant", 640)
+VITRIN_2050 = (f'<li class="mb-vk mb-v50k"><a class="mb-v mb-v50" href="/2050/"><span class="mb-cam"><img src="{_V50}" alt="" loading="lazy" width="640" height="460"></span>'
+  '<span class="mb-no">Yıl 2050</span><b>2050 Vitrini</b><span class="mb-s">Bugünün eşyası kehribar içinde bulunmuş.</span></a>'
+  '<a class="mb-vid" href="/2050/" aria-label="2050 Vitrinini açın"><i aria-hidden="true">▶</i> Aç</a></li>')
+ANA_KART_CSS += ("<style>"
+  ".mb-v50{border-color:rgba(229,114,24,.55);background:linear-gradient(180deg,rgba(232,138,36,.14),rgba(232,138,36,0) 40%),var(--mg2)}"
+  ".mb-v50k:hover .mb-v50{border-color:#E88A24}.mb-v50 .mb-no{color:#F0A24A}"
+  "@media (max-width:520px){.mb-v50k{grid-column:1/-1}.mb-v50k .mb-v50{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:3px 12px;align-items:start;padding-bottom:12px;min-height:178px}"
+  ".mb-v50k .mb-v50 .mb-cam{grid-row:1/span 3;margin:0}.mb-v50k .mb-v50 .mb-s{padding-bottom:52px}.mb-v50k .mb-vid{left:calc(46% + 16px)}}"
+  "</style>")
 # g158: menüde Atölyeler ayrı durmaz, Araçlar sayfasının içinde
 _ARAC_ATL = '<h2 class="ara-b">Atölyeler ve oyunlar</h2><ul class="kartlar">' + "".join(kart(u) for u in urunler if u["tur"] in ("atolye","oyun")) + VAPUR_LI + '</ul><p class="ats-trs"><a href="/atolyeler/">Sınıfa ya da branşa göre süzün</a></p>'
 # liste sayfaları
