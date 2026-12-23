@@ -3198,6 +3198,55 @@
     "tt": null,
     "x": null
    }
+  },
+  {
+   "id": "AtKxpNxwPOY",
+   "baslik": "Mavi uçak neden alçaktan uçuyor? | Atasözlerimizi Yaşatalım No. 58",
+   "dizi": "atasozu",
+   "urun": null,
+   "tarih": "2026-12-21",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "WEev8tDGO4Y",
+   "baslik": "Bu tencere neden gülümsüyor? | Atasözlerimizi Yaşatalım No. 59",
+   "dizi": "atasozu",
+   "urun": null,
+   "tarih": "2026-12-22",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "dBCs3e_W26w",
+   "baslik": "Yapay zekâ 2022'de mi çıktı? | Hangisi Gerçek? No. 4",
+   "dizi": "dogru-bilinen-yanlislar",
+   "urun": null,
+   "tarih": "2026-12-22",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "LpxcmRtp9Ic",
+   "baslik": "Bu ağaç neden üzgün? | Atasözlerimizi Yaşatalım No. 60",
+   "dizi": "atasozu",
+   "urun": null,
+   "tarih": "2026-12-23",
+   "acilis": "2026-12-23T21:30",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
   }
  ],
  "videolar_en": [
@@ -3916,6 +3965,34 @@
    "sozcuk": null,
    "video": "m4apIoJGha8",
    "tarih": "2026-12-20"
+  },
+  {
+   "no": 58,
+   "soz": "Alçak uçan yüce konar, yüce konan alçak uçar.",
+   "soru": "Mavi uçak neden alçaktan uçuyor?",
+   "anlam": "Alçak gönüllü olan toplum içinde saygı görür ve yücelir, kendisini herkesten üstün gören sevilmez ve toplum içinde iyi bir yer edinemez.",
+   "sozcuk": null,
+   "video": "AtKxpNxwPOY",
+   "tarih": "2026-12-21"
+  },
+  {
+   "no": 59,
+   "soz": "Aşı pişiren yağ olur, gelinin yüzü ağ olur.",
+   "soru": "Bu tencere neden gülümsüyor?",
+   "anlam": "Güzel şey, iyi gereç kullanılarak meydana gelir, bundan da iş yapana övünme payı çıkar.",
+   "sozcuk": null,
+   "video": "WEev8tDGO4Y",
+   "tarih": "2026-12-22"
+  },
+  {
+   "no": 60,
+   "soz": "Ağaç yaprağıyla gürler.",
+   "soru": "Bu ağaç neden üzgün?",
+   "anlam": "İnsan işlerini yakınlarından güç alarak daha kolay yapar.",
+   "sozcuk": null,
+   "video": "LpxcmRtp9Ic",
+   "tarih": "2026-12-23",
+   "acilis": "2026-12-23T21:30"
   }
  ],
  "takvim": [
