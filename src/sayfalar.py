@@ -823,7 +823,7 @@ if _inv_k:
 # içerik ?lang=en modunun aynısı (Türkçe sayfanın kopyası, dil baştan İngilizce), og/başlık/açıklama İngilizce, kendi paylaşım görseli (data/icinde-ne-var/en-og-muze*.png, 1200x630).
 # Türkçe sayfa ile hreflang tr/en çifti; Türkçe sayfada ?lang=en (ya da ?dil=en) İngilizce adrese yönlenir (öbür sorgu korunur).
 EN_MUZE = "/en/museum/"
-EN_MUZE_SLUG = {"kaset": "cassette", "telefon": "phone", "ansiklopedi": "encyclopedia", "fare": "ball-mouse", "fotograf-filmi": "photo-film", "video-kaset": "video-tape", "modem": "modem"}
+EN_MUZE_SLUG = {"kaset": "cassette", "telefon": "phone", "ansiklopedi": "encyclopedia", "fare": "ball-mouse", "fotograf-filmi": "photo-film", "video-kaset": "video-tape", "modem": "modem", "gaz-lambasi": "kerosene-lamp"}
 EN_INV_SAYFA = {"disket-usb": "icinde-ne-var/en-og-inside.png", "puff": "icinde-ne-var/en-og-inside.png", "semaver-su-isiticisi": "icinde-ne-var/en-og-inside.png"}  # g155 2/2: /en/inside/<slug>/ gerçek İngilizce sayfa
 def en_muze_adres(vs=None): return EN_MUZE + (EN_MUZE_SLUG[vs] + "/" if vs else "")
 # ---- /en/inside/ (g137): İngilizce "What's Inside?" listesi. Kartlar bolumler.json'dan listelenen bölümlerle aynı (tarih kapısı aynı); metinler burada.
@@ -835,7 +835,7 @@ EN_INV = [
    og_baslik="What’s inside a disposable vape? | What’s Inside?", og_aciklama="Take it apart on screen: a disposable e-cigarette, part by part. Not water vapor.")),
  ("semaver-su-isiticisi", dict(ad="Samovar & kettle", soru="How does a kettle switch itself off when the water boils?", kisa="Take a samovar and an electric kettle apart in 3D. Press Boil and watch the disc snap.", etk="Open it and take it apart", dil=True,
    og_baslik="How does a kettle switch itself off when the water boils? | What’s Inside?", og_aciklama="Take a coal samovar and a cordless kettle apart on screen. Press Boil and watch the bimetal disc click.")),
- ("muze", dict(ad="Museum of Lost Tools", soru="A cassette, a rotary phone, a ball mouse: open each one up.", kisa="Display cases: cassette, rotary phone, encyclopedia, ball mouse, photo film, video tape, dial-up modem. Open each one up and compare it with today.", etk="Enter the museum", dil=True,
+ ("muze", dict(ad="Museum of Lost Tools", soru="A cassette, a rotary phone, a ball mouse: open each one up.", kisa="Display cases: cassette, rotary phone, encyclopedia, ball mouse, photo film, video tape, dial-up modem, kerosene lamp. Open each one up and compare it with today.", etk="Enter the museum", dil=True,
    og_baslik="Why is there a pencil next to this cassette? | Museum of Lost Tools", og_aciklama="Open up the cassette, wind the tape with a pencil, and compare old with new.")),
 ]
 # g150: /en/inside/ kartlarında Türkçe yazılı kapak görünmez (kural g148); İngilizce ya da yazısız 1200x675 görseller. Müze vitrin kartları sonra buraya eklenir.
@@ -849,6 +849,7 @@ EN_INV_MUZE_VITRIN = [
  ("fotograf-filmi", "Photo film", "How long did holiday photos take?", "icinde-ne-var/en-vitrin-fotograf-filmi.png"),  # g151
  ("video-kaset", "Video tape", "How many days would you wait for a new movie?", "icinde-ne-var/en-vitrin-video-kaset.png"),  # g167
  ("modem", "Dial-up modem", "Why did no one at home pick up the phone while you were going online?", "icinde-ne-var/en-vitrin-modem.png"),  # g171
+ ("gaz-lambasi", "Kerosene lamp", "Why did oil lamp glass turn black?", "icinde-ne-var/en-vitrin-gaz-lambasi.png"),  # g180
 ]
 _EN_INV_OG = "/img/paylas-2026-en.png"  # mevcut İngilizce paylaşım görseli; yeni görsel yok
 _en_in_li = ""; _en_in_ld = []
@@ -1009,6 +1010,8 @@ _EN_MUZE_BILGI = {  # adres: (İngilizce başlık, og başlığı, açıklama, p
     "Video tape display case: the empty box on the shelf, the waiting list, “Still not back?” and the rewinder.", "icinde-ne-var/en-og-muze-video-tape.png", "Video tape"),  # g167
   "modem": ("Why did no one at home pick up the phone while you were going online? | Museum of Lost Tools · Dial-up modem", "Why did no one at home pick up the phone while you were going online? · Museum of Lost Tools",
     "Dial-up modem display case: plug in the cable, connect, hear the phone picked up in the next room, then a router on the same desk.", "icinde-ne-var/en-og-muze-modem.png", "Dial-up modem"),  # g171
+  "gaz-lambasi": ("Why did oil lamp glass turn black? | Museum of Lost Tools · Kerosene lamp", "Why did oil lamp glass turn black? · Museum of Lost Tools",
+    "Kerosene lamp display case: the wick knob turns, the flame grows and the glass goes black, then a smart lamp on the same table.", "icinde-ne-var/en-og-muze-kerosene-lamp.png", "Kerosene lamp"),  # g180
 }
 _EN_MUZE_YON = ('try{var s=location.search;if(/[?&](lang|dil)=en(&|$)/.test(s)){var r=s.replace(/[?&](lang|dil)=en(?=&|$)/g,"").replace(/^&/,"?");'
   'location.replace("{Y}"+(r&&r!=="?"?r:"")+location.hash)}}catch(e){}'
