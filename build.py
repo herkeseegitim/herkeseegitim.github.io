@@ -164,7 +164,7 @@ for d in ["fonts","img","urun","atasozleri","hakkinda","canta"]: os.makedirs(os.
 for f in ["bg.woff2","bg-ext.woff2"]: shutil.copy(os.path.join(KOK,"fonts",f), os.path.join(OUT,"fonts",f))
 os.makedirs(os.path.join(OUT,"assets"), exist_ok=True); shutil.copy(os.path.join(KOK,"src","count.js"), os.path.join(OUT,"assets","count.js"))  # GoatCounter v2.7.0, yalnız site sayfalarında
 # ---- özel gün kartları (Öğretmenim, 22 Kas): kökteki klasör bayt bayt kopyalanır; CSP hash'li tek dosya, sayaçsız, dokunulmaz
-KARTLAR = ["ogretmenim", "bilinmeyen", "en/holidays-around-the-world", "en/holidays-around-the-world-demo", "en/unknown", "oyna/vapur", "en/play/ferry", "oyna/esyasi-gitti", "en/play/the-word-stayed"]  # oyna/esyasi-gitti ve en/play/the-word-stayed: Eşyası gitti, sözü kaldı / The object is gone. The word stayed., ses oyuncağı, tek dosya, dış istek yok (g181, 23 Ara, Duet kaynağı); oyna/vapur ve en/play/ferry: Vapur kalkıyor / All aboard the Istanbul ferry, 3B oyun, tek dosya, dış istek yok (g175, 20 Ara); bilinmeyen: Bilinmeyenin Kutusu (26 Kas), index.html + og.png; en/holidays-around-the-world: Etsy yılbaşı oyununun tamamı, herkese açık (g133, 7 Ara); en/holidays-around-the-world-demo: yeni adrese yönlendirme sayfası, noindex, sitemapte yok (g133); en/unknown: Bilinmeyenin Kutusu İngilizce sürümü (g122, 2 Ara)
+KARTLAR = ["ogretmenim", "bilinmeyen", "en/holidays-around-the-world", "en/holidays-around-the-world-demo", "en/unknown", "oyna/vapur", "en/play/ferry", "oyna/esyasi-gitti", "en/play/the-word-stayed", "2050", "en/2050", "2050/telefon", "2050/sarj-kablosu", "2050/sifre", "2050/robot-degilim", "2050/anahtarlik", "2050/direksiyon", "2050/kumanda", "en/2050/phone", "en/2050/charging-cable", "en/2050/password", "en/2050/not-a-robot", "en/2050/keys", "en/2050/wheel", "en/2050/remote"]  # 2050 Vitrini (k25, 23 Ara): giriş sayfası + yedi nesne, tek dosya sayfalar  # oyna/esyasi-gitti ve en/play/the-word-stayed: Eşyası gitti, sözü kaldı / The object is gone. The word stayed., ses oyuncağı, tek dosya, dış istek yok (g181, 23 Ara, Duet kaynağı); oyna/vapur ve en/play/ferry: Vapur kalkıyor / All aboard the Istanbul ferry, 3B oyun, tek dosya, dış istek yok (g175, 20 Ara); bilinmeyen: Bilinmeyenin Kutusu (26 Kas), index.html + og.png; en/holidays-around-the-world: Etsy yılbaşı oyununun tamamı, herkese açık (g133, 7 Ara); en/holidays-around-the-world-demo: yeni adrese yönlendirme sayfası, noindex, sitemapte yok (g133); en/unknown: Bilinmeyenin Kutusu İngilizce sürümü (g122, 2 Ara)
 for _kt in KARTLAR:
     os.makedirs(os.path.join(OUT,_kt), exist_ok=True); [shutil.copy(os.path.join(KOK,_kt,_f), os.path.join(OUT,_kt,_f)) for _f in sorted(os.listdir(os.path.join(KOK,_kt))) if _f in ("index.html","og.png","vapur-onizleme-tr.jpg","vapur-onizleme-en.jpg","esyasi-gitti-onizleme-tr.jpg","the-word-stayed-preview-en.jpg","esyasi-gitti-onizleme-tr-v2.jpg","the-word-stayed-preview-en-v2.jpg")]
 css = open(os.path.join(KOK,"src","site.css"),encoding="utf-8").read()
@@ -591,7 +591,7 @@ muze_html = (f'''<section class="muze-bant" id="muze" aria-labelledby="muze-b"><
 <div class="mb-bas"><p class="mb-k">İçinde Ne Var?</p><h2 id="muze-b"><a href="{MUZE_ADRES}">Kayıp Aletler Müzesi</a></h2><p class="mb-a">Bir zamanlar her evde olan aletler gece burada bekliyor. Vitrine girin, içini açın, bugünküyle karşılaştırın.</p></div>
 <div class="mb-koridor"><div class="mb-kus"><i class="mb-isik" aria-hidden="true"></i>{_gece_kusu()}<p class="mb-soz"><span class="gizli">Gece Kuşu: </span>Gece açığız. Feneri ben tutarım.</p></div>
 <ol class="mb-vitrinler{" mm" if MESGUL else ""}" aria-label="Vitrinler">{"".join(_mb_vitrin(v) for v in VITRINLER)}{"".join(_mb_mesgul(v) for v in MESGUL)}
-<li><a class="mb-v mb-ortu" href="{MUZE_ADRES}?defter=1"><span class="mb-cam">{_ORTU}</span><span class="mb-no">Sıradaki vitrin</span><b>Örtünün altında ne var?</b><span class="mb-s">Sizce hangi alet girmeli? Müzenin defterine yazın.</span></a></li>{ESYA_KAPI}{VAPUR_ISKELE}</ol></div>
+<li><a class="mb-v mb-ortu" href="{MUZE_ADRES}?defter=1"><span class="mb-cam">{_ORTU}</span><span class="mb-no">Sıradaki vitrin</span><b>Örtünün altında ne var?</b><span class="mb-s">Sizce hangi alet girmeli? Müzenin defterine yazın.</span></a></li>{VITRIN_2050}{ESYA_KAPI}{VAPUR_ISKELE}</ol></div>
 <p class="mb-alt"><a href="{INV_ADRES}">İçinde Ne Var? bütün bölümler</a></p>
 </div></section>''') if VITRINLER else ""
 
@@ -817,7 +817,7 @@ open(os.path.join(OUT,"404.html"),"w",encoding="utf-8").write(bas("Teneffüs | H
 open(os.path.join(OUT,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n# Düz metin özet: {SITE}/llms.txt\n")
 yollar = ["/","/hakkinda/","/atasozleri/"]+[urun_sayfa(u) for u in urunler]+[soz_sayfa(a) for a in atasozleri]+EK_YOLLAR+[f"/{_kt}/" for _kt in KARTLAR if _kt != "en/holidays-around-the-world-demo"]
 _lm = {urun_sayfa(u): u.get("lansman") for u in urunler}
-_lm.update({"/ogretmenim/": "2026-11-22", "/bilinmeyen/": "2026-11-26", "/en/unknown/": "2026-12-02", "/en/holidays-around-the-world/": "2026-12-07", "/en/outside-check/": "2026-12-12", "/oyna/vapur/": "2026-12-20", "/en/play/ferry/": "2026-12-20", "/oyna/esyasi-gitti/": "2026-12-23", "/en/play/the-word-stayed/": "2026-12-23"})
+_lm.update({"/2050/": "2026-12-23", "/en/2050/": "2026-12-23", "/2050/telefon/": "2026-12-23", "/2050/sarj-kablosu/": "2026-12-23", "/2050/sifre/": "2026-12-23", "/2050/robot-degilim/": "2026-12-23", "/2050/anahtarlik/": "2026-12-23", "/2050/direksiyon/": "2026-12-23", "/2050/kumanda/": "2026-12-23", "/en/2050/phone/": "2026-12-23", "/en/2050/charging-cable/": "2026-12-23", "/en/2050/password/": "2026-12-23", "/en/2050/not-a-robot/": "2026-12-23", "/en/2050/keys/": "2026-12-23", "/en/2050/wheel/": "2026-12-23", "/en/2050/remote/": "2026-12-23", "/ogretmenim/": "2026-11-22", "/bilinmeyen/": "2026-11-26", "/en/unknown/": "2026-12-02", "/en/holidays-around-the-world/": "2026-12-07", "/en/outside-check/": "2026-12-12", "/oyna/vapur/": "2026-12-20", "/en/play/ferry/": "2026-12-20", "/oyna/esyasi-gitti/": "2026-12-23", "/en/play/the-word-stayed/": "2026-12-23"})
 _lm.update(globals().get("_YENI_LM", {}))  # g140: yeni İngilizce sayfalar ve /kontrol/
 _lm.update({soz_sayfa(a): a.get("tarih") for a in atasozleri})
 _lm.update({video_sayfa(v): v.get("tarih") for v in videolar if not video_sayfa(v).startswith("/atasozleri/")})
@@ -886,7 +886,7 @@ def _sayfa_oku(yol):
     _t = re.search(r"<title>(.*?)</title>", _s, re.S); _d = re.search(r'<meta name="description" content="([^"]*)"', _s)
     if not _t: return None
     return html.unescape(_t.group(1)).strip(), html.unescape(_d.group(1)).strip() if _d else ""
-def _ad_temiz(t): return re.sub(r"\s*(\||·)\s*(Herkese Eğitim|İçinde Ne Var\?)\s*$", "", t)
+def _ad_temiz(t): return re.sub(r"\s*(\||·)\s*(Herkese Eğitim|İçinde Ne Var\?|2050 Vitrini|The 2050 Case)\s*$", "", t)
 _ekle = []
 for _k,_d,_ds in os.walk(OUT):
     if "index.html" not in _ds: continue
@@ -896,6 +896,7 @@ for _k,_d,_ds in os.walk(OUT):
     if _y.startswith(("/sinif/","/brans/","/icinde-ne-var/")): _tl, _t = {"/sinif/":"Sınıf","/brans/":"Branş","/icinde-ne-var/":"İçinde Ne Var?"}[next(x for x in ("/sinif/","/brans/","/icinde-ne-var/") if _y.startswith(x))], "sayfa"
     elif _y.startswith("/en/"): _tl, _t = "English", "en"
     elif _y in ("/oyna/vapur/", "/oyna/esyasi-gitti/"): _tl, _t = "Oyun", "arac"  # g175, g181
+    elif _y.startswith("/2050/"): _tl, _t = "2050 Vitrini", "sayfa"  # k25
     else: continue
     _o = _sayfa_oku(_y)
     if _o: _ekle.append(dict(t=_t, tl=_tl, b=_ad_temiz(_o[0]), a=_o[1][:90], k=("english " if _t == "en" else "") + _o[1], u=_y))
