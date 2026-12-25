@@ -3247,6 +3247,30 @@
     "tt": null,
     "x": null
    }
+  },
+  {
+   "id": "kJkgczFTQuE",
+   "baslik": "Bu testi neden çatlak? | Atasözlerimizi Yaşatalım No. 61",
+   "dizi": "atasozu",
+   "urun": null,
+   "tarih": "2026-12-24",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "1E0FqfBTw_E",
+   "baslik": "Bir vapur yolculuğunda kaç martı doyurursunuz? | Martı Geçidi",
+   "dizi": "tanitim",
+   "urun": null,
+   "tarih": "2026-12-24",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
   }
  ],
  "videolar_en": [
@@ -3993,6 +4017,15 @@
    "video": "LpxcmRtp9Ic",
    "tarih": "2026-12-23",
    "acilis": "2026-12-23T21:30"
+  },
+  {
+   "no": 61,
+   "soz": "Su testisi su yolunda kırılır.",
+   "soru": "Bu testi neden çatlak?",
+   "anlam": "Bir kişi amaç edindiği işte kazaya uğrar.",
+   "sozcuk": null,
+   "video": "kJkgczFTQuE",
+   "tarih": "2026-12-24"
   }
  ],
  "takvim": [
