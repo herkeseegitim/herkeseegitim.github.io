@@ -72,10 +72,14 @@
    "youtube_baslik": "Jeton neden düşer? | Yanlış Bilen Rehber, 14 bölüm tek film",
    "kapak": "filmler/yanlis-bilen-rehber.jpg",
    "en": {
-    "youtube": "",
-    "baslik": "",
-    "soru": "",
-    "kapak": ""
+    "youtube": "Vp9Dzy-69Y8",
+    "baslik": "Why does the penny drop? | The Guide Who Gets It Wrong, all 14 episodes",
+    "soru": "Why does the penny drop?",
+    "kapak": "filmler/yanlis-bilen-rehber-en.jpg",
+    "dizi": "The Guide Who Gets It Wrong",
+    "sure_sn": 182,
+    "slug": "the-guide-who-gets-it-wrong",
+    "acilis": "2026-12-29T22:00"
    }
   },
   {
@@ -88,10 +92,14 @@
    "youtube_baslik": "Kaktüs mü, balon mu: siz hangisiydiniz? | Patlamak Yok, 14 bölüm tek film",
    "kapak": "filmler/patlamak-yok.jpg",
    "en": {
-    "youtube": "",
-    "baslik": "",
-    "soru": "",
-    "kapak": ""
+    "youtube": "9jlUDQwpt5I",
+    "baslik": "Cactus or balloon: which one were you? | Don't Pop, all 14 episodes",
+    "soru": "Cactus or balloon: which one were you?",
+    "kapak": "filmler/patlamak-yok-en.jpg",
+    "dizi": "Don't Pop",
+    "sure_sn": 375,
+    "slug": "dont-pop",
+    "acilis": "2026-12-30T22:00"
    }
   },
   {
@@ -124,10 +132,14 @@
    "youtube_baslik": "Son kardan adamınızı kaç yaşında yaptınız? | Son Kez, 14 bölüm tek film",
    "kapak": "filmler/son-kez.jpg",
    "en": {
-    "youtube": "",
-    "baslik": "",
-    "soru": "",
-    "kapak": ""
+    "youtube": "C3thqqqjaYI",
+    "baslik": "How old were you when you built your last snowman? | The Last Time, all 14 episodes",
+    "soru": "How old were you when you built your last snowman?",
+    "kapak": "filmler/son-kez-en.jpg",
+    "dizi": "The Last Time",
+    "sure_sn": 384,
+    "slug": "the-last-time",
+    "acilis": "2027-01-01T22:00"
    }
   },
   {
@@ -140,10 +152,14 @@
    "youtube_baslik": "Sıfır'ı neden kimse saymaz? | Sayılar Apartmanı, 14 bölüm tek film",
    "kapak": "filmler/sayilar-apartmani.jpg",
    "en": {
-    "youtube": "",
-    "baslik": "",
-    "soru": "",
-    "kapak": ""
+    "youtube": "RhDqUG5X6Bg",
+    "baslik": "Why does nobody count Zero? | Apartment Numbers, all 14 episodes",
+    "soru": "Why does nobody count Zero?",
+    "kapak": "filmler/sayilar-apartmani-en.jpg",
+    "dizi": "Apartment Numbers",
+    "sure_sn": 284,
+    "slug": "apartment-numbers",
+    "acilis": "2027-01-02T22:00"
    }
   },
   {
@@ -156,10 +172,14 @@
    "youtube_baslik": "Bir ataşın gölgesi ne olmak ister? | Gölgesi Başka, 14 bölüm tek film",
    "kapak": "filmler/golgesi-baska.jpg",
    "en": {
-    "youtube": "",
-    "baslik": "",
-    "soru": "",
-    "kapak": ""
+    "youtube": "OwqnQ0b7ci8",
+    "baslik": "What does a paper clip's shadow want to be? | Its Shadow Has Other Plans, all 14 episodes",
+    "soru": "What does a paper clip's shadow want to be?",
+    "kapak": "filmler/golgesi-baska-en.jpg",
+    "dizi": "Its Shadow Has Other Plans",
+    "sure_sn": 320,
+    "slug": "its-shadow-has-other-plans",
+    "acilis": "2027-01-03T22:00"
    }
   },
   {
@@ -172,10 +192,14 @@
    "youtube_baslik": "Evinizdeki emekli hangisi? | Emekli Eşyalar, 14 bölüm tek film",
    "kapak": "filmler/emekli-esyalar.jpg",
    "en": {
-    "youtube": "",
-    "baslik": "",
-    "soru": "",
-    "kapak": ""
+    "youtube": "qyJPXUEEX7E",
+    "baslik": "Which one in your house has retired? | Retired Things, all 14 episodes",
+    "soru": "Which one in your house has retired?",
+    "kapak": "filmler/emekli-esyalar-en.jpg",
+    "dizi": "Retired Things",
+    "sure_sn": 225,
+    "slug": "retired-things",
+    "acilis": "2027-01-04T22:00"
    }
   },
   {
@@ -188,10 +212,14 @@
    "youtube_baslik": "Herkes ekrana bakarken gezegeni kim görür? | İnsan Arayan Gezegen, 14 bölüm tek film",
    "kapak": "filmler/insan-arayan-gezegen.jpg",
    "en": {
-    "youtube": "",
-    "baslik": "",
-    "soru": "",
-    "kapak": ""
+    "youtube": "0-9BXUncxC8",
+    "baslik": "Who sees the planet when everyone is looking at a screen? | A Planet Looking for a Human",
+    "soru": "Who sees the planet when everyone is looking at a screen?",
+    "kapak": "filmler/insan-arayan-gezegen-en.jpg",
+    "dizi": "A Planet Looking for a Human",
+    "sure_sn": 268,
+    "slug": "a-planet-looking-for-a-human",
+    "acilis": "2027-01-05T22:00"
    }
   }
  ]

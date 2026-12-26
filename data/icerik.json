@@ -2395,7 +2395,7 @@
   {
    "id": "M3YEymwvE6A",
    "baslik": "Disketin içinde kaç parça var? | İçinde Ne Var?",
-   "dizi": "icinde-ne-var",
+   "dizi": "muze",
    "urun": null,
    "tarih": "2026-11-01",
    "platformlar": {
@@ -2406,8 +2406,9 @@
   },
   {
    "id": "5rqeEvc49A0",
+   "gizli": true,
    "baslik": "Puff'ın içinde ne var? | İçinde Ne Var? 02",
-   "dizi": "icinde-ne-var",
+   "dizi": "tanitim",
    "urun": null,
    "tarih": "2026-11-06",
    "platformlar": {
@@ -2419,7 +2420,7 @@
   {
    "id": "czszlDoGUeU",
    "baslik": "Su kaynayınca ısıtıcı nasıl kendiliğinden kapanıyor? | İçinde Ne Var? 04",
-   "dizi": "icinde-ne-var",
+   "dizi": "muze",
    "urun": null,
    "tarih": "2026-12-13",
    "platformlar": {
@@ -3432,6 +3433,7 @@
   },
   {
    "id": "W9PEARMnzIM",
+   "gizli": true,
    "baslik": "What’s inside a disposable vape? | What’s Inside? 02",
    "tarih": "2026-11-06",
    "dizi": "whats-inside"
