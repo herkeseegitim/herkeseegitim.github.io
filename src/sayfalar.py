@@ -112,8 +112,8 @@ for b in sorted({x for u in urunler for x in u["branslar"] if x!="hepsi"}):
     yaz(f"/brans/{b}/", sayfa(f"{ad} | Herkese Eğitim", f"{ad} için ücretsiz atölyeler, tahta araçları ve kısa videolar.", f"/brans/{b}/", g, None, f" / {E(ad)}"))
 
 # videolar
-VRENK = {"tahmin":"tur","atasozu":"kir","ozel-gun":"cet","bilgisayarin-icinde":"mur","tanitim":"sol","didi":"mor","bekleyis":"pet","unutulmaya":"hrd","nesnelerin-masallari":"gul","hikaye":"hrd","dogru-bilinen-yanlislar":"mor","iki-yol":"gul","muze":"cet","emin-misin":"mor"}
-VSIRA = ["tahmin","atasozu","didi","bekleyis","unutulmaya","hikaye","iki-yol","dogru-bilinen-yanlislar","nesnelerin-masallari","ozel-gun","bilgisayarin-icinde","tanitim","muze","emin-misin"]
+VRENK = {"tahmin":"tur","atasozu":"kir","ozel-gun":"cet","bilgisayarin-icinde":"mur","tanitim":"sol","didi":"mor","bekleyis":"pet","unutulmaya":"hrd","nesnelerin-masallari":"gul","hikaye":"hrd","dogru-bilinen-yanlislar":"mor","iki-yol":"gul","muze":"cet","emin-misin":"mor","icinde-ne-var":"pet"}
+VSIRA = ["tahmin","atasozu","didi","bekleyis","unutulmaya","hikaye","iki-yol","dogru-bilinen-yanlislar","nesnelerin-masallari","ozel-gun","bilgisayarin-icinde","icinde-ne-var","tanitim","muze","emin-misin"]
 assert set(VRENK) == set(VSIRA) == set(DIZI), "yeni dizi anahtarı DIZI, VRENK ve VSIRA'ya birlikte girmeli"
 def _vbrans(v):
     u = UR.get(v.get("urun") or "")
@@ -141,7 +141,7 @@ bsay = {}
 for v in videolar:
     for b in _vbrans(v).split():
         bsay[b] = bsay.get(b,0)+1
-SIK = "abcçdefgğhijkl"  # 12 dizi + Hepsi sığsın (g121)
+SIK = "abcçdefgğhıijklmnoöprsştuüvyz"  # 12 dizi + Hepsi sığsın (g121)
 def _sik(k, ops, sec_l):
     li = ""
     for i,(d,ad,l,n,r) in enumerate(ops):
@@ -546,9 +546,9 @@ _sr_tw = next((x["kapak_w"] for x in reversed(_tw) if x.get("kapak_w")), None) i
 _sr_l += [f"<li>{x}</li>" for x in [
   _sr("https://www.youtube.com/playlist?list=PLM8KuLKeuEww", _sr_im(resim("diziler/your-sentence.jpg", "dizi-your-sentence", 640)), "Your Sentence, Animated", "Sentences people posted on X, acted out by paper birds."),
   _sr("/en/two-ways/", _sr_im(_sr_tw), "Two Ways", "The same child on two different paths, without words.", "srk2") if _sr_tw else "",
-  _sr("/en/are-you-sure/", _sr_im(resim("kapak/ays-en-no1.png", "ays-en-no1", 420)), "Are You Sure?", "Spot the mistake in an AI answer.", "srk"),
+  _sr("/en/inside/", _sr_im(resim("icinde-ne-var/en-semaver-su-isiticisi.png", "dizi-whats-inside", 640)), "What’s Inside?", "A floppy disk, a vape, a kettle. Take them apart in 3D."),
   _sr("/en/proverbs/", "A cheese ship doesn\'t move with talk", "Turkish Proverbs", "What they say, word by word, and what they mean.", "sz")] if x]
-_eb_seri = f'<section class="ebsr" id="series"><h2>Series</h2><ul>{"".join(_sr_l)}</ul><p><a href="/en/films/">All films</a> <a href="/en/videos/" style="margin-left:22px">All videos</a> <a href="/en/inside/" style="margin-left:22px">What’s Inside?</a></p></section>'
+_eb_seri = f'<section class="ebsr" id="series"><h2>Series</h2><ul>{"".join(_sr_l)}</ul><p><a href="/en/films/">All films</a> <a href="/en/videos/" style="margin-left:22px">All videos</a> <a href="/en/are-you-sure/" style="margin-left:22px">Are You Sure?</a></p></section>'
 _en = bas("Herkese Eğitim: yesterday's wisdom, today's technology",
   EN_SLOGAN + ": a museum of lost tools, today seen from 2050, short film series, games and Turkish proverbs. All free.",
   "/en/", ek_head=_EB_VT_CSS + _EB_KP_CSS + _EB_SR_CSS + globals().get("FILM_EN_CSS", ""), sema=_en_sema, dil="en", alt=DIL_ALT) + f'''<div class="eb"><header class="ebt"><a class="logo" href="/en/"><img src="{LOGO_ACIK}" alt="Herkese Eğitim, English home" width="200" height="46"></a>{EN_MENU}</header>
