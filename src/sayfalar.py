@@ -363,7 +363,7 @@ _EN_SAHNE = f'''<header class="ust"><div class="w"><a class="logo" href="/en/"><
 <div class="cetvel" role="toolbar" aria-label="Board"><button type="button" id="t-kalem" aria-pressed="false">Pen</button><button type="button" id="t-temizle">Clear</button><button type="button" id="t-ses" aria-pressed="false">Sound</button><span class="ipucu" id="t-ipucu" data-yaz="Write and draw. Circle today’s proverb with the pen.">This page is a board too. Pick up the pen and write.</span></div>
 </section>'''
 
-_en_sema = [{"@context":"https://schema.org","@type":"WebPage","name":"Herkese Eğitim in English","description":EN_SLOGAN+": free classroom tools and short videos from Türkiye, for using technology well, ethically and where it fits.","inLanguage":"en","url":SITE+"/en/","isPartOf":{"@id":SITE+"/#site"},"publisher":{"@id":KURUM["@id"]}}]
+_en_sema = [{"@context":"https://schema.org","@type":"WebPage","name":"Herkese Eğitim in English","description":EN_SLOGAN+": a museum of lost tools, today seen from 2050, short film series, games and Turkish proverbs. All free.","inLanguage":"en","url":SITE+"/en/","isPartOf":{"@id":SITE+"/#site"},"publisher":{"@id":KURUM["@id"]}}]
 # ---- /en/ ana sayfa, Yön B "Kelime kelime" (g125). Betik site.js'te (#eb-lit), biçim site.css'te (.eb ...)
 _a5 = next(a for a in _soz_en if a.get("no") == 5)
 assert _a5["soz"] == "Lafla peynir gemisi yürümez." and _a5["en"]["equivalent"] == "Fine words butter no parsnips."
@@ -520,16 +520,37 @@ _EB_KP_CSS = ("<style>.ebkp{display:grid;grid-template-columns:1fr 1fr;gap:22px;
   "@media (max-width:760px){.ebkp{grid-template-columns:1fr;gap:16px}}@media (prefers-reduced-motion:reduce){.ebkp img{transition:none}.ebkp a:hover img{transform:none}}</style>")
 _eb_kapi = (f'<div class="ebkp"><a href="/en/museum/"><div class="kr"><img src="{resim("icinde-ne-var/muze-koridor-en.png", "muze-kapi-en", 1000)}" alt="" width="1000" height="563"></div><h2>Museum of Lost Tools</h2><p>The cassette, the dial phone, the kerosene lamp. Take them apart and see how they worked.</p><b>Enter the museum</b></a>'
   f'<a class="k50" href="/en/2050/"><div class="kr"><img src="{_V50}" alt="" width="1000" height="563"></div><h2>The 2050 Case</h2><p>Things we use today, found in amber in 2050. The guide guesses what they were for.</p><b>Enter 2050</b></a></div>')
+# Seri rafı (İdiye 26 Ara 21:07 "en de seriler nerde"): İngilizce filmler ve diziler tek rafta. Film saati gelince kart kendiliğinden açılır (filmler.py data-fl betiği).
+_EB_SR_CSS = ("<style>.ebsr{margin-top:44px;scroll-margin-top:20px}.ebsr h2{font-size:40px;font-weight:800;line-height:1.05;margin:0 0 18px}.ebsr ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px}"
+  ".ebsr a,.ebsr .kp{display:block;color:inherit;text-decoration:none}.ebsr .g{display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0E2C39}.ebsr img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.ebsr a:hover img{transform:scale(1.05)}"
+  ".ebsr b{display:block;font-size:20px;line-height:1.2;font-weight:800;margin:11px 0 4px}.ebsr a:hover b{text-decoration:underline;text-underline-offset:3px}.ebsr small{display:block;font-size:16px;line-height:1.35}.ebsr .kp img{opacity:.5}.ebsr .kp small{color:#FFC21C;font-weight:700}"
+  ".ebsr .sz{display:flex;align-items:center;padding:0 9%;background:#FFC21C;color:#2A1C10;font-size:clamp(17px,1.75vw,25px);line-height:1.12;font-weight:800;text-wrap:balance}.ebsr .srk img{object-position:50% 28%}.ebsr .srk2 img{object-position:50% 50%}"
+  ".ebsr p{margin:20px 0 0}.ebsr p a{display:inline;font-weight:700;text-decoration:underline;text-underline-offset:3px}"
+  "@media (max-width:900px){.ebsr ul{grid-template-columns:1fr 1fr;gap:20px 14px}.ebsr h2{font-size:32px}.ebsr b{font-size:17px}.ebsr small{font-size:15px}}</style>")
+def _sr(href, g, ad, ne, sinif=""): return f'<a href="{E(href)}"><span class="g {sinif}">{g}</span><b>{E(ad)}</b><small>{E(ne)}</small></a>'
+def _sr_im(k, ek=""): return f'<img src="{E(k)}" alt="" loading="lazy" width="640" height="360">'
+_sr_l = []
+for _f in sorted(globals().get("FILM_EN", []), key=lambda f: (fl_en_ac(f), FILMLER.index(f))):
+    _ic = _sr(fl_yt(_f["en"]["youtube"], FILM_EN_LISTE), _sr_im(_f["en"]["k640"]), _f["en"]["dizi"], _f["en"]["soru"])
+    if fl_en_acik(_f): _sr_l.append(f"<li>{_ic}</li>")
+    else: _sr_l.append(f'<li data-fl data-yayin="{fl_en_ac(_f)}"><div class="kp"><span class="g">{_sr_im(_f["en"]["k640"])}</span><b>{E(_f["en"]["dizi"])}</b><small>Opens {fl_tarih_en(fl_en_ac(_f))}, Istanbul time</small></div><template>{_ic}</template></li>')
+_sr_tw = next((x["kapak_w"] for x in reversed(_tw) if x.get("kapak_w")), None) if _tw else None
+_sr_l += [f"<li>{x}</li>" for x in [
+  _sr("https://www.youtube.com/playlist?list=PLM8KuLKeuEww", _sr_im(resim("diziler/your-sentence.jpg", "dizi-your-sentence", 640)), "Your Sentence, Animated", "Sentences people posted on X, acted out by paper birds."),
+  _sr("/en/two-ways/", _sr_im(_sr_tw), "Two Ways", "The same child on two different paths, without words.", "srk2") if _sr_tw else "",
+  _sr("/en/are-you-sure/", _sr_im(resim("kapak/ays-en-no1.png", "ays-en-no1", 420)), "Are You Sure?", "Spot the mistake in an AI answer.", "srk"),
+  _sr("/en/proverbs/", "A cheese ship doesn\'t move with talk", "Turkish Proverbs", "What they say, word by word, and what they mean.", "sz")] if x]
+_eb_seri = f'<section class="ebsr" id="series"><h2>Series</h2><ul>{"".join(_sr_l)}</ul><p><a href="/en/films/">All films</a></p></section>'
 _en = bas("Herkese Eğitim: yesterday's wisdom, today's technology",
-  EN_SLOGAN + ": free classroom tools and short videos from Türkiye, for using technology well, ethically and where it fits.",
-  "/en/", ek_head=_EB_VT_CSS + _EB_KP_CSS + globals().get("FILM_EN_CSS", ""), sema=_en_sema, dil="en", alt=DIL_ALT) + f'''<div class="eb"><header class="ebt"><a class="logo" href="/en/"><img src="{LOGO_ACIK}" alt="Herkese Eğitim, English home" width="200" height="46"></a><nav aria-label="Main"><a href="/en/tools/">Tools</a><a href="/en/vitrin/">Vitrin</a><a href="/en/museum/">Museum</a><a href="/en/2050/">2050</a><a href="/en/unknown/">The Box of the Unknown</a><a href="#english">Videos</a><a href="/en/about/">About</a><a class="dil" href="/" hreflang="tr" lang="tr">Türkçe</a></nav></header>
-<main id="ana" class="ebw"><div class="ebhd"><div><h1>{E(EN_SLOGAN)}</h1><p class="ebsub">Free classroom tools and short videos from Türkiye. Most need no install, none asks for an account.</p></div></div>
-{globals().get("FILM_EN_NOT", "")}{_eb_kapi}{_eb_vitrin}
+  EN_SLOGAN + ": a museum of lost tools, today seen from 2050, short film series, games and Turkish proverbs. All free.",
+  "/en/", ek_head=_EB_VT_CSS + _EB_KP_CSS + _EB_SR_CSS + globals().get("FILM_EN_CSS", ""), sema=_en_sema, dil="en", alt=DIL_ALT) + f'''<div class="eb"><header class="ebt"><a class="logo" href="/en/"><img src="{LOGO_ACIK}" alt="Herkese Eğitim, English home" width="200" height="46"></a><nav aria-label="Main"><a href="/en/tools/">Tools</a><a href="/en/vitrin/">Vitrin</a><a href="/en/museum/">Museum</a><a href="/en/2050/">2050</a><a href="/en/unknown/">The Box of the Unknown</a><a href="#series">Series</a><a href="/en/about/">About</a><a class="dil" href="/" hreflang="tr" lang="tr">Türkçe</a></nav></header>
+<main id="ana" class="ebw"><div class="ebhd"><div><h1>{E(EN_SLOGAN)}</h1><p class="ebsub">A museum of lost tools, today seen from 2050, short film series, games and Turkish proverbs. All free.</p></div></div>
+{_eb_kapi}{_eb_seri}{_eb_vitrin}
 <section class="ebst" aria-label="A Turkish proverb, word by word"><p class="ebk"><span>A Turkish proverb, word by word. Tap a word.</span><button id="eb-again" type="button">Start over</button></p>
 <p class="ebsw" lang="tr">{_eb_sw}</p><p class="eblit" id="eb-lit">In English: <b>A cheese ship doesn't move with talk</b></p>
 <p class="ebeq">Closest English saying: {E(_a5["en"]["equivalent"])} <a href="/en/proverbs/">More Turkish proverbs</a></p></section>
 <div class="ebtks" id="teachers">{_eb_bilet}</div>
-<section class="ebsec" id="english"><h2>In English <small>Videos and subtitles</small></h2><p class="eblead">Turkish proverbs with English subtitles, and videos made in English.</p>{globals().get("FILM_EN_VD_NOT", "")}<div class="ebfilm" tabindex="0" role="region" aria-label="English videos, scrolls sideways">{_eb_tw()}{_eb_ays()}{_eb_ek}{_eb_film}</div></section>
+<section class="ebsec" id="english"><h2>In English <small>Videos and subtitles</small></h2><p class="eblead">Turkish proverbs with English subtitles, and videos made in English.</p><div class="ebfilm" tabindex="0" role="region" aria-label="English videos, scrolls sideways">{_eb_tw()}{_eb_ays()}{_eb_ek}{_eb_film}</div></section>
 <section class="ebsec" id="turkish"><h2>In Turkish <small>Series, one line each</small></h2><p class="eblead">These videos are spoken in Turkish. The pictures do most of the work.</p><div class="eblist">{_eb_dizi}</div></section>
 <div class="ebchalk"><div class="ebcb"><h3>Who makes this</h3><a class="ebben" href="/en/about/"><img src="{AVATAR}" alt="" width="58" height="58"><span><b lang="tr">İdiye Ökten</b><i>For the love of learning and teaching</i></span></a><p>İdiye Ökten makes the tools and the videos, and shares them for free.</p><a class="ebd" href="/en/about/">About</a></div></div></main>
 <footer class="ebf"><div class="ebw"><p><span lang="tr">Herkese Eğitim</span> is Turkish for “education for everyone”.</p><p><a href="/en/about/">About</a> <a href="/en/privacy/">Privacy</a> <a href="/" hreflang="tr" lang="tr">Türkçe</a> <a href="https://www.youtube.com/@egitimtek">YouTube @egitimtek</a></p><p class="fn">No cookies. Visits are counted without collecting personal data. Made together with Claude.</p></div></footer></div>
@@ -873,7 +894,7 @@ EN_INV_MUZE_VITRIN = [
 _ES_EN = resim(os.path.join(KOK, "en", "play", "the-word-stayed", "the-word-stayed-preview-en-v2.jpg"), "the-word-stayed-kart-en", 640)
 _ES_INV_EN = (f'<ul class="kartlar" style="margin-top:28px"><li class="kart"><a href="/en/play/the-word-stayed/"><img src="{_ES_EN}" alt="" loading="lazy">'
   '<b>The object is gone. The word stayed.</b><span>Seven museum pieces in one text</span><span class="etk">Play in your browser</span></a></li></ul>')
-_EN_INV_OG = "/img/paylas-2026-en.png"  # mevcut İngilizce paylaşım görseli; yeni görsel yok
+_EN_INV_OG = "/img/paylas-2027-en.png"  # mevcut İngilizce paylaşım görseli; yeni görsel yok
 _en_in_li = ""; _en_in_ld = []
 for _slug, _d in EN_INV:
     _b = _EN_INV_B.get(_slug)
