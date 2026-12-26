@@ -164,7 +164,7 @@ oyun_json = json.dumps(oyun, ensure_ascii=False).replace("</","<\\/")
 _sk_film = (FL_ANA_CSS + fl_ana_kart(FILMLER)) if globals().get("FILMLER") else ""  # KARAR #279: film kartı sokağın sinemasında (saat betiği aynen)
 gv = SK_CSS + f'''<section class="vg-bas"><div><h1>Videolar</h1><p>Kısa sorular, atasözleri, özel günler ve tanıtımlar. {len(videolar)} video, hepsi <a href="https://www.youtube.com/@egitimtek">YouTube kanalında</a> da var. Ödevde yapay zekâ cevabını kontrol etmek için: <a href="/emin-misin/">Emin misin?</a></p></div>
 <div class="vg-oyna"><svg class="vg-torba" viewBox="0 0 170 180" aria-hidden="true"><g class="tk tk2"><rect x="88" y="16" width="42" height="54" rx="6"/><text x="109" y="52">?</text></g><g class="tk tk1"><rect x="52" y="8" width="46" height="60" rx="6"/><text x="75" y="48">?</text></g><path class="tb" d="M52 70C28 92 18 124 26 150C34 174 136 174 144 150C152 124 142 92 118 70Z"/><path class="tb-k" d="M40 120c18 6 32 8 45 8s28-2 45-8"/><rect class="tb-a" x="46" y="62" width="78" height="14" rx="7"/><path class="tb-i" d="M86 76c-6 10-14 14-22 12M86 76c6 10 14 14 22 12"/><circle class="tb-e" cx="85" cy="139" r="21"/><text class="tb-y" x="85" y="139">3</text><text class="tb-s" x="85" y="152">sn</text></svg>
-<div class="vg-oy-m"><p class="vg-oy-b">Torbada <b>{len(oyun)}</b> soru var.</p><p>Birini çekin. Üç saniye düşünün, sonra cevabı izleyin.</p><p class="vg-oy-a"><button type="button" class="dugme kir vg-ac" hidden>Torbadan çek</button></p></div></div></section>
+<div class="vg-oy-m"><p class="vg-oy-b">Torbada <b>{len(oyun)}</b> soru var.</p><p>{len(videolar)} videonun soruyla başlayanları. Birini çekin, üç saniye düşünün, sonra cevabı izleyin.</p><p class="vg-oy-a"><button type="button" class="dugme kir vg-ac" hidden>Torbadan çek</button></p></div></div></section>
 <div class="sk"><div class="sk-bar"><div class="sk-gor" role="group" aria-label="Görünüm"><button type="button" data-gor="sokak" aria-pressed="true" hidden>Sokak</button><button type="button" data-gor="hepsi" aria-pressed="false" hidden>Hepsi<i>{len(videolar)}</i></button></div><div class="vg-ara"><label for="vg-q" class="gizli">Videolarda ara</label><input id="vg-q" type="search" placeholder="Ara: makara, harman…" autocomplete="off"></div></div>
 <div class="sk-sokak">{sokak_html(sk_tr_diziler(), _sk_film)}</div>
 <section class="sk-hepsi" id="hepsi" aria-label="Bütün videolar, tarih sırasıyla"><div class="vg-ust">{cumle}</div>
@@ -287,9 +287,12 @@ EN_SLOGAN = "Yesterday's wisdom, today's technology"
 EN_ALT_SL = "For using technology well, ethically and where it fits."
 def _kisalt(t, n):
     return t if len(t) <= n else t[:n-1].rsplit(' ',1)[0].rstrip(',;:') + '…'
+# İngilizce menü tek yerden (İdiye 26 Ara 22:20 "ana menü farklı"): ana sayfa ve öbür İngilizce sayfalar aynı. /en/outside-check/ korumalı, eski menüde kalır.
+EN_MENU = ('<nav aria-label="Main"><a href="/en/tools/">Tools</a><a href="/en/museum/">Museum</a><a href="/en/2050/">2050</a><a href="/en/unknown/">The Box of the Unknown</a>'
+  '<a href="/en/proverbs/">Proverbs</a><a href="/en/#series">Series</a><a href="/en/about/">About</a><a class="dil" href="/" hreflang="tr" lang="tr">Türkçe</a></nav>')
 _EN_UST = f'<header class="ust koyu"><div class="w"><a class="logo" href="/en/"><img src="{LOGO}" alt="Herkese Eğitim, English home" width="200" height="46"></a><nav aria-label="Main"><a href="/en/#teachers">Tools</a><a href="/en/proverbs/">Turkish proverbs</a><a href="/en/unknown/">The Box of the Unknown</a><a href="/en/inside/">What’s Inside?</a><a href="/en/about/">About</a><a class="dil" href="/" hreflang="tr" lang="tr">Türkçe</a></nav></div></header>'
 _EN_UST_OC = _EN_UST  # /en/outside-check/ sayfasına dokunulmaz (g140): eski üst menü
-_EN_UST = _EN_UST.replace('<a href="/en/#teachers">Tools</a>', '<a href="/en/tools/">Tools</a>')  # g140
+_EN_UST = re.sub(r'<nav aria-label="Main">.*?</nav>', lambda m: EN_MENU, _EN_UST, count=1, flags=re.S)  # tek menü
 assert '/en/tools/' in _EN_UST
 _soz_en = [a for a in atasozleri if a.get("en")]
 _bugun_en = max(_soz_en, key=lambda a: ((a.get("tarih") or ""), a.get("no") or 0)) if _soz_en else None
@@ -530,6 +533,7 @@ _EB_SR_CSS = ("<style>.ebsr{margin-top:44px;scroll-margin-top:20px}.ebsr h2{font
   ".ebsr b{display:block;font-size:20px;line-height:1.2;font-weight:800;margin:11px 0 4px}.ebsr a:hover b{text-decoration:underline;text-underline-offset:3px}.ebsr small{display:block;font-size:16px;line-height:1.35}.ebsr .kp img{opacity:.5}.ebsr .kp small{color:#FFC21C;font-weight:700}"
   ".ebsr .sz{display:flex;align-items:center;padding:0 9%;background:#FFC21C;color:#2A1C10;font-size:clamp(17px,1.75vw,25px);line-height:1.12;font-weight:800;text-wrap:balance}.ebsr .srk img{object-position:50% 28%}.ebsr .srk2 img{object-position:50% 50%}"
   ".ebsr p{margin:20px 0 0}.ebsr p a{display:inline;font-weight:700;text-decoration:underline;text-underline-offset:3px}"
+  ".ebt .logo{flex:none}@media (min-width:901px) and (max-width:1240px){.ebt nav{flex-wrap:nowrap;font-size:15.5px;gap:2px}.ebt nav a{padding:0 8px;white-space:nowrap}}@media (min-width:901px) and (max-width:1000px){.ebt nav{font-size:14.5px}.ebt nav a{padding:0 6px}}"
   "@media (max-width:900px){.ebsr ul{grid-template-columns:1fr 1fr;gap:20px 14px}.ebsr h2{font-size:32px}.ebsr b{font-size:17px}.ebsr small{font-size:15px}}</style>")
 def _sr(href, g, ad, ne, sinif=""): return f'<a href="{E(href)}"><span class="g {sinif}">{g}</span><b>{E(ad)}</b><small>{E(ne)}</small></a>'
 def _sr_im(k, ek=""): return f'<img src="{E(k)}" alt="" loading="lazy" width="640" height="360">'
@@ -544,10 +548,10 @@ _sr_l += [f"<li>{x}</li>" for x in [
   _sr("/en/two-ways/", _sr_im(_sr_tw), "Two Ways", "The same child on two different paths, without words.", "srk2") if _sr_tw else "",
   _sr("/en/are-you-sure/", _sr_im(resim("kapak/ays-en-no1.png", "ays-en-no1", 420)), "Are You Sure?", "Spot the mistake in an AI answer.", "srk"),
   _sr("/en/proverbs/", "A cheese ship doesn\'t move with talk", "Turkish Proverbs", "What they say, word by word, and what they mean.", "sz")] if x]
-_eb_seri = f'<section class="ebsr" id="series"><h2>Series</h2><ul>{"".join(_sr_l)}</ul><p><a href="/en/films/">All films</a> <a href="/en/videos/" style="margin-left:22px">All videos</a></p></section>'
+_eb_seri = f'<section class="ebsr" id="series"><h2>Series</h2><ul>{"".join(_sr_l)}</ul><p><a href="/en/films/">All films</a> <a href="/en/videos/" style="margin-left:22px">All videos</a> <a href="/en/inside/" style="margin-left:22px">What’s Inside?</a></p></section>'
 _en = bas("Herkese Eğitim: yesterday's wisdom, today's technology",
   EN_SLOGAN + ": a museum of lost tools, today seen from 2050, short film series, games and Turkish proverbs. All free.",
-  "/en/", ek_head=_EB_VT_CSS + _EB_KP_CSS + _EB_SR_CSS + globals().get("FILM_EN_CSS", ""), sema=_en_sema, dil="en", alt=DIL_ALT) + f'''<div class="eb"><header class="ebt"><a class="logo" href="/en/"><img src="{LOGO_ACIK}" alt="Herkese Eğitim, English home" width="200" height="46"></a><nav aria-label="Main"><a href="/en/tools/">Tools</a><a href="/en/vitrin/">Vitrin</a><a href="/en/museum/">Museum</a><a href="/en/2050/">2050</a><a href="/en/unknown/">The Box of the Unknown</a><a href="#series">Series</a><a href="/en/about/">About</a><a class="dil" href="/" hreflang="tr" lang="tr">Türkçe</a></nav></header>
+  "/en/", ek_head=_EB_VT_CSS + _EB_KP_CSS + _EB_SR_CSS + globals().get("FILM_EN_CSS", ""), sema=_en_sema, dil="en", alt=DIL_ALT) + f'''<div class="eb"><header class="ebt"><a class="logo" href="/en/"><img src="{LOGO_ACIK}" alt="Herkese Eğitim, English home" width="200" height="46"></a>{EN_MENU}</header>
 <main id="ana" class="ebw"><div class="ebhd"><div><h1>{E(EN_SLOGAN)}</h1><p class="ebsub">A museum of lost tools, today seen from 2050, short film series, games and Turkish proverbs. All free.</p></div></div>
 {_eb_kapi}{_eb_seri}{_eb_vitrin}
 <section class="ebst" aria-label="A Turkish proverb, word by word"><p class="ebk"><span>A Turkish proverb, word by word. Tap a word.</span><button id="eb-again" type="button">Start over</button></p>
