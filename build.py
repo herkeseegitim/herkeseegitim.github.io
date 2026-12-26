@@ -99,6 +99,7 @@ _tr_id = {v["id"] for v in _tr_v}
 videolar_en = []
 for v in _en_v:
     assert v["id"] not in _tr_id or v["id"] in IKI_LISTE, ("aynı video iki dilde", v["id"])  # g150: IKI_LISTE: Türkçe listede kalan, İngilizce şeritte de gösterilen video
+    if v.get("gizli"): continue  # g206
     v = dict(v); v["dizi"] = v.get("dizi") or DIZI_SON_EN.get(re.split(r"\s+\|\s+", v.get("baslik") or "")[-1].strip())  # kayıtta "dizi" yazılıysa (tools, whats-inside) o geçerli; yoksa başlık sonundan
     if not v["dizi"]: print(f"UYARI: videolar_en {v['id']}: başlık sonu bilinen bir İngilizce dizi değil, atlandı", file=sys.stderr); continue
     if not v.get("tarih") or v["tarih"] > BUGUN.isoformat(): continue
@@ -272,7 +273,7 @@ def bas(baslik, aciklama, yol, ek_head="", sema=None, og=None, dil="tr", alt=Non
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(og_baslik or baslik)}"><meta name="twitter:description" content="{E(og_aciklama or aciklama)}"><meta name="twitter:image" content="{SITE}{og}"><link rel="icon" href="/img/logo.png">
 <script>document.documentElement.className+=" js"</script><link rel="stylesheet" href="/site.css?v={SURUM}"><link rel="alternate" type="application/rss+xml" title="{"Herkese Eğitim updates" if dil=="en" else "Herkese Eğitim yenilikler"}" href="/yenilikler.xml">{ek_head}{s}</head><body><a class="atla" href="#ana">{"Skip to content" if dil=="en" else "İçeriğe geç"}</a>"""
 
-NAV = '<nav aria-label="Ana menü"><a href="/araclar/">Araçlar</a><a href="/icinde-ne-var/">Müze</a><a href="/bilinmeyen/">Bilinmeyenin Kutusu</a><a href="/atasozleri/">Atasözleri</a><a href="/videolar/">Videolar</a><a href="/hakkinda/">Hakkında</a><a class="dil" href="/en/" hreflang="en" lang="en">EN</a></nav>'
+NAV = '<nav aria-label="Ana menü"><a href="/araclar/">Araçlar</a><a href="/icinde-ne-var/muze/">Müze</a><a href="/bilinmeyen/">Bilinmeyenin Kutusu</a><a href="/atasozleri/">Atasözleri</a><a href="/videolar/">Videolar</a><a href="/hakkinda/">Hakkında</a><a class="dil" href="/en/" hreflang="en" lang="en">EN</a></nav>'
 def ust_koyu():
     return f'<header class="ust koyu"><div class="w"><a class="logo" href="/"><img src="{LOGO}" alt="Herkese Eğitim ana sayfa" width="200" height="46"></a>{NAV}</div></header>'
 ALT = f"""<footer class="cikis"><div class="w">
@@ -302,6 +303,10 @@ def vid_btn(v, ad=None):
     ad = ad or v.get("baslik","")
     img = f'<img src="{v["kapak_w"]}" alt="" loading="lazy">' if v.get("kapak_w") else f'<span class="vid-bos" aria-hidden="true">{E(v.get("kisa_ad") or ad)}</span>'
     return f'<button class="vid{" dik" if v.get("dik") else ""}" type="button" data-id="{E(v["id"])}" aria-label="Videoyu oynat: {E(ad)}">{img}<span class="oynat" aria-hidden="true"></span></button>'
+# g206 (KARAR #331): "gizli" video hiçbir listeye, aramaya, akışa girmez; yalnız kendi /video/ sayfası noindex olarak açık kalır (src/sayfalar.py)
+_videolar_tum = videolar  # g206: günün ödevi sırası gizli video yüzünden kaymasın
+video_gizli = [v for v in videolar if v.get("gizli")]; videolar = [v for v in videolar if not v.get("gizli")]
+GIZLI_YOL = {f"/video/{v['id']}/" for v in video_gizli}  # site haritasına girmeyen adresler; gizli bölüm sayfaları src/sayfalar.py'de eklenir
 VBY = {v["id"]: v for v in videolar}
 def urun_video(u):
     v = VBY.get(u.get("video"))
@@ -373,9 +378,10 @@ def video_sayfa(v):
     a = next((a for a in atasozleri if a.get("video")==v["id"]), None)
     if a: return soz_sayfa(a)
     return "/video/"+v["id"]+"/"
-_odev = [v for v in videolar if (v.get("kisa_ad") or "").strip().endswith("?")]
+_odev = [v for v in _videolar_tum if (v.get("kisa_ad") or "").strip().endswith("?")]
 if _odev:
-    _o = _odev[BUGUN.toordinal() % len(_odev)]
+    _i = BUGUN.toordinal() % len(_odev)
+    _o = next(v for v in _odev[_i:] + _odev[:_i] if not v.get("gizli"))  # g206: gizli video ödev olmaz
     _oh = f'<a class="odev" href="{video_sayfa(_o)}"><span class="odev-e">Bugünün ödevi</span><b>{E(_o["kisa_ad"])}</b><span class="odev-n">Önce tahmin edin, sonra izleyin.</span></a>'
 else: _oh = ""
 ALT = ALT.replace("__ODEV__", _oh)
@@ -394,7 +400,6 @@ DIZI = {"tahmin":("3 saniyede tahmin et","Günlük hayattan bir soru, 3 saniye d
         "hikaye":("Hikâye","Kâğıt görünümlü, kodla çizilmiş kısa hikâyeler."),
         "dogru-bilinen-yanlislar":("Doğru bilinen yanlışlar","Doğru sanılan bir iddia, kaynaklarıyla birlikte incelenir."),
         "muze":("Kayıp Aletler Müzesi","Kaset, çevirmeli telefon, ansiklopedi, bilyeli fare, fotoğraf filmi: kayıp aletlerin vitrinleri."),
-        "icinde-ne-var":("İçinde Ne Var?","Gündelik aletlerin içi: disket, puff, su ısıtıcısı. Her birinin 3B sayfası da var."),
         "emin-misin":("Emin misin?","Ödev hazırlarken bulduğunuz bilgiyi kaynağından kontrol etmek."),
         "iki-yol":("İki Yol","Sözsüz kısa hikâyeler. Ekran ikiye bölünür, aynı çocuk iki ayrı yoldan büyür; yıllar sonra ne olduğunu görürsünüz.")}
 # yeni dizi anahtarı üç yere birden girer: DIZI (burada), VRENK ve VSIRA (src/sayfalar.py); eksikse sayfalar.py'deki denetim build'i durdurur
@@ -607,11 +612,10 @@ def _mb_mesgul(v):
     return (f'<li class="mm-li"><div class="mb-v mb-mesgul"><span class="mb-cam">{cam}<span class="mb-hat">{_AHIZE}</span></span>'
       f'<span class="mb-no">Vitrin {v["no"]:02d}</span><b>{E(v["mesgul"]["baslik"])}</b><span class="mb-s">{E(v["mesgul"]["alt"])}</span>{vid}</div></li>')
 muze_html = (f'''<section class="muze-bant" id="muze" aria-labelledby="muze-b"><div class="w">
-<div class="mb-bas"><p class="mb-k">İçinde Ne Var?</p><h2 id="muze-b"><a class="mb-tb" href="{MUZE_ADRES}"><img src="{MUZE_TABELA}" alt="Kayıp Aletler Müzesi" loading="lazy" width="1200" height="675"></a></h2><p class="mb-a">Bir zamanlar her evde olan aletler gece burada bekliyor. Vitrine girin, içini açın, bugünküyle karşılaştırın.</p></div>
+<div class="mb-bas"><h2 id="muze-b"><a class="mb-tb" href="{MUZE_ADRES}"><img src="{MUZE_TABELA}" alt="Kayıp Aletler Müzesi" loading="lazy" width="1200" height="675"></a></h2><p class="mb-a">Bir zamanlar her evde olan aletler gece burada bekliyor. Vitrine girin, içini açın, bugünküyle karşılaştırın.</p></div>
 <div class="mb-koridor"><div class="mb-kus"><i class="mb-isik" aria-hidden="true"></i>{_gece_kusu()}<p class="mb-soz"><span class="gizli">Gece Kuşu: </span>Gece açığız. Feneri ben tutarım.</p></div>
 <ol class="mb-vitrinler{" mm" if MESGUL else ""}" aria-label="Vitrinler">{"".join(_mb_vitrin(v) for v in VITRINLER)}{"".join(_mb_mesgul(v) for v in MESGUL)}
 <li><a class="mb-v mb-ortu" href="{MUZE_ADRES}?defter=1"><span class="mb-cam">{_ORTU}</span><span class="mb-no">Sıradaki vitrin</span><b>Örtünün altında ne var?</b><span class="mb-s">Sizce hangi alet girmeli? Müzenin defterine yazın.</span></a></li>{VITRIN_2050}{ESYA_KAPI}{VAPUR_ISKELE}</ol></div>
-<p class="mb-alt"><a href="{INV_ADRES}">İçinde Ne Var? bütün bölümler</a></p>
 </div></section>''') if VITRINLER else ""
 
 # ---- Araç şeridi (16 Kas, İdiye 15:32–15:33: "hiç halka olmasın, bu akşam yanında finch"; Merkez tasarımı onayladı, tur 4 halkasız).
@@ -842,6 +846,7 @@ _lm.update({"/2050/": "2026-12-26", "/en/2050/": "2026-12-26", "/2050/telefon/":
 _lm.update(globals().get("_YENI_LM", {}))  # g140: yeni İngilizce sayfalar ve /kontrol/
 _lm.update({soz_sayfa(a): a.get("tarih") for a in atasozleri})
 _lm.update({video_sayfa(v): v.get("tarih") for v in videolar if not video_sayfa(v).startswith("/atasozleri/")})
+yollar = [y for y in yollar if y not in GIZLI_YOL]  # g206
 _lm = {k: v[:10] for k, v in _lm.items() if v and re.fullmatch(r"\d{4}-\d\d-\d\d.*", v) and v[:10] <= BUGUN.isoformat()}
 open(os.path.join(OUT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{SITE}{y}</loc>" + (f"<lastmod>{_lm[y]}</lastmod>" if y in _lm else "") + "</url>" for y in yollar)+"</urlset>\n")
 L = [f"# Herkese Eğitim\n\n> {ACIKLAMA}\n\n{MISYON}\n\nİdiye Ökten'in ücretsiz paylaşımları: tahtada açılan araçlar, MEB öğrenme çıktılarına bağlı atölyeler, tahmin soruları, atasözleri ve özel gün videoları. Site: {SITE}/\n\nİdiye Ökten eğitim teknolojileri alanında çalışır. İletişim: herkeseegitimtek@gmail.com. YouTube: @egitimtek.\n\n## Araçlar, atölyeler, oyunlar\n"]
