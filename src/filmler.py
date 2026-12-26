@@ -19,10 +19,16 @@ for _f in FILMLER:
     if _e["youtube"]: assert _e["baslik"] and _e["soru"], ("filmler.json: en.youtube dolu, en.baslik ve en.soru boş olamaz", _f["slug"])
     assert not _e["kapak"] or os.path.exists(os.path.join(KOK, "data", _e["kapak"])), ("filmler.json en.kapak yok", _f["slug"])
     assert "sure_sn" not in _e or float(_e["sure_sn"]) > 0, ("filmler.json en.sure_sn", _f["slug"])
+    # k56 (#274): EN kendi açılış saati ve İngilizce kısa adı alabilir; yoksa Türkçesi kullanılır
+    assert "acilis" not in _e or re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d", _e["acilis"]), ("filmler.json en.acilis", _f["slug"])
+    assert "slug" not in _e or re.fullmatch(r"[a-z0-9-]{3,60}", _e["slug"]), ("filmler.json en.slug", _f["slug"])
 assert len({f["slug"] for f in FILMLER}) == len(FILMLER), "filmler.json: slug tekrar"
 FILM_EN = [f for f in FILMLER if f["en"]["youtube"]]
+assert len({f["en"].get("slug") or f["slug"] for f in FILM_EN}) == len(FILM_EN), "filmler.json: en.slug tekrar"
 
 def fl_acik(f): return f["acilis"] <= _an  # _an: derleme saati (SIMDI ya da şimdi, İstanbul)
+def fl_en_ac(f): return f["en"].get("acilis") or f["acilis"]  # k56: EN açılış saati
+def fl_en_acik(f): return fl_en_ac(f) <= _an
 def fl_yt(i, liste): return f"https://www.youtube.com/watch?v={i}" + (f"&list={liste}" if liste else "")
 def fl_tarih(t): return f"{int(t[8:10])} {AYLAR[int(t[5:7])-1]}, {t[11:13]}.{t[14:16]}"
 _AY_EN_F = ["January","February","March","April","May","June","July","August","September","October","November","December"]
@@ -146,7 +152,7 @@ def _fl_bos(t, en=False):
     if en: return f'<span class="fl-bos" aria-hidden="true"><i>{E(fl_tarih_en(t).split(", ")[0])}</i><i>{E(fl_tarih_en(t).split(", ")[1])}</i></span>'
     return f'<span class="fl-bos" aria-hidden="true"><i>{E(fl_tarih(t).split(", ")[0])}</i><i>{E(fl_tarih(t).split(", ")[1])}</i></span>'
 def fl_sayfa_yol(f): return f"/filmler/{f['slug']}/"
-def fl_en_yol(f): return f"/en/films/{f['slug']}/"
+def fl_en_yol(f): return f"/en/films/{f['en'].get('slug') or f['slug']}/"
 def _fl_kart_acik(f):
     yt = fl_yt(f["youtube"], FILM_LISTE)
     return (f'<a class="fl-a" href="{E(yt)}" aria-label="{E(f["soru"])} {E(f["dizi"])}, YouTube\'da yeni sekmede açılır">'
@@ -164,9 +170,9 @@ def _fl_kart_acik_en(f):
       + f'<b>{E(e["soru"])}</b><span>{E(e["dizi"]) + " · " if e.get("dizi") else ""}{fl_sure_h(f["en"].get("sure_sn") or f["sure_sn"], True)}</span></a>'
       f'<div class="fl-pay"><a class="fl-yt" href="{E(yt)}">Watch on YouTube</a><button type="button" data-fl-pay="{SITE}{fl_en_yol(f)}" data-fl-yazi="Share" data-fl-ok="Link copied" data-fl-ad="Link to share" data-fl-kop="Copy the link">Share</button></div>')
 def fl_kart_en(f):
-    if fl_acik(f): return f'<li class="kart fl-k" id="f-{f["slug"]}">{_fl_kart_acik_en(f)}</li>'
-    return (f'<li class="kart fl-k fl-kapali" id="f-{f["slug"]}" data-fl data-yayin="{f["acilis"]}" data-href="{E(fl_yt(f["en"]["youtube"], FILM_EN_LISTE))}" data-kapak="{f["en"].get("k640") or ""}">'
-      f'{_fl_bos(f["acilis"], True)}<b>{E(f["en"].get("dizi") or "New film")}</b><span>Opens {fl_tarih_en(f["acilis"])}, Istanbul time</span><template>{_fl_kart_acik_en(f)}</template></li>')
+    if fl_en_acik(f): return f'<li class="kart fl-k" id="f-{f["slug"]}">{_fl_kart_acik_en(f)}</li>'
+    return (f'<li class="kart fl-k fl-kapali" id="f-{f["slug"]}" data-fl data-yayin="{fl_en_ac(f)}" data-href="{E(fl_yt(f["en"]["youtube"], FILM_EN_LISTE))}" data-kapak="{f["en"].get("k640") or ""}">'
+      f'{_fl_bos(fl_en_ac(f), True)}<b>{E(f["en"].get("dizi") or "New film")}</b><span>Opens {fl_tarih_en(fl_en_ac(f))}, Istanbul time</span><template>{_fl_kart_acik_en(f)}</template></li>')
 
 # ---- ana sayfa kartı: saati gelmiş en son film; hiçbiri gelmediyse ilk filmin adı ve açılış saati (kapak ve YouTube bağlantısı yok)
 def _fl_ana_ic(f, en=False):
@@ -185,23 +191,26 @@ def fl_ek_de(t):  # "21.00'de", "20.30'da": saatin okunuşuna göre bulunma eki
     return {10: "da", 20: "de", 30: "da", 40: "ta", 50: "de"}.get(n, "da")
 def _fl_ana_bekle(f, en=False):
     if en:
-        return (f'<span class="fl-nres fl-nbos" aria-hidden="true"><i>{E(fl_tarih_en(f["acilis"]).split(", ")[0])}</i><i>{E(fl_tarih_en(f["acilis"]).split(", ")[1])}</i></span>'
-          f'<small>New series · 14 episodes, one film</small><b>The first film opens {E(fl_tarih_en(f["acilis"]))}, Istanbul time</b>'
+        return (f'<span class="fl-nres fl-nbos" aria-hidden="true"><i>{E(fl_tarih_en(fl_en_ac(f)).split(", ")[0])}</i><i>{E(fl_tarih_en(fl_en_ac(f)).split(", ")[1])}</i></span>'
+          f'<small>New series · 14 episodes, one film</small><b>The first film opens {E(fl_tarih_en(fl_en_ac(f)))}, Istanbul time</b>'
           '<div class="fl-neyl"><a class="fl-nhep" href="/en/films/">All films</a></div>')
     return (f'<span class="fl-nres fl-nbos" aria-hidden="true"><i>{E(fl_tarih(f["acilis"]).split(", ")[0])}</i><i>{E(fl_tarih(f["acilis"]).split(", ")[1])}</i></span>'
       f'<small>Yeni seri · 14 bölüm, tek film</small><b>İlk film {E(fl_tarih(f["acilis"]))}\'{fl_ek_de(f["acilis"])} açılıyor</b>'
       '<div class="fl-neyl"><a class="fl-nhep" href="/filmler/">Bütün filmler</a></div>')
 def fl_ana_kart(liste, en=False):
     if not liste: return ""
-    ac = [i for i, f in enumerate(liste) if fl_acik(f)]
+    acik, saat = (fl_en_acik, fl_en_ac) if en else (fl_acik, lambda f: f["acilis"])
+    ac = [i for i, f in enumerate(liste) if acik(f)]
     i = ac[-1] if ac else -1
     ic = _fl_ana_ic(liste[i], en) if i >= 0 else _fl_ana_bekle(liste[0], en)
-    sab = "".join(f'<template data-yayin="{f["acilis"]}">{_fl_ana_ic(f, en)}</template>' for f in liste)
+    sab = "".join(f'<template data-yayin="{saat(f)}">{_fl_ana_ic(f, en)}</template>' for f in liste)
     return f'<div class="fl-not{"" if i >= 0 else " fl-bekle"}" data-fl-ana data-fl-i="{i}">{ic}{sab}</div>'
 FILM_NOT = fl_ana_kart(FILMLER)
 ANA_KART_CSS += FL_ANA_CSS
 # İngilizce ana sayfa (/en/): Vitrin kartının üstünde. Yalnız en.youtube dolu film varsa (src/sayfalar.py globals().get ile okur).
-FILM_EN_NOT = ('<section class="ebfl" aria-label="New series">' + fl_ana_kart(FILM_EN, True) + '</section>') if FILM_EN else ""
+# k56: EN kartın sırası EN açılış saatine göre; aynı saatte açılanlardan Türkçe sırada ilk olan gösterilir (The Starting Machine)
+FILM_EN_ANA = sorted(FILM_EN, key=lambda f: (fl_en_ac(f), -FILMLER.index(f)))
+FILM_EN_NOT = ('<section class="ebfl" aria-label="New series">' + fl_ana_kart(FILM_EN_ANA, True) + '</section>') if FILM_EN else ""
 FILM_EN_CSS = (FL_ANA_CSS + "<style>.ebfl{margin-top:22px}.ebfl .fl-not{transform:none;box-shadow:none;border-radius:14px;padding:16px;grid-template-columns:260px 1fr;gap:4px 24px}"
   ".ebfl .fl-not b{font-size:28px;font-weight:800}.ebfl .fl-not small{font-size:15px}@media (max-width:900px){.ebfl .fl-not{grid-template-columns:minmax(0,45%) 1fr;gap:2px 14px;padding:12px}.ebfl .fl-not b{font-size:19px}}</style>") if FILM_EN else ""
 
@@ -250,31 +259,31 @@ def filmler_sayfalari():
         else: EK_YOLLAR.remove(y)
     if not FILM_EN: return
     # İngilizce: yalnız en.youtube dolu filmler; Türkçe filme bağlantı yok
-    en_ac = "Each series has 14 episodes, put together in one film. A new film opens every evening. Watch on YouTube."
-    acik_en = [f for f in FILM_EN if fl_acik(f)]
+    en_ac = "Each series has 14 episodes, put together in one film. Watch on YouTube."  # k56 madde 3
+    acik_en = [f for f in FILM_EN if fl_en_acik(f)]
     yaz("/en/films/", bas("Films: 14 episodes, one film | Herkese Eğitim", en_ac, "/en/films/", ek_head=FL_CSS, dil="en", og="/img/films-preview-en.jpg",
         og_baslik="Films · 14 episodes, one film", alt=[("en", "/en/films/"), ("tr", "/filmler/")],
         sema=[{"@context":"https://schema.org","@type":"CollectionPage","name":"Films","description":en_ac,"inLanguage":"en","url":SITE+"/en/films/",
                "hasPart":[{"@type":"VideoObject","name":f["en"]["baslik"],"url":SITE+fl_en_yol(f)} for f in acik_en]}]) + _EN_UST
-        + f'<main id="ana" class="sayfa en"><div class="w">{_en_yol(("Films", None))}<section class="en-pbas"><h1>Films</h1><p class="fl-giris">{E(en_ac)} Opening times are Istanbul time.</p></section>'
+        + f'<main id="ana" class="sayfa en"><div class="w">{_en_yol(("Films", None))}<section class="en-pbas"><h1>Films</h1><p class="fl-giris">{E(en_ac)}</p></section>'
         f'<ul class="kartlar fl-liste">{"".join(fl_kart_en(f) for f in FILM_EN)}</ul></div></main>{_EN_ALT}')
-    if acik_en: _YENI_LM["/en/films/"] = max(f["acilis"] for f in acik_en)[:10]
+    if acik_en: _YENI_LM["/en/films/"] = max(fl_en_ac(f) for f in acik_en)[:10]
     for f in FILM_EN:
         e = f["en"]; y = fl_en_yol(f); yt = fl_yt(e["youtube"], FILM_EN_LISTE)
         res = (f'<a class="fl-kp" href="{E(yt)}" aria-label="Watch on YouTube: {E(e["soru"])}"><img src="{e["k960"]}" alt="" width="960" height="540"></a>' if e.get("k960") else "")
         ic_acik = (f'<p class="fl-dz">{E(e["dizi"]) + " · " if e.get("dizi") else ""}14 episodes, one film</p><h1>{E(e["soru"])}</h1>{res}<p class="fl-bil">{fl_sure_h(f["en"].get("sure_sn") or f["sure_sn"], True)} · opens on YouTube</p>'
           f'<p class="fl-eyl"><a class="dugme" href="{E(yt)}">Watch on YouTube</a><a class="dugme acik" href="/en/films/">All films</a></p>')
-        if fl_acik(f):
+        if fl_en_acik(f):
             gv = f'<article class="fl-sayfa">{ic_acik}</article>'; ek = FL_CSS
             sv = [{"@context":"https://schema.org","@type":"VideoObject","name":e["baslik"],"description":e["soru"]+" 14 episodes, one film.","thumbnailUrl":SITE+(e.get("k960") or "/img/films-preview-en.jpg"),
-                   "uploadDate":f["acilis"]+":00+03:00","duration":fl_iso_sure(f["en"].get("sure_sn") or f["sure_sn"]),"contentUrl":"https://www.youtube.com/watch?v="+e["youtube"],"inLanguage":"en","publisher":{"@id":KURUM["@id"]}}]
+                   "uploadDate":fl_en_ac(f)+":00+03:00","duration":fl_iso_sure(f["en"].get("sure_sn") or f["sure_sn"]),"contentUrl":"https://www.youtube.com/watch?v="+e["youtube"],"inLanguage":"en","publisher":{"@id":KURUM["@id"]}}]
         else:
-            gv = (f'<article class="fl-sayfa fl-kapali-s" data-fl data-yayin="{f["acilis"]}" data-href="{E(yt)}" data-kapak="{e.get("k960") or ""}"><p class="fl-dz">14 episodes, one film</p><h1>New film</h1>'
-              f'{_fl_bos(f["acilis"], True)}<p class="fl-bil">Opens {fl_tarih_en(f["acilis"])}, Istanbul time</p><p class="fl-eyl"><a class="dugme acik" href="/en/films/">All films</a></p><template>{ic_acik}</template></article>')
+            gv = (f'<article class="fl-sayfa fl-kapali-s" data-fl data-yayin="{fl_en_ac(f)}" data-href="{E(yt)}" data-kapak="{e.get("k960") or ""}"><p class="fl-dz">14 episodes, one film</p><h1>New film</h1>'
+              f'{_fl_bos(fl_en_ac(f), True)}<p class="fl-bil">Opens {fl_tarih_en(fl_en_ac(f))}, Istanbul time</p><p class="fl-eyl"><a class="dugme acik" href="/en/films/">All films</a></p><template>{ic_acik}</template></article>')
             sv = None; ek = FL_CSS + '<meta name="robots" content="noindex">'
         yaz(y, bas(e["baslik"] + " | Herkese Eğitim", e["soru"] + " 14 episodes, one film. Watch on YouTube.", y, ek_head=ek, sema=sv, dil="en",
             og=e.get("og") or "/img/films-preview-en.jpg", og_baslik=e["baslik"], og_aciklama=e["soru"] + " 14 episodes, one film.",
             alt=[("en", y), ("tr", fl_sayfa_yol(f))]) + _EN_UST
             + f'<main id="ana" class="sayfa en"><div class="w">{_en_yol(("Films", "/en/films/"), ("Film", None))}{gv}</div></main>{_EN_ALT}')
-        if fl_acik(f): _YENI_LM[y] = f["acilis"][:10]
+        if fl_en_acik(f): _YENI_LM[y] = fl_en_ac(f)[:10]
         else: EK_YOLLAR.remove(y)
