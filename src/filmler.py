@@ -211,6 +211,13 @@ ANA_KART_CSS += FL_ANA_CSS
 # k56: EN kartın sırası EN açılış saatine göre; aynı saatte açılanlardan Türkçe sırada ilk olan gösterilir (The Starting Machine)
 FILM_EN_ANA = sorted(FILM_EN, key=lambda f: (fl_en_ac(f), -FILMLER.index(f)))
 FILM_EN_NOT = ('<section class="ebfl" aria-label="New series">' + fl_ana_kart(FILM_EN_ANA, True) + '</section>') if FILM_EN else ""
+# k58 (#277): Videolar sayfasının ve EN Videos bölümünün en üstünde film kartı; ana sayfa kartıyla aynı saat betiği (data-fl-ana), son açılan filmi gösterir.
+# Biçim kartın kendi <style>'ında (sayfa() başlığa ek almaz; CSP style-src 'unsafe-inline'). Ana sayfa kartından ayrı: eğik değil, gölgesiz.
+_VD_CSS = ("<style>.vdfl{margin:4px 0 26px}.vdfl .fl-not{transform:none;box-shadow:none;border-radius:14px;padding:16px;grid-template-columns:260px 1fr;gap:4px 24px}"
+  ".vdfl .fl-bekle>.fl-nbos{aspect-ratio:auto}.vdfl .fl-not b{font-size:26px;font-weight:800}.vdfl .fl-not small{font-size:15px}"
+  "@media (max-width:900px){.vdfl .fl-not{grid-template-columns:minmax(0,45%) 1fr;gap:2px 14px;padding:12px}.vdfl .fl-not b{font-size:18px}}</style>")
+FILM_VD_NOT = (FL_ANA_CSS + _VD_CSS + '<section class="vdfl" aria-label="Seri filmler">' + fl_ana_kart(FILMLER) + '</section>') if FILMLER else ""
+FILM_EN_VD_NOT = (_VD_CSS + '<div class="vdfl" role="region" aria-label="Films">' + fl_ana_kart(FILM_EN_ANA, True) + '</div>') if FILM_EN else ""  # k58: EN Videos bölümü (#english) en üstü
 FILM_EN_CSS = (FL_ANA_CSS + "<style>.ebfl{margin-top:22px}.ebfl .fl-not{transform:none;box-shadow:none;border-radius:14px;padding:16px;grid-template-columns:260px 1fr;gap:4px 24px}"
   ".ebfl .fl-not b{font-size:28px;font-weight:800}.ebfl .fl-not small{font-size:15px}@media (max-width:900px){.ebfl .fl-not{grid-template-columns:minmax(0,45%) 1fr;gap:2px 14px;padding:12px}.ebfl .fl-not b{font-size:19px}}</style>") if FILM_EN else ""
 
