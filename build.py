@@ -452,8 +452,10 @@ cumalar = "".join(
     for t in takvim)
 
 exec(open(os.path.join(KOK,"src","vitrin.py"),encoding="utf-8").read())  # g158: Vitrin eklentisi verisi ve sayfaları
+exec(open(os.path.join(KOK,"src","filmler.py"),encoding="utf-8").read())  # g192: Seri filmler (data/filmler.json): ana sayfa kartı, /filmler/, paylaşım sayfaları, EN eşleri
 exec(open(os.path.join(KOK,"src","sayfalar.py"),encoding="utf-8").read())
 vitrin_sayfalari()
+filmler_sayfalari()  # g192
 canta_dosyalar = [u for u in urunler if u.get("canta") and u["durum"]=="yayinda"]
 canta_ad = "Herkese Egitim cantasi.zip"
 if canta_dosyalar:
@@ -677,6 +679,7 @@ ana = bas("Herkese Eğitim: geçmişin bilgeliği, bugünün teknolojisi",
 <a class="izledin" id="izledin" href="#" hidden><img src="{AVATAR}" alt=""><div><small class="iz-k"></small><b class="iz-b"></b><span class="iz-i"></span></div></a>
 </div></div>
 <div class="cuma-grup">
+{FILM_NOT}
 {VAPUR_NOT}
 {VITRIN_NOT}
 {MUZE_NOT}
@@ -712,6 +715,7 @@ ana = bas("Herkese Eğitim: geçmişin bilgeliği, bugünün teknolojisi",
 </main>
 <script type="application/json" id="veri">{ana_veri}</script><script src="/nesne.js?v={NESNE_SURUM}"></script>{qr_gizli()}{ALT}'''
 ana = yy_ekle(ana)  # g154: müze bandında planlı video saati gelince açılır
+ana = fl_ekle(ana)  # g192: film kartı saati gelince sonraki filme geçer
 open(os.path.join(OUT,"index.html"),"w",encoding="utf-8").write(ana)
 
 # ---- ürün sayfaları
