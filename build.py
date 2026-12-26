@@ -167,6 +167,20 @@ os.makedirs(os.path.join(OUT,"assets"), exist_ok=True); shutil.copy(os.path.join
 KARTLAR = ["ogretmenim", "bilinmeyen", "en/holidays-around-the-world", "en/holidays-around-the-world-demo", "en/unknown", "oyna/vapur", "en/play/ferry", "oyna/esyasi-gitti", "en/play/the-word-stayed", "2050", "en/2050", "2050/telefon", "2050/sarj-kablosu", "2050/sifre", "2050/robot-degilim", "2050/anahtarlik", "2050/direksiyon", "2050/kumanda", "2050/arama-kutusu", "2050/james", "en/2050/phone", "en/2050/charging-cable", "en/2050/password", "en/2050/not-a-robot", "en/2050/keys", "en/2050/wheel", "en/2050/remote", "en/2050/search-box", "en/2050/james"]  # 2050 Vitrini (k25, 23 Ara): giriş sayfası + yedi nesne, tek dosya sayfalar  # oyna/esyasi-gitti ve en/play/the-word-stayed: Eşyası gitti, sözü kaldı / The object is gone. The word stayed., ses oyuncağı, tek dosya, dış istek yok (g181, 23 Ara, Duet kaynağı); oyna/vapur ve en/play/ferry: Vapur kalkıyor / All aboard the Istanbul ferry, 3B oyun, tek dosya, dış istek yok (g175, 20 Ara); bilinmeyen: Bilinmeyenin Kutusu (26 Kas), index.html + og.png; en/holidays-around-the-world: Etsy yılbaşı oyununun tamamı, herkese açık (g133, 7 Ara); en/holidays-around-the-world-demo: yeni adrese yönlendirme sayfası, noindex, sitemapte yok (g133); en/unknown: Bilinmeyenin Kutusu İngilizce sürümü (g122, 2 Ara)
 for _kt in KARTLAR:
     os.makedirs(os.path.join(OUT,_kt), exist_ok=True); [shutil.copy(os.path.join(KOK,_kt,_f), os.path.join(OUT,_kt,_f)) for _f in sorted(os.listdir(os.path.join(KOK,_kt))) if _f in ("index.html","og.png","vapur-onizleme-tr.jpg","vapur-onizleme-en.jpg","esyasi-gitti-onizleme-tr.jpg","the-word-stayed-preview-en.jpg","esyasi-gitti-onizleme-tr-v2.jpg","the-word-stayed-preview-en-v2.jpg")]
+# ---- ana sayfa bağlantısı (İdiye 26 Ara 21:54 "ana sayfaya link olmalı sayfalarda"): tek dosyalık sayfaların yalnız sitedeki kopyasına eklenir, kaynak dosya değişmez
+EV_SABIT = {"ogretmenim":"/", "oyna/vapur":"/", "en/play/ferry":"/en/"}
+EV_AKIS = {"oyna/esyasi-gitti":"/", "en/play/the-word-stayed":"/en/", "oyna/ritim-meyveleri":"/", "oyna/atasozu-oyunu":"/", "en/holidays-around-the-world":"/en/"}
+def ev_ekle(yol):
+    ev = EV_SABIT.get(yol) or EV_AKIS[yol]; f = os.path.join(OUT, yol, "index.html"); h = open(f, encoding="utf-8").read()
+    st = ("#evl{" + ("position:fixed;left:14px;top:12px;z-index:2147483000;" if yol in EV_SABIT else "display:inline-block;margin:10px 14px;align-self:flex-start;") +
+      "font:700 15px/1.2 system-ui,sans-serif;color:#2a1c10;background:#fff4de;border-radius:999px;padding:11px 16px;text-decoration:none;white-space:nowrap}#evl:hover{background:#ffc21c}#evl:focus-visible{outline:3px solid #1f5a73;outline-offset:2px}@media print{#evl{display:none}}")
+    ozet = "'sha256-" + base64.b64encode(hashlib.sha256(st.encode()).digest()).decode() + "'"
+    m = re.search(r"style-src ([^;\"]*)", h[:h.index("</head>")])
+    if m and "'unsafe-inline'" not in m[1]: h = h.replace(m[0], m[0].rstrip() + " " + ozet, 1)
+    h = h.replace("</head>", "<style>" + st + "</style></head>", 1)
+    b = re.search(r"<body[^>]*>", h); assert b, yol
+    h = h[:b.end()] + f'<a id="evl" href="{ev}">← Herkese Eğitim</a>' + h[b.end():]
+    open(f, "w", encoding="utf-8").write(h)
 css = open(os.path.join(KOK,"src","site.css"),encoding="utf-8").read()
 js = open(os.path.join(KOK,"src","site.js"),encoding="utf-8").read()
 open(os.path.join(OUT,"site.css"),"w",encoding="utf-8").write(css)
@@ -453,9 +467,11 @@ cumalar = "".join(
 
 exec(open(os.path.join(KOK,"src","vitrin.py"),encoding="utf-8").read())  # g158: Vitrin eklentisi verisi ve sayfaları
 exec(open(os.path.join(KOK,"src","filmler.py"),encoding="utf-8").read())  # g192: Seri filmler (data/filmler.json): ana sayfa kartı, /filmler/, paylaşım sayfaları, EN eşleri
+exec(open(os.path.join(KOK,"src","sokak.py"),encoding="utf-8").read())  # KARAR #279: /videolar/ Sokak
 exec(open(os.path.join(KOK,"src","sayfalar.py"),encoding="utf-8").read())
 vitrin_sayfalari()
 filmler_sayfalari()  # g192
+exec(open(os.path.join(KOK,"src","sokak_en_onizleme.py"),encoding="utf-8").read())  # KARAR #300: /en/videos/ İngilizce Sokak
 canta_dosyalar = [u for u in urunler if u.get("canta") and u["durum"]=="yayinda"]
 canta_ad = "Herkese Egitim cantasi.zip"
 if canta_dosyalar:
@@ -986,3 +1002,6 @@ for _kp, _ky in _KART_YON.items():
     _m = re.search(r"script-src ('sha256-[^;]*)", _s); assert _m and "</head>" in _s, ("kart CSP", _kp)
     _s = _s.replace(_m.group(0), "script-src " + _hs + " " + _m.group(1), 1).replace("</head>", "<script>" + _bt + "</script></head>", 1)
     open(_f, "w", encoding="utf-8").write(_s)
+
+# ---- ana sayfa bağlantıları: en sonda, bütün kopyalar yerindeyken
+for _y in list(EV_SABIT) + list(EV_AKIS): ev_ekle(_y)

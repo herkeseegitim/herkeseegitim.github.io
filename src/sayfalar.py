@@ -5,6 +5,7 @@ def yaz(yol, icerik):
     p = os.path.join(OUT, yol.strip("/"), "index.html") if yol.endswith("/") else os.path.join(OUT, yol.strip("/"))
     if "yy_ekle" in globals(): icerik = yy_ekle(icerik)  # g154: planlı video saati gelince açılır
     if "fl_ekle" in globals(): icerik = fl_ekle(icerik)  # g192: film saati gelince açılır
+    if "sk_ekle" in globals(): icerik = sk_ekle(icerik)  # KARAR #279: Sokak betiği yalnız sokak olan sayfaya
     os.makedirs(os.path.dirname(p), exist_ok=True); open(p,"w",encoding="utf-8").write(icerik)
     if yol.endswith("/"): EK_YOLLAR.append(yol)
 def sayfa(baslik, aciklama, yol, govde, sema=None, yolcuk="", og=None, og_baslik=None, og_aciklama=None, alt=None):
@@ -160,20 +161,23 @@ cumle = (f'<div class="vg-cumle"><p class="vg-yon"><b>Boşluğu doldurun.</b> Ş
          f'<button type="button" class="vg-sil" hidden>Baştan</button></div></div>')
 oyun = [dict(id=v["id"], s=v.get("kisa_ad"), d=DIZI.get(v.get("dizi"),("",))[0], k=v.get("kapak_w") or "", u=video_sayfa(v), dik=bool(v.get("dik"))) for v in videolar if v.get("dizi")!="tanitim" and (v.get("kisa_ad") or "").strip().endswith("?")]
 oyun_json = json.dumps(oyun, ensure_ascii=False).replace("</","<\\/")
-gv = globals().get("FILM_VD_NOT", "") + f'''<section class="vg-bas"><div><h1>Videolar</h1><p>Kısa sorular, atasözleri, özel günler ve tanıtımlar. {len(videolar)} video, hepsi <a href="https://www.youtube.com/@egitimtek">YouTube kanalında</a> da var. Ödevde yapay zekâ cevabını kontrol etmek için: <a href="/emin-misin/">Emin misin?</a></p></div>
+_sk_film = (FL_ANA_CSS + fl_ana_kart(FILMLER)) if globals().get("FILMLER") else ""  # KARAR #279: film kartı sokağın sinemasında (saat betiği aynen)
+gv = SK_CSS + f'''<section class="vg-bas"><div><h1>Videolar</h1><p>Kısa sorular, atasözleri, özel günler ve tanıtımlar. {len(videolar)} video, hepsi <a href="https://www.youtube.com/@egitimtek">YouTube kanalında</a> da var. Ödevde yapay zekâ cevabını kontrol etmek için: <a href="/emin-misin/">Emin misin?</a></p></div>
 <div class="vg-oyna"><svg class="vg-torba" viewBox="0 0 170 180" aria-hidden="true"><g class="tk tk2"><rect x="88" y="16" width="42" height="54" rx="6"/><text x="109" y="52">?</text></g><g class="tk tk1"><rect x="52" y="8" width="46" height="60" rx="6"/><text x="75" y="48">?</text></g><path class="tb" d="M52 70C28 92 18 124 26 150C34 174 136 174 144 150C152 124 142 92 118 70Z"/><path class="tb-k" d="M40 120c18 6 32 8 45 8s28-2 45-8"/><rect class="tb-a" x="46" y="62" width="78" height="14" rx="7"/><path class="tb-i" d="M86 76c-6 10-14 14-22 12M86 76c6 10 14 14 22 12"/><circle class="tb-e" cx="85" cy="139" r="21"/><text class="tb-y" x="85" y="139">3</text><text class="tb-s" x="85" y="152">sn</text></svg>
 <div class="vg-oy-m"><p class="vg-oy-b">Torbada <b>{len(oyun)}</b> soru var.</p><p>Birini çekin. Üç saniye düşünün, sonra cevabı izleyin.</p><p class="vg-oy-a"><button type="button" class="dugme kir vg-ac" hidden>Torbadan çek</button></p></div></div></section>
-<div class="vg-ust">{cumle}<div class="vg-ara"><label for="vg-q" class="gizli">Videolarda ara</label><input id="vg-q" type="search" placeholder="Ara: makara, harman…" autocomplete="off"></div></div>
+<div class="sk"><div class="sk-bar"><div class="sk-gor" role="group" aria-label="Görünüm"><button type="button" data-gor="sokak" aria-pressed="true" hidden>Sokak</button><button type="button" data-gor="hepsi" aria-pressed="false" hidden>Hepsi<i>{len(videolar)}</i></button></div><div class="vg-ara"><label for="vg-q" class="gizli">Videolarda ara</label><input id="vg-q" type="search" placeholder="Ara: makara, harman…" autocomplete="off"></div></div>
+<div class="sk-sokak">{sokak_html(sk_tr_diziler(), _sk_film)}</div>
+<section class="sk-hepsi" id="hepsi" aria-label="Bütün videolar, tarih sırasıyla"><div class="vg-ust">{cumle}</div>
 <ul class="vg">{izgara}</ul>
 <p class="vg-yok" hidden>Bu aramayla video çıkmadı. Başka bir sözcük deneyin ya da <button type="button" class="vg-sifir">süzgeci temizleyin</button>.</p>
-<p class="vg-daha-k"><button type="button" class="dugme acik vg-daha" hidden>Daha fazla göster</button></p>
+<p class="vg-daha-k"><button type="button" class="dugme acik vg-daha" hidden>Daha fazla göster</button></p></section></div>
 <dialog class="vg-sah" aria-label="Üç saniye"><div class="vg-sah-i"><p class="vg-sah-d"></p><p class="vg-sah-s"></p><p class="vg-sah-n" aria-live="polite"></p>
 <div class="vg-saat" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="vg-kalan" cx="60" cy="60" r="52"/></svg><span>3</span></div>
 <div class="vg-cev" hidden></div>
 <p class="vg-sah-b"><button type="button" class="dugme kir vg-izle" hidden>Cevabı izle</button> <button type="button" class="dugme acik vg-baska">Başka soru</button> <a class="vg-git" href="#">Sayfasına git</a></p><p class="vg-seri" aria-live="polite"></p>
 <button type="button" class="vg-kapat" aria-label="Kapat">×</button></div></dialog>
 <script type="application/json" id="vg-veri">{oyun_json}</script>'''
-yaz("/videolar/", sayfa("Videolar | Herkese Eğitim", "3 saniyede tahmin et, Atasözlerimizi Yaşatalım, Özel Günler ve tanıtım videoları. Sınıfta derse giriş için kısa sorular.", "/videolar/", gv, None, " / Videolar"))
+yaz("/videolar/", sayfa("Videolar | Herkese Eğitim", "3 saniyede tahmin et, Atasözlerimizi Yaşatalım, Özel Günler ve tanıtım videoları. Sınıfta derse giriş için kısa sorular.", "/videolar/", gv, None, " / Videolar", alt=[("tr", "/videolar/"), ("en", "/en/videos/")]))  # KARAR #300
 for v in videolar:
     if any(a.get("video")==v["id"] for a in atasozleri): continue
     u = UR.get(v.get("urun") or "")
@@ -488,7 +492,7 @@ if _IKI:
         " / İki Yol", og=next((v["kapak_w"] for v in reversed(_IKI) if v.get("kapak_w")), None),
         alt=[("tr", "/iki-yol/"), ("en", "/en/two-ways/")] if _tw else None))
 _EB_FILM_ID = {"xvpLaY3ABHM", "i782m2_LpRU", "wnPAGstIWMA", "0sBRSeLuk8s"}  # g150: _eb_film'deki kimlikler şeritte ikinci kez çıkmaz
-_eb_ek = "".join(f'<a class="ebfr" href="https://www.youtube.com/watch?v={E(v["id"])}"><img src="{E(v["kapak_w"])}" alt="" loading="lazy" width="196" height="348"><b>{E(v["kisa_ad"])}</b><small>{E(v.get("etiket") or ("YazTahta" if v["dizi"]=="tools" else "What\'s Inside?"))}</small><span class="ebl ebl-en">In English</span></a>' for v in sorted(videolar_en, key=lambda v: v.get("tarih") or "", reverse=True) if v["dizi"] != "two-ways" and v["id"] not in _EB_FILM_ID and v.get("kapak_w"))  # g145: en yeni önde (İdiye 12 Ara 21:41)
+_eb_ek = "".join(f'<a class="ebfr{" ebfr-kare" if v["dizi"] == "your-sentence-animated" else ""}" href="https://www.youtube.com/watch?v={E(v["id"])}"><img src="{E(v["kapak_w"])}" alt="" loading="lazy" width="196" height="348"><b>{E(v["kisa_ad"])}</b><small>{E(v.get("etiket") or ("YazTahta" if v["dizi"]=="tools" else "What\'s Inside?"))}</small><span class="ebl ebl-en">In English</span></a>' for v in sorted(videolar_en, key=lambda v: v.get("tarih") or "", reverse=True) if v["dizi"] != "two-ways" and v["id"] not in _EB_FILM_ID and v.get("kapak_w"))  # g145: en yeni önde (İdiye 12 Ara 21:41)
 _eb_film = "".join([
  _eb_kare("/en/proverbs/a-cheese-ship-does-not-move-with-talk/", "xvpLaY3ABHM", "A cheese ship doesn't move with talk", "Turkish proverb No. 5", "English subtitles", tr="Lafla peynir gemisi yürümez"),
  _eb_kare("/en/proverbs/stretch-your-feet-according-to-your-quilt/", "i782m2_LpRU", "Stretch your feet according to your quilt", "Turkish proverb No. 6", "English subtitles", tr="Ayağını yorganına göre uzat"),
@@ -505,7 +509,7 @@ _eb_dizi = "".join([
  _eb_satir(3, "/iki-yol/", "l_whzqR34QI", "Stories", "Hikâye", "Short illustrated stories from the old neighbourhood: the grocer's ledger, and the same child on two different paths."),
  _eb_satir(4, "/en/museum/", None, "The Museum of Lost Tools", "Kayıp Aletler Müzesi", "A small online museum of things we stopped using: the cassette, the telephone, the encyclopedia, the ball mouse.", lab='<span class="ebl ebl-en">English page</span>')])
 # g159 (İdiye 16 Ara 19:30): Vitrin kartı ve menü bağlantısı. Biçim yalnız bu sayfada; site.css değişmez (bütün sayfaların ?v= sürümü aynı kalır).
-_EB_VT_CSS = ("<style>.ebvt{display:grid;grid-template-columns:220px minmax(0,1fr) auto;gap:8px 24px;align-items:center;margin-top:22px;padding:16px 24px 16px 16px;border-radius:14px;background:#FFF4DE;color:#2A1C10}"
+_EB_VT_CSS = ("<style>.ebfr.ebfr-kare img{object-fit:contain;background:#FFF4DE}.ebvt{display:grid;grid-template-columns:220px minmax(0,1fr) auto;gap:8px 24px;align-items:center;margin-top:22px;padding:16px 24px 16px 16px;border-radius:14px;background:#FFF4DE;color:#2A1C10}"
   ".ebvt img{width:100%;height:auto;display:block;border-radius:10px}.ebvt small{display:block;font-size:15px;font-weight:700;color:#6B4A00}.ebvt h2{font-size:30px;font-weight:800;line-height:1.1;margin:2px 0 6px;color:#2A1C10}.ebvt p{font-size:18px;line-height:1.4;max-width:46ch}"
   ".ebvt .ebvd{display:flex;flex-direction:column;align-items:center;gap:4px}.eb .ebvt .ebd{background:#1F5A73;color:#FFF4DE;white-space:nowrap}.ebvt .ebvs{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;font-size:17px;font-weight:700;color:#1F5A73}"
   "@media (max-width:900px){.ebvt{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px 16px;padding:16px}.ebvt .ebvd{grid-column:1/-1;align-items:stretch}.ebvt .ebvs{justify-content:center}}</style>")
@@ -540,7 +544,7 @@ _sr_l += [f"<li>{x}</li>" for x in [
   _sr("/en/two-ways/", _sr_im(_sr_tw), "Two Ways", "The same child on two different paths, without words.", "srk2") if _sr_tw else "",
   _sr("/en/are-you-sure/", _sr_im(resim("kapak/ays-en-no1.png", "ays-en-no1", 420)), "Are You Sure?", "Spot the mistake in an AI answer.", "srk"),
   _sr("/en/proverbs/", "A cheese ship doesn\'t move with talk", "Turkish Proverbs", "What they say, word by word, and what they mean.", "sz")] if x]
-_eb_seri = f'<section class="ebsr" id="series"><h2>Series</h2><ul>{"".join(_sr_l)}</ul><p><a href="/en/films/">All films</a></p></section>'
+_eb_seri = f'<section class="ebsr" id="series"><h2>Series</h2><ul>{"".join(_sr_l)}</ul><p><a href="/en/films/">All films</a> <a href="/en/videos/" style="margin-left:22px">All videos</a></p></section>'
 _en = bas("Herkese Eğitim: yesterday's wisdom, today's technology",
   EN_SLOGAN + ": a museum of lost tools, today seen from 2050, short film series, games and Turkish proverbs. All free.",
   "/en/", ek_head=_EB_VT_CSS + _EB_KP_CSS + _EB_SR_CSS + globals().get("FILM_EN_CSS", ""), sema=_en_sema, dil="en", alt=DIL_ALT) + f'''<div class="eb"><header class="ebt"><a class="logo" href="/en/"><img src="{LOGO_ACIK}" alt="Herkese Eğitim, English home" width="200" height="46"></a><nav aria-label="Main"><a href="/en/tools/">Tools</a><a href="/en/vitrin/">Vitrin</a><a href="/en/museum/">Museum</a><a href="/en/2050/">2050</a><a href="/en/unknown/">The Box of the Unknown</a><a href="#series">Series</a><a href="/en/about/">About</a><a class="dil" href="/" hreflang="tr" lang="tr">Türkçe</a></nav></header>

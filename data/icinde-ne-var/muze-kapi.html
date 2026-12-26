@@ -48,7 +48,11 @@ function v2050(l){ /* k25: 2050 Vitrini giriş sayfası; vitrin sayılmaz, Eşya
  var ib=document.querySelector(".isikb"),u=null;
  if(ib&&!document.querySelector(".ust-2050")&&!(window.matchMedia&&matchMedia("(max-width:760px)").matches)){ /* telefonda üst çubuk dar, kapı koridorda ikinci sırada */
  u=document.createElement("a");u.className="ust-2050";u.textContent="2050";u.style.cssText="display:inline-flex;align-items:center;height:34px;min-width:44px;box-sizing:border-box;justify-content:center;padding:0 14px;border-radius:17px;background:#ffb52b;color:#3d1101;font-weight:800;font-size:14.5px;text-decoration:none;white-space:nowrap;flex:none";ib.parentNode.insertBefore(u,ib);}
- function hep(){yaz();if(u){u.href=a.getAttribute("href");u.setAttribute("aria-label",de.lang==="en"?"Go to the 2050 Case":"2050 Vitrini’ne geçin");}}
+ /* soldaki "← Herkese Eğitim" ana sayfaya gider (İdiye 26 Ara 21:54); önce İçinde Ne Var? listesine gidiyordu */
+ function eve(){[].forEach.call(document.querySelectorAll("a.hev-don"),function(x){var h=x.getAttribute("href")||"";if(/\/icinde-ne-var\/(\?|$)|\/en\/inside\/|^\/(en\/)?$/.test(h)){x.setAttribute("href",de.lang==="en"?"/en/":"/");x.setAttribute("aria-label",de.lang==="en"?"Back to the Herkese Eğitim home page":"Herkese Eğitim ana sayfasına dönün");x.removeAttribute("title");}});}
+ function sigdir(){if(!u)return;u.style.display="inline-flex";if(ib.getBoundingClientRect().right>innerWidth-4)u.style.display="none";} /* dar ekranda ışık düğmesi taşmasın; 2050 koridorda ikinci sırada durur */
+ addEventListener("resize",sigdir);setTimeout(sigdir,60);setTimeout(sigdir,900);
+ function hep(){yaz();eve();setTimeout(sigdir,60);if(u){u.href=a.getAttribute("href");u.setAttribute("aria-label",de.lang==="en"?"Go to the 2050 Case":"2050 Vitrini’ne geçin");}}
  hep();var sm=l.querySelector(".simdi");if(sm&&sm.parentNode===l)l.insertBefore(a,sm.nextSibling);else l.appendChild(a);
  try{new MutationObserver(hep).observe(de,{attributes:true,attributeFilter:["lang"]});}catch(_){}
 }
