@@ -1,4 +1,5 @@
 <!-- Müze site kapısı: build.py bu parçayı müze sayfasının </body> önüne ekler. Müze dosyası (muze.html) değişince buna dokunulmaz.
+     Semaver (g206, KARAR #329): Disket kutusunun hemen yanına, aynı biçimde; numarası yok. Sayfa dili değişince yazısı ve adresi de değişir.
      Siteye dönüş: üst çubuğun sol başına "← logo Herkese Eğitim" bağlantısı eklenir, İçinde Ne Var? listesine döner (dar ekranda yalnız ← ve logo).
      Zaman koridoru: Kaset "Buradasınız", Disket sitedeki disket sayfasına gider, "Sıradaki" kutusu defteri açar. Koridor bulunamazsa hiçbir şey yapmaz.
      Defter: adres ?defter=1 ile açılırsa öneri defteri açık başlar (ana sayfadaki müze bandının örtülü vitrini).
@@ -72,6 +73,16 @@ function iskele(l){ /* g175: koridorun sonu, vapura çıkış */
  yaz();l.appendChild(a);
  try{new MutationObserver(yaz).observe(de,{attributes:true,attributeFilter:["lang"]});}catch(_){}
 }
+function semaver(l){ /* g206: Disket'in yanında semaver ve su ısıtıcısı sayfası */
+ if(l.querySelector(".hev-semaver"))return;
+ var ref=null;Array.prototype.forEach.call(l.querySelectorAll(".ki"),function(d){var b=d.querySelector("b");if(!ref&&b&&/^(Disket|Floppy disk)/.test(b.textContent.trim()))ref=d;});
+ if(!ref)return;
+ var de=document.documentElement,a=document.createElement("a");a.className="ki hev-semaver";
+ a.innerHTML='<svg viewBox="0 0 36 27" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10h12l-1.5 11h-9zM10 24h16M14 21v3M22 21v3M14 10V7h8v3M16 7V4h4v3M12 13H8v4h4.6M24 14h5v2.5"/></svg><div><b></b></div>';
+ function yaz(){var e=de.lang==="en";a.setAttribute("href",e?"/en/inside/semaver-su-isiticisi/":"/icinde-ne-var/semaver-su-isiticisi/");a.querySelector("b").textContent=e?"Samovar & kettle":"Semaver ve su ısıtıcısı";a.setAttribute("aria-label",e?"Samovar & kettle: open the page":"Semaver ve su ısıtıcısı: sayfayı açın");}
+ yaz();l.insertBefore(a,ref.nextSibling);
+ try{new MutationObserver(yaz).observe(de,{attributes:true,attributeFilter:["lang"]});}catch(_){}
+}
 function don(){
  var t=document.querySelector(".world .top");if(!t||t.querySelector(".hev-don"))return;
  var a=document.createElement("a");a.className="hev-don";a.href=DON;a.setAttribute("aria-label","Herkese Eğitim'e dön: İçinde Ne Var?");
@@ -100,7 +111,7 @@ function kur(){
    k.setAttribute("aria-label","Sıradaki vitrin için öneri defterini açın");d.parentNode.replaceChild(k,d);
   }
  });
- v2050(l);esya(l);iskele(l);
+ semaver(l);v2050(l);esya(l);iskele(l);
  defter();
 }
 function defter(){ /* ?defter=1: ana sayfadaki örtülü vitrin buraya gelir, öneri defteri açık başlar (?cekim=1 gibi) */
