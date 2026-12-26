@@ -68,15 +68,16 @@ ANA_KART_CSS += ("<style>"
   ".mb-esk .mb-esya .mb-cam{grid-row:1/span 3;margin:0}.mb-esk .mb-esya .mb-s{padding-bottom:52px}.mb-esk .mb-vid{left:calc(46% + 16px)}}"
   "</style>")
 # 2050 Vitrini (k25, 23 Ara): müze bandında TEK kart, giriş sayfasına gider; vitrin sayılmaz. Koridordaki eşi muze-kapi.html v2050().
-_V50 = resim("2050/vitrin-2050-bant.jpg", "vitrin-2050-bant", 640)
-VITRIN_2050 = (f'<li class="mb-vk mb-v50k"><a class="mb-v mb-v50" href="/2050/"><span class="mb-cam"><img src="{_V50}" alt="" loading="lazy" width="640" height="460"></span>'
-  '<span class="mb-no">Yıl 2050</span><b>2050 Vitrini</b><span class="mb-s">Bugünün eşyası kehribar içinde bulunmuş.</span></a>'
-  '<a class="mb-vid" href="/2050/" aria-label="2050 Vitrinini açın"><i aria-hidden="true">▶</i> Aç</a></li>')
+_V50 = resim("2050/kapi-2050.jpg", "kapi-2050", 1000)
+_V50K = resim("2050/kapi-2050-kare.jpg", "kapi-2050-kare", 1000)
+VITRIN_2050 = (f'<li class="mb-k50"><a href="/2050/"><img src="{_V50K}" alt="" loading="lazy" width="1000" height="964">'
+  '<b>2050 Vitrini</b><span>Bugünün eşyaları 2050’de kehribar içinde bulunmuş. Rehber ne işe yaradıklarını tahmin ediyor.</span><i>2050’ye girin</i></a></li>')
 ANA_KART_CSS += ("<style>"
-  ".mb-v50{border-color:rgba(229,114,24,.55);background:linear-gradient(180deg,rgba(232,138,36,.14),rgba(232,138,36,0) 40%),var(--mg2)}"
-  ".mb-v50k:hover .mb-v50{border-color:#E88A24}.mb-v50 .mb-no{color:#F0A24A}"
-  "@media (max-width:520px){.mb-v50k{grid-column:1/-1}.mb-v50k .mb-v50{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:3px 12px;align-items:start;padding-bottom:12px;min-height:178px}"
-  ".mb-v50k .mb-v50 .mb-cam{grid-row:1/span 3;margin:0}.mb-v50k .mb-v50 .mb-s{padding-bottom:52px}.mb-v50k .mb-vid{left:calc(46% + 16px)}}"
+  ".mb-k50{grid-column:span 2;grid-row:span 2}.mb-k50 a{display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto auto;gap:2px 20px;height:100%;border-radius:12px;overflow:hidden;background:#FFA41C;color:#3D1101;text-decoration:none;padding-bottom:20px}"
+  ".mb-k50 img{grid-column:1/-1;width:100%;height:100%;min-height:0;object-fit:cover;display:block;transition:transform .5s}.mb-k50 a:hover img{transform:scale(1.04)}"
+  ".mb-k50 b{grid-column:1;padding-left:22px;font-size:32px;line-height:1.1;font-weight:800;margin-top:14px}.mb-k50 span{grid-column:1;padding-left:22px;font-size:17px;line-height:1.35}"
+  ".mb-k50 i{grid-column:2;grid-row:2/4;align-self:center;margin-right:22px;font-style:normal;font-weight:700;font-size:17px;padding:13px 20px;border-radius:999px;background:#3D1101;color:#FFE3A0;white-space:nowrap}.mb-k50 a:hover i{background:#5C1A02}"
+  "@media (max-width:760px){.mb-k50{grid-column:1/-1;grid-row:auto}.mb-k50 a{grid-template-columns:1fr;grid-template-rows:auto}.mb-k50 img{height:auto}.mb-k50 span{padding-right:22px}.mb-k50 i{grid-column:1;grid-row:auto;justify-self:start;margin:12px 22px 0}}"
   "</style>")
 # g158: menüde Atölyeler ayrı durmaz, Araçlar sayfasının içinde
 _ARAC_ATL = '<h2 class="ara-b">Atölyeler ve oyunlar</h2><ul class="kartlar">' + "".join(kart(u) for u in urunler if u["tur"] in ("atolye","oyun")) + VAPUR_LI + '</ul><p class="ats-trs"><a href="/atolyeler/">Sınıfa ya da branşa göre süzün</a></p>'
@@ -510,11 +511,19 @@ _EB_VT_CSS = ("<style>.ebvt{display:grid;grid-template-columns:220px minmax(0,1f
 _eb_vitrin = (f'<section class="ebvt" aria-labelledby="eb-vt"><img src="{_VT_G["kart"]}" alt="" width="440" height="280"><div><small>New. Free Chrome extension</small><h2 id="eb-vt">Vitrin</h2>'
   f'<p>{E(VITRIN_EN["kisa"])} Vitrin sorts your bookmarks onto shelves by topic.</p></div>'
   f'<div class="ebvd"><a class="ebd" href="{VITRIN_URL}">Get it on Chrome Web Store</a><a class="ebvs" href="/en/vitrin/">See how it works</a></div></section>')
+# İki kapı (İdiye 26 Ara 20:41 "burdan mouse ile nasıl geçecek insanlar"): müze ve 2050 İngilizce ana sayfada görünür yerde.
+_EB_KP_CSS = ("<style>.ebkp{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}.ebkp a{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;text-decoration:none;background:#141B2B;color:#F5E6C8}.ebkp a.k50{background:#FFA41C;color:#3D1101}"
+  ".ebkp .kr{overflow:hidden;aspect-ratio:16/9}.ebkp img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.ebkp a:hover img{transform:scale(1.04)}"
+  ".ebkp h2{font-size:30px;font-weight:800;line-height:1.1;margin:16px 22px 6px;color:inherit}.ebkp p{font-size:18px;line-height:1.4;margin:0 22px 16px;color:inherit}"
+  ".ebkp b{align-self:flex-start;margin:auto 22px 22px;padding:12px 20px;border-radius:999px;font-size:17px;font-weight:700;background:#F5E6C8;color:#231B1B}.ebkp .k50 b{background:#3D1101;color:#FFE3A0}.ebkp a:focus-visible{outline:4px solid #fff;outline-offset:3px}"
+  "@media (max-width:760px){.ebkp{grid-template-columns:1fr;gap:16px}}@media (prefers-reduced-motion:reduce){.ebkp img{transition:none}.ebkp a:hover img{transform:none}}</style>")
+_eb_kapi = (f'<div class="ebkp"><a href="/en/museum/"><div class="kr"><img src="{resim("icinde-ne-var/muze-koridor-en.png", "muze-kapi-en", 1000)}" alt="" width="1000" height="563"></div><h2>Museum of Lost Tools</h2><p>The cassette, the dial phone, the kerosene lamp. Take them apart and see how they worked.</p><b>Enter the museum</b></a>'
+  f'<a class="k50" href="/en/2050/"><div class="kr"><img src="{_V50}" alt="" width="1000" height="563"></div><h2>The 2050 Case</h2><p>Things we use today, found in amber in 2050. The guide guesses what they were for.</p><b>Enter 2050</b></a></div>')
 _en = bas("Herkese Eğitim: yesterday's wisdom, today's technology",
   EN_SLOGAN + ": free classroom tools and short videos from Türkiye, for using technology well, ethically and where it fits.",
-  "/en/", ek_head=_EB_VT_CSS + globals().get("FILM_EN_CSS", ""), sema=_en_sema, dil="en", alt=DIL_ALT) + f'''<div class="eb"><header class="ebt"><a class="logo" href="/en/"><img src="{LOGO_ACIK}" alt="Herkese Eğitim, English home" width="200" height="46"></a><nav aria-label="Main"><a href="/en/tools/">Tools</a><a href="/en/vitrin/">Vitrin</a><a href="/en/inside/">Museum</a><a href="/en/unknown/">The Box of the Unknown</a><a href="#english">Videos</a><a href="/en/about/">About</a><a class="dil" href="/" hreflang="tr" lang="tr">Türkçe</a></nav></header>
+  "/en/", ek_head=_EB_VT_CSS + _EB_KP_CSS + globals().get("FILM_EN_CSS", ""), sema=_en_sema, dil="en", alt=DIL_ALT) + f'''<div class="eb"><header class="ebt"><a class="logo" href="/en/"><img src="{LOGO_ACIK}" alt="Herkese Eğitim, English home" width="200" height="46"></a><nav aria-label="Main"><a href="/en/tools/">Tools</a><a href="/en/vitrin/">Vitrin</a><a href="/en/museum/">Museum</a><a href="/en/2050/">2050</a><a href="/en/unknown/">The Box of the Unknown</a><a href="#english">Videos</a><a href="/en/about/">About</a><a class="dil" href="/" hreflang="tr" lang="tr">Türkçe</a></nav></header>
 <main id="ana" class="ebw"><div class="ebhd"><div><h1>{E(EN_SLOGAN)}</h1><p class="ebsub">Free classroom tools and short videos from Türkiye. Most need no install, none asks for an account.</p></div></div>
-{globals().get("FILM_EN_NOT", "")}{_eb_vitrin}
+{globals().get("FILM_EN_NOT", "")}{_eb_kapi}{_eb_vitrin}
 <section class="ebst" aria-label="A Turkish proverb, word by word"><p class="ebk"><span>A Turkish proverb, word by word. Tap a word.</span><button id="eb-again" type="button">Start over</button></p>
 <p class="ebsw" lang="tr">{_eb_sw}</p><p class="eblit" id="eb-lit">In English: <b>A cheese ship doesn't move with talk</b></p>
 <p class="ebeq">Closest English saying: {E(_a5["en"]["equivalent"])} <a href="/en/proverbs/">More Turkish proverbs</a></p></section>
