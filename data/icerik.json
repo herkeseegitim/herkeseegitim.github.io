@@ -3271,6 +3271,57 @@
     "tt": null,
     "x": null
    }
+  },
+  {
+   "id": "zsglJAsOCLU",
+   "baslik": "Kâsenin keyfini kim kaçırdı? | Atasözlerimizi Yaşatalım No. 62",
+   "dizi": "atasozu",
+   "urun": null,
+   "tarih": "2026-12-25",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "RkWtr1S_lBY",
+   "baslik": "Bu tas neden gitmiyor? | Atasözlerimizi Yaşatalım No. 63",
+   "dizi": "atasozu",
+   "urun": null,
+   "tarih": "2026-12-26",
+   "acilis": "2026-12-26T21:30",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "fXoKuYoANTo",
+   "baslik": "Bu yastık neden hiç kalkmıyor? | Atasözlerimizi Yaşatalım No. 64",
+   "dizi": "atasozu",
+   "urun": null,
+   "tarih": "2026-12-27",
+   "acilis": "2026-12-27T21:30",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "mT260njM1PQ",
+   "baslik": "Gaz lambasının camı neden kararırdı? | Kayıp Aletler Müzesi No. 8",
+   "dizi": "muze",
+   "urun": null,
+   "tarih": "2026-12-27",
+   "acilis": "2026-12-27T17:30",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
   }
  ],
  "videolar_en": [
@@ -4026,6 +4077,35 @@
    "sozcuk": null,
    "video": "kJkgczFTQuE",
    "tarih": "2026-12-24"
+  },
+  {
+   "no": 62,
+   "soz": "Sinek küçüktür ama mide bulandırır.",
+   "soru": "Kâsenin keyfini kim kaçırdı?",
+   "anlam": "Küçük bir kusur bütün emeği gölgede bırakır. Bir sofranın tadını kaçırmak için büyük bir şey gerekmez.",
+   "sozcuk": null,
+   "video": "zsglJAsOCLU",
+   "tarih": "2026-12-25"
+  },
+  {
+   "no": 63,
+   "soz": "Tekkeyi bekleyen çorbayı içer.",
+   "soru": "Bu tas neden gitmiyor?",
+   "anlam": "Beklemek bazen en zor iştir. Sabredenin payı sonunda önüne gelir.",
+   "sozcuk": null,
+   "video": "RkWtr1S_lBY",
+   "tarih": "2026-12-26",
+   "acilis": "2026-12-26T21:30"
+  },
+  {
+   "no": 64,
+   "soz": "Tembele iş buyur, sana akıl öğretsin.",
+   "soru": "Bu yastık neden hiç kalkmıyor?",
+   "anlam": "Bazen işi yapmak yerine işin nasıl yapılacağını anlatırız. Söz, iş ile öğüt arasındaki farkı tatlı bir dille hatırlatır.",
+   "sozcuk": null,
+   "video": "fXoKuYoANTo",
+   "tarih": "2026-12-27",
+   "acilis": "2026-12-27T21:30"
   }
  ],
  "takvim": [
