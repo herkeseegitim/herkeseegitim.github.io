@@ -590,7 +590,7 @@ def _mb_mesgul(v):
     return (f'<li class="mm-li"><div class="mb-v mb-mesgul"><span class="mb-cam">{cam}<span class="mb-hat">{_AHIZE}</span></span>'
       f'<span class="mb-no">Vitrin {v["no"]:02d}</span><b>{E(v["mesgul"]["baslik"])}</b><span class="mb-s">{E(v["mesgul"]["alt"])}</span>{vid}</div></li>')
 muze_html = (f'''<section class="muze-bant" id="muze" aria-labelledby="muze-b"><div class="w">
-<div class="mb-bas"><p class="mb-k">İçinde Ne Var?</p><h2 id="muze-b"><a href="{MUZE_ADRES}">Kayıp Aletler Müzesi</a></h2><p class="mb-a">Bir zamanlar her evde olan aletler gece burada bekliyor. Vitrine girin, içini açın, bugünküyle karşılaştırın.</p></div>
+<div class="mb-bas"><p class="mb-k">İçinde Ne Var?</p><h2 id="muze-b"><a class="mb-tb" href="{MUZE_ADRES}"><img src="{MUZE_TABELA}" alt="Kayıp Aletler Müzesi" loading="lazy" width="1200" height="675"></a></h2><p class="mb-a">Bir zamanlar her evde olan aletler gece burada bekliyor. Vitrine girin, içini açın, bugünküyle karşılaştırın.</p></div>
 <div class="mb-koridor"><div class="mb-kus"><i class="mb-isik" aria-hidden="true"></i>{_gece_kusu()}<p class="mb-soz"><span class="gizli">Gece Kuşu: </span>Gece açığız. Feneri ben tutarım.</p></div>
 <ol class="mb-vitrinler{" mm" if MESGUL else ""}" aria-label="Vitrinler">{"".join(_mb_vitrin(v) for v in VITRINLER)}{"".join(_mb_mesgul(v) for v in MESGUL)}
 <li><a class="mb-v mb-ortu" href="{MUZE_ADRES}?defter=1"><span class="mb-cam">{_ORTU}</span><span class="mb-no">Sıradaki vitrin</span><b>Örtünün altında ne var?</b><span class="mb-s">Sizce hangi alet girmeli? Müzenin defterine yazın.</span></a></li>{VITRIN_2050}{ESYA_KAPI}{VAPUR_ISKELE}</ol></div>

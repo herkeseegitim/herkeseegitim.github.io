@@ -72,7 +72,8 @@ _V50 = resim("2050/kapi-2050.jpg", "kapi-2050", 1000)
 _V50K = resim("2050/kapi-2050-kare.jpg", "kapi-2050-kare", 1000)
 VITRIN_2050 = (f'<li class="mb-k50"><a href="/2050/"><img src="{_V50K}" alt="" loading="lazy" width="1000" height="964">'
   '<b>2050 Vitrini</b><span>Bugünün eşyaları 2050’de kehribar içinde bulunmuş. Rehber ne işe yaradıklarını tahmin ediyor.</span><i>2050’ye girin</i></a></li>')
-ANA_KART_CSS += ("<style>"
+MUZE_TABELA = resim("icinde-ne-var/muze-koridor.png", "muze-tabela", 1200)  # İdiye 26 Ara 20:58 "tarzı da": müzenin yüzü yeni 2050 ile aynı dilde
+ANA_KART_CSS += ("<style>.mb-tb{display:block}.mb-tb img{width:100%;height:auto;display:block;border-radius:14px}.mb-bas:has(.mb-tb){max-width:none}"
   ".mb-k50{grid-column:span 2;grid-row:span 2}.mb-k50 a{display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto auto;gap:2px 20px;height:100%;border-radius:12px;overflow:hidden;background:#FFA41C;color:#3D1101;text-decoration:none;padding-bottom:20px}"
   ".mb-k50 img{grid-column:1/-1;width:100%;height:100%;min-height:0;object-fit:cover;display:block;transition:transform .5s}.mb-k50 a:hover img{transform:scale(1.04)}"
   ".mb-k50 b{grid-column:1;padding-left:22px;font-size:32px;line-height:1.1;font-weight:800;margin-top:14px}.mb-k50 span{grid-column:1;padding-left:22px;font-size:17px;line-height:1.35}"
@@ -1021,7 +1022,7 @@ exec(open(os.path.join(KOK, "src", "en_ekler.py"), encoding="utf-8").read())
 _EN_MUZE_Y = {INV_ADRES + "muze/": en_muze_adres()}
 _EN_MUZE_Y.update({INV_ADRES + "muze/" + _v["slug"] + "/": en_muze_adres(_v["slug"]) for _v in VITRINLER if _v["slug"] in EN_MUZE_SLUG})
 _EN_MUZE_BILGI = {  # adres: (İngilizce başlık, og başlığı, açıklama, paylaşım görseli, vitrin adı)
-  "": ("Museum of Lost Tools · Cassette", "Why is there a pencil next to this cassette? | Museum of Lost Tools", None, "icinde-ne-var/en-og-muze.png", None),
+  "": ("Museum of Lost Tools", "Museum of Lost Tools", "The cassette, the dial phone, the kerosene lamp. Take them apart, see how they worked and compare them with today.", "icinde-ne-var/en-og-muze.png", None),
   "kaset": ("Why is there a pencil next to this cassette? | Museum of Lost Tools · Cassette", "Why is there a pencil next to this cassette? · Museum of Lost Tools", None, "icinde-ne-var/en-og-muze-cassette.png", "Cassette"),
   "telefon": ("How long did it take to call someone you love? | Museum of Lost Tools · Rotary phone", "How long did it take to call someone you love? · Museum of Lost Tools", None, "icinde-ne-var/en-og-muze-phone.png", "Rotary phone"),
   "ansiklopedi": ("How long did it take to find the answer to a question before Google? | Museum of Lost Tools · Encyclopedia", "How long did it take to find the answer to a question before Google? · Museum of Lost Tools", None, "icinde-ne-var/en-og-muze-encyclopedia.png", "Encyclopedia"),
