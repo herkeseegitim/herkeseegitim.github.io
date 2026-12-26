@@ -1,6 +1,6 @@
 {
  "liste": "PLSWeA-3U2Z6Y",
- "en_liste": "",
+ "en_liste": "PLJfVfYd7JUeQ",
  "filmler": [
   {
    "slug": "baslama-makinesi",
@@ -12,10 +12,14 @@
    "youtube_baslik": "13 ünlü isim, 13 eşya: kaçını bilirsiniz? | Başlama Makinesi",
    "kapak": "filmler/baslama-makinesi.jpg",
    "en": {
-    "youtube": "",
-    "baslik": "",
-    "soru": "",
-    "kapak": ""
+    "youtube": "1R4KeeSRgJQ",
+    "baslik": "13 famous names, 13 objects: how many can you guess? | The Starting Machine",
+    "soru": "13 famous names, 13 objects: how many can you guess?",
+    "kapak": "filmler/baslama-makinesi-en.jpg",
+    "dizi": "The Starting Machine",
+    "sure_sn": 373,
+    "slug": "the-starting-machine",
+    "acilis": "2026-12-26T12:00"
    }
   },
   {
@@ -28,10 +32,14 @@
    "youtube_baslik": "Çorabın teki nereye gider? | Tek Çorap, 14 bölüm tek film",
    "kapak": "filmler/tek-corap.jpg",
    "en": {
-    "youtube": "",
-    "baslik": "",
-    "soru": "",
-    "kapak": ""
+    "youtube": "l4T1v8SzXDA",
+    "baslik": "Where does the other sock go? | One Lost Sock, all 14 episodes",
+    "soru": "Where does the other sock go?",
+    "kapak": "filmler/tek-corap-en.jpg",
+    "dizi": "One Lost Sock",
+    "sure_sn": 181,
+    "slug": "one-lost-sock",
+    "acilis": "2026-12-26T12:00"
    }
   },
   {
@@ -44,10 +52,14 @@
    "youtube_baslik": "Buzdolabı kapanınca ışık söner mi? | Kapı Kapanınca, 14 bölüm tek film",
    "kapak": "filmler/kapi-kapaninca.jpg",
    "en": {
-    "youtube": "",
-    "baslik": "",
-    "soru": "",
-    "kapak": ""
+    "youtube": "2hoSzVg86mQ",
+    "baslik": "Does the fridge light really go off? | When the Door Closes, all 14 episodes",
+    "soru": "Does the fridge light really go off?",
+    "kapak": "filmler/kapi-kapaninca-en.jpg",
+    "dizi": "When the Door Closes",
+    "sure_sn": 331,
+    "slug": "when-the-door-closes",
+    "acilis": "2026-12-26T12:00"
    }
   },
   {
