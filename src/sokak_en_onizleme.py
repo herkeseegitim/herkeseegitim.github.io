@@ -2,9 +2,9 @@
 # (KARAR #279'daki /en/_sokak-onizleme/ ön izleme sayfası kalktı, yayına girmez.)
 # Yalnız İngilizce videosu olan diziler (videolar_en). Tabelalar İngilizce.
 def _sken_anahtar(v):
-    if v["dizi"] == "whats-inside": return ("museum", "Museum of Lost Tools") if (v.get("etiket") == "Museum of Lost Tools" or "Museum of Lost Tools" in (v.get("baslik") or "")) else ("whats-inside", "What's Inside?")
+    if v["dizi"] == "whats-inside": return ("museum", "Museum of Lost Tools")  # g206: İçinde Ne Var? dizi olarak kapandı; sayfaları müzede
     return {"two-ways": ("two-ways", "Two Ways"), "tools": ("tools", "Tools"), "which-one-is-real": ("which-one-is-real", "Which One Is Real?"), "your-sentence-animated": ("your-sentence-animated", "Your Sentence, Animated")}.get(v["dizi"], (v["dizi"], v["dizi"]))
-_SKEN_RENK = {"museum": "var(--cet)", "whats-inside": "var(--pet)", "two-ways": "var(--gul)", "tools": "var(--tur)", "which-one-is-real": "var(--mor)", "your-sentence-animated": "var(--pet)"}
+_SKEN_RENK = {"museum": "var(--cet)", "two-ways": "var(--gul)", "tools": "var(--tur)", "which-one-is-real": "var(--mor)", "your-sentence-animated": "var(--pet)"}
 def _sken_kart(v, ad):
     href = en_bolum(v) if v["dizi"] == "two-ways" else f'https://www.youtube.com/watch?v={v["id"]}'
     img = f'<img src="{E(v["kapak_w"])}" alt="" loading="lazy" width="420" height="746">' if v.get("kapak_w") else ""
