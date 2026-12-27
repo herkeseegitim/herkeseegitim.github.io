@@ -71,15 +71,17 @@ _VX_EN = dict(VITRIN_EN, ust_alt="Vitrin. Your X bookmarks, on shelves. One sear
     "When a saved post is missing its text or picture, Vitrin asks api.fxtwitter.com for that one post. Only the account name and the post number are sent."],
   xcorp="Vitrin is an independent project and is not affiliated with or endorsed by X Corp.")
 # ---- g208 (İdiye 27 Ara 20:59): Ertelenenler Müzesi ve Sıcak Sandalye kartları; metinler paketlerin FINCH dosyalarından aynen. Sayfalar kökte (build.py KARTLAR).
-ERTELENEN_NOT = ('<a class="cuma-not iy-not" href="/oyna/ertelenenler/"><img src="/img/ertelenenler-kart-tr.webp" alt=""><small>Yeni · Oyun</small><b>Ertelenenler Müzesi</b></a>')
+# g210 (İdiye 27 Ara 23:42 "sarı kartlarda belirgin olmalı"): müze kendi rengiyle, film kartı boyunda, düğmeli
+ERTELENEN_NOT = ('<a class="cuma-not iy-not ert-not" href="/oyna/ertelenenler/"><img src="/img/ertelenenler-kart-tr.webp" alt=""><small>Yeni · Oyun</small><b>Ertelenenler Müzesi</b>'
+  '<span class="ert-s">Ertelediğiniz işi yazın, vitrine girsin.</span><span class="ert-d">Vitrine koyun</span><span class="bul">Buldunuz. Vitrin sizin.</span></a>')
 SANDALYE_NOT = ('<a class="cuma-not" href="/sicak-sandalye/"><img src="/img/sicak-sandalye/sicak-sandalye-kart.webp" alt=""><small>Chrome eklentisi</small><b>Sıcak Sandalye</b>'
   '<span>Uzun oturunca sandalyen dile geliyor.</span></a>')
 ERTELENEN_KAPI = ('<li class="mb-vk mb-ert"><a class="mb-v" href="/oyna/ertelenenler/"><span class="mb-cam"><img src="/img/ertelenenler-bant-tr.webp" alt="" loading="lazy" width="640" height="460"></span>'
   '<span class="mb-no">ERTELENENLER</span><b>Ertelenenler Müzesi</b><span class="mb-s">Ertelediğiniz işi yazın, komik etiketiyle vitrine girsin. Yapınca eser kaçar.</span></a>'
   '<a class="mb-vid" href="/oyna/ertelenenler/"><i aria-hidden="true">▶</i> Vitrine koyun</a></li>')
-SANDALYE_LI = ('<li class="kart" data-sinif="hepsi" data-brans="hepsi"><a href="/sicak-sandalye/"><img src="/img/sicak-sandalye/sicak-sandalye-kart.webp" alt="" loading="lazy" width="640" height="360"><b>Sıcak Sandalye</b>'
+SANDALYE_LI = ('<li class="kart" data-sinif="hepsi" data-brans="hepsi"><a href="/sicak-sandalye/"><img src="/img/sicak-sandalye/sicak-sandalye-kart.webp" alt="" loading="lazy" width="640" height="360" style="height:auto"><b>Sıcak Sandalye</b>'
   '<span>Uzun oturunca sandalyen dile geliyor. Seni kaldırmak için değil, biraz nefes almak için.</span><span>Chrome, bilgisayarda</span><span class="etk">Mağazada incelemede</span></a></li>')
-SANDALYE_EN_LI = ('<li class="kart"><a href="/en/grumpy-chair/"><img src="/img/sicak-sandalye/sicak-sandalye-kart.webp" alt="" loading="lazy" width="640" height="360"><b>Grumpy Chair</b>'
+SANDALYE_EN_LI = ('<li class="kart"><a href="/en/grumpy-chair/"><img src="/img/sicak-sandalye/sicak-sandalye-kart.webp" alt="" loading="lazy" width="640" height="360" style="height:auto"><b>Grumpy Chair</b>'
   '<span>Sit too long and your chair speaks up. Not for your health. It just needs to breathe.</span><span>Chrome extension</span><span class="etk">In review</span></a></li>')
 # sütunda film kartıyla sekiz öğe: masaüstünde hepsi ekrana sığsın (yükseklik azaldıkça açıklama satırı düşer). .sahne öneki: sonradan eklenen altı kartlık kuralların önüne geçer.
 _G8 = ".sahne .cuma-grup:has(>.cuma-not:nth-child(8))"
@@ -90,6 +92,15 @@ ANA_KART_CSS += ("<style>"
   "@media (min-width:901px) and (max-height:880px){" + _G8 + " .cuma-not span:not(.bul),"  + _G8 + " .fl-not em{display:none}" + _G8 + " .cuma-not{grid-template-columns:76px 1fr}" + _G8 + " .cuma-not img{width:76px}" + _G8 + " .fl-not{padding:7px 12px}}"
   "@media (min-width:901px) and (max-height:750px){" + _G8 + "{gap:5px}" + _G8 + " .cuma-not{padding:3px 10px;grid-template-columns:62px 1fr}" + _G8 + " .cuma-not img{width:62px}" + _G8 + " .cuma-not small{font-size:12px;line-height:1.2}" + _G8 + " .cuma-not b{font-size:15px;line-height:1.15}"
   + _G8 + " .fl-not{padding:5px 10px;grid-template-columns:110px 1fr}" + _G8 + " .fl-not b{font-size:15.5px}" + _G8 + " .fl-not .fl-neyl{margin-top:2px}}"
+  "</style>")
+_E = ".sahne .cuma-grup .cuma-not.ert-not.ert-not.ert-not"
+ANA_KART_CSS += ("<style>"
+  + _E + "{background:#0B5563;color:#FFF4DE}" + _E + " small{color:#D6EA4E}" + _E + " .ert-s{color:#FFF4DE}" + _E + " .bul{color:#D6EA4E}"
+  + _E + " .ert-d{display:inline-block;justify-self:start;background:#D6EA4E;color:#10272B;border-radius:999px;padding:4px 14px;font-size:14.5px;line-height:1.35;font-weight:700;margin-top:5px}" + _E + ":hover .ert-d{background:#FFF4DE}"
+  "@media (min-width:901px){" + _E + "{grid-template-columns:150px 1fr;padding:11px 12px}" + _E + " img{width:150px}" + _E + " b{font-size:20px}" + _E + " .ert-s{display:block;font-size:14.5px;line-height:1.3}}"
+  "@media (min-width:901px) and (max-width:1240px){" + _E + "{grid-template-columns:120px 1fr}" + _E + " img{width:120px}" + _E + " .ert-s{display:none}}"
+  "@media (min-width:901px) and (max-height:750px){" + _E + "{grid-template-columns:110px 1fr;padding:6px 10px}" + _E + " img{width:110px}" + _E + " b{font-size:17px}" + _E + " .ert-s{display:none}" + _E + " .ert-d{padding:2px 12px;font-size:13.5px;margin-top:3px}}"
+  "@media (max-width:900px){" + _E + " img{grid-row:1/span 4}" + _E + " .ert-d{font-size:14px;margin-top:6px}}"
   "</style>")
 def vitrin_sayfalari():
     """sayfalar.py'den sonra çağrılır (yaz, sayfa, _EN_UST, _EN_ALT oradan gelir)."""

@@ -243,7 +243,7 @@ def filmler_sayfalari():
     aciklama = "Her dizi 14 bölüm, bölümler tek filmde bir arada. Filmler sırayla, her akşam bir tane açılır ve YouTube'da izlenir."
     sema = [{"@context":"https://schema.org","@type":"CollectionPage","name":"Seri filmler","description":aciklama,"inLanguage":"tr","url":SITE+"/filmler/",
              "hasPart":[{"@type":"VideoObject","name":f["youtube_baslik"],"url":SITE+fl_sayfa_yol(f)} for f in acik]}]
-    govde = (f'<section class="en-pbas"><h1>Seri filmler</h1><p class="fl-giris">{E(aciklama)} Açılış saati İstanbul saatiyle yazılıdır.</p></section>'
+    govde = (f'<section class="en-pbas"><h1>Seri filmler</h1><p class="fl-giris">{E(aciklama)} Açılış saati İstanbul saatiyle yazılıdır. İngilizce filmler <a href="https://www.youtube.com/@MyFinchFilms" rel="noopener" style="font-weight:700">My Finch Films</a> kanalında.</p></section>'
       f'<ul class="kartlar fl-liste">{"".join(fl_kart(f) for f in FILMLER)}</ul>')
     alt_tr = [("tr", "/filmler/"), ("en", "/en/films/")] if FILM_EN else None
     yaz("/filmler/", bas("Seri filmler: 14 bölüm, tek film | Herkese Eğitim", aciklama, "/filmler/", ek_head=FL_CSS, sema=sema, og="/img/filmler-onizleme.jpg",
@@ -283,7 +283,7 @@ def filmler_sayfalari():
         og_baslik="Films · 14 episodes, one film", alt=[("en", "/en/films/"), ("tr", "/filmler/")],
         sema=[{"@context":"https://schema.org","@type":"CollectionPage","name":"Films","description":en_ac,"inLanguage":"en","url":SITE+"/en/films/",
                "hasPart":[{"@type":"VideoObject","name":f["en"]["baslik"],"url":SITE+fl_en_yol(f)} for f in acik_en]}]) + _EN_UST
-        + f'<main id="ana" class="sayfa en"><div class="w">{_en_yol(("Films", None))}<section class="en-pbas"><h1>Films</h1><p class="fl-giris">{E(en_ac)}</p></section>'
+        + f'<main id="ana" class="sayfa en"><div class="w">{_en_yol(("Films", None))}<section class="en-pbas"><h1>Films</h1><p class="fl-giris">{E(en_ac)} New films open on our film channel, <a href="https://www.youtube.com/@MyFinchFilms" rel="noopener" style="font-weight:700">My Finch Films</a>.</p></section>'
         f'<ul class="kartlar fl-liste">{"".join(fl_kart_en(f) for f in sira_en)}</ul></div></main>{_EN_ALT}')
     if acik_en: _YENI_LM["/en/films/"] = max(fl_en_ac(f) for f in acik_en)[:10]
     for f in FILM_EN:
