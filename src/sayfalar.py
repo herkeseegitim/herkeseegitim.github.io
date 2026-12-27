@@ -534,10 +534,12 @@ def _sr_im(k, ek=""): return f'<img src="{E(k)}" alt="" loading="lazy" width="64
 # g206: rafta yalnız açılmış filmler ve sıradaki tek film görünür; raf 8 kartı geçmez. Öbür filmler gizli basılır, saati gelince betik raf penceresini kaydırır.
 _sr_f = sorted(globals().get("FILM_EN", []), key=lambda f: (fl_en_ac(f), FILMLER.index(f)))
 def _sr_film(_f, gizli):
-    _ic = _sr(fl_yt(_f["en"]["youtube"], FILM_EN_LISTE), _sr_im(_f["en"]["k640"]), _f["en"]["dizi"], _f["en"]["soru"])
     _h = " hidden" if gizli else ""
+    _kp = f'<div class="kp"><span class="g">{_sr_im(_f["en"]["k640"])}</span><b>{E(_f["en"]["dizi"])}</b><small>Opens {fl_tarih_en(fl_en_ac(_f))}, Istanbul time</small></div>'
+    if not _f["en"]["youtube"]: return f'<li data-srf data-fl{_h}>{_kp}</li>'  # g207: kimlik bekliyor; <template> yok, betik açmaz
+    _ic = _sr(fl_en_yt(_f), _sr_im(_f["en"]["k640"]), _f["en"]["dizi"], _f["en"]["soru"])
     if fl_en_acik(_f): return f"<li data-srf{_h}>{_ic}</li>"
-    return f'<li data-srf data-fl data-yayin="{fl_en_ac(_f)}"{_h}><div class="kp"><span class="g">{_sr_im(_f["en"]["k640"])}</span><b>{E(_f["en"]["dizi"])}</b><small>Opens {fl_tarih_en(fl_en_ac(_f))}, Istanbul time</small></div><template>{_ic}</template></li>'
+    return f'<li data-srf data-fl data-yayin="{fl_en_ac(_f)}"{_h}>{_kp}<template>{_ic}</template></li>'
 _sr_tw = next((x["kapak_w"] for x in reversed(_tw) if x.get("kapak_w")), None) if _tw else None
 _sr_l = [f"<li>{x}</li>" for x in [
   _sr("https://www.youtube.com/playlist?list=PLM8KuLKeuEww", _sr_im(resim("diziler/your-sentence.jpg", "dizi-your-sentence", 640)), "Your Sentence, Animated", "Sentences people posted on X, acted out by paper birds."),
