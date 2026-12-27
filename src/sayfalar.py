@@ -32,7 +32,7 @@ VAPUR_EN_LI = f'<li class="kart"><a href="/en/play/ferry/"><img src="{_VP_EN}" a
 # 2) ana sayfa müze bandının sonu, örtülü vitrinden sonra İskele kartı (VAPUR_ISKELE, vitrin sayılmaz); 3) müze sayfaları: data/icinde-ne-var/muze-kapi.html koridorun sonuna İskele.
 # İngilizce ana sayfada sarı yığın ve müze bandı yok: bilet şeridinin başına bilet (_EB_BILET). Biçim yalnız ana sayfanın başında (ANA_KART_CSS); site.css değişmez.
 _VP_YG, _VP_BT = resim("vapur/vapur-yigin.jpg", "vapur-yigin", 640), resim("vapur/vapur-jeton-bant.jpg", "vapur-jeton-bant", 640)
-VAPUR_NOT = (f'<a class="cuma-not iy-not vp-not" href="/oyna/vapur/"><img src="{_VP_YG}" alt=""><small>Yeni · Oyun</small><b>Vapur kalkıyor</b>'
+VAPUR_NOT = (f'<a class="cuma-not iy-not vp-not" href="/oyna/vapur/"><img src="{_VP_YG}" alt=""><small>Oyun</small><b>Vapur kalkıyor</b>'
   '<span>Jetonunu at, güverteye çık, martıları doyur.</span><span class="bul">Buldunuz. Jetonunuz hazır.</span></a>')
 VAPUR_ISKELE = (f'<li class="mb-vk mb-isk"><a class="mb-v mb-iskele" href="/oyna/vapur/"><span class="mb-cam"><img src="{_VP_BT}" alt="" loading="lazy" width="640" height="460"></span>'
   '<span class="mb-no">İskele</span><b>Vapur jetonu</b><span class="mb-s">Jeton cebinizde. Vapur kalkmadan yetişir misiniz?</span></a>'
@@ -84,7 +84,7 @@ for yol, turler, baslik, ac in [("/atolyeler/",("atolye","oyun"),"Atölyeler","M
     if len(l) > 3:
         suzgec = '<div class="suzgec" role="group" aria-label="Süz"><button type="button" data-s="" aria-pressed="true">Hepsi</button>' + "".join(f'<button type="button" data-s="sinif:{x}" aria-pressed="false">{x}. sınıf</button>' for x in sinif_) + "".join(f'<button type="button" data-s="brans:{x}" aria-pressed="false">{E(BRANS_AD.get(x,x))}</button>' for x in brans_) + '</div>'
     sema = [{"@context":"https://schema.org","@type":"CollectionPage","name":baslik,"url":SITE+yol,"hasPart":[{"@type":"CreativeWork","name":u["ad"],"url":SITE+urun_sayfa(u)} for u in l]}]
-    yaz(yol, sayfa(f"{baslik} | Herkese Eğitim", ac, yol, lbas(baslik, ac, [("Defter", baslik), ("İçinde", f"{len(l) + (yol == '/araclar/')} {baslik.lower()[:-3] if False else ('atölye ve oyun' if 'atolye' in turler else 'araç')}"), ("Son eklenen", "Vitrin" if yol == "/araclar/" else E(son_ad(l)))]) + f'{suzgec}<ul class="kartlar">{VITRIN_LI if yol == "/araclar/" else ""}{"".join(kart(u) for u in l)}</ul>' + (_ARAC_ATL + _OGR_NOT if yol == "/araclar/" else ""), sema, f" / {baslik}"))
+    yaz(yol, sayfa(f"{baslik} | Herkese Eğitim", ac, yol, lbas(baslik, ac, [("Defter", baslik), ("İçinde", f"{len(l) + 2 * (yol == '/araclar/')} {baslik.lower()[:-3] if False else ('atölye ve oyun' if 'atolye' in turler else 'araç')}"), ("Son eklenen", "Sıcak Sandalye" if yol == "/araclar/" else E(son_ad(l)))]) + f'{suzgec}<ul class="kartlar">{VITRIN_LI + SANDALYE_LI if yol == "/araclar/" else ""}{"".join(kart(u) for u in l)}</ul>' + (_ARAC_ATL + _OGR_NOT if yol == "/araclar/" else ""), sema, f" / {baslik}"))
 
 # sınıf ve branş sayfaları
 sinif_hepsi = sorted({x for u in urunler for x in u["siniflar"] if x!="hepsi"}, key=int)
@@ -372,22 +372,24 @@ _EB_KELIME = [("Lafla", "with talk"), ("peynir", "cheese"), ("gemisi", "ship (of
 _eb_sw = "".join(f'<button class="ebwd" type="button" aria-pressed="false"><span class="wt" lang="tr">{E(t)}</span><span class="we">{E(e)}</span></button>' for t, e in _EB_KELIME)
 def _eb_svg(p): return f'<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">{p}</svg>'
 _EB_BILET = [
- ("1", "/en/play/ferry/", "New · Game", "All aboard the Istanbul ferry", "Drop the token, go on deck, feed the gulls. Plays in your browser, with sound.",
+ ("1", "/en/play/museum-of-later/", "New · Game", "Museum of Later", "Type something you keep putting off. It gets a museum case and a funny label. Do it, and the exhibit runs away.",
+  open(os.path.join(KOK, "data", "ertelenenler", "ertelenenler-simge.svg"), encoding="utf-8").read().strip().replace("<svg ", '<svg aria-hidden="true" ', 1)),  # g208
+ ("2", "/en/play/ferry/", "New · Game", "All aboard the Istanbul ferry", "Drop the token, go on deck, feed the gulls. Plays in your browser, with sound.",
   '<path d="M6 40h52l-7 11H13z"/><path d="M14 40v-9h34v9"/><path d="M24 31V20h8v11"/><path d="M20 35h2M30 35h2M40 35h2"/><path d="M4 59c5-3 9-3 14 0s9 3 14 0 9-3 14 0 9 3 14 0"/>'),  # g175 v3: ilk bilet; İngilizce ana sayfada sarı yığın ve müze bandı yok
  # the-word-stayed-kapi-23-ara (k35): Vapur biletinin yanında. Başlık ve satır müze koridorundaki onaylı kayıttan, simge de koridordaki simge.
- ("2", "/en/play/the-word-stayed/", "New · Game", "The object is gone. The word stayed.", "Seven museum pieces in one text",
+ ("3", "/en/play/the-word-stayed/", "New · Game", "The object is gone. The word stayed.", "Seven museum pieces in one text",
   '<g transform="translate(.5 8.4) scale(1.75)"><path d="M3 4.5h30v14H14l-7 5v-5H3z" fill="#fff" stroke="#1b1a20" stroke-width="1.8"/><rect x="7" y="8.5" width="9" height="5.5" rx="1.2" fill="#2f6fae" stroke="none"/><rect x="18.5" y="8.5" width="10.5" height="5.5" rx="1.2" fill="#e3b23c" stroke="none"/></g>'),
- ("3", "/en/unknown/", "Web page", "The Box of the Unknown", "Type a topic. The box tells you what humanity still does not know about it, with sources.",
+ ("4", "/en/unknown/", "Web page", "The Box of the Unknown", "Type a topic. The box tells you what humanity still does not know about it, with sources.",
   '<path d="M10 26h44v28H10z"/><path d="M8 26l6-10h36l6 10"/><path d="M32 14V4M20 12l-5-7M44 12l5-7"/><path d="M24 38h16"/>'),
- ("4", "/en/holidays-around-the-world/", "Classroom game, free", "Holidays Around the World", "Teams take turns. A right answer opens one square. Play all 36 questions in your browser.",
+ ("5", "/en/holidays-around-the-world/", "Classroom game, free", "Holidays Around the World", "Teams take turns. A right answer opens one square. Play all 36 questions in your browser.",
   '<circle cx="32" cy="32" r="24"/><ellipse cx="32" cy="32" rx="10" ry="24"/><path d="M8 32h48M12 20h40M12 44h40"/>'),
- ("5", "/en/tools/ciztahta/", "Browser tool", "ÇizTahta", "A whiteboard that opens in your browser. Open a PDF and write on every page. No account.",
+ ("6", "/en/tools/ciztahta/", "Browser tool", "ÇizTahta", "A whiteboard that opens in your browser. Open a PDF and write on every page. No account.",
   '<rect x="6" y="10" width="52" height="36" rx="4"/><path d="M14 34c6-12 10 6 16-4s8 2 14-6"/><path d="M22 56h20M32 46v10"/>'),
- ("6", "/en/tools/yaztahta/", "Browser tool", "YazTahta", "Keyboard skills for grades 1 to 4. Where each key is and what it does. English interface, US layout.",
+ ("7", "/en/tools/yaztahta/", "Browser tool", "YazTahta", "Keyboard skills for grades 1 to 4. Where each key is and what it does. English interface, US layout.",
   '<rect x="4" y="18" width="56" height="30" rx="4"/><path d="M12 27h4M22 27h4M32 27h4M42 27h4M52 27h0M12 35h4M22 35h4M32 35h4M42 35h6M18 42h28"/>'),
- ("7", "/en/tools/rhythm-fruits/", "Classroom game", "Rhythm Fruits", "Tap a fruit and hear its name as a beat, one syllable per sound. Line fruits up and play your own rhythm. Has an English tab.",
+ ("8", "/en/tools/rhythm-fruits/", "Classroom game", "Rhythm Fruits", "Tap a fruit and hear its name as a beat, one syllable per sound. Line fruits up and play your own rhythm. Has an English tab.",
   '<circle cx="24" cy="38" r="14"/><path d="M24 24c0-6 4-10 10-12"/><path d="M44 14v28M52 14v28"/><path d="M44 14l8-4"/>')]
-_eb_bilet = "".join(f'<a class="ebtk" href="{E(h)}"><span class="no">{n}</span><span class="bd">{_eb_svg(s)}<small>{E(k)}</small><h3>{E(b)}</h3><p>{E(t)}</p></span></a>' for n, h, k, b, t, s in _EB_BILET)
+_eb_bilet = "".join(f'<a class="ebtk" href="{E(h)}"><span class="no">{n}</span><span class="bd">{s if s.startswith("<svg") else _eb_svg(s)}<small>{E(k)}</small><h3>{E(b)}</h3><p>{E(t)}</p></span></a>' for n, h, k, b, t, s in _EB_BILET)
 def _eb_kare(href, vid, ad, alt, et, tr=None):
     k = (VBY.get(vid) or {}).get("kapak_w")
     assert k, vid
@@ -513,6 +515,10 @@ _EB_VT_CSS = ("<style>.ebfr.ebfr-kare img{object-fit:contain;background:#FFF4DE}
 _eb_vitrin = (f'<section class="ebvt" aria-labelledby="eb-vt"><img src="{_VT_G["kart"]}" alt="" width="440" height="280"><div><small>New. Free Chrome extension</small><h2 id="eb-vt">Vitrin</h2>'
   f'<p>{E(VITRIN_EN["kisa"])} Vitrin sorts your bookmarks onto shelves by topic.</p></div>'
   f'<div class="ebvd"><a class="ebd" href="{VITRIN_URL}">Get it on Chrome Web Store</a><a class="ebvs" href="/en/vitrin/">See how it works</a></div></section>')
+# g208: Vitrin bölümünün altında Sıcak Sandalye; tek düğme, mağaza onayı gelene kadar mağaza bağlantısı yok
+_eb_sandalye = ('<section class="ebvt" aria-labelledby="eb-gc"><img src="/img/sicak-sandalye/sicak-sandalye-kart.webp" alt="" width="640" height="360"><div><small>New. Free Chrome extension</small><h2 id="eb-gc">Grumpy Chair</h2>'
+  '<p>Sit too long and your chair speaks up. Not for your health. It just needs to breathe.</p></div>'
+  '<div class="ebvd"><a class="ebd" href="/en/grumpy-chair/">See how it works</a></div></section>')
 # İki kapı (İdiye 26 Ara 20:41 "burdan mouse ile nasıl geçecek insanlar"): müze ve 2050 İngilizce ana sayfada görünür yerde.
 _EB_KP_CSS = ("<style>.ebkp{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}.ebkp a{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;text-decoration:none;background:#141B2B;color:#F5E6C8}.ebkp a.k50{background:#FFA41C;color:#3D1101}"
   ".ebkp .kr{overflow:hidden;aspect-ratio:16/9}.ebkp img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.ebkp a:hover img{transform:scale(1.04)}"
@@ -558,7 +564,7 @@ _en = bas("Herkese Eğitim: yesterday's wisdom, today's technology",
   EN_SLOGAN + ": a museum of lost tools, today seen from 2050, short film series, games and Turkish proverbs. All free.",
   "/en/", ek_head=_EB_VT_CSS + _EB_KP_CSS + _EB_SR_CSS + globals().get("FILM_EN_CSS", ""), sema=_en_sema, dil="en", alt=DIL_ALT) + f'''<div class="eb"><header class="ebt"><a class="logo" href="/en/"><img src="{LOGO_ACIK}" alt="Herkese Eğitim, English home" width="200" height="46"></a>{EN_MENU}</header>
 <main id="ana" class="ebw"><div class="ebhd"><div><h1>{E(EN_SLOGAN)}</h1><p class="ebsub">A museum of lost tools, today seen from 2050, short film series, games and Turkish proverbs. All free.</p></div></div>
-{_eb_kapi}{_eb_seri}{_eb_vitrin}
+{_eb_kapi}{_eb_seri}{_eb_vitrin}{_eb_sandalye}
 <section class="ebst" aria-label="A Turkish proverb, word by word"><p class="ebk"><span>A Turkish proverb, word by word. Tap a word.</span><button id="eb-again" type="button">Start over</button></p>
 <p class="ebsw" lang="tr">{_eb_sw}</p><p class="eblit" id="eb-lit">In English: <b>A cheese ship doesn't move with talk</b></p>
 <p class="ebeq">Closest English saying: {E(_a5["en"]["equivalent"])} <a href="/en/proverbs/">More Turkish proverbs</a></p></section>

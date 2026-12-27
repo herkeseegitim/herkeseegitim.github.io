@@ -52,13 +52,13 @@ _en_t_li = "".join(
 # the-word-stayed-kapi-23-ara (k35): İngilizce kapılar src/sayfalar.py içinde (_EB_BILET 2. bilet: /en/ ana sayfa; _ES_INV_EN: /en/inside/; TR eşi _ES_INV: /icinde-ne-var/). Bu listeye kart eklenmedi.
 _yeni("/en/tools/", bas("Tools | Herkese Eğitim", _EN_TOOLS_AC, "/en/tools/",
   sema=[{"@context":"https://schema.org","@type":"CollectionPage","name":"Tools","description":_EN_TOOLS_AC,"inLanguage":"en","url":SITE+"/en/tools/",
-         "hasPart":[{"@type":"CreativeWork","name":EN_TOOLS[k]["ad"],"url":SITE+_en_tool_yol(k),"inLanguage":"en"} for k in _EN_TOOLS_KARTLI] + [{"@type":"CreativeWork","name":"Vitrin","url":SITE+"/en/vitrin/","inLanguage":"en"}]}],
+         "hasPart":[{"@type":"CreativeWork","name":EN_TOOLS[k]["ad"],"url":SITE+_en_tool_yol(k),"inLanguage":"en"} for k in _EN_TOOLS_KARTLI] + [{"@type":"CreativeWork","name":"Vitrin","url":SITE+"/en/vitrin/","inLanguage":"en"}, {"@type":"CreativeWork","name":"Grumpy Chair","url":SITE+"/en/grumpy-chair/","inLanguage":"en"}]}],
   dil="en", alt=[("en", "/en/tools/")]) + _EN_UST + f"""
 <main id="ana" class="sayfa en"><div class="w">
 {_en_yol(("Tools", None))}
 <section class="en-pbas"><h1>Tools</h1>
 <p>{E(_EN_TOOLS_AC)}</p></section>
-<ul class="kartlar">{VITRIN_EN_LI}{_en_t_li}{VAPUR_EN_LI}</ul>
+<ul class="kartlar">{VITRIN_EN_LI}{SANDALYE_EN_LI}{_en_t_li}{VAPUR_EN_LI}</ul>
 </div></main>{_EN_ALT}""")
 for k in _EN_TOOLS_KARTLI:
     u = UR[k]; d = EN_TOOLS[k]; yol = _en_tool_yol(k)
