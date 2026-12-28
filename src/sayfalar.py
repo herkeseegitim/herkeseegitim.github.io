@@ -517,10 +517,10 @@ _EB_VT_CSS = ("<style>.ebfr.ebfr-kare img{object-fit:contain;background:#FFF4DE}
 _eb_vitrin = (f'<section class="ebvt" aria-labelledby="eb-vt"><img src="{_VT_G["kart"]}" alt="" width="440" height="280"><div><small>New. Free Chrome extension</small><h2 id="eb-vt">Vitrin</h2>'
   f'<p>{E(VITRIN_EN["kisa"])} Vitrin sorts your bookmarks onto shelves by topic.</p></div>'
   f'<div class="ebvd"><a class="ebd" href="{VITRIN_URL}">Get it on Chrome Web Store</a><a class="ebvs" href="/en/vitrin/">See how it works</a></div></section>')
-# g208: Vitrin bölümünün altında Sıcak Sandalye; tek düğme, mağaza onayı gelene kadar mağaza bağlantısı yok
+# g208: Vitrin bölümünün altında Sıcak Sandalye; g212: mağaza düğmesi açık
 _eb_sandalye = ('<section class="ebvt" aria-labelledby="eb-gc"><img src="/img/sicak-sandalye/sicak-sandalye-kart.webp" alt="" width="640" height="360"><div><small>New. Free Chrome extension</small><h2 id="eb-gc">Grumpy Chair</h2>'
   '<p>Sit too long and your chair speaks up. Not for your health. It just needs to breathe.</p></div>'
-  '<div class="ebvd"><a class="ebd" href="/en/grumpy-chair/">See how it works</a></div></section>')
+  f'<div class="ebvd"><a class="ebd" href="{SANDALYE_URL}">Get it on Chrome Web Store</a><a class="ebvs" href="/en/grumpy-chair/">See how it works</a></div></section>')
 # İki kapı (İdiye 26 Ara 20:41 "burdan mouse ile nasıl geçecek insanlar"): müze ve 2050 İngilizce ana sayfada görünür yerde.
 _EB_KP_CSS = ("<style>.ebkp{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}.ebkp a{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;text-decoration:none;background:#141B2B;color:#F5E6C8}.ebkp a.k50{background:#FFA41C;color:#3D1101}"
   ".ebkp .kr{overflow:hidden;aspect-ratio:16/9}.ebkp img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.ebkp a:hover img{transform:scale(1.04)}"

@@ -74,6 +74,7 @@ _VX_EN = dict(VITRIN_EN, ust_alt="Vitrin. Your X bookmarks, on shelves. One sear
 # g210 (İdiye 27 Ara 23:42 "sarı kartlarda belirgin olmalı"): müze kendi rengiyle, film kartı boyunda, düğmeli
 ERTELENEN_NOT = ('<a class="cuma-not iy-not ert-not" href="/oyna/ertelenenler/"><img src="/img/ertelenenler-kart-tr.webp" alt=""><small>Yeni · Oyun</small><b>Ertelenenler Müzesi</b>'
   '<span class="ert-s">Ertelediğiniz işi yazın, vitrine girsin.</span><span class="ert-d">Vitrine koyun</span><span class="bul">Buldunuz. Vitrin sizin.</span></a>')
+SANDALYE_URL = "https://chromewebstore.google.com/detail/grumpy-chair/kpfhhhokibecapinlohellmbeimbhpoa"  # g212 (İdiye 28 Ara 18:54): mağazada yayında
 SANDALYE_NOT = ('<a class="cuma-not" href="/sicak-sandalye/"><img src="/img/sicak-sandalye/sicak-sandalye-kart.webp" alt=""><small>Chrome eklentisi</small><b>Sıcak Sandalye</b>'
   '<span>Uzun oturunca sandalyen dile geliyor.</span></a>')
 ERTELENEN_KAPI = ('<li class="mb-vk mb-ert"><a class="mb-v" href="/oyna/ertelenenler/"><span class="mb-cam"><img src="/img/ertelenenler-bant-tr.webp" alt="" loading="lazy" width="640" height="460"></span>'
@@ -84,9 +85,9 @@ KAZI_KAPI = ('<li class="mb-vk mb-ert mb-kazi"><a class="mb-v" href="/oyna/2050-
   '<span class="mb-no">2050 · Oyun</span><b>2050 Kazısı</b><span class="mb-s">Toprağı fırçalayın, kehribarı çıkarın. Müze etiketini siz yazın.</span></a>'
   '<a class="mb-vid" href="/oyna/2050-kazisi/"><i aria-hidden="true">▶</i> Kazıya başlayın</a></li>')
 SANDALYE_LI = ('<li class="kart" data-sinif="hepsi" data-brans="hepsi"><a href="/sicak-sandalye/"><img src="/img/sicak-sandalye/sicak-sandalye-kart.webp" alt="" loading="lazy" width="640" height="360" style="height:auto"><b>Sıcak Sandalye</b>'
-  '<span>Uzun oturunca sandalyen dile geliyor. Seni kaldırmak için değil, biraz nefes almak için.</span><span>Chrome, bilgisayarda</span><span class="etk">Mağazada incelemede</span></a></li>')
+  '<span>Uzun oturunca sandalyen dile geliyor. Seni kaldırmak için değil, biraz nefes almak için.</span><span>Chrome, bilgisayarda</span><span class="etk">Ücretsiz</span></a></li>')
 SANDALYE_EN_LI = ('<li class="kart"><a href="/en/grumpy-chair/"><img src="/img/sicak-sandalye/sicak-sandalye-kart.webp" alt="" loading="lazy" width="640" height="360" style="height:auto"><b>Grumpy Chair</b>'
-  '<span>Sit too long and your chair speaks up. Not for your health. It just needs to breathe.</span><span>Chrome extension</span><span class="etk">In review</span></a></li>')
+  '<span>Sit too long and your chair speaks up. Not for your health. It just needs to breathe.</span><span>Chrome extension</span><span class="etk">Free</span></a></li>')
 # sütunda film kartıyla sekiz öğe: masaüstünde hepsi ekrana sığsın (yükseklik azaldıkça açıklama satırı düşer). .sahne öneki: sonradan eklenen altı kartlık kuralların önüne geçer.
 _G8 = ".sahne .cuma-grup:has(>.cuma-not:nth-child(8))"
 ANA_KART_CSS += ("<style>"
