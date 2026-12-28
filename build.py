@@ -859,6 +859,7 @@ L = [f"# Herkese Eğitim\n\n> {ACIKLAMA}\n\n{MISYON}\n\nİdiye Ökten'in ücrets
 for u in urunler:
     L.append(f"- [{u['ad']}]({SITE}{urun_sayfa(u)}): {u['kisa']} Kimin için: {u['sinif']}." + (f" Öğrenme çıktısı: {', '.join(u['kazanim'])}." if u['kazanim'] else "") + (f" Adres: {u['url']}" if u['durum']=='yayinda' and u['url'] else f" Tarayıcıda oynayın: {SITE}{u['oyna']}" if u.get('oyna') else ("" if u['durum']=='yayinda' else f" Yayın: {u['lansman']}." if u.get('lansman') else " Yakında.")))
 L.append(f"- [Vitrin]({SITE}/vitrin/): {VITRIN_TR['kisa']} Chrome eklentisi, ücretsiz. İngilizce sayfa: {SITE}/en/vitrin/. Mağaza: {VITRIN_URL}")
+L.append(f"- [Sıcak Sandalye]({SITE}/sicak-sandalye/): Uzun oturunca sandalyen dile geliyor. Chrome eklentisi, ücretsiz. İngilizce sayfa: {SITE}/en/grumpy-chair/. Mağaza: {SANDALYE_URL}")  # g212
 L.append("\n## YouTube dizileri\n")
 for D in (NOTEBOOKLM, PADLET, WORDWALL):
     L.append(f"- {D['ad']}: {D['kisa']}" + (f" Liste: {D['liste']}" if D['liste'] else ""))
