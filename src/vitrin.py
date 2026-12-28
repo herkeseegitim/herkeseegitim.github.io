@@ -79,6 +79,10 @@ SANDALYE_NOT = ('<a class="cuma-not" href="/sicak-sandalye/"><img src="/img/sica
 ERTELENEN_KAPI = ('<li class="mb-vk mb-ert"><a class="mb-v" href="/oyna/ertelenenler/"><span class="mb-cam"><img src="/img/ertelenenler-bant-tr.webp" alt="" loading="lazy" width="640" height="460"></span>'
   '<span class="mb-no">ERTELENENLER</span><b>Ertelenenler Müzesi</b><span class="mb-s">Ertelediğiniz işi yazın, komik etiketiyle vitrine girsin. Yapınca eser kaçar.</span></a>'
   '<a class="mb-vid" href="/oyna/ertelenenler/"><i aria-hidden="true">▶</i> Vitrine koyun</a></li>')
+# g211: 2050 Kazısı oyunu, müze bandında 2050 kapısının yanında
+KAZI_KAPI = ('<li class="mb-vk mb-ert mb-kazi"><a class="mb-v" href="/oyna/2050-kazisi/"><span class="mb-cam"><img src="/img/kazi-bant-tr.webp" alt="" loading="lazy" width="640" height="460"></span>'
+  '<span class="mb-no">2050 · Oyun</span><b>2050 Kazısı</b><span class="mb-s">Toprağı fırçalayın, kehribarı çıkarın. Müze etiketini siz yazın.</span></a>'
+  '<a class="mb-vid" href="/oyna/2050-kazisi/"><i aria-hidden="true">▶</i> Kazıya başlayın</a></li>')
 SANDALYE_LI = ('<li class="kart" data-sinif="hepsi" data-brans="hepsi"><a href="/sicak-sandalye/"><img src="/img/sicak-sandalye/sicak-sandalye-kart.webp" alt="" loading="lazy" width="640" height="360" style="height:auto"><b>Sıcak Sandalye</b>'
   '<span>Uzun oturunca sandalyen dile geliyor. Seni kaldırmak için değil, biraz nefes almak için.</span><span>Chrome, bilgisayarda</span><span class="etk">Mağazada incelemede</span></a></li>')
 SANDALYE_EN_LI = ('<li class="kart"><a href="/en/grumpy-chair/"><img src="/img/sicak-sandalye/sicak-sandalye-kart.webp" alt="" loading="lazy" width="640" height="360" style="height:auto"><b>Grumpy Chair</b>'

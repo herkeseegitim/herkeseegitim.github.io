@@ -374,20 +374,22 @@ def _eb_svg(p): return f'<svg viewBox="0 0 64 64" aria-hidden="true" fill="none"
 _EB_BILET = [
  ("1", "/en/play/museum-of-later/", "New · Game", "Museum of Later", "Type something you keep putting off. It gets a museum case and a funny label. Do it, and the exhibit runs away.",
   open(os.path.join(KOK, "data", "ertelenenler", "ertelenenler-simge.svg"), encoding="utf-8").read().strip().replace("<svg ", '<svg aria-hidden="true" ', 1)),  # g208
- ("2", "/en/play/ferry/", "New · Game", "All aboard the Istanbul ferry", "Drop the token, go on deck, feed the gulls. Plays in your browser, with sound.",
+ ("2", "/en/play/2050-dig/", "New · Game", "2050 Dig", "Brush the soil until something from today comes out in amber. No one knows what it is. You write the museum label.",
+  '<path d="M4 44c8-4 14 3 22-1s14 2 20-1 8 1 14 0"/><ellipse cx="29" cy="46" rx="11" ry="14" fill="#F6A11C"/><rect x="24.5" y="38" width="9" height="16" rx="2"/><path d="M58 6 44 22"/><path d="M39 20l8 7-6 8-9-8z"/>'),  # g211
+ ("3", "/en/play/ferry/", "New · Game", "All aboard the Istanbul ferry", "Drop the token, go on deck, feed the gulls. Plays in your browser, with sound.",
   '<path d="M6 40h52l-7 11H13z"/><path d="M14 40v-9h34v9"/><path d="M24 31V20h8v11"/><path d="M20 35h2M30 35h2M40 35h2"/><path d="M4 59c5-3 9-3 14 0s9 3 14 0 9-3 14 0 9 3 14 0"/>'),  # g175 v3: ilk bilet; İngilizce ana sayfada sarı yığın ve müze bandı yok
  # the-word-stayed-kapi-23-ara (k35): Vapur biletinin yanında. Başlık ve satır müze koridorundaki onaylı kayıttan, simge de koridordaki simge.
- ("3", "/en/play/the-word-stayed/", "New · Game", "The object is gone. The word stayed.", "Seven museum pieces in one text",
+ ("4", "/en/play/the-word-stayed/", "New · Game", "The object is gone. The word stayed.", "Seven museum pieces in one text",
   '<g transform="translate(.5 8.4) scale(1.75)"><path d="M3 4.5h30v14H14l-7 5v-5H3z" fill="#fff" stroke="#1b1a20" stroke-width="1.8"/><rect x="7" y="8.5" width="9" height="5.5" rx="1.2" fill="#2f6fae" stroke="none"/><rect x="18.5" y="8.5" width="10.5" height="5.5" rx="1.2" fill="#e3b23c" stroke="none"/></g>'),
- ("4", "/en/unknown/", "Web page", "The Box of the Unknown", "Type a topic. The box tells you what humanity still does not know about it, with sources.",
+ ("5", "/en/unknown/", "Web page", "The Box of the Unknown", "Type a topic. The box tells you what humanity still does not know about it, with sources.",
   '<path d="M10 26h44v28H10z"/><path d="M8 26l6-10h36l6 10"/><path d="M32 14V4M20 12l-5-7M44 12l5-7"/><path d="M24 38h16"/>'),
- ("5", "/en/holidays-around-the-world/", "Classroom game, free", "Holidays Around the World", "Teams take turns. A right answer opens one square. Play all 36 questions in your browser.",
+ ("6", "/en/holidays-around-the-world/", "Classroom game, free", "Holidays Around the World", "Teams take turns. A right answer opens one square. Play all 36 questions in your browser.",
   '<circle cx="32" cy="32" r="24"/><ellipse cx="32" cy="32" rx="10" ry="24"/><path d="M8 32h48M12 20h40M12 44h40"/>'),
- ("6", "/en/tools/ciztahta/", "Browser tool", "ÇizTahta", "A whiteboard that opens in your browser. Open a PDF and write on every page. No account.",
+ ("7", "/en/tools/ciztahta/", "Browser tool", "ÇizTahta", "A whiteboard that opens in your browser. Open a PDF and write on every page. No account.",
   '<rect x="6" y="10" width="52" height="36" rx="4"/><path d="M14 34c6-12 10 6 16-4s8 2 14-6"/><path d="M22 56h20M32 46v10"/>'),
- ("7", "/en/tools/yaztahta/", "Browser tool", "YazTahta", "Keyboard skills for grades 1 to 4. Where each key is and what it does. English interface, US layout.",
+ ("8", "/en/tools/yaztahta/", "Browser tool", "YazTahta", "Keyboard skills for grades 1 to 4. Where each key is and what it does. English interface, US layout.",
   '<rect x="4" y="18" width="56" height="30" rx="4"/><path d="M12 27h4M22 27h4M32 27h4M42 27h4M52 27h0M12 35h4M22 35h4M32 35h4M42 35h6M18 42h28"/>'),
- ("8", "/en/tools/rhythm-fruits/", "Classroom game", "Rhythm Fruits", "Tap a fruit and hear its name as a beat, one syllable per sound. Line fruits up and play your own rhythm. Has an English tab.",
+ ("9", "/en/tools/rhythm-fruits/", "Classroom game", "Rhythm Fruits", "Tap a fruit and hear its name as a beat, one syllable per sound. Line fruits up and play your own rhythm. Has an English tab.",
   '<circle cx="24" cy="38" r="14"/><path d="M24 24c0-6 4-10 10-12"/><path d="M44 14v28M52 14v28"/><path d="M44 14l8-4"/>')]
 _eb_bilet = "".join(f'<a class="ebtk" href="{E(h)}"><span class="no">{n}</span><span class="bd">{s if s.startswith("<svg") else _eb_svg(s)}<small>{E(k)}</small><h3>{E(b)}</h3><p>{E(t)}</p></span></a>' for n, h, k, b, t, s in _EB_BILET)
 def _eb_kare(href, vid, ad, alt, et, tr=None):
