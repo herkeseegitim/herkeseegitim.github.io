@@ -29,6 +29,7 @@ def _dogrula(v):
     for x in v.get("videolar", []):
         assert re.fullmatch(r"[\w-]{6,20}", x["id"]), x["id"]
         if x.get("urun"): assert re.fullmatch(r"[a-z0-9-]+", x["urun"]), x["urun"]
+        if x.get("sayfa"): assert re.fullmatch(r"/[a-z0-9/-]*/", x["sayfa"]["u"]) and x["sayfa"].get("ad"), x["sayfa"]  # g213: video sayfasında "İlgili sayfa" kutusu (film, eklenti)
         for p_, a_ in (x.get("platformlar") or {}).items():
             if a_: assert a_.startswith("https://"), a_
     for x in v.get("atasozleri", []):
