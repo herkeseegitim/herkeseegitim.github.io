@@ -3323,6 +3323,98 @@
     "tt": null,
     "x": null
    }
+  },
+  {
+   "id": "Gq29FO9ehqs",
+   "baslik": "Büyük işler hangi eşyayla başladı? | Başlama Makinesi",
+   "dizi": "tanitim",
+   "urun": null,
+   "tarih": "2026-12-27",
+   "metin": "Başlama Makinesi filminden kısa bir kesit. Filmin tamamı kanalda: 14 bölüm, tek film.",
+   "sayfa": {
+    "u": "/filmler/baslama-makinesi/",
+    "ad": "Başlama Makinesi",
+    "kisa": "14 bölüm, tek film"
+   },
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "W_wx9otmhSY",
+   "baslik": "Kayıp çorabın peşinden kim gider? | Tek Çorap",
+   "dizi": "tanitim",
+   "urun": null,
+   "tarih": "2026-12-28",
+   "metin": "Tek Çorap filminden kısa bir kesit. Filmin tamamı kanalda: 14 bölüm, tek film.",
+   "sayfa": {
+    "u": "/filmler/tek-corap/",
+    "ad": "Tek Çorap",
+    "kisa": "14 bölüm, tek film"
+   },
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "H5Xh_7zACq4",
+   "baslik": "Sandalyene hiç yalan söyledin mi? | Sıcak Sandalye",
+   "dizi": "tanitim",
+   "urun": null,
+   "tarih": "2026-12-28",
+   "metin": "Sıcak Sandalye, Chrome için ücretsiz bir eklenti. Videoda eklentinin nasıl eklendiği var.",
+   "sayfa": {
+    "u": "/sicak-sandalye/",
+    "ad": "Sıcak Sandalye",
+    "kisa": "Chrome eklentisi, ücretsiz"
+   },
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "ILc21JqqHIw",
+   "baslik": "Dolap kapanınca içeride ne oluyor? | Kapı Kapanınca",
+   "dizi": "tanitim",
+   "urun": null,
+   "tarih": "2026-12-29",
+   "acilis": "2026-12-29T18:00",
+   "metin": "Kapı Kapanınca filminden kısa bir kesit. Filmin tamamı kanalda: 14 bölüm, tek film.",
+   "sayfa": {
+    "u": "/filmler/kapi-kapaninca/",
+    "ad": "Kapı Kapanınca",
+    "kisa": "14 bölüm, tek film"
+   },
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "KJGA9QIYLPk",
+   "baslik": "Bu sözlerin doğrusunu hatırlıyor musunuz? | Yanlış Bilen Rehber",
+   "dizi": "tanitim",
+   "urun": null,
+   "tarih": "2026-12-30",
+   "acilis": "2026-12-30T18:00",
+   "metin": "Yanlış Bilen Rehber filminden kısa bir kesit. Filmin tamamı kanalda: 14 bölüm, tek film.",
+   "sayfa": {
+    "u": "/filmler/yanlis-bilen-rehber/",
+    "ad": "Yanlış Bilen Rehber",
+    "kisa": "14 bölüm, tek film"
+   },
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
   }
  ],
  "videolar_en": [
