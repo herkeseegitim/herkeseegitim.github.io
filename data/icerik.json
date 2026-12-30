@@ -3415,6 +3415,45 @@
     "tt": null,
     "x": null
    }
+  },
+  {
+   "id": "eJIwSPV1cjc",
+   "baslik": "Bu tırmık neden kıpır kıpır? | Atasözlerimizi Yaşatalım No. 65",
+   "dizi": "atasozu",
+   "urun": null,
+   "tarih": "2026-12-28",
+   "acilis": "2026-12-28T21:30",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "3woX9z5kcY0",
+   "baslik": "Bu tepsi neden üzümü yemiyor? | Atasözlerimizi Yaşatalım No. 66",
+   "dizi": "atasozu",
+   "urun": null,
+   "tarih": "2026-12-29",
+   "acilis": "2026-12-29T20:30",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "8y3JHuIen6U",
+   "baslik": "Bu kurabiye neden küstü? | Atasözlerimizi Yaşatalım No. 67",
+   "dizi": "atasozu",
+   "urun": null,
+   "tarih": "2026-12-30",
+   "acilis": "2026-12-30T21:30",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
   }
  ],
  "videolar_en": [
@@ -4287,6 +4326,36 @@
    "video": "fXoKuYoANTo",
    "tarih": "2026-12-27",
    "acilis": "2026-12-27T21:30"
+  },
+  {
+   "no": 65,
+   "soz": "Tırnağın varsa başını kaşı.",
+   "soru": "Bu tırmık neden kıpır kıpır?",
+   "anlam": "Bazen elimizdeki imkânı unutup başkasından yardım bekleriz. Söz, gücümüz yetiyorsa işimizi kendimiz görmeyi hatırlatır.",
+   "sozcuk": null,
+   "video": "eJIwSPV1cjc",
+   "tarih": "2026-12-28",
+   "acilis": "2026-12-28T21:30"
+  },
+  {
+   "no": 66,
+   "soz": "Üzümünü ye de bağını sorma.",
+   "soru": "Bu tepsi neden üzümü yemiyor?",
+   "anlam": "Bazen elimize gelen bir güzelliğin tadına bakmadan önce nereden geldiğini düşünüp dururuz. Söz, bize sunulanın keyfini çıkarmayı hatırlatır.",
+   "sozcuk": null,
+   "video": "3woX9z5kcY0",
+   "tarih": "2026-12-29",
+   "acilis": "2026-12-29T20:30"
+  },
+  {
+   "no": 67,
+   "soz": "Tavşan dağa küsmüş de dağın haberi olmamış.",
+   "soru": "Bu kurabiye neden küstü?",
+   "anlam": "Bazen birine küser, onun bunu fark etmesini bekleriz; karşımızdaki ise çoğu zaman olandan habersizdir. Söz, küslüğün en çok küsenin kendisini yorduğunu hatırlatır.",
+   "sozcuk": null,
+   "video": "8y3JHuIen6U",
+   "tarih": "2026-12-30",
+   "acilis": "2026-12-30T21:30"
   }
  ],
  "takvim": [
