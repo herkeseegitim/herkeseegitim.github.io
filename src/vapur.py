@@ -2,14 +2,13 @@
 # Çıkanlar: /yolculuk/ic.css, /yolculuk/ic.js, başlık sahnesi olan sayfalarda /yolculuk/bas/*
 import re,os,json,hashlib,shutil
 OUT,KOK=B["OUT"],B["KOK"]; YD=os.path.join(KOK,"yolculuk"); oku=lambda p:open(p,encoding="utf-8").read()
-HARIC={"en/outside-check/index.html"}                      # g150: bayt bayt korunan sayfa
+SAYACSIZ="en/outside-check/index.html"   # çerçevesi 31 Ara'da yenilendi (İdiye "Evet, çerçeveyi yenile"); bu sayfada ziyaret sayacı yok, alt satırı da saydığımızı söylemez
 SAYFALAR=[]
 for _k,_d,_f in os.walk(OUT):
     if os.sep+"_dh" in _k: continue
     for _n in _f:
         if _n.endswith(".html"):
             _p=os.path.relpath(os.path.join(_k,_n),OUT).replace(os.sep,"/")
-            if _p in HARIC: continue
             _s=oku(os.path.join(_k,_n))
             if '<header class="ust koyu">' in _s and "/site.css?v=" in _s: SAYFALAR.append((_p,_s))
 assert len(SAYFALAR)>380,("kabuk: sayfa az",len(SAYFALAR))
@@ -17,7 +16,7 @@ assert len(SAYFALAR)>380,("kabuk: sayfa az",len(SAYFALAR))
 # ---------------------------------------------------------------- hangi sayfa hangi durakta
 # bölüm: (çağ, ada resmi, gizli çalgı, menü sırası)
 BOL=dict(muze=(0,"dun-muze-3",4,3),sozler=(0,"dun-sozler",2,5),izle=(1,"bugun-izle",3,4),araclar=(1,"bugun-araclar",5,2),dersler=(1,"bugun-dersler",6,1),oyunlar=(1,"bugun-oyunlar",7,0),hakkinda=(0,"dun-kiz-kulesi",8,None),teneffus=(2,"gelecek-kazi",4,None))
-ONEK=[("en/inside/","muze"),("icinde-ne-var/","muze"),("atasozleri/","sozler"),("en/proverbs/","sozler"),("unutulmaya","sozler"),("en/tools/","araclar"),("en/vitrin/","araclar"),("araclar/","araclar"),("vitrin/","araclar"),("canta/","araclar"),("kontrol/","araclar"),("konu/","araclar"),
+ONEK=[("en/inside/","muze"),("icinde-ne-var/","muze"),("atasozleri/","sozler"),("en/proverbs/","sozler"),("unutulmaya","sozler"),("en/tools/","araclar"),("en/outside-check/","araclar"),("en/vitrin/","araclar"),("araclar/","araclar"),("vitrin/","araclar"),("canta/","araclar"),("kontrol/","araclar"),("konu/","araclar"),
  ("atolyeler/","dersler"),("sinif/","dersler"),("brans/","dersler"),("hakkinda/","hakkinda"),("gizlilik/","hakkinda"),("en/about/","hakkinda"),("en/privacy/","hakkinda"),("404","teneffus"),
  ("video/","izle"),("videolar/","izle"),("filmler/","izle"),("iki-yol/","izle"),("emin-misin/","izle"),("en/videos/","izle"),("en/films/","izle"),("en/two-ways/","izle"),("en/are-you-sure/","izle")]
 URUN={"ciztahta":"araclar","yaztahta":"araclar","eklenti":"araclar"}
@@ -158,7 +157,7 @@ def tur(p,y):
     if re.match(r"video/|en/two-ways/.+/index",p) and '<div class="soz-sayfa' in y: return " s-sinema"
     if re.match(r"(filmler|en/films)/.+/index",p) and '<article class="fl-sayfa' in y: return " s-sinema s-film"
     if '<ul class="kartlar' in y and bolum(p,y)=="dersler": return " s-raf"
-    if re.match(r"urun/|en/tools/.+/index|emin-misin/|en/are-you-sure/|iki-yol/|en/two-ways/index|konu/|kontrol/|canta/",p): return " s-tez"
+    if re.match(r"urun/|en/tools/.+/index|emin-misin/|en/are-you-sure/|iki-yol/|en/two-ways/index|konu/|kontrol/|en/outside-check/|canta/",p): return " s-tez"
     if re.match(r"(atasozleri|en/proverbs)/.+/index",p) and '<div class="soz-sayfa' in y: return " s-kitap"
     return ""
 TERS={}   # İngilizce sayfa -> Türkçe eşi: Türkçe sayfanın dil düğmesinden
@@ -182,6 +181,8 @@ for p,s in SAYFALAR:
     if dil=="en" and es: dug=re.sub(r'href="[^"]*"','href="'+es+'"',dug,count=1)
     y=y.replace(m[0],ust(dil,bol,cag,dug,bool(bas_))+(baslik(dil,bas_,p) if bas_ else kiyi(dil,bol,kap)),1)
     f=re.search(r'<footer class="cikis".*?</footer>',y,re.S); assert f,("kabuk: alt bölüm",p); y=y.replace(f[0],SON[dil],1)
+    if p==SAYACSIZ:
+        a=" We count how many times each page is opened. Videos load only when you tap them."; assert y.count(a)==1,p; y=y.replace(a,"",1); assert "goatcounter" not in y and "count.js" not in y,p
     y,n=re.subn(r"<body(?: class=\"([^\"]*)\")?",lambda q:f'<body class="{(q[1]+" ") if q[1] else ""}vp c{cag} k-{bol}{" bsl z-"+bas_ if bas_ else ""}{tur(p,y)}"',y,1); assert n==1,p
     y=re.sub(r'(<link rel="stylesheet" href="/site\.css\?v=\w+">)',rf'\1<link rel="stylesheet" href="/yolculuk/ic.css?v={VC}">',y,1)
     _bit=(f'<script src="{_sef}"></script><script src="/yolculuk/bas/orumcek.js?v={VM}"></script><script src="/yolculuk/bas/{bas_}.js?v={BJ[bas_]}"></script>' if bas_ else "")+f'<script src="/yolculuk/ic.js?v={VJ}"></script></body>'

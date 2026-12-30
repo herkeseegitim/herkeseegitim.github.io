@@ -313,11 +313,10 @@ EN_SLOGAN = "Yesterday's wisdom, today's technology"
 EN_ALT_SL = "For using technology well, ethically and where it fits."
 def _kisalt(t, n):
     return t if len(t) <= n else t[:n-1].rsplit(' ',1)[0].rstrip(',;:') + '…'
-# İngilizce menü tek yerden (İdiye 26 Ara 22:20 "ana menü farklı"): ana sayfa ve öbür İngilizce sayfalar aynı. /en/outside-check/ korumalı, eski menüde kalır.
+# İngilizce menü tek yerden (İdiye 26 Ara 22:20 "ana menü farklı"): ana sayfa ve öbür İngilizce sayfalar aynı.
 EN_MENU = ('<nav aria-label="Main"><a href="/en/tools/">Tools</a><a href="/en/museum/">Museum</a><a href="/en/2050/">2050</a><a href="/en/unknown/">The Box of the Unknown</a>'
   '<a href="/en/proverbs/">Proverbs</a><a href="/en/#series">Series</a><a href="/en/about/">About</a><a class="dil" href="/" hreflang="tr" lang="tr">Türkçe</a></nav>')
 _EN_UST = f'<header class="ust koyu"><div class="w"><a class="logo" href="/en/"><img src="{LOGO}" alt="Herkese Eğitim, English home" width="200" height="46"></a><nav aria-label="Main"><a href="/en/#teachers">Tools</a><a href="/en/proverbs/">Turkish proverbs</a><a href="/en/unknown/">The Box of the Unknown</a><a href="/en/inside/">What’s Inside?</a><a href="/en/about/">About</a><a class="dil" href="/" hreflang="tr" lang="tr">Türkçe</a></nav></div></header>'
-_EN_UST_OC = _EN_UST  # /en/outside-check/ sayfasına dokunulmaz (g140): eski üst menü
 _EN_UST = re.sub(r'<nav aria-label="Main">.*?</nav>', lambda m: EN_MENU, _EN_UST, count=1, flags=re.S)  # tek menü
 assert '/en/tools/' in _EN_UST
 _soz_en = [a for a in atasozleri if a.get("en")]
@@ -339,9 +338,6 @@ for _a, _b in [("<p class=\"cikis-b\">Zil çaldı</p>", "<p class=\"cikis-b\">Th
 _EN_ALT = _EN_ALT.replace(">Claude ile birlikte hazırlandı</a>", ">Made together with Claude</a>").replace(">Claude ile birlikte hazırlandı</span>", ">Made together with Claude</span>")  # 11 Kas: yeni build.py ile gelir; eski build.py'de yoksa dokunmaz
 if _oh: _EN_ALT = _EN_ALT.replace(_oh, _en_odev)
 assert "Bugünün ödevi" not in _EN_ALT and "Zil çaldı" not in _EN_ALT
-_EN_ALT_OC = _EN_ALT  # /en/outside-check/ sayfasına dokunulmaz (g140): eski altbilgi
-_oc49 = next((x["en"] for x in _soz_en if x.get("no") == 49), None)  # g160: o sayfanın altındaki günün sözü No. 49'da sabit; yeni söz eklenince sayfa bayt bayt aynı kalır
-if _bugun_en and _oc49: _EN_ALT_OC = _EN_ALT_OC.replace(en_soz(_bugun_en["en"]), en_soz(_oc49)).replace(E(_bugun_en["en"]["literal"]), E(_oc49["literal"]))
 _EN_ALT = _EN_ALT.replace('<li><a href="/en/about/">About</a></li>', '<li><a href="/en/about/">About</a></li><li><a href="/en/privacy/">Privacy</a></li>')  # g140: gizlilik bağlantısı (Türkçe altbilgide de var)
 assert "/en/privacy/" in _EN_ALT
 _EV_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg>'
@@ -736,7 +732,7 @@ _OC_CSS = ("<style>.oc{max-width:620px;margin:0 auto}.oc h1{font-size:clamp(36px
            ".oc-kart{margin:0 0 22px}.oc-kart a{display:block}.oc-kart img{display:block;width:100%;max-width:600px;height:auto;margin:0 auto;border-radius:10px;box-shadow:0 6px 0 var(--cizgi)}"
            ".oc-indir{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:0}</style>")
 _oc = bas("The Outside Check | Herkese Eğitim", _OC_OG_A, _OC_YOL, ek_head=_OC_CSS + '<meta property="og:image:width" content="1500"><meta property="og:image:height" content="786">',
-    og=_OC_YOL + "og.png", dil="en", alt=[("en", _OC_YOL)], og_baslik="The Outside Check", og_aciklama=_OC_OG_A) + _EN_UST_OC + f"""
+    og=_OC_YOL + "og.png", dil="en", alt=[("en", _OC_YOL)], og_baslik="The Outside Check", og_aciklama=_OC_OG_A) + _EN_UST + f"""
 <main id="ana" class="sayfa en"><div class="w oc">{_en_yol(("The Outside Check", None))}
 <h1>The Outside Check</h1>
 <ul class="oc-adim"><li>Open</li><li>Find</li><li>Match</li></ul>
@@ -745,7 +741,7 @@ _oc = bas("The Outside Check | Herkese Eğitim", _OC_OG_A, _OC_YOL, ek_head=_OC_
 <p class="oc-indir"><a class="dugme kir" href="{_OC_YOL}the-outside-check-print.pdf" download="the-outside-check-print.pdf">Download PDF</a><a class="dugme acik" href="{_OC_YOL}the-outside-check-print.png" download="the-outside-check-print.png">Download PNG</a></p>
 <p class="oc-makale" style="text-align:center;margin:22px 0 0;font-size:18px;font-weight:700"><a href="https://x.com/cincinosos/status/2131735954746417383">Read the article on X</a></p>
 </div></main>"""
-_oc_alt = re.sub(r'<script data-goatcounter="[^"]*" async src="/assets/count.js"></script>', "", _EN_ALT_OC)
+_oc_alt = re.sub(r'<script data-goatcounter="[^"]*" async src="/assets/count.js"></script>', "", _EN_ALT)
 _oc_alt = _oc_alt.replace(" Visits are counted without collecting personal data. YouTube videos load only when you tap them.", "")
 assert "Visits are counted" not in _oc_alt and "YouTube videos load" not in _oc_alt and "No cookies." in _oc_alt
 _oc = _oc.replace(" https://herkeseegitim.goatcounter.com", "")

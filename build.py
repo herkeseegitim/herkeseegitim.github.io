@@ -1008,12 +1008,6 @@ for _k, _d, _fs in os.walk(OUT):
         open(_f, "w", encoding="utf-8").write(_s.replace(_EN_DUGME, _EN_DUGME.replace('href="/en/"', f'href="{_h}"'), 1)); _en_degisen += 1
 print("EN düğmesi sayfaya özel:", _en_degisen)
 
-# ---- g150: korumalı sayfa bayt bayt aynı kalır: site.js değişince SURUM damgası değişir, bu sayfada eski damga sabit tutulur (g148 damgası)
-_KORUMALI_SURUM = {"en/outside-check/index.html": "f5a9bf84"}
-for _kp, _ks in _KORUMALI_SURUM.items():
-    _f = os.path.join(OUT, _kp); _s = open(_f, encoding="utf-8").read()
-    open(_f, "w", encoding="utf-8").write(_s.replace(f"?v={SURUM}", f"?v={_ks}"))
-
 # ---- g150: /bilinmeyen/ kartı kendi CSP'sine sahip (site.js yüklemez); ?lang=en için hash'li küçük yönlendirme betiği çıktıya eklenir (kaynak dosya değişmez)
 _KART_YON = {"bilinmeyen/index.html": "/en/unknown/"}
 for _kp, _ky in _KART_YON.items():

@@ -1,4 +1,4 @@
-# Son geçiş: ekranda hizmetin adı yerine simgesi durur (İdiye 22 Ara). Gizlilik sayfaları, korunan Dış Kontrol sayfası ve bir videonun kendi adı dışarıda.
+# Son geçiş: ekranda hizmetin adı yerine simgesi durur (İdiye 22 Ara). Gizlilik sayfaları ve bir videonun kendi adı dışarıda.
 # Küçük eksikler de burada kapanır: iki sayfanın paylaşım resmi, 2050 Kazısı'nın "açılamadı" uyarısı.
 OUT, KOK, SITE = B["OUT"], B["KOK"], B["SITE"]
 import os, re, base64, hashlib
@@ -6,7 +6,7 @@ YT = ('<svg class="yt-s" viewBox="0 0 24 24" width="22" height="22" role="img" a
       '<rect x=".5" y="3.5" width="23" height="17" rx="4.8" fill="#e8001d"/><path d="M9.7 8.2v7.6L16.3 12z" fill="#fff"/></svg>')
 YT_IC = YT.replace("margin:0 .3em 0 0", "margin:0 .2em 0 .25em")
 YT_AK = YT.replace('fill="#e8001d"', 'fill="#fff"').replace('16.3 12z" fill="#fff"', '16.3 12z" fill="#e8001d"')  # koyu kırmızı düğmede tersi
-DISARI = {"en/outside-check/index.html", "gizlilik/index.html", "en/privacy/index.html"}
+DISARI = {"gizlilik/index.html", "en/privacy/index.html"}
 DEGIS = [
   (">YouTube'da aç<", f">{YT}Aç<"), (">Open on YouTube<", f">{YT}Open<"),
   (">YouTube'da izleyin<", f">{YT}İzleyin<"), (">Watch on YouTube<", f">{YT}Watch<"),
