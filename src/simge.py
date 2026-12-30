@@ -59,8 +59,8 @@ def _og(yol, dil, ac, res):
           f'<meta property="og:image" content="{SITE}{res}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="{"tr_TR" if dil == "tr" else "en_US"}"><meta name="twitter:card" content="summary_large_image">')
     assert os.path.exists(OUT + res), res
     open(p, "w", encoding="utf-8", newline="").write(s.replace("</title>", "</title>" + m, 1))
-_og("ogretmenim", "tr", "Öğretmene hediye: adını yaz, kart açılsın, o ada özgü bir müzik kutusu şarkısı çalsın.", "/img/paylas-2027.png")
-_og("en/holidays-around-the-world", "en", "A free classroom board quiz about winter holidays around the world. Teams take turns, and a right answer opens one square.", "/img/paylas-2027-en.png")
+_og("ogretmenim", "tr", "Öğretmene hediye: adını yaz, kart açılsın, o ada özgü bir müzik kutusu şarkısı çalsın.", "/img/paylas-vapur.png")
+_og("en/holidays-around-the-world", "en", "A free classroom board quiz about winter holidays around the world. Teams take turns, and a right answer opens one square.", "/img/paylas-vapur-en.png")
 
 # 2050 Kazısı: cihaz üç boyutlu görüntüyü açamazsa boş ekran yerine açık bir söz (Vapur'daki uyarı)
 for yol, soz, don, ev in (("oyna/2050-kazisi", "Bu tarayıcı 3B sahneyi açamadı. Başka bir tarayıcıda deneyin.", "Ana sayfaya dönün", "/"),

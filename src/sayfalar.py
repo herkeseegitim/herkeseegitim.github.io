@@ -926,7 +926,7 @@ EN_INV_MUZE_VITRIN = [
  ("modem", "Dial-up modem", "Why did no one at home pick up the phone while you were going online?", "icinde-ne-var/en-vitrin-modem.png"),  # g171
  ("gaz-lambasi", "Kerosene lamp", "Why did oil lamp glass turn black?", "icinde-ne-var/en-vitrin-gaz-lambasi.png"),  # g180
 ]
-_EN_INV_OG = "/img/paylas-2027-en.png"  # mevcut İngilizce paylaşım görseli; yeni görsel yok
+_EN_INV_OG = "/img/paylas-vapur-en.png"  # mevcut İngilizce paylaşım görseli; yeni görsel yok
 _en_in_li = ""; _en_in_ld = []; _en_in_kapi = ""
 for _slug, _d in EN_INV:
     _b = _EN_INV_B.get(_slug)
