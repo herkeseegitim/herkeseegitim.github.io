@@ -196,7 +196,7 @@ SK_CSS = ("<style>.vg-k[data-dizi=your-sentence-animated] .vg-g img{object-fit:c
   ".sk-sin .fl-not .fl-nhep{color:var(--krem)}.sk-sin .fl-not .fl-nyt:hover{background:#9A1B15;text-decoration:underline}.sk-sin .fl-not a:focus-visible{outline-color:var(--cet)}"
   ".sk-sin .fl-bekle>.fl-nbos{color:var(--krem)}.sk-sin .fl-bekle>.fl-nbos i+i{color:var(--cet)}"
   # açılan bölüm
-  ".sk-pn{background:var(--kag);border:2px solid var(--mur);border-top:8px solid var(--r);border-radius:0 0 16px 16px;padding:18px 22px 24px;margin:0 0 8px}"
+  ".sk-pn{scroll-margin-top:90px;background:var(--kag);border:2px solid var(--mur);border-top:8px solid var(--r);border-radius:0 0 16px 16px;padding:18px 22px 24px;margin:0 0 8px}"
   ".sk-pn-b{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:16px}.sk-pn h3{font-size:26px;margin:0 0 2px;outline:0}.sk-pn-b p{margin:0;color:var(--sol);font-size:16px;max-width:70ch}"
   ".sk-kapa{flex:none;font:inherit;font-weight:700;font-size:15px;background:none;border:2px solid var(--mur);border-radius:999px;padding:6px 16px;min-height:40px;color:var(--mur);cursor:pointer}.sk-kapa:hover{background:var(--cet)}"
   ".sk-bl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:24px 18px;grid-auto-flow:dense}"
@@ -233,10 +233,10 @@ SK_JS = ('/*sk*/(function(){var s=document.querySelector(".sk");if(!s)return;'
   'gb.forEach(function(b){b.hidden=false;b.addEventListener("click",function(){gor(b.getAttribute("data-gor"));});});'
   'if(q)q.addEventListener("input",function(){if(q.value.trim())gor("hepsi");});'
   'function pn(a){return document.getElementById(a.getAttribute("aria-controls"));}'
-  'function kapa(a,odak){var p=pn(a);a.setAttribute("aria-expanded","false");if(p)p.hidden=true;if(odak)a.focus();}'
+  'function kapa(a,odak){var p=pn(a);a.setAttribute("aria-expanded","false");if(p){p.hidden=true;p.style.display="none";}if(odak)a.focus();}'
   'function ac(a){on.forEach(function(x){if(x!==a&&x.getAttribute("aria-expanded")==="true")kapa(x);});var p=pn(a);if(!p)return;var ul=p.querySelector(".sk-bl");'
   'if(hep&&!ul.children.length){var d=a.getAttribute("data-sk");[].slice.call(hep.querySelectorAll("ul.vg .vg-k")).filter(function(k){return k.getAttribute("data-dizi")===d;}).slice(0,12).forEach(function(k){var c=k.cloneNode(true);c.hidden=false;c.removeAttribute("hidden");ul.appendChild(c);});}'
-  'a.setAttribute("aria-expanded","true");p.hidden=false;var h=p.querySelector("h3");if(h)h.focus({preventScroll:true});p.scrollIntoView({block:"nearest",behavior:az?"auto":"smooth"});}'
+  'a.setAttribute("aria-expanded","true");p.hidden=false;p.style.display="";var h=p.querySelector("h3");if(h)h.focus({preventScroll:true});p.scrollIntoView({block:"nearest",behavior:az?"auto":"smooth"});}'
   'on.forEach(function(a){a.setAttribute("role","button");a.setAttribute("aria-expanded","false");'
   'a.addEventListener("click",function(e){e.preventDefault();if(a.getAttribute("aria-expanded")==="true")kapa(a,true);else ac(a);});'
   'a.addEventListener("keydown",function(e){if(e.key===" "){e.preventDefault();a.click();}});});'
@@ -246,10 +246,11 @@ SK_JS = ('/*sk*/(function(){var s=document.querySelector(".sk");if(!s)return;'
   's.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-sk-hep]");if(!b||!hep)return;gor("hepsi");'
   'var c=hep.querySelector(\'.vg-cip button[data-k="dizi"][data-d="\'+b.getAttribute("data-sk-hep")+\'"]\');if(c)c.click();hep.scrollIntoView({block:"start",behavior:az?"auto":"smooth"});});'
   'var now=Date.now();[].forEach.call(s.querySelectorAll(".sk-dk[data-tarih]"),function(k){var t=k.getAttribute("data-tarih");if(t&&now-new Date(t+"T00:00:00").getTime()<7*864e5)k.classList.add("yeni");});'
-  'gor(/^#(hepsi|dizi=|brans=|d-)/.test(location.hash)?"hepsi":"sokak");})();')
+  'gor(/^#(hepsi|dizi=|brans=|d-)/.test(location.hash)?"hepsi":"sokak");'
+  'if(/^#skp-[a-z0-9-]+$/.test(location.hash)){var hp=s.querySelector(\'.sk-on[aria-controls="\'+location.hash.slice(1)+\'"]\');if(hp){ac(hp);pn(hp).scrollIntoView({block:"start",behavior:"auto"});}}})();')
 SK_EK = "<script>" + SK_JS + "</script>"
 def sk_ekle(h):
-    if 'class="sk"' not in h or "/*sk*/" in h: return h
+    if ('class="sk"' not in h and 'class="sk sk-en"' not in h) or "/*sk*/" in h: return h
     _a, _b, _c = h.rpartition("</body>"); assert _b, "sokak: </body> yok"; h = _a + SK_EK + _b + _c
     if "Content-Security-Policy" in h:
         assert "script-src 'self' " in h, "sokak: CSP script-src bulunamadı"

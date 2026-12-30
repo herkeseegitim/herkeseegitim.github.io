@@ -1025,7 +1025,7 @@ for _kp, _ky in _KART_YON.items():
     open(_f, "w", encoding="utf-8").write(_s)
 
 # ---- g208: iki yeni Türkçe sayfada ?lang=en (ya da ?dil=en) İngilizce eşine gider (en_denetim (b)). Paket dosyası depoda bayt bayt kalır, betik yalnız çıktıya eklenir.
-for _kp, _ky in {"oyna/ertelenenler": "/en/play/museum-of-later/", "sicak-sandalye": "/en/grumpy-chair/"}.items():
+for _kp, _ky in {"oyna/ertelenenler": "/en/play/museum-of-later/", "sicak-sandalye": "/en/grumpy-chair/", "oyna/tuttum": "/en/play/tuttum/"}.items():
     _f = os.path.join(OUT, _kp, "index.html"); _s = open(_f, encoding="utf-8").read(); assert "</head>" in _s and "Content-Security-Policy" not in _s, _kp
     _bt = '<script>try{if(/[?&](lang|dil)=en(&|$)/.test(location.search))location.replace("' + _ky + '"+location.hash)}catch(e){}</script>'
     open(_f, "w", encoding="utf-8").write(_s.replace("</head>", _bt + "</head>", 1))
