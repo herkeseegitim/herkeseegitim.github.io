@@ -240,7 +240,7 @@ def filmler_sayfalari():
     acik = [f for f in FILMLER if fl_acik(f)]
     son_acik = max((f["acilis"] for f in acik), default=None)
     # Türkçe liste
-    aciklama = "Her dizi 14 bölüm, bölümler tek filmde bir arada. Filmler sırayla, her akşam bir tane açılır ve YouTube'da izlenir."
+    aciklama = "Her dizi 14 bölüm, bölümler tek filmde bir arada. Filmler sırayla, her akşam bir tane açılır."
     sema = [{"@context":"https://schema.org","@type":"CollectionPage","name":"Seri filmler","description":aciklama,"inLanguage":"tr","url":SITE+"/filmler/",
              "hasPart":[{"@type":"VideoObject","name":f["youtube_baslik"],"url":SITE+fl_sayfa_yol(f)} for f in acik]}]
     govde = (f'<section class="en-pbas"><h1>Seri filmler</h1><p class="fl-giris">{E(aciklama)} Açılış saati İstanbul saatiyle yazılıdır. İngilizce filmler <a href="https://www.youtube.com/@MyFinchFilms" rel="noopener" style="font-weight:700">My Finch Films</a> kanalında.</p></section>'
@@ -268,7 +268,7 @@ def filmler_sayfalari():
               f'<p class="fl-bil">Açılış: {fl_tarih(f["acilis"])}</p><p class="fl-eyl"><a class="dugme acik" href="/filmler/">Bütün filmler</a></p>'
               f'<template>{ic_acik}</template></article>')
             sv = None; ek = FL_CSS + '<meta name="robots" content="noindex">'
-        yaz(y, bas(f["youtube_baslik"] + " | Herkese Eğitim", f'{f["soru"]} {f["dizi"]}: {fl_tur(f)}. YouTube\'da izleyin.', y, ek_head=ek, sema=sv,
+        yaz(y, bas(f["youtube_baslik"] + " | Herkese Eğitim", f'{f["soru"]} {f["dizi"]}: {fl_tur(f)}. Filmi izleyin.', y, ek_head=ek, sema=sv,
             og=f["og"], og_baslik=f["youtube_baslik"], og_aciklama=f'{f["soru"]} {fl_tur(f)}.',
             alt=[("tr", y), ("en", fl_en_yol(f))] if f in FILM_EN else None) + ust_koyu()
             + f'<main id="ana" class="sayfa"><div class="w">{_ev} / <a href="/filmler/">Seri filmler</a> / {E(f["dizi"])}</p>{gv}</div></main>{ALT}')
@@ -276,7 +276,7 @@ def filmler_sayfalari():
         else: EK_YOLLAR.remove(y)
     if not FILM_EN: return
     # İngilizce: yalnız en.youtube dolu filmler; Türkçe filme bağlantı yok
-    en_ac = "Each series has 14 episodes, put together in one film. Watch on YouTube."  # k56 madde 3
+    en_ac = "Each series has 14 episodes, put together in one film."  # k56 madde 3
     sira_en = sorted(FILM_EN, key=lambda f: (fl_en_ac(f), FILMLER.index(f)))  # g207: EN listesi EN açılış sırasıyla
     acik_en = [f for f in sira_en if fl_en_acik(f)]
     yaz("/en/films/", bas("Films: 14 episodes, one film | Herkese Eğitim", en_ac, "/en/films/", ek_head=FL_CSS, dil="en", og="/img/films-preview-en.jpg",
@@ -303,7 +303,7 @@ def filmler_sayfalari():
             gv = (f'<article class="fl-sayfa fl-kapali-s" data-fl data-yayin="{fl_en_ac(f)}" data-href="{E(yt)}" data-kapak="{e.get("k960") or ""}"><p class="fl-dz">{fl_tur(f, True)}</p><h1>New film</h1>'
               f'{_fl_bos(fl_en_ac(f), True)}<p class="fl-bil">Opens {fl_tarih_en(fl_en_ac(f))}, Istanbul time</p><p class="fl-eyl"><a class="dugme acik" href="/en/films/">All films</a></p><template>{ic_acik}</template></article>')
             sv = None; ek = FL_CSS + '<meta name="robots" content="noindex">'
-        yaz(y, bas(e["baslik"] + " | Herkese Eğitim", e["soru"] + f" {fl_tur(f, True)}. Watch on YouTube.", y, ek_head=ek, sema=sv, dil="en",
+        yaz(y, bas(e["baslik"] + " | Herkese Eğitim", e["soru"] + f" {fl_tur(f, True)}. Watch the film.", y, ek_head=ek, sema=sv, dil="en",
             og=e.get("og") or "/img/films-preview-en.jpg", og_baslik=e["baslik"], og_aciklama=e["soru"] + f" {fl_tur(f, True)}.",
             alt=[("en", y), ("tr", fl_sayfa_yol(f))]) + _EN_UST
             + f'<main id="ana" class="sayfa en"><div class="w">{_en_yol(("Films", "/en/films/"), ("Film", None))}{gv}</div></main>{_EN_ALT}')

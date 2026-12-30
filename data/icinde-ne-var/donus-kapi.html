@@ -1,17 +1,23 @@
 <!-- Siteye dönüş: build.py bu parçayı bölüm sayfalarının </body> önüne ekler (bolumler.json "ek"). Sayfa dosyasına dokunulmaz.
-     Sol üstteki Herkese Eğitim logosu, başında "←" ile, aynı sekmede İçinde Ne Var? listesine döner. Sayfa dil değiştirip bağlantıyı yeniden yazarsa yeniden ayarlanır.
+     Sol üstteki Herkese Eğitim logosu, başında "←" ile, ve ev simgesiyle, aynı sekmede ana sayfaya döner (İdiye 30 Ara: her sayfadan ana sayfaya dönüş, ev simgesi); yanındaki küçük etiket Müze'ye döner. Sayfa dil değiştirip bağlantıyı yeniden yazarsa yeniden ayarlanır.
      Üç sütunlu sahnede "Videosu" düğmesi sol alttaki kaydırıcının adını örtmesin diye sahnenin sağ üst köşesine alınır. -->
-<style>a.hm-a .hev-ok{font:700 22px/1 system-ui,sans-serif;margin:-2px 6px 0 0;flex:0 0 auto}a.hm-a{gap:0}</style>
+<style>a.hm-a .hev-ok{font:700 22px/1 system-ui,sans-serif;margin:-2px 6px 0 0;flex:0 0 auto}a.hm-a{gap:0}a.hm-a .hev-ev{width:26px;height:26px;margin:0 7px 0 0;flex:0 0 auto;display:block}.rozet.hev-r>:not(.hev-mz){display:none}.rozet.hev-r .hev-mz{color:inherit;text-decoration:none;display:inline-block;padding:2px 3px}.rozet.hev-r .hev-mz:hover{text-decoration:underline}.rozet.hev-r .hev-mz:focus-visible{outline:3px solid #1F6FEB;outline-offset:4px}</style>
 <script>(function(){
 var L0="/icinde-ne-var/";
 function ayarla(){
- var en=(document.documentElement.lang||"").slice(0,2)==="en",L=en?"/en/inside/":L0,et=en?"Back to Herkese Eğitim: What’s Inside?":"Herkese Eğitim'e dön: İçinde Ne Var?";
+ var en=(document.documentElement.lang||"").slice(0,2)==="en",L=en?"/en/":"/",M=en?"/en/inside/":L0,mt=en?"← Museum":"← Müze",et=en?"Back to the Herkese Eğitim home page":"Herkese Eğitim ana sayfasına dönün";
  Array.prototype.forEach.call(document.querySelectorAll("a.hm-a"),function(a){
   if(a.getAttribute("href")!==L)a.setAttribute("href",L);
   if(a.hasAttribute("target"))a.removeAttribute("target");
   if(a.hasAttribute("rel"))a.removeAttribute("rel");
   if(a.getAttribute("aria-label")!==et)a.setAttribute("aria-label",et);
-  if(!a.querySelector(".hev-ok")){var s=document.createElement("span");s.className="hev-ok";s.setAttribute("aria-hidden","true");s.textContent="←";a.insertBefore(s,a.firstChild);}
+  if(!a.querySelector(".hev-ok")){var s=document.createElement("span");s.className="hev-ok";s.setAttribute("aria-hidden","true");s.textContent="←";a.insertBefore(s,a.firstChild);s.insertAdjacentHTML("afterend",'<svg class="hev-ev" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 23h28v17a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z" fill="#ffd02e"/><path d="M33 7h5v10h-5z" fill="#141b4a"/><path d="M3.5 22.5 21 6.2a4.4 4.4 0 0 1 6 0l17.500 16.300a3 3 0 0 1-2 5.200H5.500a3 3 0 0 1-2-5.200z" fill="#e8243a"/><path d="M20 44V34a4 4 0 0 1 8 0v10z" fill="#1746c6"/></svg>');}
+ });
+ Array.prototype.forEach.call(document.querySelectorAll(".hm-sl .rozet"),function(z){
+  var k=z.querySelector(".hev-mz");
+  if(!k){k=document.createElement("a");k.className="hev-mz";z.appendChild(k);z.classList.add("hev-r");}
+  if(k.getAttribute("href")!==M)k.setAttribute("href",M);
+  if(k.textContent!==mt)k.textContent=mt;
  });
 }
 ayarla();

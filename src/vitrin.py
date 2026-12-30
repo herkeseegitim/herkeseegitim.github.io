@@ -22,8 +22,8 @@ _mz_k = resim("icinde-ne-var/muze-koridor.png", "muze-koridor", 640)
 MUZE_NOT = f'<a class="cuma-not" href="/icinde-ne-var/muze/"><img src="{_mz_k}" alt=""><small>Çevrimiçi müze</small><b>Kayıp Aletler Müzesi</b><span>Vitrine girin, aletin içini açın, bugünküyle karşılaştırın.</span></a>'
 # telefonda: Vitrin üstte tam genişlik, altında ikişerli dört kart (site.css değişmez; bütün sayfaların ?v= sürümü aynı kalır)
 ANA_KART_CSS = "<style>@media (max-width:900px){.cuma-grup{grid-template-columns:repeat(2,minmax(0,1fr))}.cuma-grup .iy-not .bul{display:none}.cuma-grup .iy-not.buldu .bul{display:block}}</style>"
-VITRIN_LI = f'<li class="kart" data-sinif="hepsi" data-brans="hepsi"><a href="/vitrin/"><img src="{_VT_G["raflar"]}" alt="" loading="lazy"><b>Vitrin</b><span>Chrome, bilgisayarda</span>{_VT_ETK_TR}</a></li>'
-VITRIN_EN_LI = f'<li class="kart"><a href="/en/vitrin/"><span class="kart-soru">{E(VITRIN_EN["kisa"])}</span><b>Vitrin: X bookmarks</b><span>Chrome extension</span>{_VT_ETK_EN}</a></li>'
+VITRIN_LI = f'<li class="kart" data-sinif="hepsi" data-brans="hepsi"><a href="/vitrin/"><img src="{_VT_G["raflar"]}" alt="" loading="lazy"><b>Vitrin</b><span>{E(VITRIN_TR["kisa"])}</span><span>Chrome, bilgisayarda</span><span class="etk">Ücretsiz</span>{_VT_ETK_TR}</a></li>'
+VITRIN_EN_LI = f'<li class="kart"><a href="/en/vitrin/"><span class="kart-soru">{E(VITRIN_EN["kisa"])}</span><b>Vitrin: X bookmarks</b><span>Chrome extension</span><span class="etk">Free</span>{_VT_ETK_EN}</a></li>'
 _ek_u = UR["eklenti"]
 eklenti_html = (f'<section class="blm" id="eklentiler" aria-labelledby="ek-b" style="padding-bottom:28px"><div class="w"><div style="display:flex;gap:22px;align-items:center;flex-wrap:wrap;border:2px solid currentColor;border-radius:16px;padding:16px 18px">'
   + (f'<a href="{urun_sayfa(_ek_u)}" style="flex:0 1 250px" tabindex="-1" aria-hidden="true"><img src="{_ek_u["kapak_w"]}" alt="" loading="lazy" style="display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%;border-radius:10px"></a>' if _ek_u.get("kapak_w") else "")
@@ -43,9 +43,10 @@ _VT_CSS_S = ("<style>.vx-ust{margin:0 0 24px;background:#0F1419;border-radius:14
 def _vx_govde(d):
     li = "".join(f'<li><img src="{_VT_G[k]}" alt="{E(alt)}" width="1280" height="800" loading="lazy"><h2>{E(b)}</h2><p>{E(p)}</p></li>' for k, b, p, alt in d["gorsel"])
     ad = "".join(f"<li>{x}</li>" for x in d["baslama"]); gz = "".join(f"<p>{E(x)}</p>" for x in d["gizli"])
-    return f'''<p class="vx-ust"><img src="{_VT_G["ust"]}" alt="{E(d["ust_alt"])}" width="1400" height="560"></p>
-<section class="vx-bas"><div><div class="vx-ad"><img src="/img/vitrin-simge.png" alt="" width="64" height="64"><h1>Vitrin</h1></div>
-<p class="vx-k">{E(d["kisa"].rstrip("."))}</p><p>{E(d["ne"])}</p>
+    l = "en" if d is _VX_EN else "tr"
+    return f'''{kurulum("Vitrin","vitrin",l,"en" if l=="en" else "siz",VITRIN_URL,"/img/vitrin-simge.png",KUR_SONRA["vitrin",l],ust=f'<div class="vx-ad"><img src="/img/vitrin-simge.png" alt="" width="64" height="64"><h1>Vitrin</h1></div><p class="kur-k1">{E(d["kisa"].rstrip("."))}</p>')}
+<p class="vx-ust"><img src="{_VT_G["ust"]}" alt="{E(d["ust_alt"])}" width="1400" height="560" loading="lazy"></p>
+<section class="vx-bas"><div><p class="vx-k">{E(d["ne"])}</p>
 <p class="vx-d"><a class="dugme kir" href="{VITRIN_URL}">{E(d["dugme"])}</a></p><p class="vx-n">{E(d["altnot"])}</p></div>
 <figure class="vx-v"><video controls playsinline preload="none" poster="{_VT_G["poster"]}" width="1080" height="1080" aria-label="{E(d["video_ad"])}"><source src="/vitrin/vitrin-en.mp4" type="video/mp4"></video><figcaption>{E(d["video_alt"])}</figcaption></figure></section>
 <ul class="vx-l">{li}</ul>
@@ -113,8 +114,8 @@ def vitrin_sayfalari():
     def sema(d, dil, yol): return [{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vitrin","description":d["kisa"]+" "+d["ne"],"applicationCategory":"BrowserApplication","operatingSystem":"Chrome","inLanguage":dil,"url":SITE+yol,"installUrl":VITRIN_URL,"isAccessibleForFree":True,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":KISI["@id"]},"publisher":{"@id":KURUM["@id"]}}]
     h = sayfa("Vitrin: X’te kaydettiklerinizi bulun | Herkese Eğitim", VITRIN_TR["kisa"]+" "+VITRIN_TR["ne"], "/vitrin/", _vx_govde(_VX_TR), sema(VITRIN_TR, "tr", "/vitrin/"),
       ' / <a href="/araclar/">Araçlar</a> / Vitrin', og="/img/paylas-vitrin.jpg", og_baslik="Vitrin: X’te kaydettiklerinizi saniyede bulun", og_aciklama="Kaydettikleriniz konularına göre raflara dizilir. Ücretsiz Chrome eklentisi.", alt=alt)
-    yaz("/vitrin/", h.replace("</head>", _VT_CSS_S + "</head>", 1))
-    yaz("/en/vitrin/", bas("Vitrin: search your X bookmarks | Herkese Eğitim", VITRIN_EN["kisa"]+" "+VITRIN_EN["ne"], "/en/vitrin/", ek_head=_VT_CSS_S, sema=sema(VITRIN_EN, "en", "/en/vitrin/"), og="/img/paylas-en-vitrin.jpg", dil="en", alt=alt,
+    yaz("/vitrin/", kur_ekle(h.replace("</head>", _VT_CSS_S + "</head>", 1)))
+    yaz("/en/vitrin/", kur_ekle(bas("Vitrin: search your X bookmarks | Herkese Eğitim", VITRIN_EN["kisa"]+" "+VITRIN_EN["ne"], "/en/vitrin/", ek_head=_VT_CSS_S, sema=sema(VITRIN_EN, "en", "/en/vitrin/"), og="/img/paylas-en-vitrin.jpg", dil="en", alt=alt,
       og_baslik="Vitrin: find anything you saved on X in a second", og_aciklama="Your X bookmarks, sorted onto shelves by topic. One search away. Free Chrome extension.") + _EN_UST
-      + f'<main id="ana" class="sayfa en"><div class="w">{_en_yol(("Tools", "/en/tools/"), ("Vitrin", None))}{_vx_govde(_VX_EN)}<p class="ats-trs"><a href="/vitrin/" hreflang="tr" lang="tr">Türkçe sayfa: Vitrin</a></p></div></main>{_EN_ALT}')
+      + f'<main id="ana" class="sayfa en"><div class="w">{_en_yol(("Tools", "/en/tools/"), ("Vitrin", None))}{_vx_govde(_VX_EN)}<p class="ats-trs"><a href="/vitrin/" hreflang="tr" lang="tr">Türkçe sayfa: Vitrin</a></p></div></main>{_EN_ALT}'))
     _YENI_LM["/vitrin/"] = _YENI_LM["/en/vitrin/"] = "2026-12-16"

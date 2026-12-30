@@ -11,5 +11,10 @@ Yalnız `data/icerik.json` değişir, sayfalara elle dokunulmaz.
 - **Yeni atasözü:** `atasozleri` listesine: `no`, `soz`, `soru`, `anlam`, `sozcuk` ({kelime, anlam}), `video`, `tarih`.
 - **Takvim:** `build.py` içindeki `takvim`.
 
+## Görünüm: vapur yolculuğu
+- Ana sayfanın gövdesi `src/anasayfa.py`, iç sayfaların kabuğu `src/vapur.py`: `build.py` sayfaları kurar, en sonda bu ikisi giydirir. Adres ve metin burada değişmez.
+- Çizimler, müzik, css ve js `yolculuk/` içinde. Örümcekli başlık sahneleri `yolculuk/bas/`; başlık yazıları `yolculuk/bas/sayfa.json`.
+- Yeni bir klasör açılırsa `src/vapur.py` içindeki `ONEK` listesine hangi durağa ait olduğu yazılır. Yazılmazsa sayfa Araçlar durağında durur ve kurulum "UYARI: kabuk" der, yayın durmaz.
+
 ## Kurallar
 Çerez ve takip yok. Ziyaretler GoatCounter ile kişisel veri toplanmadan sayılır (yalnız site sayfalarında; araç, atölye, oyun ve çanta dosyalarında sayaç yok). Başka dış istek yok; YouTube videosu dokununca yüklenir. Okul adı yok. Metin kısa, süssüz, ünlemsiz; hitap "siz".

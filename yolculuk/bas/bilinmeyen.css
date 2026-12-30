@@ -1,0 +1,38 @@
+@font-face{font-family:BG;src:url(/fonts/bg-ext.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF}@font-face{font-family:BG;src:url(/fonts/bg.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-21FF}.yu{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;gap:18px;padding:14px clamp(14px,2.6vw,40px);color:var(--m,#fff);transition:color .3s;pointer-events:none}.yu>*{pointer-events:auto;position:relative}.yu::before{content:"";position:absolute;inset:0 0 -34px;background:linear-gradient(var(--pl,#0000) 38%,var(--pl0,#0000));opacity:0;transition:opacity .3s}.yu[data-c]:not([data-c=""])::before{opacity:1}.yu-ad{font-weight:800;font-stretch:78%;font-size:24px;letter-spacing:-.02em;line-height:1;text-decoration:none;padding:7px 0;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}.yu nav{display:flex;gap:2px;margin-left:auto}.yu nav a{text-decoration:none;font-weight:650;font-size:16.5px;padding:11px 12px;border-radius:99px;white-space:nowrap;transition:background-color .2s}.yu nav a[aria-current]{background:var(--mz,rgba(255,255,255,.16))}.yu-d{text-decoration:none;font-weight:700;padding:11px 10px;font-size:16.5px}.ses{border:0;border-radius:99px;background:#D9F23B;color:#14152f;width:48px;height:48px;flex:none;display:grid;place-items:center;transition:transform .15s}.ses:active{transform:scale(.95)}.ses svg{width:24px;height:24px;overflow:visible}.ses .d{opacity:0}.ses[aria-pressed=true] .d{opacity:1}.ses[aria-pressed=false] .y{opacity:1}.ses[aria-pressed=true] .y{opacity:0}.yu nav a:hover,.yu-d:hover{background:var(--mz,rgba(255,255,255,.16));border-radius:99px}.yu[data-c="0"]{--pd:#B9CEDB;--pl:#B9CEDBF2;--pl0:#B9CEDB00;--m:#141B4A;--mz:rgba(20,27,74,.12)}.yu[data-c="1"]{--pd:#6CC8E6;--pl:#6CC8E6F0;--pl0:#6CC8E600;--m:#0B2B5C;--mz:rgba(255,255,255,.5)}.yu[data-c="2"]{--pd:#FFC04A;--pl:#FFC04AF0;--pl0:#FFC04A00;--m:#4A1602;--mz:rgba(255,255,255,.4)}.yu[data-c="n"]{--pd:#12083A;--pl:#12083AE8;--pl0:#12083A00}@media (max-width:1180px){.yu nav a{padding:11px 8px;font-size:15.5px}}@media (max-width:960px){.yu{gap:10px}}@media (max-width:1100px){.yu{flex-wrap:wrap;gap:0 8px}.yu-ad{margin-right:auto}.yu nav{order:9;flex:1 0 100%;margin:0 -8px}}
+/* Dersler başlığı: yazı üstte, uğur böceğinin kaldırdığı fil altta ve sağda */
+.vp{overflow-x:clip}
+
+.vp .yu{position:absolute}
+.bs{position:relative;height:clamp(590px,92vh,760px);height:clamp(590px,92svh,760px);background:#1746C6 url(/yolculuk/bas/b-mavi.webp) 0 0/790px;color:#fff;z-index:1}
+.bs canvas{position:absolute;left:-1px;top:0;width:calc(100% + 2px);height:calc(100% + 60px);-webkit-mask-image:linear-gradient(#000 calc(100% - 58px),#0000);mask-image:linear-gradient(#000 calc(100% - 58px),#0000)}
+.bs-y{position:absolute;pointer-events:none;left:clamp(20px,5vw,84px);top:104px;width:min(620px,46vw)}
+.bs h1,
+.bs .h1{font-weight:800;font-stretch:78%;font-size:clamp(84px,11.6vw,176px);line-height:.92;letter-spacing:-.035em;margin-left:-.045em}
+.bs p{font-size:clamp(18px,1.6vw,23px);line-height:1.4;font-weight:500;margin-top:18px;max-width:25em;text-wrap:pretty}
+.oy{pointer-events:auto;display:inline-flex;align-items:center;gap:9px;margin-top:22px;border:0;border-radius:99px;background:#FFD02E;color:#141B4A;font-weight:700;font-size:16.5px;padding:12px 20px 12px 16px;min-height:48px}.oy:active{transform:scale(.97)}
+@media (max-width:759px){.bs{height:790px}.bs-y{top:76px;left:20px;right:20px;width:auto}
+.bs h1,
+.bs .h1{font-size:clamp(72px,25vw,170px)}[lang=en] .bs h1,[lang=en] .bs .h1{font-size:clamp(66px,21.4vw,150px)}.bs p{font-size:18px;margin-top:10px}
+.vp .yu nav{display:none}.vp .yu-d{margin-left:auto}}@media (max-width:759px){.oy{position:absolute;left:0;top:100%;margin-top:14px;font-size:16px;padding:11px 16px 11px 13px}}/* Bilinmeyen başlığı: sarı gündüz, kutu açılınca gece */
+.b-bil .bs{background:#FFD02E url(/yolculuk/bas/n-sari.webp) 0 0/790px;color:#141B4A;z-index:2;height:clamp(540px,calc(100vh - 66px),780px);height:clamp(540px,calc(100svh - 66px),780px)}
+.b-bil .bs canvas{height:100%;left:0;width:100%;-webkit-mask-image:none;mask-image:none}
+.b-bil .bs-y{width:min(620px,45vw)}
+.b-bil .bs h1,
+.b-bil .bs .h1,.bs-ik .h1{font-size:clamp(76px,9.3vw,150px);line-height:.95}
+
+.b-bil .bs p{max-width:22em;font-weight:560}
+.b-bil .gok{color:#F7F3EA}.b-bil .oy{background:#141B4A;color:#fff;transition:background-color .22s,color .22s}.b-bil .gok .oy{background:#FFD02E;color:#141B4A}
+.b-bil .yu{color:#141B4A}.b-bil .yu a{transition:color .12s}.b-bil .yu a.gk{color:#F7F3EA}.b-bil .yu.gok-u{color:#F7F3EA}
+.b-bil .ses{display:grid;background:#141B4A;color:#fff}.b-bil .yu.gok-u .ses{background:#D9F23B;color:#14152f}
+.b-bil .bs a:focus-visible,.b-bil .oy:focus-visible,.b-bil .yu a:focus-visible,.b-bil .ses:focus-visible{outline:3px solid #FFE94A;outline-offset:3px;box-shadow:0 0 0 3px #141B4A}
+@media (hover:hover) and (pointer:fine){.b-bil .oy:hover{background:#1746C6;color:#fff}.b-bil .gok .oy:hover{background:#fff;color:#141B4A}}
+@media (max-width:1080px){.b-bil .bs-y{top:132px}}
+@media (max-width:759px){.b-bil .bs{height:800px}.b-bil .bs-y{top:72px;width:auto}.b-bil .bs h1,.b-bil .bs .h1{font-size:clamp(46px,15.9vw,130px)}[lang=en] .b-bil .bs h1,[lang=en] .b-bil .bs .h1,[lang=en].b-bil .bs h1,[lang=en].b-bil .bs .h1{font-size:clamp(44px,15.6vw,116px)}.b-bil .bs p{font-size:18px;margin-top:8px}.b-bil .oy{margin-top:12px}}
+/* sayfanın kendisi: soru kutusu ve deniz olduğu gibi; gökyüzü denize dökülür */
+.b-bil #kara,.b-bil .siteye,.b-bil #soz2{display:none}
+.b-bil #kenar path{fill:#1746C6;transition:fill .5s .2s}.b-bil .bs.gok~#kiyi #kenar path{fill:#141B4A}
+.b-bil .kopuk path{stroke:#8FA8FF}.b-bil #kiyi{z-index:1}
+.b-bil #gunluk{padding-top:26px}
+.b-bil .yu,.b-bil .bs{font-family:BG,system-ui,sans-serif}.b-bil .yu *,.b-bil .bs *{box-sizing:border-box}.b-bil .bs p,.b-bil .bs h1,.b-bil .bs .h1{margin-bottom:0}.b-bil .bs button{font-family:inherit}
+.bs-ik{color:#F7F3EA}.bs-ik[hidden]{display:none}.bs-ik .oy{background:#FFD02E!important;color:#141B4A!important;transition:none!important}
+@media (max-width:359px){.b-bil .yu{flex-wrap:nowrap;gap:6px;padding-left:14px;padding-right:12px}.b-bil .yu-ad .ev{width:24px;height:24px}.b-bil .yu-ad{gap:4px;font-size:16px;white-space:nowrap}.b-bil .yu-d{gap:4px}}

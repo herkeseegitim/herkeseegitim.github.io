@@ -163,10 +163,11 @@ takvim = [
 # ---- çıktı klasörü
 if os.path.exists(OUT): shutil.rmtree(OUT)
 for d in ["fonts","img","urun","atasozleri","hakkinda","canta"]: os.makedirs(os.path.join(OUT,d), exist_ok=True)
+shutil.copytree(os.path.join(KOK,"yolculuk"), os.path.join(OUT,"yolculuk"))  # yeni ana sayfanın çizimleri, müziği, css ve js'i
 for f in ["bg.woff2","bg-ext.woff2"]: shutil.copy(os.path.join(KOK,"fonts",f), os.path.join(OUT,"fonts",f))
 os.makedirs(os.path.join(OUT,"assets"), exist_ok=True); shutil.copy(os.path.join(KOK,"src","count.js"), os.path.join(OUT,"assets","count.js"))  # GoatCounter v2.7.0, yalnız site sayfalarında
 # ---- özel gün kartları (Öğretmenim, 22 Kas): kökteki klasör bayt bayt kopyalanır; CSP hash'li tek dosya, sayaçsız, dokunulmaz
-KARTLAR = ["ogretmenim", "bilinmeyen", "en/holidays-around-the-world", "en/holidays-around-the-world-demo", "en/unknown", "oyna/vapur", "en/play/ferry", "oyna/esyasi-gitti", "en/play/the-word-stayed", "2050", "en/2050", "2050/telefon", "2050/sarj-kablosu", "2050/sifre", "2050/robot-degilim", "2050/anahtarlik", "2050/direksiyon", "2050/kumanda", "2050/arama-kutusu", "2050/james", "en/2050/phone", "en/2050/charging-cable", "en/2050/password", "en/2050/not-a-robot", "en/2050/keys", "en/2050/wheel", "en/2050/remote", "en/2050/search-box", "en/2050/james", "oyna/ertelenenler", "en/play/museum-of-later", "sicak-sandalye", "en/grumpy-chair", "oyna/2050-kazisi", "en/play/2050-dig"]  # g211: 2050 Kazısı (İdiye 28 Ara 06:56 "evet yapalım"), 3B oyun, tek dosya, dış istek yok
+KARTLAR = ["ogretmenim", "bilinmeyen", "en/holidays-around-the-world", "en/holidays-around-the-world-demo", "en/unknown", "oyna/vapur", "en/play/ferry", "oyna/esyasi-gitti", "en/play/the-word-stayed", "2050", "en/2050", "2050/telefon", "2050/sarj-kablosu", "2050/sifre", "2050/robot-degilim", "2050/anahtarlik", "2050/direksiyon", "2050/kumanda", "2050/arama-kutusu", "2050/james", "en/2050/phone", "en/2050/charging-cable", "en/2050/password", "en/2050/not-a-robot", "en/2050/keys", "en/2050/wheel", "en/2050/remote", "en/2050/search-box", "en/2050/james", "oyna/ertelenenler", "en/play/museum-of-later", "sicak-sandalye", "en/grumpy-chair", "oyna/2050-kazisi", "en/play/2050-dig", "en/play/loops-simulator", "en/play/simple-machines", "oyna/tuttum", "en/play/tuttum"]  # g211: 2050 Kazısı (İdiye 28 Ara 06:56 "evet yapalım"), 3B oyun, tek dosya, dış istek yok
 #  # g208: Ertelenenler Müzesi ve Sıcak Sandalye, tek dosya sayfalar (27 Ara) # 2050 Vitrini (k25, 23 Ara): giriş sayfası + yedi nesne, tek dosya sayfalar  # oyna/esyasi-gitti ve en/play/the-word-stayed: Eşyası gitti, sözü kaldı / The object is gone. The word stayed., ses oyuncağı, tek dosya, dış istek yok (g181, 23 Ara, Duet kaynağı); oyna/vapur ve en/play/ferry: Vapur kalkıyor / All aboard the Istanbul ferry, 3B oyun, tek dosya, dış istek yok (g175, 20 Ara); bilinmeyen: Bilinmeyenin Kutusu (26 Kas), index.html + og.png; en/holidays-around-the-world: Etsy yılbaşı oyununun tamamı, herkese açık (g133, 7 Ara); en/holidays-around-the-world-demo: yeni adrese yönlendirme sayfası, noindex, sitemapte yok (g133); en/unknown: Bilinmeyenin Kutusu İngilizce sürümü (g122, 2 Ara)
 for _kt in KARTLAR:
     os.makedirs(os.path.join(OUT,_kt), exist_ok=True); [shutil.copy(os.path.join(KOK,_kt,_f), os.path.join(OUT,_kt,_f)) for _f in sorted(os.listdir(os.path.join(KOK,_kt))) if _f in ("index.html","og.png","vapur-onizleme-tr.jpg","vapur-onizleme-en.jpg","esyasi-gitti-onizleme-tr.jpg","the-word-stayed-preview-en.jpg","esyasi-gitti-onizleme-tr-v2.jpg","the-word-stayed-preview-en-v2.jpg","ertelenenler-muzesi-onizleme-tr.jpg","museum-of-later-preview-en.jpg","sicak-sandalye-onizleme-tr.jpg","grumpy-chair-preview-en.jpg","2050-kazisi-onizleme-tr.jpg","2050-dig-preview-en.jpg")]
@@ -175,18 +176,20 @@ for _f in sorted(os.listdir(os.path.join(KOK,"data","ertelenenler"))): shutil.co
 for _f in sorted(os.listdir(os.path.join(KOK,"data","kazi"))): shutil.copy(os.path.join(KOK,"data","kazi",_f), os.path.join(OUT,"img",_f))  # g211
 shutil.copytree(os.path.join(KOK,"data","sicak-sandalye"), os.path.join(OUT,"img","sicak-sandalye"))
 # ---- ana sayfa bağlantısı (İdiye 26 Ara 21:54 "ana sayfaya link olmalı sayfalarda"): tek dosyalık sayfaların yalnız sitedeki kopyasına eklenir, kaynak dosya değişmez
-EV_SABIT = {"ogretmenim":"/", "oyna/vapur":"/", "en/play/ferry":"/en/"}
+EV_SABIT = {"oyna/tuttum":"/", "en/play/tuttum":"/en/", "ogretmenim":"/", "oyna/vapur":"/", "en/play/ferry":"/en/"}
 EV_AKIS = {"oyna/esyasi-gitti":"/", "en/play/the-word-stayed":"/en/", "oyna/ritim-meyveleri":"/", "oyna/atasozu-oyunu":"/", "en/holidays-around-the-world":"/en/"}
+EV_SVG = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 23h28v17a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z" fill="#ffd02e"/><path d="M33 7h5v10h-5z" fill="#141b4a"/><path d="M3.5 22.5 21 6.2a4.4 4.4 0 0 1 6 0l17.500 16.300a3 3 0 0 1-2 5.200H5.500a3 3 0 0 1-2-5.200z" fill="#e8243a"/><path d="M20 44V34a4 4 0 0 1 8 0v10z" fill="#1746c6"/></svg>'  # ev simgesi (İdiye 30 Ara): resim politikası sıkı sayfalarda da görünsün diye satır içi çizim
 def ev_ekle(yol):
     ev = EV_SABIT.get(yol) or EV_AKIS[yol]; f = os.path.join(OUT, yol, "index.html"); h = open(f, encoding="utf-8").read()
-    st = ("#evl{" + ("position:fixed;left:14px;top:12px;z-index:2147483000;" if yol in EV_SABIT else "display:inline-block;margin:10px 14px;align-self:flex-start;") +
-      "font:700 15px/1.2 system-ui,sans-serif;color:#2a1c10;background:#fff4de;border-radius:999px;padding:11px 16px;text-decoration:none;white-space:nowrap}#evl:hover{background:#ffc21c}#evl:focus-visible{outline:3px solid #1f5a73;outline-offset:2px}@media print{#evl{display:none}}")
+    st = ("#evl{" + ("position:fixed;left:14px;" + ("bottom" if yol.endswith("/tuttum") else "top") + ":12px;z-index:2147483000;" if yol in EV_SABIT else "display:inline-block;margin:10px 14px;align-self:flex-start;") +
+      "font:700 15px/1.2 system-ui,sans-serif;color:#141b4a;background:#fff;border-radius:999px;padding:8px 16px 8px 13px;text-decoration:none;white-space:nowrap}#evl svg{display:inline-block;width:24px;height:24px;vertical-align:-6px;margin:0 7px 0 5px}#evl:hover{background:#ffd02e}#evl:focus-visible{outline:3px solid #1746c6;outline-offset:2px}@media print{#evl{display:none}}") + ("@media(max-width:760px){#evl{bottom:62px}}" if yol.endswith("/tuttum") else "")
+    if yol == "oyna/ritim-meyveleri": st += "@media(max-width:400px){.rm-olcu{width:100%}.rm-kt{flex:1 1 0;width:auto;min-width:0}.rm-kt:last-child{margin-right:0}.rm-kt svg{width:100%;max-width:4.2rem}.rm-kt canvas{max-width:100%}.rm-kt .ad{overflow-wrap:anywhere}}"  # dar telefonda dört kutu ekrana sığar
     ozet = "'sha256-" + base64.b64encode(hashlib.sha256(st.encode()).digest()).decode() + "'"
     m = re.search(r"style-src ([^;\"]*)", h[:h.index("</head>")])
     if m and "'unsafe-inline'" not in m[1]: h = h.replace(m[0], m[0].rstrip() + " " + ozet, 1)
     h = h.replace("</head>", "<style>" + st + "</style></head>", 1)
     b = re.search(r"<body[^>]*>", h); assert b, yol
-    h = h[:b.end()] + f'<a id="evl" href="{ev}">← Herkese Eğitim</a>' + h[b.end():]
+    h = h[:b.end()] + f'<a id="evl" href="{ev}">←{EV_SVG}Herkese Eğitim</a>' + h[b.end():]
     open(f, "w", encoding="utf-8").write(h)
 css = open(os.path.join(KOK,"src","site.css"),encoding="utf-8").read()
 js = open(os.path.join(KOK,"src","site.js"),encoding="utf-8").read()
@@ -477,6 +480,7 @@ cumalar = "".join(
     f'<li class="{"simdi" if t is cuma else ("gelecek" if datetime.date.fromisoformat(t["tarih"])>BUGUN else "")}"><time datetime="{t["tarih"]}">{tarih_tr(t["tarih"])}</time><b>{E(t["baslik"])}</b><span>{E(t.get("not") or "")}</span></li>'
     for t in takvim)
 
+exec(open(os.path.join(KOK,"src","kurulum.py"),encoding="utf-8").read())  # üç eklentinin kurulum adımları ve videosu (İdiye 30 Ara)
 exec(open(os.path.join(KOK,"src","vitrin.py"),encoding="utf-8").read())  # g158: Vitrin eklentisi verisi ve sayfaları
 exec(open(os.path.join(KOK,"src","filmler.py"),encoding="utf-8").read())  # g192: Seri filmler (data/filmler.json): ana sayfa kartı, /filmler/, paylaşım sayfaları, EN eşleri
 exec(open(os.path.join(KOK,"src","sokak.py"),encoding="utf-8").read())  # KARAR #279: /videolar/ Sokak
@@ -752,7 +756,7 @@ for u in urunler:
     sema = [sema_urun(u)] + ([sema_video(v, urun_sayfa(u))] if v else [])
     sayfa = bas(f"{u['ad']}: {u['sinif']} | Herkese Eğitim", u["kisa"]+" "+u["ne"][:120], urun_sayfa(u), sema=sema, og=u.get("kapak_w")) + ust_koyu() + f'''
 <main id="ana" class="sayfa"><div class="w"><p class="yol"><a class="eve" href="/" title="Ana sayfa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg>Ana sayfa</a> / <a href="/#kitaplik">Kitaplık</a></p>
-<div class="soz-sayfa"><article class="makale"><h1>{E(u["ad"])}</h1><p style="font-size:22px;color:var(--mur)">{E(u["kisa"])}</p><p>{E(u["ne"])}</p>
+{kurulum("ÇizTahta eklentisi","ciztahta","tr","siz",u["url"],"/img/kurulum/ciztahta-simge.png",KUR_SONRA["ciztahta","tr"],ust=f'<h1>{E(u["ad"])}</h1><p class="kur-k1">{E(u["kisa"])}</p>') if u["id"]=="eklenti" else ""}<div class="soz-sayfa"><article class="makale">{f'<h1>{E(u["ad"])}</h1><p style="font-size:22px;color:var(--mur)">{E(u["kisa"])}</p>' if u["id"]!="eklenti" else ""}<p>{E(u["ne"])}</p>
 {f'<figure style="margin:20px 0 0"><img src="{u["kapak_w"]}" alt="Ritim Meyveleri ekranı: meyve düğmeleri, seçilen Muz, altta Elma, Mandalina, Nar ve Muz kutulu ritim cümlesi" width="640" height="360" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:2px solid currentColor"></figure>' if (u["id"] in EKRAN and u.get("kapak_w")) else ""}
 <div class="kutu"><h2>Kimin için</h2><p>{E(u["sinif"])}{"<br>Öğrenme çıktısı: "+E(", ".join(u["kazanim"])) if u["kazanim"] else ""}</p></div>
 <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">{oyna_dugme(u)}{ac_dugme(u,"dugme acik" if u.get("oyna") else "dugme kir",sayfa_etiket(u)) or ('<span class="dugme acik" aria-disabled="true">'+(tarih_tr(u["lansman"]) if u.get("lansman") else "Yakında")+'</span>')}</div>
@@ -765,6 +769,7 @@ for u in urunler:
 <p style="margin-top:14px;font-size:16px">{" ".join(f'<a href="/sinif/{x}/">{x}. sınıf</a>' for x in u["siniflar"] if x!="hepsi")} {" ".join(f'<a href="/brans/{b}/">{E(BRANS_AD.get(b,b))}</a>' for b in u["branslar"] if b!="hepsi")}</p>
 {f'<p style="margin-top:18px;font-size:16px">Adres: <a href="{E(u["url"])}">{E(kisa_adres(u["url"]))}</a></p>' if u["durum"]=="yayinda" and u["url"] else ""}
 </article><aside>{vid_btn(v, u["ad"]) if v else ""}{f'<div class="kutu urun-qr" style="text-align:center"><div style="background:#fff;padding:10px;border-radius:10px">{qr_svg(u["url"])}</div><p style="font-size:16px;margin-top:10px">Öğrenciler kendi cihazıyla okutabilir.</p></div>' if u["durum"]=="yayinda" and u["url"] else ""}</aside></div></div></main>{qr_gizli()}{ALT}'''
+    if u["id"]=="eklenti": sayfa = kur_ekle(sayfa)
     os.makedirs(os.path.join(OUT,"urun",u["id"]), exist_ok=True)
     open(os.path.join(OUT,"urun",u["id"],"index.html"),"w",encoding="utf-8").write(sayfa)
 
@@ -849,7 +854,7 @@ open(os.path.join(OUT,"404.html"),"w",encoding="utf-8").write(bas("Teneffüs | H
 open(os.path.join(OUT,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n# Düz metin özet: {SITE}/llms.txt\n")
 yollar = ["/","/hakkinda/","/atasozleri/"]+[urun_sayfa(u) for u in urunler]+[soz_sayfa(a) for a in atasozleri]+EK_YOLLAR+[f"/{_kt}/" for _kt in KARTLAR if _kt != "en/holidays-around-the-world-demo"]
 _lm = {urun_sayfa(u): u.get("lansman") for u in urunler}
-_lm.update({"/2050/": "2026-12-26", "/en/2050/": "2026-12-26", "/2050/telefon/": "2026-12-23", "/2050/sarj-kablosu/": "2026-12-23", "/2050/sifre/": "2026-12-23", "/2050/robot-degilim/": "2026-12-23", "/2050/anahtarlik/": "2026-12-23", "/2050/direksiyon/": "2026-12-23", "/2050/kumanda/": "2026-12-26", "/2050/arama-kutusu/": "2026-12-26", "/2050/james/": "2026-12-26", "/en/2050/phone/": "2026-12-23", "/en/2050/charging-cable/": "2026-12-23", "/en/2050/password/": "2026-12-23", "/en/2050/not-a-robot/": "2026-12-23", "/en/2050/keys/": "2026-12-23", "/en/2050/wheel/": "2026-12-23", "/en/2050/remote/": "2026-12-26", "/en/2050/search-box/": "2026-12-26", "/en/2050/james/": "2026-12-26", "/ogretmenim/": "2026-11-22", "/bilinmeyen/": "2026-11-26", "/en/unknown/": "2026-12-02", "/en/holidays-around-the-world/": "2026-12-07", "/en/outside-check/": "2026-12-12", "/oyna/vapur/": "2026-12-20", "/en/play/ferry/": "2026-12-20", "/oyna/esyasi-gitti/": "2026-12-23", "/en/play/the-word-stayed/": "2026-12-23", "/oyna/ertelenenler/": "2026-12-27", "/en/play/museum-of-later/": "2026-12-27", "/sicak-sandalye/": "2026-12-27", "/en/grumpy-chair/": "2026-12-27", "/oyna/2050-kazisi/": "2026-12-28", "/en/play/2050-dig/": "2026-12-28"})
+_lm.update({"/2050/": "2026-12-26", "/en/2050/": "2026-12-26", "/2050/telefon/": "2026-12-23", "/2050/sarj-kablosu/": "2026-12-23", "/2050/sifre/": "2026-12-23", "/2050/robot-degilim/": "2026-12-23", "/2050/anahtarlik/": "2026-12-23", "/2050/direksiyon/": "2026-12-23", "/2050/kumanda/": "2026-12-26", "/2050/arama-kutusu/": "2026-12-26", "/2050/james/": "2026-12-26", "/en/2050/phone/": "2026-12-23", "/en/2050/charging-cable/": "2026-12-23", "/en/2050/password/": "2026-12-23", "/en/2050/not-a-robot/": "2026-12-23", "/en/2050/keys/": "2026-12-23", "/en/2050/wheel/": "2026-12-23", "/en/2050/remote/": "2026-12-26", "/en/2050/search-box/": "2026-12-26", "/en/2050/james/": "2026-12-26", "/ogretmenim/": "2026-11-22", "/bilinmeyen/": "2026-11-26", "/en/unknown/": "2026-12-02", "/en/holidays-around-the-world/": "2026-12-07", "/en/outside-check/": "2026-12-12", "/oyna/vapur/": "2026-12-20", "/en/play/ferry/": "2026-12-20", "/oyna/esyasi-gitti/": "2026-12-23", "/en/play/the-word-stayed/": "2026-12-23", "/oyna/ertelenenler/": "2026-12-27", "/en/play/museum-of-later/": "2026-12-27", "/sicak-sandalye/": "2026-12-27", "/en/grumpy-chair/": "2026-12-27", "/oyna/2050-kazisi/": "2026-12-28", "/en/play/2050-dig/": "2026-12-28", "/oyna/tuttum/": "2026-12-30", "/en/play/tuttum/": "2026-12-30"})
 _lm.update(globals().get("_YENI_LM", {}))  # g140: yeni İngilizce sayfalar ve /kontrol/
 _lm.update({soz_sayfa(a): a.get("tarih") for a in atasozleri})
 _lm.update({video_sayfa(v): v.get("tarih") for v in videolar if not video_sayfa(v).startswith("/atasozleri/")})
@@ -927,10 +932,10 @@ for _k,_d,_ds in os.walk(OUT):
     _y = "/" + os.path.relpath(_k, OUT).replace(os.sep, "/") + "/"
     if _y == "/./": continue
     if _y in _av: continue
-    if _y.startswith(("/sinif/","/brans/","/icinde-ne-var/")): _tl, _t = {"/sinif/":"Sınıf","/brans/":"Branş","/icinde-ne-var/":"İçinde Ne Var?"}[next(x for x in ("/sinif/","/brans/","/icinde-ne-var/") if _y.startswith(x))], "sayfa"
+    if _y.startswith(("/sinif/","/brans/","/icinde-ne-var/")): _tl, _t = {"/sinif/":"Sınıf","/brans/":"Branş","/icinde-ne-var/":"Müze"}[next(x for x in ("/sinif/","/brans/","/icinde-ne-var/") if _y.startswith(x))], "sayfa"
     elif _y.startswith("/en/"): _tl, _t = "English", "en"
     elif _y in ("/oyna/vapur/", "/oyna/esyasi-gitti/"): _tl, _t = "Oyun", "arac"  # g175, g181
-    elif _y in ("/oyna/ertelenenler/", "/oyna/2050-kazisi/"): _tl, _t = "Oyun", "arac"  # g208
+    elif _y in ("/oyna/ertelenenler/", "/oyna/2050-kazisi/", "/oyna/tuttum/"): _tl, _t = "Oyun", "arac"  # g208
     elif _y == "/sicak-sandalye/": _tl, _t = "Araç", "arac"  # g208
     elif _y.startswith("/2050/"): _tl, _t = "2050 Vitrini", "sayfa"  # k25
     else: continue
@@ -1027,3 +1032,19 @@ for _kp, _ky in {"oyna/ertelenenler": "/en/play/museum-of-later/", "sicak-sandal
 
 # ---- ana sayfa bağlantıları: en sonda, bütün kopyalar yerindeyken
 for _y in list(EV_SABIT) + list(EV_AKIS): ev_ekle(_y)
+kur_sandalye()  # iki sandalye sayfasının ilk ekranı: kurulum
+# ev simgesi (İdiye 30 Ara): kendi dönüş yazısı olan sayfalarda da yazının başına küçük ev; yalnız site kopyasında, sayfanın geri kalanı değişmez
+_EV_KUCUK = EV_SVG.replace("<svg ", '<svg width="22" height="22" style="display:inline-block;width:22px;height:22px;vertical-align:-5px;margin:0 6px 0 3px" ', 1)
+for _y, _eski in {"oyna/ertelenenler": '<a id="evl" href="/">← ', "en/play/museum-of-later": '<a id="evl" href="/en/">← ', "oyna/2050-kazisi": '<a id="evl" href="/">← ', "en/play/2050-dig": '<a id="evl" href="/en/">← ',
+                  "sicak-sandalye": '<a href="/">', "en/grumpy-chair": '<a href="/en/">', "en/play/loops-simulator": '<a href="/en/" style="color:inherit">'}.items():
+    _f = os.path.join(OUT, _y, "index.html"); _s = open(_f, encoding="utf-8").read(); assert _eski in _s and "style-src" not in _s[:_s.index("</head>")], _y
+    _i = _s.index(_eski) + len(_eski); open(_f, "w", encoding="utf-8").write(_s[:_i].rstrip() + (_EV_KUCUK if "loops" not in _y else _EV_KUCUK.replace("22", "16").replace("-5px", "-2px")) + _s[_i:])
+
+# ---- yeni ana sayfa: / ve /en/ gövdesi (src/anasayfa.py). Eski ana sayfa yukarıda kurulur; başlığı, verisi ve denetimleri ondan gelir
+exec(compile(open(os.path.join(KOK,"src","anasayfa.py"),encoding="utf-8").read(), "src/anasayfa.py", "exec"), {"B":globals()})
+
+# ---- iç sayfaların kabuğu: vapur yolculuğu (src/vapur.py)
+exec(compile(open(os.path.join(KOK,"src","vapur.py"),encoding="utf-8").read(), "src/vapur.py", "exec"), {"B":globals()})
+
+# ---- en son: hizmet adı yerine simge, iki paylaşım resmi, 2050 Kazısı uyarısı (src/simge.py)
+exec(compile(open(os.path.join(KOK,"src","simge.py"),encoding="utf-8").read(), "src/simge.py", "exec"), {"B":globals()})

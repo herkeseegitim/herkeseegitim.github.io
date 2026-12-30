@@ -21,6 +21,7 @@ for kok,_,dosyalar in os.walk(Y):
             s=open(p,encoding="utf-8").read()
             s=re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>','',s)
             s=re.sub(r'(href|src)="(/[^"]*)"',lambda m:f'{m.group(1)}="{yol(m.group(2),on)}"',s)
+            s=re.sub(r'srcset="([^"]*)"',lambda m:'srcset="'+re.sub(r'(^|,\s*)(/[^\s,]+)',lambda k:k.group(1)+yol(k.group(2),on),m.group(1))+'"',s)  # ana sayfa
             s=re.sub(r'"(u|sayfa|kapak)": ?"(/[^"]*)"',lambda m:f'"{m.group(1)}": "{yol(m.group(2),on)}"',s)
             s=re.sub(r'<link rel="preload"[^>]*>','',s)
             s=s.replace("location.pathname===\"/\"","/index\\.html$|\\/$/.test(location.pathname)&&location.pathname.split('/').length<99")

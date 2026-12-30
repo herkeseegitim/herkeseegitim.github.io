@@ -66,7 +66,7 @@ if(izl&&VERI.son){
   else s=liste[0];
   if(s){
    izl.href=s.sayfa;izl.querySelector("img").src=s.kapak;izl.querySelector("img").alt="";
-   izl.querySelector(".iz-k").textContent=vid?"Az önce izlediğiniz video":!gercek?"Son videomuz":(adlar[plat]+"'daki son videomuz").replace("X'daki","X'teki").replace("TikTok'daki","TikTok'taki").replace("LinkedIn'daki","LinkedIn'deki");
+   izl.querySelector(".iz-k").textContent=vid?"Az önce izlediğiniz video":!gercek?"Son videomuz":plat==="yt"?"Video kanalımızdaki son videomuz":(adlar[plat]+"'daki son videomuz").replace("X'daki","X'teki").replace("TikTok'daki","TikTok'taki").replace("LinkedIn'daki","LinkedIn'deki");
    izl.querySelector(".iz-b").textContent=s.baslik;izl.querySelector(".iz-i").textContent=s.ileri;
    izl.hidden=false;
   }
@@ -188,7 +188,12 @@ if(logo)logo.addEventListener("click",function(e){var t=Date.now();dok=(t-zaman<
 })();
 
 /* süzgeç */
-(function(){var g=document.querySelector(".suzgec");if(!g)return;g.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;g.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b);});var s=b.dataset.s.split(":");document.querySelectorAll(".kartlar .kart").forEach(function(k){if(!s[0]){k.hidden=false;return;}var l=(k.dataset[s[0]]||"").split(" ");k.hidden=!(l.indexOf(s[1])>-1||l.indexOf("hepsi")>-1);});});})();
+(function(){var g=document.querySelector(".dr-s");if(!g)return;var P=[].slice.call(document.querySelectorAll(".dr-p")),B=[].slice.call(g.querySelectorAll("button")),D=document.getElementById("dr-durum"),S=[].slice.call(document.querySelectorAll(".defter-etiket dd"));
+function sec(k,yaz){var b=B.filter(function(x){return x.dataset.p===k;})[0];if(!b)return false;var id="dr-"+(k||"hepsi");
+B.forEach(function(x){x.setAttribute("aria-pressed",x===b);});P.forEach(function(p){p.hidden=p.id!==id;});var p=document.getElementById(id);
+if(S[1])S[1].textContent=p.dataset.say;if(yaz){D.textContent=p.querySelector(".dr-b").textContent+": "+p.dataset.say;try{history.replaceState(null,"",k?"#"+k:location.pathname);}catch(e){}}return true;}
+g.addEventListener("click",function(e){var b=e.target.closest("button");if(b)sec(b.dataset.p,true);});
+function adres(){sec(decodeURIComponent(location.hash.slice(1)),false);}if(location.hash)adres();addEventListener("hashchange",adres);})();
 
 /* çanta kurucu */
 (function(){var k=document.getElementById("canta-kur");if(!k)return;var V=[];try{V=JSON.parse(document.getElementById("canta-veri").textContent);}catch(e){}
@@ -303,7 +308,7 @@ f.querySelectorAll(".m").forEach(function(m){var bx,by,dx=0,dy=0,ox=0,oy=0,tut=f
 (function(){var c=document.querySelector(".cizik");if(c){if("IntersectionObserver" in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){c.classList.add("gor");io.disconnect();}},{threshold:.4});io.observe(c);}else c.classList.add("gor");}
 var k=document.querySelector(".kalan");if(!k)return;var d=document.querySelector(".sil-durum");
 function goster(){k.querySelectorAll("li").forEach(function(li){var v=null;try{v=localStorage.getItem(li.dataset.k);}catch(e){}li.querySelector("span").textContent=v?(li.dataset.k=="he-son"?v:"kayıtlı"):"yok";});}
-goster();document.querySelector(".sil-not").addEventListener("click",function(){try{localStorage.removeItem("he-kapi");localStorage.removeItem("he-son");localStorage.removeItem("he-arac");}catch(e){}goster();d.textContent="Silindi. Bu tarayıcıda bizden not kalmadı.";});})();
+goster();document.querySelector(".sil-not").addEventListener("click",function(){try{localStorage.removeItem("he-kapi");localStorage.removeItem("he-son");localStorage.removeItem("he-arac");localStorage.removeItem("he-vapur");}catch(e){}goster();d.textContent="Bu üç not silindi.";});})();
 (function(){var l=[].slice.call(document.querySelectorAll(".sz"));if(!l.length)return;
 l.forEach(function(s){[].slice.call(s.querySelectorAll(".k")).forEach(function(k,i){k.style.transitionDelay=(i*90)+"ms";});});
 if(!("IntersectionObserver" in window)){l.forEach(function(s){s.classList.add("canli");});return;}

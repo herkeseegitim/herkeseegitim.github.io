@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loops Simulator</title>
+<meta name="description" content="for, while and do while run one at a time, each on its own flowchart. Predict first, then let the robot run."><link rel="canonical" href="https://herkeseegitim.com/en/play/loops-simulator/"><link rel="icon" href="/img/logo.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="herkeseegitim.com"><meta property="og:locale" content="en_US"><meta property="og:title" content="Loops Simulator"><meta property="og:description" content="for, while and do while run one at a time, each on its own flowchart. Predict first, then let the robot run."><meta property="og:url" content="https://herkeseegitim.com/en/play/loops-simulator/"><meta property="og:image" content="https://herkeseegitim.com/en/play/loops-simulator/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Three flowcharts for the for, while and do while loops.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@cincinosos"><meta name="twitter:title" content="Loops Simulator"><meta name="twitter:description" content="for, while and do while run one at a time, each on its own flowchart. Predict first, then let the robot run."><meta name="twitter:image" content="https://herkeseegitim.com/en/play/loops-simulator/og.png">
+
+<style>
+:root{--cream:#FBF8F1;--ink:#203040;--orange:#E8731A;--yellow:#FFC43D;--purple:#5B3FA0;--teal:#0E6B6B;--cyan:#3FE0D0;--green:#2E7D32;--red:#C00020;--night:#1E1B3A;--muted:#5d6672;--line:#E6DFCF;
+ --cI:#1D5FAF;--cG:#E8731A;--cB:#0E6B6B;--cS:#5B3FA0;--cE:#203040}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#15132b;overflow:hidden}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1280px;height:720px;flex:none;background:var(--cream);position:relative;transform-origin:center center;font-family:'Trebuchet MS','Segoe UI',Arial,sans-serif;color:var(--ink);overflow:hidden}
+button{font-family:inherit;cursor:pointer}
+.mono{font-family:Consolas,'Courier New',monospace}
+/* header */
+#hd{position:absolute;left:0;right:0;top:0;height:92px;background:linear-gradient(90deg,#241f4a,#2c2560 60%,#173f4a);color:#fff;display:flex;align-items:center;padding:0 16px 0 22px;gap:14px}
+#brand{display:flex;flex-direction:column;line-height:1.15;white-space:nowrap}
+#brand b{font-size:16px;letter-spacing:.5px;color:var(--cyan)}
+#brand span{font-size:24px;font-weight:700}
+#tabs{display:flex;gap:6px}
+.tab{white-space:nowrap;border:0;border-radius:12px;padding:7px 9px;font-size:16px;font-weight:700;background:rgba(255,255,255,.1);color:#fff;display:flex;align-items:center;gap:8px}
+.tab i{font-style:normal;display:inline-flex;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.18);align-items:center;justify-content:center;font-size:16px}
+.tab.on{background:var(--yellow);color:var(--ink)}.tab.on i{background:var(--ink);color:var(--yellow)}
+#algoBox{margin-left:auto;flex:1;min-width:0;justify-content:flex-end;display:flex;align-items:center;gap:8px}
+#bub{background:#fff;color:var(--ink);border-radius:16px;padding:5px 12px;font-size:16px;line-height:1.25;position:relative;min-height:44px;display:flex;align-items:center;transition:transform .25s}
+#bub:after{content:'';position:absolute;right:-9px;top:50%;margin-top:-8px;border:8px solid transparent;border-left-color:#fff;border-right:0}
+#bub.pop{transform:scale(1.04)}
+/* panes */
+.pane{position:absolute;left:0;right:0;top:92px;bottom:0;display:none;padding:14px 22px}
+.pane.on{display:block}
+.ctrl{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.btn{border:0;border-radius:12px;padding:9px 16px;font-size:18px;font-weight:700;background:var(--ink);color:#fff;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.btn.go{background:var(--green)}.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}.btn.pur{background:var(--purple)}
+.btn:disabled{opacity:.4;cursor:default}
+.stp{display:inline-flex;align-items:center;background:#fff;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.stp button{border:0;background:#fff;font-size:22px;width:36px;height:38px;font-weight:700;color:var(--ink)}
+.stp span{min-width:42px;text-align:center;font-size:22px;font-weight:700}
+.lbl{font-size:18px;font-weight:700;color:var(--muted)}
+.chipT{display:inline-block;border-radius:10px;padding:4px 12px;font-weight:800;font-size:18px;color:#fff;letter-spacing:1px}
+/* code */
+.code{font-family:Consolas,'Courier New',monospace;background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 10px;white-space:pre;line-height:1.32}
+.code .ln{display:block;border-radius:6px;padding:0 6px;border-left:5px solid transparent;transition:background .2s}
+.code .ln.hi{background:#FFF1C9;border-left-color:var(--yellow)}
+.code .seg{border-radius:5px;padding:0 2px;transition:background .2s,box-shadow .2s}
+.code .seg.hi{background:#FFF1C9;box-shadow:0 0 0 2px var(--yellow)}
+.r-init{color:var(--cI);font-weight:700}.r-gate{color:var(--cG);font-weight:700}.r-body{color:var(--cB);font-weight:700}.r-step{color:var(--cS);font-weight:700}.r-end{color:var(--cE);font-weight:700}
+.kw{color:#1f2a44;font-weight:800}
+/* console */
+.screen{background:#0f1226;border-radius:14px;color:#9ef7ee;padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;position:relative}
+.screen .cap{position:absolute;left:12px;top:6px;font-size:16px;letter-spacing:3px;color:#6f7aa8}
+.screen .o{font-family:Consolas,monospace;font-size:26px;font-weight:700;background:#1d2246;border-radius:8px;padding:0 10px;animation:pop .35s}
+.screen .o.b{color:var(--yellow)}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.15)}100%{transform:none;opacity:1}}
+/* track svg */
+svg text{font-family:'Trebuchet MS','Segoe UI',Arial,sans-serif}
+.road{fill:none;stroke:#cfc6b2;stroke-width:20;stroke-linejoin:round;stroke-linecap:round}
+.road2{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:10 10;stroke-linejoin:round}
+.trail{fill:none;stroke-width:8;stroke-linejoin:round;stroke-linecap:round;opacity:.0}
+.nd rect,.nd polygon{transition:fill .25s}
+.flash{animation:fl .5s}
+@keyframes fl{0%{filter:none}40%{filter:drop-shadow(0 0 10px #FFC43D) brightness(1.08)}100%{filter:none}}
+.shake{animation:sh .5s 2}
+@keyframes sh{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* race */
+#race{padding-bottom:26px}
+#race .grid{display:grid;grid-template-columns:350px 460px minmax(0,1fr);gap:14px;height:100%}
+#race .right{min-width:0}
+#race .left,#race .right{display:flex;flex-direction:column;gap:8px;min-height:0}
+.pcard{background:#fff;border:3px solid var(--line);border-radius:14px;padding:4px 10px 6px;cursor:pointer;transition:border-color .2s,opacity .2s}
+.pcard.on{border-color:var(--yellow);box-shadow:0 0 0 3px #FFE7A3}
+.pcard:not(.on){opacity:.55}
+.pcard .hd{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.pcard .ok{margin-left:auto;font-size:18px;font-weight:800;color:var(--green)}
+.pcard .code{border:0;padding:0;font-size:18px;line-height:1.25}
+#rTrk{background:#fff;border-radius:18px;border:2px solid var(--line);position:relative;min-height:0}
+#rTrk svg{width:100%;height:100%}
+table.cmp{border-collapse:collapse;width:100%;font-size:19px;background:#fff;border-radius:12px;overflow:hidden}
+table.cmp th{background:var(--ink);color:#fff;padding:5px 6px;font-size:17px}
+table.cmp td{padding:6px;border-bottom:1px solid var(--line);text-align:center;font-weight:700}
+table.cmp td.e{font-family:Consolas,monospace;text-align:left}
+table.cmp tr.on td{background:#FFF7DC}
+table.cmp td.dif{color:var(--red)}
+/* lab */
+#lab{padding-bottom:26px}
+#lab .grid{display:grid;grid-template-columns:380px 470px 1fr;gap:16px;height:100%}
+#lab .left,#lab .right{display:flex;flex-direction:column;gap:10px;min-height:0}
+#lab .code{font-size:19px;line-height:1.28}
+#lab svg{width:100%;height:100%}
+#trk{background:#fff;border-radius:18px;border:2px solid var(--line);position:relative;min-height:0}
+.seg3{display:flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.seg3 button{border:0;background:#fff;font-size:18px;font-weight:700;padding:7px 12px;color:var(--ink)}
+.seg3 button.on{background:var(--ink);color:#fff}
+.row2{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.sel{font-size:20px;font-weight:700;border:2px solid var(--ink);border-radius:10px;padding:4px 6px;background:#fff;color:var(--ink)}
+.mem{display:flex;gap:10px}
+.box{flex:1;background:#fff;border:3px solid var(--purple);border-radius:14px;padding:4px 10px;text-align:center;position:relative}
+.box small{display:block;font-size:16px;font-weight:700;color:var(--muted)}
+.box b{font-family:Consolas,monospace;font-size:36px;display:inline-block}
+.box b.flip{animation:flip .45s}
+@keyframes flip{0%{transform:rotateX(90deg)}100%{transform:none}}
+.box .dlt{position:absolute;right:8px;top:4px;font-size:18px;font-weight:800;color:var(--purple);opacity:0}
+.box .dlt.go{animation:up .8s}
+@keyframes up{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-22px)}}
+table.tr{border-collapse:collapse;width:100%;font-size:18px}
+table.tr th{background:var(--ink);color:#fff;padding:4px 6px;font-size:16px;position:sticky;top:0}
+table.tr td{padding:3px 6px;border-bottom:1px solid var(--line);text-align:center}
+table.tr tr.y td:last-child{color:var(--green);font-weight:800}table.tr tr.n td:last-child{color:var(--red);font-weight:800}
+.trw{background:#fff;border:2px solid var(--line);border-radius:14px;overflow:auto;flex:1;min-height:0}
+.task{background:#fff;border:3px solid var(--orange);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.task h3{margin:0;font-size:22px}
+.task input{font-size:22px;font-family:Consolas,monospace;border:3px solid var(--purple);border-radius:12px;padding:6px 10px;width:100%;outline:none}
+.verdict{font-size:19px;font-weight:700;min-height:26px}
+.tbtns{display:flex;gap:5px;flex-wrap:nowrap}
+.tb{border:2px solid var(--orange);background:#fff;color:var(--ink);border-radius:10px;font-size:18px;font-weight:800;width:36px;height:36px;padding:0}
+.tb.on{background:var(--orange);color:#fff}.tb.done{border-color:var(--green)}
+.tb.free{width:auto;padding:0 10px}
+.dim{opacity:.35;pointer-events:none}
+.alarm{position:absolute;inset:0;display:none;align-items:center;justify-content:center;pointer-events:none}
+.alarm.on{display:flex;animation:al 1s infinite}
+.alarm div{background:var(--red);color:#fff;font-size:30px;font-weight:800;border-radius:14px;padding:10px 20px;box-shadow:0 8px 0 #7a0014;text-align:center}
+.alarm div small{display:block;font-size:18px;font-weight:600}
+@keyframes al{50%{opacity:.75}}
+/* secret */
+#sec .wrap2{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:6px}
+#sec .prog{background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 16px;position:relative}
+#sec .prog h3{margin:0 0 8px;font-size:22px;display:flex;align-items:center;gap:10px}
+#sec .code{font-size:27px;border:0;padding:0;line-height:1.6}
+#forCode .ln:first-child{padding-top:34px}
+.slot{display:inline-block;min-width:150px;border:3px dashed #c9bfa8;border-radius:10px;height:1.25em;vertical-align:middle}
+.slot.filled{border-color:transparent;min-width:0;height:auto}
+.fly{position:absolute;z-index:50;font-family:Consolas,monospace;font-weight:800;border-radius:8px;padding:0 4px;transition:left .9s cubic-bezier(.5,-0.3,.4,1.3),top .9s cubic-bezier(.5,-0.3,.4,1.3);pointer-events:none}
+.cnt{display:inline-block;margin-left:10px;font-family:'Trebuchet MS',sans-serif;font-size:18px;font-weight:800;color:#fff;border-radius:999px;padding:0 10px;opacity:0;transform:scale(.4);transition:all .4s;vertical-align:middle}
+.cnt.on{opacity:1;transform:none}
+#sec .msg{margin-top:14px;font-size:24px;font-weight:700;text-align:center;opacity:0;transition:opacity .5s}
+#sec .msg.on{opacity:1}
+.legend{display:flex;gap:14px;font-size:18px;font-weight:700;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:16px;height:16px;border-radius:4px;display:inline-block}
+#pick .grid{display:grid;grid-template-columns:520px 1fr;gap:22px;height:100%}
+#tree{background:#fff;border:2px solid var(--line);border-radius:18px;width:520px;height:600px}
+#tree .tn rect{fill:#fff;stroke:#c9bfa8;stroke-width:3;transition:all .3s}
+#tree .tn text{font-size:23px;font-weight:700;fill:var(--ink)}
+#tree .tn.leaf rect{fill:var(--ink);stroke:var(--ink)}#tree .tn.leaf text{fill:#fff}
+#tree .tn.leaf text.sm{font-size:17px;font-weight:600;fill:#DDE3EA}
+#tree .tn.on rect{stroke:var(--yellow);stroke-width:6}
+#tree .tn.leaf.on rect{fill:var(--green);stroke:var(--yellow)}
+#tree .ed{stroke:#c9bfa8;stroke-width:5;fill:none;transition:all .3s}
+#tree .ed.on{stroke:var(--orange);stroke-width:8}
+#tree .el{font-size:21px;font-weight:800}
+.scard{background:#fff;border:3px solid var(--orange);border-radius:18px;padding:16px 20px;display:flex;flex-direction:column;gap:12px}
+.scard .no{font-size:18px;font-weight:800;color:var(--orange);letter-spacing:1px}
+.scard .tx{font-size:28px;font-weight:700;line-height:1.3;min-height:110px}
+.pbtns{display:flex;gap:12px}
+.pbtns button{flex:1;font-size:26px;font-weight:800;font-family:Consolas,monospace;border:3px solid var(--ink);background:#fff;color:var(--ink);border-radius:14px;padding:10px}
+.pbtns button.ok{background:var(--green);border-color:var(--green);color:#fff}
+.pbtns button.no{background:#FFD6DC;border-color:var(--red);color:var(--red);font-size:26px;letter-spacing:0}
+.pfb{font-size:21px;line-height:1.35;min-height:60px}
+.pcode{font-family:Consolas,monospace;font-size:21px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 12px;white-space:pre;line-height:1.3;display:none}
+.dots{display:flex;gap:6px}.dots i{width:16px;height:16px;border-radius:50%;background:#e2dccd;display:inline-block}.dots i.ok{background:var(--green)}.dots i.no{background:var(--red)}.dots i.cur{outline:3px solid var(--orange)}
+.pzb{position:absolute;right:6px;top:6px;bottom:auto;background:var(--ink);color:var(--yellow);font-weight:800;font-size:18px;letter-spacing:1px;border-radius:10px;padding:4px 12px;display:none;pointer-events:none}
+.pzb.on{display:block}
+#rTrk,#trk{cursor:pointer}
+#notes{position:absolute;left:0;right:0;top:92px;background:rgba(32,48,64,.95);color:#fff;font-size:17px;padding:10px 22px;display:none;z-index:99;line-height:1.35}
+#notes.on{display:block}
+#stage.non .pane{transform:translateY(var(--nh)) scale(var(--ns));transform-origin:top center}
+#foot{position:absolute;right:22px;bottom:6px;font-size:16px;color:var(--muted);font-weight:700}
+.speed{display:flex;align-items:center;gap:6px}
+.speed input{width:110px}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+ <div id="hd">
+  <div id="brand"><b>FOR · WHILE · DO WHILE</b><span>Loops Simulator</span></div>
+  <div id="tabs">
+   <button class="tab on" data-p="race"><i>1</i>Compare</button>
+   <button class="tab" data-p="sec"><i>2</i>Inside for</button>
+   <button class="tab" data-p="lab"><i>3</i>Lab</button>
+   <button class="tab" data-p="pick"><i>4</i>Which loop?</button>
+  </div>
+  <div id="algoBox"><div id="bub">First, for. Watch the robot: does it check first?</div><svg width="64" height="70" viewBox="0 0 64 70" id="algoMini"></svg></div>
+ </div>
+
+ <!-- 1 COMPARE -->
+ <section class="pane on" id="race">
+  <div class="grid">
+   <div class="left">
+    <div class="ctrl"><span class="lbl">Start</span><span class="stp"><button id="rMinus" aria-label="decrease">−</button><span class="mono" id="rStart">1</span><button id="rPlus" aria-label="increase">+</button></span><span class="lbl">Condition <span class="mono" style="color:var(--cG)">i ≤ 3</span></span></div>
+    <div id="rCards" style="display:flex;flex-direction:column;gap:8px"></div>
+   </div>
+   <div id="rTrk"><svg id="rSvg"></svg><div class="pzb" id="rPz">⏸ PAUSED</div></div>
+   <div class="right">
+    <div class="mem"><div class="box"><small>i</small><b id="rI">–</b><span class="dlt" id="rdI"></span></div><div class="box" style="border-color:var(--orange)"><small>checks</small><b id="rQ">0</b></div><div class="box" style="border-color:var(--ink)"><small>rounds</small><b id="rT">0</b></div></div>
+    <div class="screen" id="rScr" style="height:84px;padding-top:30px"><span class="cap">SCREEN</span></div>
+    <div class="lbl" style="margin-bottom:-4px">COMPARISON</div>
+    <table class="cmp"><thead><tr><th>loop</th><th>screen</th><th>checks</th><th>rounds</th></tr></thead><tbody id="rCmp"></tbody></table>
+    <div class="ctrl" style="margin-top:auto">
+     <button class="btn go" id="rRun" style="min-width:124px;justify-content:center;padding:9px 10px">▶ Run</button>
+     <button class="btn" id="rNext">Next →</button>
+     <button class="btn alt" id="rReset" aria-label="restart">↺</button>
+     <input type="range" min="1" max="5" value="3" id="spd1" aria-label="speed" style="width:56px">
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- 2 INSIDE FOR -->
+ <section class="pane" id="sec">
+  <div class="ctrl">
+   <button class="btn pur" id="sMove">① Move the parts</button>
+   <button class="btn pur" id="sCount" disabled>② How many times?</button>
+   <button class="btn alt" id="sReset">↺ Restart</button>
+   <div class="legend" style="margin-left:auto"><span><i style="background:var(--cI)"></i>start</span><span><i style="background:var(--cG)"></i>condition</span><span><i style="background:var(--cB)"></i>body</span><span><i style="background:var(--cS)"></i>step</span></div>
+  </div>
+  <div class="wrap2">
+   <div class="prog"><h3><span class="chipT" style="background:var(--orange)">FOR</span> three parts in one line</h3>
+    <div class="code" id="forCode"></div></div>
+   <div class="prog"><h3><span class="chipT" style="background:var(--teal)">WHILE</span> the same program with while</h3>
+    <div class="code" id="whCode"></div></div>
+  </div>
+  <div class="msg" id="sMsg"></div>
+ </section>
+
+ <!-- 3 LAB -->
+ <section class="pane" id="lab">
+  <div class="grid">
+   <div class="left">
+    <div class="tbtns" id="tBtns"></div>
+    <div class="code" id="lCode" style="min-height:176px"></div>
+    <div id="lCtrls" style="display:flex;flex-direction:column;gap:7px">
+     <div class="seg3" id="lType"><button data-t="for">for</button><button data-t="while" class="on">while</button><button data-t="do">do while</button></div>
+     <div class="row2"><span class="lbl" style="width:96px">Start</span><span class="stp"><button data-a="start" data-d="-1">−</button><span class="mono" id="vStart">1</span><button data-a="start" data-d="1">+</button></span></div>
+     <div class="row2"><span class="lbl" style="width:96px">Condition</span><span class="mono" style="font-size:20px;font-weight:700">i</span><select class="sel mono" id="vOp"><option>≤</option><option>&lt;</option><option>≥</option><option>&gt;</option><option>≠</option></select><span class="stp"><button data-a="lim" data-d="-1">−</button><span class="mono" id="vLim">3</span><button data-a="lim" data-d="1">+</button></span><span id="neq" class="lbl" style="display:none">not equal</span></div>
+     <div class="row2"><span class="lbl" style="width:96px">Step</span><select class="sel mono" id="vK"><option value="1">i = i + 1</option><option value="2">i = i + 2</option><option value="-1">i = i − 1</option><option value="-2">i = i − 2</option><option value="0">i = i + 0</option></select></div>
+     <div class="row2"><span class="lbl" style="width:96px">Body</span><div class="seg3" id="vBody"><button data-b="print" class="on">print i</button><button data-b="sum">total</button></div></div>
+    </div>
+    <div class="task" id="tCard" style="display:none">
+     <h3 id="tTitle">Task</h3>
+     <div class="lbl" id="tQ">What will the screen show? Write your prediction, then run.</div>
+     <input id="tIn" autocomplete="off" spellcheck="false" aria-label="prediction">
+     <div class="verdict" id="tV"></div>
+    </div>
+    <div class="ctrl" style="margin-top:auto">
+     <button class="btn go" id="lPlay" style="min-width:132px;justify-content:center">▶ Run</button>
+     <button class="btn" id="lStep">⏭ Step</button>
+     <button class="btn alt" id="lReset">↺</button>
+     <div class="speed"><input type="range" min="1" max="5" value="3" id="spd3" aria-label="speed" style="width:70px"></div>
+    </div>
+   </div>
+   <div id="trk"><svg id="lSvg"></svg><div class="pzb" id="lPz">⏸ PAUSED</div><div class="alarm" id="lAlarm"><div>INFINITE LOOP!<small>The condition never becomes false. The robot can never get out.</small></div></div></div>
+   <div class="right">
+    <div class="mem"><div class="box"><small>i</small><b id="mI">–</b><span class="dlt" id="dI"></span></div><div class="box" id="boxT" style="border-color:var(--teal)"><small>total</small><b id="mT">–</b><span class="dlt" id="dT"></span></div><div class="box" style="border-color:var(--orange)"><small>checks</small><b id="mQ">0</b></div></div>
+    <div class="screen" id="lScr" style="height:118px;padding-top:30px"><span class="cap">SCREEN</span></div>
+    <div class="lbl" style="margin-bottom:-6px">TRACE TABLE</div><div class="trw"><table class="tr"><thead><tr><th>check</th><th>i</th><th>condition</th><th>answer</th></tr></thead><tbody id="lTb"></tbody></table></div>
+   </div>
+  </div>
+ </section>
+ <!-- 4 WHICH LOOP -->
+ <section class="pane" id="pick">
+  <div class="grid">
+   <svg id="tree" viewBox="0 0 520 600"></svg>
+   <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
+    <div class="scard">
+     <div style="display:flex;align-items:center;gap:12px"><span class="no" id="pNo">CASE 1 / 8</span><span class="dots" id="pDots" style="margin-left:auto"></span></div>
+     <div class="tx" id="pTx"></div>
+     <div class="lbl">Which loop fits best?</div>
+     <div class="pbtns"><button data-a="for">for</button><button data-a="while">while</button><button data-a="do">do while</button></div>
+    </div>
+    <div class="pfb" id="pFb"></div>
+    <div class="pcode" id="pCode"></div>
+    <div class="ctrl" style="margin-top:auto;margin-bottom:22px"><button class="btn" id="pNext">Next case →</button><button class="btn alt" id="pReset">↺ Restart</button><span class="lbl" id="pScore" style="margin-left:auto"></span></div>
+   </div>
+  </div>
+ </section>
+ <div id="notes"></div>
+ <div id="foot"><a href="/en/" style="color:inherit">herkeseegitim.com</a></div>
+</div></div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+function E(p,t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e}
+/* ---------- scale ---------- */
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);$('stage').style.transform=`scale(${s})`}
+addEventListener('resize',fit);fit();
+const scale=()=>$('stage').getBoundingClientRect().width/1280;
+
+/* ---------- Algo ---------- */
+function drawAlgo(g,mood){g.innerHTML='';
+  E(g,'line',{x1:0,y1:-26,x2:0,y2:-16,stroke:'#5B3FA0','stroke-width':3});
+  E(g,'circle',{cx:0,cy:-28,r:4.5,fill:'#3FE0D0',class:'ant'});
+  E(g,'rect',{x:-19,y:-17,width:38,height:30,rx:9,fill:'#ECE7FF',stroke:'#5B3FA0','stroke-width':3});
+  E(g,'rect',{x:-14,y:-12,width:28,height:19,rx:5,fill:'#1E1B3A'});
+  const c=mood==='bad'?'#FF4D6D':'#3FE0D0';
+  if(mood==='happy'){E(g,'path',{d:'M-9,-3 q3,-4 6,0 M3,-3 q3,-4 6,0',stroke:c,'stroke-width':2.5,fill:'none','stroke-linecap':'round'})}
+  else{E(g,'circle',{cx:-6,cy:-3,r:3,fill:c});E(g,'circle',{cx:6,cy:-3,r:3,fill:c})}
+  E(g,'rect',{x:-11,y:15,width:22,height:12,rx:4,fill:'#5B3FA0'});
+  E(g,'path',{d:'M-5,27 L0,35 L5,27 Z',fill:'#FFC43D'})}
+(function(){const s=$('algoMini');const g=E(s,'g',{transform:'translate(32,38) scale(1.25)'});drawAlgo(g,'normal');s._g=g})();
+let bubT=null;
+function say(t,m){const b=$('bub');b.textContent=t;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');drawAlgo($('algoMini')._g,m||'normal')}
+
+/* ---------- engine ---------- */
+const OPS={'≤':(a,b)=>a<=b,'<':(a,b)=>a<b,'≥':(a,b)=>a>=b,'>':(a,b)=>a>b,'≠':(a,b)=>a!==b};
+const MAXT=6; // an infinite loop is shown and stopped after 6 rounds
+function isInf(sp){let i=sp.start,n=0;const f=()=>OPS[sp.op](i,sp.lim);if(sp.type==='do'){i+=sp.k;n=1}while(f()){i+=sp.k;if(++n>500)return true}return false}
+function sim(sp){const ev=[];let i=sp.start,t=0,tur=0,q=0;const out=[];const INF=isInf(sp);
+  const S=x=>Object.assign({i,t,tur,q,out:out.slice()},x);
+  ev.push(S({n:'start'}));ev.push(S({n:'init'}));
+  const body=()=>{if(sp.body==='print'){out.push(i);ev.push(S({n:'body',pr:i}))}else{const old=t;t+=i;ev.push(S({n:'body',add:i,old}))}};
+  const step=()=>{i+=sp.k;tur++;ev.push(S({n:'step'}))};
+  const gate=()=>{q++;const c=OPS[sp.op](i,sp.lim);ev.push(S({n:'gate',c}));return c};
+  if(sp.type!=='do'){for(;;){if(!gate())break;body();step();if(INF&&tur>=MAXT){gate();ev.push(S({n:'inf'}));return{ev,inf:true,out}}}}
+  else{for(;;){body();step();if(INF&&tur>=MAXT){gate();ev.push(S({n:'inf'}));return{ev,inf:true,out}}if(!gate())break}}
+  const fin=sp.body==='print'?'Done':t;out.push(fin);ev.push(S({n:'end',fin}));ev.push(S({n:'stop'}));
+  return{ev,inf:false,out}}
+
+/* ---------- texts ---------- */
+const kTxt=k=>k>=0?`i = i + ${k}`:`i = i − ${-k}`;
+function labels(sp){return{init:`i = ${sp.start}`,gate:(sp.type==='for'?'':'while ')+`i ${sp.op} ${sp.lim} ?`,body:sp.body==='print'?'print i':'total = total + i',step:kTxt(sp.k),end:sp.body==='print'?'print "Done"':'print total'}}
+function codeParts(sp){const L=[],c=`i ${sp.op} ${sp.lim}`,b=sp.body==='print'?'print i':'total = total + i',e=sp.body==='print'?'print "Done"':'print total';
+  if(sp.body==='sum')L.push([['total = 0','init']]);
+  if(sp.type==='for'){L.push([['for ','kw'],[`i = ${sp.start}`,'init'],['; ',''],[c,'gate'],['; ',''],[kTxt(sp.k),'step']]);L.push([['    '+b,'body']]);L.push([['end for','kw']]);L.push([[e,'end']])}
+  else if(sp.type==='while'){L.push([[`i = ${sp.start}`,'init']]);L.push([['while ','kw'],[c,'gate']]);L.push([['    '+b,'body']]);L.push([['    '+kTxt(sp.k),'step']]);L.push([['end while','kw']]);L.push([[e,'end']])}
+  else{L.push([[`i = ${sp.start}`,'init']]);L.push([['do','kw']]);L.push([['    '+b,'body']]);L.push([['    '+kTxt(sp.k),'step']]);L.push([['while ','kw'],[c,'gate']]);L.push([[e,'end']])}
+  return L}
+function renderCode(el,sp){el.innerHTML='';codeParts(sp).forEach(line=>{const d=document.createElement('span');d.className='ln';
+  line.forEach(([t,r])=>{const s=document.createElement('span');s.textContent=t;if(r==='kw')s.className='kw';else if(r){s.className='seg r-'+r;s.dataset.r=r}d.appendChild(s)});
+  const roles=line.map(x=>x[1]).filter(r=>r&&r!=='kw');if(roles.length===1)d.dataset.r=roles[0];el.appendChild(d)})}
+function hiCode(el,r){if(!el)return;el.querySelectorAll('.hi').forEach(x=>x.classList.remove('hi'));if(!r)return;
+  const multi=el.querySelector(`.ln .seg[data-r="${r}"]`);const ln=multi&&multi.parentNode;
+  if(ln&&ln.querySelectorAll('.seg').length>1){multi.classList.add('hi')}else if(ln){ln.classList.add('hi')}}
+
+/* ---------- track ---------- */
+const COL={init:'#1D5FAF',gate:'#E8731A',body:'#0E6B6B',step:'#5B3FA0',end:'#203040',start:'#203040',stop:'#203040'};
+const GEO={
+ while:{nodes:{start:[210,22],init:[210,78],gate:[210,160],body:[210,250],step:[210,325],end:[262,418],stop:[262,474]},
+  segs:{'start>init':[[210,22],[210,78]],'init>gate':[[210,78],[210,160]],'gate>body':[[210,160],[210,250]],'body>step':[[210,250],[210,325]],'step>gate':[[210,325],[210,378],[26,378],[26,160],[210,160]],'gate>end':[[210,160],[392,160],[392,418],[262,418]],'end>stop':[[262,418],[262,474]]},
+  lab:{yes:[196,222],no:[340,194]},ya:'end',kw:[226,372,'end while'],gb:[352,108]},
+ do:{nodes:{start:[210,22],init:[210,74],body:[210,165],step:[210,250],gate:[210,335],end:[210,432],stop:[210,478]},
+  segs:{'start>init':[[210,22],[210,74]],'init>body':[[210,74],[210,165]],'body>step':[[210,165],[210,250]],'step>gate':[[210,250],[210,335]],'gate>body':[[210,335],[26,335],[26,120],[210,120],[210,165]],'gate>end':[[210,335],[210,432]],'end>stop':[[210,432],[210,478]]},
+  lab:{yes:[36,372],no:[226,400]},ya:'start',kw:[232,130,'do'],gb:[352,300]},
+ for:{nodes:{start:[210,22],init:[210,112],gate:[210,112],step:[210,112],body:[210,228],end:[262,418],stop:[262,474]},
+  segs:{'start>init':[[210,22],[210,112]],'gate>body':[[210,112],[210,228]],'body>step':[[210,228],[210,300],[14,300],[14,112],[30,112]],'gate>end':[[210,112],[406,112],[406,418],[262,418]],'end>stop':[[262,418],[262,474]]},
+  lab:{yes:[196,176],no:[300,176]},ya:'end',kw:[226,292,'end for']}};
+function geo(type){return GEO[type]}
+function polyLen(P){let L=0;for(let k=1;k<P.length;k++)L+=Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1]);return L}
+function polyAt(P,d){for(let k=1;k<P.length;k++){const l=Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1]);if(d<=l){const f=l?d/l:0;return[P[k-1][0]+(P[k][0]-P[k-1][0])*f,P[k-1][1]+(P[k][1]-P[k-1][1])*f]}d-=l}return P[P.length-1]}
+const pts=P=>P.map(p=>p.join(',')).join(' ');
+
+const isPrint=(k,sp)=>k==='end'||(k==='body'&&sp.body==='print');
+function buildTrack(svg,sp){svg.setAttribute('viewBox','0 0 420 500');svg.innerHTML='';const G=geo(sp.type),lab=labels(sp);
+  const roads=E(svg,'g',{});for(const k in G.segs){E(roads,'polyline',{points:pts(G.segs[k]),class:'road'})}
+  for(const k in G.segs){E(roads,'polyline',{points:pts(G.segs[k]),class:'road2'})}
+  const trail=E(svg,'g',{});
+  E(svg,'text',{x:G.lab.yes[0],y:G.lab.yes[1],'text-anchor':G.ya,'font-size':26,'font-weight':800,fill:'#2E7D32'},'yes');
+  E(svg,'text',{x:G.lab.no[0],y:G.lab.no[1],'font-size':26,'font-weight':800,fill:'#C00020'},'no');
+  E(svg,'text',{x:G.kw[0],y:G.kw[1],fill:'#5B3FA0','font-size':24,'font-weight':800,'font-family':'Consolas,Courier New,monospace'},G.kw[2]);
+  const N={},C={},DK={},HX={};
+  const badge=(k,bx,by)=>{const cg=E(svg,'g',{opacity:0});E(cg,'circle',{cx:bx,cy:by,r:21,fill:COL[k]});C[k]=E(cg,'text',{x:bx,y:by+8,'text-anchor':'middle','font-size':24,'font-weight':800,fill:'#fff'},'0');C[k]._g=cg};
+  // start / end
+  for(const k of ['start','stop']){const [x,y]=G.nodes[k];const g=E(svg,'g',{class:'nd'});E(g,'rect',{x:x-62,y:y-18,width:124,height:36,rx:18,fill:'#203040'});
+    E(g,'text',{x,y:y+8,'text-anchor':'middle','font-size':22,'font-weight':800,fill:'#fff'},k==='start'?'START':'END');N[k]=g;DK[k]=[x-62-26,y]}
+  if(sp.type==='for'){const [x,y]=G.nodes.gate;const g=E(svg,'g',{class:'nd'});
+    E(g,'polygon',{points:`30,${y} 58,${y-32} 362,${y-32} 390,${y} 362,${y+32} 58,${y+32}`,fill:'#FFF4E8',stroke:'#E8731A','stroke-width':4});
+    const parts=[['for ','kw'],[lab.init,'init'],['; ',''],[`i ${sp.op} ${sp.lim}`,'gate'],['; ',''],[lab.step,'step']];
+    const fs=21,els=parts.map(([t,r])=>E(g,'text',{x:0,y:y+7,style:'white-space:pre','font-size':fs,'font-weight':800,fill:r==='kw'?'#203040':r?COL[r]:'#203040'},t));
+    const ws=els.map(e=>e.getComputedTextLength());let cx=x-ws.reduce((a,b)=>a+b,0)/2;
+    els.forEach((e,ix)=>{e.setAttribute('x',cx);const r=parts[ix][1];if(r&&r!=='kw'){const hr=E(g,'rect',{x:cx-3,y:y-15,width:ws[ix]+6,height:30,rx:6,fill:'#FFC43D',opacity:0});g.insertBefore(hr,g.firstChild.nextSibling);HX[r]=hr;badge(r,cx+ws[ix]/2,y-52)}cx+=ws[ix]});
+    N.init=N.gate=N.step=g;DK.init=DK.gate=DK.step=[60,168]}
+  for(const k of ['init','gate','body','step','end']){if(sp.type==='for'&&(k==='init'||k==='gate'||k==='step'))continue;
+    const [x,y]=G.nodes[k];const g=E(svg,'g',{class:'nd'});const t=lab[k];const fs=t.length>13?21:27;let hw;
+    if(k==='gate'){hw=118;E(g,'polygon',{points:`${x},${y-42} ${x+118},${y} ${x},${y+42} ${x-118},${y}`,fill:'#FFF4E8',stroke:COL[k],'stroke-width':4})}
+    else{const w=Math.max(170,Math.min(330,t.length*(fs*.56)+40));hw=w/2;
+      if(isPrint(k,sp)){const sk=16;E(g,'polygon',{points:`${x-hw+sk},${y-25} ${x+hw+sk},${y-25} ${x+hw-sk},${y+25} ${x-hw-sk},${y+25}`,fill:'#fff',stroke:COL[k],'stroke-width':4})}
+      else E(g,'rect',{x:x-hw,y:y-25,width:w,height:50,rx:6,fill:'#fff',stroke:COL[k],'stroke-width':4})}
+    E(g,'text',{x,y:y+fs*.35,'text-anchor':'middle','font-size':fs,'font-weight':800,fill:COL[k]},t);
+    N[k]=g;DK[k]=[x-hw-(isPrint(k,sp)?40:26),y];
+    if(k!=='end'){if(k==='gate')badge(k,G.gb[0],G.gb[1]);else badge(k,x+hw+22,y-24)}}
+  const pop=E(svg,'g',{});
+  const rob=E(svg,'g',{});const rg=E(rob,'g',{transform:'scale(1.05)'});drawAlgo(rg,'normal');
+  const p0=DK.start;rob.setAttribute('transform',`translate(${p0[0]},${p0[1]})`);
+  return{svg,N,C,DK,HX,rob,rg,trail,pop,G,pos:p0.slice()}}
+
+/* ---------- runner ---------- */
+class Runner{
+ constructor(o){Object.assign(this,o);this.speed=3;this.reset()}
+ reset(){this.stop();this.sp=this.getSpec();const r=sim(this.sp);this.ev=r.ev;this.inf=r.inf;this.k=0;this.cur='start';this.counts={init:0,gate:0,body:0,step:0};
+  this.T=buildTrack(this.svg,this.sp);if(this.code)renderCode(this.code,this.sp);this.ui('reset');this.done=false}
+ stop(){this.playing=false;this.frozen=false;cancelAnimationFrame(this.raf);cancelAnimationFrame(this.raf2);this.busy=false;this.pendingDone=null;this.pz(false)}
+ pause(){this.playing=false;if(this.busy||(!this.done&&this.k>0)){this.frozen=true;this.pz(true)}}
+ pz(on){if(this.pzEl)this.pzEl.classList.toggle('on',!!on)}
+ wait(ms,cb){let el=0,last=performance.now();const f=now=>{if(!this.frozen)el+=Math.min(100,now-last);last=now;if(el>=ms)cb();else this.raf2=requestAnimationFrame(f)};this.raf2=requestAnimationFrame(f)}
+ dur(L){return L/(120+this.speed*this.speed*45)*1000}
+ travel(to,cb){const key=this.cur+'>'+to;const S=this.T.G.segs[key];const D=this.T.DK[to];
+  if(!S){return this.anim([this.T.pos,D],cb)}
+  this.anim([this.T.pos,...S,D],cb)}
+ anim(P,cb){const L=polyLen(P),D=Math.max(120,this.dur(L));let el=0,last=performance.now();
+  const f=now=>{if(!this.frozen)el+=Math.min(100,now-last);last=now;const u=Math.min(1,el/D);const e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;const [x,y]=polyAt(P,e*L);this.T.pos=[x,y];this.T.rob.setAttribute('transform',`translate(${x},${y})`);
+   if(u<1)this.raf=requestAnimationFrame(f);else{cb()}};
+  this.raf=requestAnimationFrame(f)}
+ bump(n){if(!(n in this.counts))return;this.counts[n]++;const c=this.T.C[n];c.textContent='×'+this.counts[n];c._g.setAttribute('opacity',1)}
+ flash(n){const g=this.T.N[n];if(!g)return;g.classList.remove('flash');void g.getBBox();g.classList.add('flash')}
+ stepOne(){if(this.done)return;this.playing=false;this.pendingDone=null;if(this.busy){this.frozen=false;this.pz(false);return}this.frozen=false;this.pz(false);this.stepOnce()}
+ stepOnce(done){if(this.done)return;if(this.busy){if(done)this.pendingDone=done;return}if(this.k>=this.ev.length)return;this.busy=true;const e=this.ev[this.k++];
+  if(e.n==='inf'){this.doAct(e);this.busy=false;this.finish(true);return}
+  if(this.code)hiCode(this.code,e.n);
+  this.travel(e.n,()=>{this.cur=e.n;this.doAct(e);const wait=Math.max(120,1000-this.speed*170);
+   this.wait(wait,()=>{this.busy=false;if(this.k>=this.ev.length){this.finish(false);return}const d=this.pendingDone||done;this.pendingDone=null;if(d)d()})})}
+ doAct(e){const n=e.n;
+  if(n==='gate'){this.bump('gate');const poly=this.T.N.gate.querySelector('polygon');poly.setAttribute('fill',e.c?'#D8F3DC':'#FFD6DC');
+    setTimeout(()=>poly.setAttribute('fill','#FFF4E8'),700);this.badge(e.c?'YES':'NO',e.c?'#2E7D32':'#C00020')}
+  else if(n in this.counts){this.bump(n);this.flash(n)}
+  if(this.T.HX&&this.T.HX.init){Object.values(this.T.HX).forEach(r=>r.setAttribute('opacity',0));const h=this.T.HX[n];if(h)h.setAttribute('opacity',.45)}
+  if(n==='end'||n==='start')this.flash(n);
+  if(n==='stop'){this.flash('stop');drawAlgo(this.T.rg,'happy')}
+  if(n==='inf'){drawAlgo(this.T.rg,'bad')}
+  this.ui(n,e)}
+ badge(t,c){const G=this.T.G,L=t==='YES'?G.lab.yes:G.lab.no;const al=t==='YES'?G.ya:'start';const x=al==='end'?L[0]-30:L[0]+32,y=L[1]-8;const g=E(this.T.pop,'g',{});E(g,'rect',{x:x-56,y:y-19,width:112,height:38,rx:10,fill:c});E(g,'text',{x,y:y+9,'text-anchor':'middle','font-size':26,'font-weight':800,fill:'#fff'},t);
+  g.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none',offset:.2},{opacity:1,offset:.75},{opacity:0}],{duration:1100});setTimeout(()=>g.remove(),1100)}
+ play(){if(this.done||(this.k>=this.ev.length&&!this.busy))this.reset();this.frozen=false;this.pz(false);this.playing=true;const go=()=>{if(!this.playing)return;if(this.k>=this.ev.length){this.playing=false;return}this.stepOnce(go)};if(this.busy)this.pendingDone=go;else go()}
+ finish(inf){if(this.done)return;this.done=true;this.playing=false;if(this.code)hiCode(this.code,inf?'gate':'end');this.ui(inf?'inf':'fin')}
+}
+
+/* ---------- 1: COMPARE (one at a time) ---------- */
+const RT=[['for','FOR'],['while','WHILE'],['do','DO WHILE']];
+let rStart=1,ai=0;const RES=[null,null,null];
+const rSpec=t=>({type:t,start:rStart,op:'≤',lim:3,k:1,body:'print'});
+(function(){const box=$('rCards');RT.forEach(([t,lab],ix)=>{const d=document.createElement('div');d.className='pcard';d.dataset.ix=ix;
+  d.innerHTML=`<div class="hd"><span class="chipT" style="background:var(--ink)">${lab}</span><span class="ok"></span></div><div class="code"></div>`;
+  d.onclick=()=>{if(RR.busy)return;rSel(ix)};box.appendChild(d)})})();
+function rCards(){document.querySelectorAll('.pcard').forEach((d,ix)=>{d.classList.toggle('on',ix===ai);renderCode(d.querySelector('.code'),rSpec(RT[ix][0]));d.querySelector('.ok').textContent=RES[ix]?'✓ ran':''})}
+function rTable(){const tb=$('rCmp');tb.innerHTML='';const q0=RES.find(Boolean);
+  RT.forEach(([t,lab],ix)=>{const r=RES[ix];const tr=document.createElement('tr');if(ix===ai)tr.className='on';
+   if(!r){tr.innerHTML=`<td>${lab}</td><td class="e" style="color:#b9b2a2">?</td><td style="color:#b9b2a2">?</td><td style="color:#b9b2a2">?</td>`}
+   else{const others=RES.filter(Boolean);const dq=others.some(o=>o.q!==r.q),de=others.some(o=>o.out!==r.out),dt=others.some(o=>o.tur!==r.tur);
+    tr.innerHTML=`<td>${lab}</td><td class="e${de?' dif':''}">${r.out}</td><td class="${dq?'dif':''}">${r.q}</td><td class="${dt?'dif':''}">${r.tur}</td>`}
+   tb.appendChild(tr)})}
+const RR=new Runner({svg:$('rSvg'),code:null,pzEl:$('rPz'),getSpec:()=>rSpec(RT[ai][0]),
+ ui(n,e){const scr=$('rScr');
+  if(n==='reset'){scr.innerHTML='<span class="cap">SCREEN</span>';$('rI').textContent='–';$('rQ').textContent=0;$('rT').textContent=0;$('rRun').textContent='▶ Run';return}
+  if(e){$('rQ').textContent=e.q;$('rT').textContent=e.tur}
+  if(n==='init'){flipBox('rI',e.i);say(RT[ai][0]==='do'?'do while: I go in without checking!':`Start: i = ${e.i}.`,'normal')}
+  if(n==='gate')say(e.c?`${e.i} ≤ 3 ? Yes, ${RT[ai][0]==='do'?'back to the top':'so I go in'}!`:`${e.i} ≤ 3 ? No. I am leaving the loop.`,e.c?'normal':'think');
+  if(n==='body'&&e.pr!=null){const o=document.createElement('span');o.className='o';o.textContent=e.pr;scr.appendChild(o)}
+  if(n==='step')flipBox('rI',e.i,'rdI','+1');
+  if(n==='end'){const o=document.createElement('span');o.className='o b';o.textContent='Done';scr.appendChild(o)}
+  if(n==='fin'){const L=this.ev[this.ev.length-1];RES[ai]={out:L.out.join(' '),q:L.q,tur:L.tur};$('rRun').textContent='▶ Again';rCards();rTable();rTalk()}}});
+function rTalk(){const n=RES.filter(Boolean).length;const r=RES[ai];
+  if(n<3){const nx=RT[RES.findIndex(x=>!x)][1].toLowerCase();say(`${RT[ai][1].toLowerCase()}: ${r.q} checks, ${r.tur} rounds. Next, ${nx}: how many checks?`,'happy');return}
+  if(rStart>3)say(`for and while never went in. do while printed ${rStart}! It acted first, then checked.`,'wow');
+  else say('The screens match, but the checks do not. Why does do while check one time less?','think')}
+function rSel(ix){RR.stop();ai=ix;RR.code=document.querySelectorAll('.pcard .code')[ix];rCards();RR.code=document.querySelectorAll('.pcard .code')[ix];RR.reset();rTable()}
+function rSet(v){rStart=Math.max(0,Math.min(6,v));$('rStart').textContent=rStart;RES.fill(null);rSel(0);
+  say(rStart>3?`Start ${rStart}, condition i ≤ 3. Which loop goes in? Predict!`:'Start with for. Watch the robot: does it check first?','think')}
+$('rMinus').onclick=()=>rSet(rStart-1);$('rPlus').onclick=()=>rSet(rStart+1);
+$('rRun').onclick=()=>{RR.speed=+$('spd1').value;if(RR.playing){RR.pause();$('rRun').textContent='▶ Resume';return}if(RR.done)RR.reset();RR.play();$('rRun').textContent='⏸ Pause'};
+$('rNext').onclick=()=>{rSel((ai+1)%3);say(`Now ${RT[ai][1].toLowerCase()}. Predict first: what will it do first?`,'think')};
+$('rReset').onclick=()=>rSet(rStart);
+$('spd1').oninput=()=>RR.speed=+$('spd1').value;
+
+/* ---------- 2: INSIDE FOR ---------- */
+function secBuild(){if(typeof ST!=='undefined'){ST.forEach(clearTimeout);ST=[]}const f=$('forCode'),w=$('whCode');
+  f.innerHTML='<span class="ln"><span class="kw">for </span><span class="seg r-init" id="pI">i = 1</span>; <span class="seg r-gate" id="pG">i ≤ 3</span>; <span class="seg r-step" id="pS">i = i + 1</span></span><span class="ln r-body">    print i<span class="cnt" style="background:var(--cB)" data-c="3">×3</span></span><span class="ln kw">end for</span><span class="ln r-end">print "Done"<span class="cnt" style="background:var(--cE)" data-c="1">×1</span></span>';
+  w.innerHTML='<span class="ln"><span class="slot" id="sI"></span><span class="cnt" style="background:var(--cI)">×1</span></span><span class="ln"><span class="kw">while </span><span class="slot" id="sG"></span><span class="cnt" style="background:var(--cG)">×4</span></span><span class="ln r-body">    print i<span class="cnt" style="background:var(--cB)">×3</span></span><span class="ln">    <span class="slot" id="sS"></span><span class="cnt" style="background:var(--cS)">×3</span></span><span class="ln kw">end while</span><span class="ln r-end">print "Done"<span class="cnt" style="background:var(--cE)">×1</span></span>';
+  const fl=$('forCode').querySelector('.ln');
+  // counter badges on the for line
+  [['pI','×1','cI'],['pG','×4','cG'],['pS','×3','cS']].forEach(([id,t,c])=>{const s=document.createElement('span');s.className='cnt';s.style.background=`var(--${c})`;s.style.marginLeft='4px';s.textContent=t;s.style.position='absolute';s.dataset.for=id;$('sec').appendChild(s)});
+  $('sMsg').classList.remove('on');$('sMsg').innerHTML='';$('sMove').disabled=false;$('sCount').disabled=true;
+  document.querySelectorAll('#sec .fly').forEach(x=>x.remove())}
+function stageRect(el){const r=el.getBoundingClientRect(),s=$('sec').getBoundingClientRect(),k=scale();return{x:(r.left-s.left)/k,y:(r.top-s.top)/k,w:r.width/k,h:r.height/k}}
+let ST=[];
+$('sMove').onclick=()=>{$('sMove').disabled=true;ST.forEach(clearTimeout);ST=[];const pairs=[['pI','sI','#1D5FAF'],['pG','sG','#E8731A'],['pS','sS','#5B3FA0']];
+  say('The three parts move: start to the top, condition to while, step to the end of the body.','wow');
+  pairs.forEach(([a,b,c],ix)=>{ST.push(setTimeout(()=>{const A=$(a),B=$(b);const ra=stageRect(A);const f=document.createElement('span');f.className='fly';f.textContent=A.textContent;f.style.color=c;f.style.fontSize='27px';
+    f.style.left=ra.x+'px';f.style.top=ra.y+'px';f.style.background='#FFF1C9';$('sec').appendChild(f);
+    requestAnimationFrame(()=>{const rb=stageRect(B);f.style.left=rb.x+'px';f.style.top=(rb.y+(rb.h-ra.h)/2)+'px'});
+    setTimeout(()=>{B.className='seg r-'+(b==='sI'?'init':b==='sG'?'gate':'step');B.textContent=A.textContent;B.classList.add('filled');f.remove();if(ix===2){$('sCount').disabled=false;
+      $('sMsg').innerHTML='The same program! <span style="color:var(--orange)">for</span> puts the three parts of while <u>in one line</u>.';$('sMsg').classList.add('on')}},1000)},ix*700))})};
+$('sCount').onclick=()=>{$('sCount').disabled=true;document.querySelectorAll('#sec .cnt').forEach((c,ix)=>{
+  if(c.dataset.for){const r=stageRect($(c.dataset.for));c.style.left=(r.x+r.w/2-18)+'px';c.style.top=(r.y-30)+'px'}
+  setTimeout(()=>c.classList.add('on'),ix*90)});
+  $('sMsg').innerHTML='Start runs <b style="color:var(--cI)">1</b> time. Condition <b style="color:var(--cG)">4</b> times: 3 yes + 1 no. Body and step <b style="color:var(--cB)">3</b> times.';
+  say('In for and while, the condition is checked one more time than the rounds: the last answer is no!','happy')};
+$('sReset').onclick=()=>{document.querySelectorAll('#sec .cnt[data-for]').forEach(x=>x.remove());secBuild();say('The for line has three parts. Look at the colours.','think')};
+
+/* ---------- 3: LAB ---------- */
+const LS={type:'while',start:1,op:'≤',lim:3,k:1,body:'print'};
+const TASKS=[
+ {t:'for',s:1,op:'≤',l:5,k:2,b:'print',q:'What will the screen show?'},
+ {t:'while',s:1,op:'<',l:3,k:1,b:'print',q:'Careful: the < sign. What will the screen show?'},
+ {t:'do',s:10,op:'≤',l:3,k:1,b:'print',q:'It starts with i = 10. What will the screen show?'},
+ {t:'while',s:5,op:'≤',l:3,k:1,b:'print',q:'The same question with while. What will the screen show?'},
+ {t:'for',s:5,op:'≥',l:1,k:-2,b:'print',q:'Counting down. What will the screen show?'},
+ {t:'for',s:1,op:'≤',l:4,k:1,b:'sum',q:'The last line prints the total. What is it?'},
+ {t:'while',s:1,op:'≠',l:6,k:2,b:'print',q:'≠ means not equal. What will the screen show?'}];
+let task=-1;
+(function(){const b=$('tBtns');const f=document.createElement('button');f.className='tb free on';f.textContent='Free';f.onclick=()=>setTask(-1);b.appendChild(f);
+  TASKS.forEach((T,ix)=>{const x=document.createElement('button');x.className='tb';x.textContent=ix+1;x.title='Task '+(ix+1);x.onclick=()=>setTask(ix);b.appendChild(x)})})();
+function lSync(){$('neq').style.display=LS.op==='≠'?'inline':'none';$('vStart').textContent=LS.start;$('vLim').textContent=LS.lim;$('vOp').value=LS.op;$('vK').value=String(LS.k);
+  document.querySelectorAll('#lType button').forEach(x=>x.classList.toggle('on',x.dataset.t===LS.type));
+  document.querySelectorAll('#vBody button').forEach(x=>x.classList.toggle('on',x.dataset.b===LS.body));
+  $('boxT').style.opacity=LS.body==='sum'?1:.35}
+function setTask(ix){task=ix;document.querySelectorAll('#tBtns .tb').forEach((x,k)=>x.classList.toggle('on',k===ix+1));
+  if(ix<0){$('tCard').style.display='none';$('lCtrls').classList.remove('dim');$('lCtrls').style.display='flex';say('Free lab. You build the loop, you run the robot.','normal')}
+  else{const T=TASKS[ix];Object.assign(LS,{type:T.t,start:T.s,op:T.op,lim:T.l,k:T.k,body:T.b});$('lCtrls').style.display='none';$('tCard').style.display='flex';
+   $('tTitle').textContent='Task '+(ix+1);$('tQ').textContent=T.q+' Write your prediction, then run.';$('tIn').value='';$('tV').textContent='';
+   say('Predict first! Then run the robot.','think')}
+  lSync();LR.reset()}
+document.querySelectorAll('#lType button').forEach(b=>b.onclick=()=>{LS.type=b.dataset.t;lSync();LR.reset()});
+document.querySelectorAll('#vBody button').forEach(b=>b.onclick=()=>{LS.body=b.dataset.b;lSync();LR.reset()});
+document.querySelectorAll('#lCtrls .stp button').forEach(b=>b.onclick=()=>{const a=b.dataset.a;LS[a]=Math.max(0,Math.min(10,LS[a]+(+b.dataset.d)));lSync();LR.reset()});
+$('vOp').onchange=()=>{LS.op=$('vOp').value;lSync();LR.reset()};$('vK').onchange=()=>{LS.k=+$('vK').value;LR.reset()};
+function flipBox(id,v,dId,dt){const b=$(id);if(b.textContent===String(v))return;b.textContent=v;b.classList.remove('flip');void b.offsetWidth;b.classList.add('flip');
+  if(dId&&dt){const d=$(dId);d.textContent=dt;d.classList.remove('go');void d.offsetWidth;d.classList.add('go')}}
+const LR=new Runner({svg:$('lSvg'),code:$('lCode'),pzEl:$('lPz'),getSpec:()=>Object.assign({},LS),
+ ui(n,e){const scr=$('lScr'),tb=$('lTb');
+  if(n==='reset'){scr.innerHTML='<span class="cap">SCREEN</span>';tb.innerHTML='';$('mI').textContent='–';$('mT').textContent=LS.body==='sum'?'–':'·';$('mQ').textContent=0;$('lAlarm').classList.remove('on');$('trk').classList.remove('shake');
+    $('lPlay').textContent='▶ Run';return}
+  if(n==='init'){flipBox('mI',e.i);if(LS.body==='sum')flipBox('mT',0);say(LS.type==='for'?'The first part of the for line: i = '+e.i+'. It runs only once.':LS.type==='do'?'do while: I go in without checking!':'Start: i = '+e.i+'.','normal')}
+  if(n==='gate'){$('mQ').textContent=e.q;const tr=document.createElement('tr');tr.className=e.c?'y':'n';tr.innerHTML=`<td>${e.q}</td><td>${e.i}</td><td class="mono">${e.i} ${LS.op} ${LS.lim}</td><td>${e.c?'yes':'no'}</td>`;tb.appendChild(tr);const W=tb.closest('.trw');W.scrollTop=W.scrollHeight;
+    const opw=LS.op==='≠'?' (not equal)':'';say(e.c?`${e.i} ${LS.op} ${LS.lim}${opw} ? Yes, ${LS.type==='do'?'back to the top':'so I go in'}!`:`${e.i} ${LS.op} ${LS.lim} ? No. I am leaving the loop.`,e.c?'normal':'think')}
+  if(n==='body'){if(e.pr!=null){const o=document.createElement('span');o.className='o';o.textContent=e.pr;scr.appendChild(o)}else{flipBox('mT',e.t,'dT','+'+e.add)}}
+  if(n==='step'){flipBox('mI',e.i,'dI',(LS.k>=0?'+':'−')+Math.abs(LS.k))}
+  if(n==='end'){const o=document.createElement('span');o.className='o b';o.textContent=e.fin;scr.appendChild(o)}
+  if(n==='inf'){$('lAlarm').classList.add('on');$('trk').classList.add('shake');say(`${MAXT} rounds and the condition is still true. It will always stay true. This loop never ends!`,'bad')}
+  if(n==='fin'||n==='inf'){$('lPlay').textContent='▶ Again';LR.playing=false;judge(n==='inf');if(n==='fin'&&task<0){const c=this.counts;say(`Done! The condition was checked ${c.gate} times, the body ran ${c.body} times.`,'happy')}
+  if(n==='inf'&&task<0){say(`${MAXT} rounds and the condition is still true. It will always stay true. This loop never ends!`,'bad')}}}});
+function norm(s){return s.toLowerCase().replace(/−/g,'-').replace(/[^0-9\-a-z ]/g,' ').split(/\s+/).filter(Boolean)}
+const NEG=/^(never|not|no|doesn|doesnt|dont|won|cannot|cant)$/;function negd(g,re){return g.some((w,i)=>re.test(w)&&((i>0&&NEG.test(g[i-1]))||(i>1&&NEG.test(g[i-2]))))}function unneg(g,re){return g.some((w,i)=>re.test(w)&&!((i>0&&NEG.test(g[i-1]))||(i>1&&NEG.test(g[i-2]))))}
+function judge(inf){if(task<0)return;const want=LR.ev[LR.ev.length-1];const g=norm($('tIn').value);const gn=g.filter(w=>/^-?\d+$/.test(w));let ok;
+  if(inf){const ST=/^(stop|stops|stopped|end|ends|ended|finish|finishes|halt|halts)$/,RN=/^(run|runs|start|starts)$/;ok=(g.some(w=>/^(infinite|endless|forever|never|nonstop|keeps|going)$/.test(w))||g.some(w=>/^(infinite|endless|forever)/.test(w))||negd(g,ST))&&!unneg(g,ST)&&!negd(g,RN)&&!g.includes('until')}
+  else{const nums=want.out.filter(x=>x!=='Done').map(String);
+   if(LR.sp.body==='sum')ok=gn.length>0&&gn[gn.length-1]===nums[nums.length-1];
+   else if(nums.length===0)ok=gn.length===0&&(g.some(w=>/^(nothing|none|done|only|just|empty|zero|never|doesn|doesnt|skip|skips|skipped)$/.test(w))||(g.some(w=>/^(not|no|won|doesnt|dont)$/.test(w))&&g.some(w=>/^(run|runs|print|prints|show|shows|go|goes|in|numbers|output|anything)$/.test(w))));
+   else ok=gn.join(' ')===nums.join(' ')}
+  const shown=inf?'infinite loop':want.out.join(' ');
+  $('tV').innerHTML=ok?`<span style="color:var(--green)">You got it! Screen: ${shown}</span>`:`<span style="color:var(--red)">Not this time. Screen: ${shown}. Look at the trace table: where did you go a different way?</span>`;
+  if(ok)document.querySelectorAll('#tBtns .tb')[task+1].classList.add('done');
+  say(ok?'Your prediction was right!':'Not yet. Look at the trace table.',ok?'happy':'think')}
+function needGuess(){if(task>=0&&LR.k===0&&!$('tIn').value.trim()){const i=$('tIn');i.classList.remove('shake');void i.offsetWidth;i.classList.add('shake');say('Predict first! Write your prediction in the box.','think');return true}return false}
+$('lPlay').onclick=()=>{LR.speed=+$('spd3').value;if(LR.playing){LR.pause();$('lPlay').textContent='▶ Resume';return}
+  if(needGuess())return;if(LR.done)LR.reset();LR.play();$('lPlay').textContent='⏸ Pause'};
+$('lStep').onclick=()=>{LR.speed=+$('spd3').value;if(needGuess())return;if(LR.done)LR.reset();$('lPlay').textContent='▶ Resume';LR.stepOne()};
+$('trk').addEventListener('click',()=>$('lPlay').click());
+$('rTrk').addEventListener('click',()=>$('rRun').click());
+$('lReset').onclick=()=>LR.reset();$('spd3').oninput=()=>LR.speed=+$('spd3').value;
+$('tIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('tIn').blur();$('lPlay').click()}});
+
+/* ---------- 4: WHICH LOOP ---------- */
+const SC=[
+ {t:"Print the numbers from 1 to 10.",a:'for',why:'You know from the start how many rounds: 10. When the number of rounds is known, use for.',code:'for i = 1; i ≤ 10; i = i + 1\n    print i\nend for'},
+ {t:'Ask the user for a password. Keep asking until the right password is entered.',a:'do',why:'You do not know how many times you will ask. But you must ask at least once: ask first, then check. That is do while.',code:'do\n    read password\nwhile password ≠ 1234'},
+ {t:"Add 1 + 2 + 3 + … and stop when the total goes over 300.",a:'while',why:'You do not know in advance how many numbers you will add, so it is not for. The loop is about the total, so check the total before each addition. while fits best; do while would also work here because the total starts at 0.',code:'while total ≤ 300\n    n = n + 1\n    total = total + n\nend while'},
+ {t:'Read the marks of the 24 students in the class, one by one.',a:'for',why:'The number of students is known: 24 rounds. When the number of rounds is known, use for.',code:'for i = 1; i ≤ 24; i = i + 1\n    read mark\nend for'},
+ {t:'Roll a die. Keep rolling until you get a 6.',a:'do',why:'You do not know how many rolls it will take. You cannot know if you got a 6 before you roll at least once. That is do while.',code:'do\n    die = random(1, 6)\nwhile die ≠ 6'},
+ {t:"A money box has some coins in it. Spend 5 coins a day. Stop when fewer than 5 coins are left. The box may also be empty.",a:'while',why:'You do not know how many days it will last. If the box is empty, you should not spend even one day: check first. That is while.',code:'while coins ≥ 5\n    coins = coins − 5\n    days = days + 1\nend while'},
+ {t:"Print the first 10 multiples of 7: 7, 14, 21, …, 70.",a:'for',why:'10 multiples are asked for: the number of rounds is known. That is for.',code:'for i = 1; i ≤ 10; i = i + 1\n    print 7 × i\nend for'},
+ {t:'In a game, show the menu. Show it again until the player chooses "Exit".',a:'do',why:'The menu must appear at least once, and you do not know how many times it will be shown. Show first, then ask: do while.',code:'do\n    print menu\n    read choice\nwhile choice ≠ "Exit"'}];
+let pi=0,pAns=[];
+function treeBuild(){const t=$('tree');t.innerHTML='';
+  const ed=(id,d)=>E(t,'path',{d,class:'ed',id});
+  ed('e1','M260,128 L260,160 L100,160 L100,250');ed('e2','M260,128 L260,160 L360,160 L360,234');ed('e3','M360,356 L360,400 L250,400 L250,455');ed('e4','M360,356 L360,400 L440,400 L440,455');
+  const lb=(x,y,c,tx)=>E(t,'text',{x,y,class:'el',fill:c,'text-anchor':'middle'},tx);
+  lb(170,150,'#2E7D32','yes');lb(320,150,'#C00020','no');lb(290,392,'#2E7D32','yes');lb(415,392,'#C00020','no');
+  const box=(id,x,y,w,h,lines,leaf,sub)=>{const g=E(t,'g',{class:'tn'+(leaf?' leaf':''),id});E(g,'rect',{x:x-w/2,y:y-h/2,width:w,height:h,rx:16});
+    const off=leaf?-10:0;lines.forEach((l,k)=>{const tx=E(g,'text',{x,y:y-((lines.length-1)*14)+k*28+8+off,'text-anchor':'middle'},l);if(leaf){tx.setAttribute('font-family','Consolas,Courier New,monospace');tx.style.fontSize='28px'}});
+    if(sub)E(g,'text',{x,y:y+h/2-14,'text-anchor':'middle',class:'sm'},sub);return g};
+  E(t,'text',{x:260,y:30,'text-anchor':'middle','font-size':22,'font-weight':800,fill:'#5d6672'},'DECISION TREE');
+  box('n1',260,88,400,80,['Do you know the number','of rounds in advance?']);
+  box('lf',100,300,170,100,['for'],true,'rounds known');
+  box('n2',360,295,300,122,['Must it run','at least once?','(act first, check later)']);
+  box('ld',250,505,190,100,['do while'],true,'at least once');
+  box('lw',440,505,150,100,['while'],true,'may run 0 times')}
+function treePath(a){const on={for:['n1','e1','lf'],do:['n1','e2','n2','e3','ld'],while:['n1','e2','n2','e4','lw']}[a];
+  document.querySelectorAll('#tree .on').forEach(x=>x.classList.remove('on'));on.forEach((id,k)=>setTimeout(()=>$(id).classList.add('on'),k*220))}
+function pDots(){$('pDots').innerHTML=SC.map((_,k)=>`<i class="${pAns[k]===true?'ok':pAns[k]===false?'no':''}${k===pi?' cur':''}"></i>`).join('');
+  const done=pAns.filter(x=>x!=null).length,ok=pAns.filter(x=>x===true).length;$('pScore').textContent=done?`Correct: ${ok} / ${done}`:''}
+function pShow(){const c=SC[pi];$('pNo').textContent=`CASE ${pi+1} / ${SC.length}`;$('pTx').textContent=c.t;$('pFb').innerHTML='';$('pCode').style.display='none';
+  document.querySelectorAll('.pbtns button').forEach(b=>{b.className='';b.disabled=false});document.querySelectorAll('#tree .on').forEach(x=>x.classList.remove('on'));
+  pDots();$('pNext').disabled=true;say('Think first: do you know how many rounds?','think')}
+document.querySelectorAll('.pbtns button').forEach(b=>b.onclick=()=>{if(b.disabled)return;const c=SC[pi],ok=b.dataset.a===c.a;
+  document.querySelectorAll('.pbtns button').forEach(x=>{x.disabled=true;if(x.dataset.a===c.a)x.className='ok'});if(!ok)b.className='no';
+  if(pAns[pi]==null)pAns[pi]=ok;treePath(c.a);
+  const nm={for:'for',while:'while',do:'do while'}[c.a];
+  $('pFb').innerHTML=(ok?'<b style="color:var(--green)">You got it!</b> ':'<b style="color:var(--red)">Not yet.</b> The best fit is <b>'+nm+'</b>. ')+c.why;
+  $('pCode').textContent=c.code;$('pCode').style.display='block';$('pNext').disabled=false;pDots();
+  say(ok?'Follow the path on the decision tree: the orange line.':'Follow the orange path on the tree. At which question did you go the other way?',ok?'happy':'think')});
+$('pNext').onclick=()=>{if(pi<SC.length-1){pi++;pShow()}else{const okc=pAns.filter(x=>x===true).length;say(`Done! You got ${okc} of ${SC.length} cases.`,'happy');
+  $('pFb').innerHTML='<b>Rule:</b> Number of rounds known → <b>for</b>. Not known and must run at least once → <b>do while</b>. Not known and may not run at all → <b>while</b>.';$('pCode').style.display='none';$('pNext').disabled=true}};
+$('pReset').onclick=()=>{pi=0;pAns=[];pShow()};
+treeBuild();
+
+/* ---------- tabs, keys, notes ---------- */
+const NOTES={race:'<b>Compare.</b> The loops run one at a time on one track; when each one ends, its result goes into the table. Before each run, ask: "Will it check first or act first? How many times will it check?" Start 1: all three screens match, but the checks differ (red). Then set the start to 5 and ask which loops will go in. Key idea: while and for check first, do while acts first. Keys: Space run, → next loop.',
+ sec:'<b>Inside for.</b> ① The three coloured parts fly to their places in the while program. Ask: "Why did the step move to the end of the body?" ② Run counts: start 1, condition 4, body and step 3. A common test question is "how many times is the condition checked?": in for and while it is rounds + 1 (the last answer is no), in do while it equals the rounds.',
+ lab:'<b>Lab.</b> Free mode: change the type, start, condition, step and body. Tasks 1–7: predict first (type the class prediction in the box), then run; Enter also runs. → one step. In an infinite loop the robot stops after 6 rounds and an alarm appears. Answers are only in the teacher window (P).'};
+NOTES.pick='<b>Which loop?</b> First read the decision tree together: 1) Do you know the number of rounds in advance? 2) Must it run at least once? Then 8 cases: the class says for / while / do while, you choose; the orange path shows why. Note: every loop can also be written with the other two; the question here is which fits best.';
+const ANS='Which loop? answers: 1 for · 2 do while · 3 while · 4 for · 5 do while · 6 while · 7 for · 8 do while. Compare at start 5: for and while never go in, do while prints 5 once. Task answers: 1) 1 3 5 · 2) 1 2 · 3) 10 · 4) no numbers, only Done · 5) 5 3 1 · 6) 10 · 7) infinite loop (1, 3, 5, 7…; i is never 6). Compare: start 0 → 0 1 2 3 (for/while 5 checks, do while 4); 1 → 1 2 3 (4 / 3); 4–6 → for/while only Done, do while prints the start number once.';
+let PW=null;function teacherWin(){try{PW=window.open('','loops_teacher','width=620,height=640');if(!PW)return;PW.document.title='Teacher notes';PW.document.body.style.cssText='font:17px Trebuchet MS,Arial;padding:16px;line-height:1.45;color:#203040';PW.document.body.innerHTML='<h2>Loops Simulator · teacher</h2><p>'+NOTES.race+'</p><p>'+NOTES.sec+'</p><p>'+NOTES.lab+'</p><p>'+NOTES.pick+'</p><p style="background:#FFF1C9;padding:8px;border-radius:8px">'+ANS+'</p><p>Keys: 1/2/3/4 tabs · Space run · → one step (Lab) / next loop (Compare) · R restart · N notes strip · P this window</p>'}catch(err){}}
+let curP='race';
+function showP(p){curP=p;document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('on',x.id===p));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.p===p));
+  RR.pause();LR.pause();if(!RR.done)$('rRun').textContent=RR.k?'▶ Resume':'▶ Run';if(!LR.done)$('lPlay').textContent=LR.k?'▶ Resume':'▶ Run';
+  $('notes').innerHTML=NOTES[p];
+  if(p==='race')say('Start with for. Watch the robot: does it check first?','think');
+  if(p==='sec'){say('The for line has three parts. Look at the colours.','think')}
+  if(p==='pick')pShow();
+  if(p==='lab'&&task<0)say('Free lab. You build the loop, you run the robot.','normal')}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>showP(t.dataset.p));
+document.querySelectorAll('input[type=range],select').forEach(x=>x.addEventListener('change',()=>x.blur()));
+$('tIn').addEventListener('keydown',e=>{if(e.key==='Escape')$('tIn').blur()});
+document.addEventListener('keydown',e=>{if(e.target.id==='tIn')return;if(e.target.tagName==='SELECT'&&!['1','2','3','n','N','p','P'].includes(e.key))return;
+  if(e.key==='1')showP('race');else if(e.key==='2')showP('sec');else if(e.key==='3')showP('lab');else if(e.key==='4')showP('pick');
+  else if(e.key.toLowerCase()==='n'){$('notes').classList.toggle('on');fitNotes()}
+  else if(e.key.toLowerCase()==='p')teacherWin();
+  else if(e.key===' '){e.preventDefault();if(curP==='race')$('rRun').click();else if(curP==='lab')$('lPlay').click();else if(!$('sMove').disabled)$('sMove').click();else if(!$('sCount').disabled)$('sCount').click()}
+  else if(e.key==='ArrowRight'&&curP==='lab'){$('lStep').click()}
+  else if(e.key==='ArrowRight'&&curP==='race'){$('rNext').click()}
+  else if(e.key.toLowerCase()==='r'){if(curP==='race')$('rReset').click();else if(curP==='lab')$('lReset').click();else $('sReset').click()}});
+secBuild();lSync();LR.reset();rSel(0);$('notes').innerHTML=NOTES.race;
+
+function fitNotes(){const n=$('notes'),st=$('stage');if(!n.classList.contains('on')){st.classList.remove('non');return}const h=n.offsetHeight;st.style.setProperty('--nh',h+'px');st.style.setProperty('--ns',((628-h)/628).toFixed(3));st.classList.add('non')}
+if(typeof showP==='function'){const _sp=showP;showP=function(){const r=_sp.apply(this,arguments);fitNotes();return r}}
+</script>
+</body>
+</html>
