@@ -219,7 +219,7 @@ for f,ad in [("marka/imza-acik.png","imza-acik"),("marka/imza.png","imza"),("mar
     p = os.path.join(KOK,"data",f)
     if os.path.exists(p):
         im = Image.open(p); im.thumbnail((600,600)); im.save(os.path.join(OUT,"img",ad+".png"), optimize=True)
-for _p in ["paylas.png","paylas-2026.png","paylas-2026-en.png","paylas-2027.png","paylas-2027-en.png","paylas-vapur.png","paylas-vapur-en.png","paylas-icinde-ne-var.png"]:  # eski gönderiler için paylas.png yerinde kalır
+for _p in ["paylas.png","paylas-2026.png","paylas-2026-en.png","paylas-2027.png","paylas-2027-en.png","paylas-vapur.png","paylas-vapur-gecmis.png","paylas-vapur-en.png","paylas-icinde-ne-var.png"]:  # eski gönderiler için paylas.png yerinde kalır
     shutil.copy(os.path.join(KOK,"data","marka",_p), os.path.join(OUT,"img",_p))
     if "marka/"+_p in _AV_YER: avatarla(os.path.join(KOK,"data","marka",_p)).save(os.path.join(OUT,"img",_p), optimize=True)
 LOGO_ACIK, LOGO, AVATAR = "/img/imza-acik.png", "/img/imza.png", "/img/avatar.png"
@@ -259,7 +259,7 @@ def kisa_adres(url):
 DIL_ALT = [("tr","/"),("en","/en/"),("x-default","/")]
 import hashlib as _h
 SURUM = _h.sha1((open(os.path.join(KOK,"src","site.css"),encoding="utf-8").read()+open(os.path.join(KOK,"src","site.js"),encoding="utf-8").read()).encode()).hexdigest()[:8]
-OG_BOYLU = {"/img/paylas-vapur.png","/img/paylas-vapur-en.png","/img/paylas-2027.png","/img/paylas-2027-en.png","/img/paylas-2026.png","/img/paylas-2026-en.png","/img/paylas-vitrin.jpg","/img/paylas-en-vitrin.jpg"}  # varsayılan paylaşım görselleri 1200x630; sayfaya özgü görselin ölçüsü yazılmaz
+OG_BOYLU = {"/img/paylas-vapur-gecmis.png","/img/paylas-vapur.png","/img/paylas-vapur-en.png","/img/paylas-2027.png","/img/paylas-2027-en.png","/img/paylas-2026.png","/img/paylas-2026-en.png","/img/paylas-vitrin.jpg","/img/paylas-en-vitrin.jpg"}  # varsayılan paylaşım görselleri 1200x630; sayfaya özgü görselin ölçüsü yazılmaz
 OG_BOY = '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
 def _baslik_kisa(t, n=70):  # <title> için: çok uzunsa sondaki " | ..." parçaları atılır (og:title tam kalır)
     while len(t) > n and " | " in t: t = t.rsplit(" | ", 1)[0]
@@ -271,7 +271,7 @@ def _aciklama_kisa(t, n=175):  # meta description: cümle ya da sözcük sınır
     return k[:n-1].rsplit(" ", 1)[0].rstrip(",;:") + "…"
 def bas(baslik, aciklama, yol, ek_head="", sema=None, og=None, dil="tr", alt=None, og_baslik=None, og_aciklama=None):
     can = SITE + yol
-    og = og or ("/img/paylas-vapur-en.png" if dil=="en" else "/img/paylas-vapur.png")
+    og = og or ("/img/paylas-vapur-en.png" if dil=="en" else "/img/paylas-vapur-gecmis.png")
     hl = "".join(f'<link rel="alternate" hreflang="{d}" href="{SITE}{y}">' for d,y in (alt or []))
     s = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False).replace("</","<\\/")}</script>' for x in (sema or []) if x)
     return f"""<!doctype html><html lang="{dil}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

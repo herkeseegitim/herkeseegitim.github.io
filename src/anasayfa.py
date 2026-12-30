@@ -81,7 +81,7 @@ CALGI={'tr':{'2':('Klarnet','Klarneti vapura alın','Klarnet vapura bindi.'),'3'
 # güvertedeki yerleri: (no, sol %, alt %, genişlik %, resim); arka sıra önce
 GUVERTE=(('6',30.6,80.2,13.4,'bugun-kanun'),('2',14.2,83.9,10.4,'dun-klarnet'),('3',19.4,84.2,9.8,'bugun-darbuka'),('4',28.2,84.4,9,'gelecek-kadehler'),('5',45.4,84.6,10,'bugun-saksofon'),('8',57.4,84.6,7.6,'bugun-kasik'),('7',67.4,87.2,14.5,'bugun-akordeon'))
 S={'tr':dict(
- baslik='Herkese Eğitim',h1='Eskinin bilgeliği, yeninin teknolojisi',
+ baslik='Herkese Eğitim',h1='Geçmişin bilgeliği, bugünün teknolojisi',
  alt='Öğretmen, öğrenci ve merak eden herkes için eski aletlerin müzesi, 2050 vitrini, kısa filmler, oyunlar, atasözleri ve derste açılan araçlar. Hepsi aynı vapurda.',
  bin='Vapura binin',kaydir='Kaydırın, vapur kalksın',ben='İdiye Ökten',ben2='Öğrenme ve öğretme aşkıyla.',
  atla='İçeriğe geç',menu='Ana menü',diger='EN',diger_l='English',ev='Herkese Eğitim ana sayfa',
