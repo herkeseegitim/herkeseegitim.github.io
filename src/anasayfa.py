@@ -214,6 +214,7 @@ def govde(dil):
 <a class="atla" href="#{D[0][0]}">{s['atla']}</a>
 <header class="yu"><a class="yu-ad" href="{'/' if dil=='tr' else '/en/'}" aria-label="{e(s['ev'])}"><img class="ev" src="/yolculuk/img/ev.webp" width="34" height="34" alt="">Herkese Eğitim</a><nav aria-label="{s['menu']}">{nav}</nav>
 <a class="yu-d" href="{'/en/' if dil=='tr' else '/'}" hreflang="{'en' if dil=='tr' else 'tr'}" lang="{'en' if dil=='tr' else 'tr'}" aria-label="{s['diger_l']}">{s['diger']}</a>
+<button class="dur" type="button" aria-haspopup="dialog" aria-label="{'Sitede ara' if dil=='tr' else 'Search the site'}" title="{'Sitede ara' if dil=='tr' else 'Search the site'}"><img src="/yolculuk/durbun/simge.webp" width="38" height="38" alt=""><span>{'Ara' if dil=='tr' else 'Search'}</span></button>
 <button class="ses"{' id="t-ses"' if dil=="tr" else ""} type="button" aria-pressed="false" aria-label="{s['ses_ac']}" title="{s['ses_ac']}" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5v5h3.6l5.4 4.3V5.2L7.1 9.5z" fill="currentColor"/><path class="d" d="M16 8.6a5 5 0 0 1 0 6.8M18.8 6a9 9 0 0 1 0 12"/><path class="y" d="m16.5 9.7 4.8 4.8m0-4.8-4.8 4.8"/></svg></button></header>
 <main>
 <section class="ac" id="ana" aria-label="Herkese Eğitim"><div class="ac-s"><div class="ac-g"><div class="ac-cer">

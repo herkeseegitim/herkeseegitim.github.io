@@ -414,12 +414,17 @@ DIZI = {"tahmin":("3 saniyede tahmin et","Günlük hayattan bir soru, 3 saniye d
 # yeni dizi anahtarı üç yere birden girer: DIZI (burada), VRENK ve VSIRA (src/sayfalar.py); eksikse sayfalar.py'deki denetim build'i durdurur
 
 # ---- arama dizini
+def _ara_kisa(s, n=90):  # açıklama sözcüğün ortasından kesilmez
+    s = " ".join(s.split())
+    if len(s) <= n: return s
+    c = s[:n+1]; i = max(c.rfind(". "), c.rfind("? "))
+    return s[:i+1] if i >= 40 else c[:c.rfind(" ")].rstrip(" ,;:.·") + "…"
 ara = []
 ara.append(dict(t="arac", tl="Araç", b="Vitrin", a="Chrome eklentisi", k="araç X kaydedilenler yer işaretleri bookmark arama raf", u="/vitrin/"))  # g158
 for u in urunler:
     ara.append(dict(t="atolye" if u["tur"]=="atolye" else "arac", tl={"atolye":"Atölye","arac":"Araç","oyun":"Oyun"}[u["tur"]], b=u["ad"], a=u["sinif"]+(" · yakında" if u["durum"]!="yayinda" else ""), k=("atölye " if u["tur"]=="atolye" else "araç ")+u["kisa"]+" "+u["ne"]+" "+" ".join(u["kazanim"]), u=urun_sayfa(u)))
 for a in atasozleri:
-    ara.append(dict(t="atasozu", tl="Atasözü", b=a["soz"], a=(a.get("anlam") or "")[:90], k="atasözü atasozu "+" ".join(filter(None,[a.get("soru"),(a.get("sozcuk") or {}).get("kelime")])), u=soz_sayfa(a)))
+    ara.append(dict(t="atasozu", tl="Atasözü", b=a["soz"], a=_ara_kisa(a.get("anlam") or ""), k="atasözü atasozu "+" ".join(filter(None,[a.get("soru"),(a.get("sozcuk") or {}).get("kelime")])), u=soz_sayfa(a)))
 for v in videolar:
     if v.get("dizi")=="atasozu" and any(a.get("video")==v["id"] for a in atasozleri): continue  # atasözü sayfası olan video atasözü satırıyla aranır
     ara.append(dict(t="video", tl="Video", b=v.get("kisa_ad"), a=DIZI.get(v.get("dizi"),("Video",))[0], k=v.get("aciklama") or "", u=video_sayfa(v)))
@@ -925,7 +930,21 @@ def _sayfa_oku(yol):
     _t = re.search(r"<title>(.*?)</title>", _s, re.S); _d = re.search(r'<meta name="description" content="([^"]*)"', _s)
     if not _t: return None
     return html.unescape(_t.group(1)).strip(), html.unescape(_d.group(1)).strip() if _d else ""
-def _ad_temiz(t): return re.sub(r"\s*(\||·)\s*(Herkese Eğitim|İçinde Ne Var\?|2050 Vitrini|The 2050 Case)\s*$", "", t)
+def _ad_temiz(t): return re.sub(r"\s*(\||·)\s*(Herkese Eğitim|İçinde Ne Var\?|2050 Vitrini|The 2050 Case|What’s Inside\?|Two Ways|Animated short film)\s*$", "", t)
+_MZ = r"\s*\|\s*(?:Kayıp Aletler Müzesi|Museum of Lost Tools)\s*·\s*([^|·]+)$"
+_KD = (("/en/proverbs/","Proverb"),("/en/2050/","2050"),("/en/museum/","Museum"),("/en/inside/","Museum"),("/en/play/","Game"),("/en/holidays-","Game"),("/en/tools/","Tool"),("/en/grumpy-chair/","Tool"),("/en/vitrin/","Tool"),("/en/films/","Film"),("/en/videos/","Video"),("/en/two-ways/","Story"),("/en/video/","Video"),("/en/story/","Story"))
+def _satir(y, tl, t, o):  # müzede nesnenin adı öne geçer, soru açıklama olur; İngilizcede tür adı (kd) ayrıca yazılır, eski arama değişmez
+    b, a = _ad_temiz(_ad_temiz(o[0])), o[1]; a = a[len(b):].strip() if a.startswith(b + " ") else "" if a == b else a; m = re.search(_MZ, b); ek = ""
+    if y == "/icinde-ne-var/muze/": b = "Kayıp Aletler Müzesi"
+    elif m: ek = " " + b[:m.start()]; a = b[:m.start()]; b = m[1].strip()
+    elif b.startswith("İçinde Ne Var? · "): b = b[17:]
+    a = re.sub(r"^(\([^)]*\)\.?|İçinde Ne Var\?|Kayıp Aletler Müzesi \([^)]*\)\.)\s*", "", a)
+    if y.startswith("/en/proverbs/"): a = re.sub(r"^.*?\bMeaning:\s*", "", a)
+    b = re.sub(r"^Turkish proverb: |, all 14 episodes$", "", b).replace(" | One Lost Sock", " · One Lost Sock")
+    r = dict(t=t, tl=tl, b=b, a=_ara_kisa(a), k=("english " if t == "en" else "") + o[1] + ek + (" turkish proverb" if y.startswith("/en/proverbs/") else " müze" if tl == "Müze" else " museum" if y.startswith("/en/museum/") else ""), u=y)
+    if t == "en": r["kd"] = next((k for p, k in _KD if y.startswith(p)), "Page")
+    elif tl == "2050 Vitrini": r["kd"] = "2050"
+    return r
 _ekle = []
 for _k,_d,_ds in os.walk(OUT):
     if "index.html" not in _ds: continue
@@ -940,8 +959,23 @@ for _k,_d,_ds in os.walk(OUT):
     elif _y.startswith("/2050/"): _tl, _t = "2050 Vitrini", "sayfa"  # k25
     else: continue
     _o = _sayfa_oku(_y)
-    if _o: _ekle.append(dict(t=_t, tl=_tl, b=_ad_temiz(_o[0]), a=_o[1][:90], k=("english " if _t == "en" else "") + _o[1], u=_y))
+    if _o: _ekle.append(_satir(_y, _tl, _t, _o))
 _aj += sorted(_ekle, key=lambda x: x["u"])
+def _kutu_satir(yol, en):  # Bilinmeyenin Kutusu: her kart aramada ayrı satır; sayfanın kendi havuzundan okunur, yeni kart kendiliğinden girer
+    _p = os.path.join(OUT, yol.strip("/"), "index.html")
+    if not os.path.exists(_p): return
+    m = re.search(r'<script id="havuz" type="application/json">(.*?)</script>', open(_p, encoding="utf-8").read(), re.S)
+    _hv = [c for c in (json.loads(m[1]) if m else []) if c.get("konu")]
+    _sz = lambda c: [c["konu"]] + (c.get("arama") or [])
+    for c in _hv:
+        _bk = {x.lower() for d in _hv if d is not c for x in _sz(d)}; _q = next((x for x in _sz(c) if x.lower() not in _bk), c["konu"])  # başka kartta da geçen sözcük o karta götürmesin
+        r = dict(t="en" if en else "sayfa", tl="English" if en else "Bilinmeyen", b=c["konu"], a=_ara_kisa(c.get("bilinmeyen") or ""), k=("english " if en else "") + " ".join(c.get("arama") or []), u=yol + "?k=" + urllib.parse.quote(_q, safe="~!*'()"))
+        if en: r["kd"] = "Unknown"
+        _aj.append(r)
+if "/bilinmeyen/" not in {x["u"] for x in _aj}:
+    _o = _sayfa_oku("/bilinmeyen/")
+    if _o: _aj.append(_satir("/bilinmeyen/", "Bilinmeyen", "sayfa", _o))
+_kutu_satir("/bilinmeyen/", False); _kutu_satir("/en/unknown/", True)
 open(os.path.join(OUT,"ara.json"),"w",encoding="utf-8").write(json.dumps(_aj, ensure_ascii=False))
 if os.environ.get("CNAME"): open(os.path.join(OUT,"CNAME"),"w").write(os.environ["CNAME"]+"\n")
 print("tamam:", len(urunler),"ürün,",len(videolar),"video,",len(atasozleri),"atasözü, çanta:",len(canta_dosyalar))

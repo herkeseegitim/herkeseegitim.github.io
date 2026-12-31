@@ -1,0 +1,94 @@
+/* ===== dürbünlü arama: menüdeki düğme ve açılan görünüm ===== */
+.yu .dur{border:0;margin:0;flex:none;display:inline-flex;align-items:center;gap:3px;min-width:48px;height:48px;padding:0 14px 0 7px;border-radius:99px;background:#fff;color:#141B4A;font:inherit;font-weight:750;font-size:16.5px;line-height:1;cursor:pointer;box-shadow:0 2px 0 rgba(20,27,74,.28);transition:transform .15s}
+.yu .dur img{display:block;width:38px;height:38px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.yu .dur:active{transform:scale(.96)}
+@media (hover:hover) and (pointer:fine){.yu .dur:hover img{transform:rotate(-9deg) scale(1.12)}}
+html:not(.js) .yu .dur:not([data-hazir]){display:none}
+@media (max-width:1240px){.yu .dur{padding:0;width:48px;justify-content:center}.yu .dur span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media (max-width:400px){.yu .dur{min-width:44px;width:44px;height:44px}.yu .dur img{width:34px;height:34px}}
+@media (max-width:399px){.yu{padding:8px 10px 0;gap:0 4px}.yu nav{margin:0 -10px}.yu-ad{font-size:19px;gap:4px}.yu-ad .ev{width:27px;height:27px}.yu .yu-d{min-width:44px;padding:11px 4px}.yu .ses{width:44px;min-width:44px;height:44px;padding:0}}
+@media (max-width:350px){.yu{gap:0 2px}.yu-ad{font-size:17px;gap:3px}.yu-ad .ev{width:24px;height:24px}}
+html.du-acik,html.du-acik body{overflow:hidden}
+
+.du{position:fixed;inset:0;width:100vw;width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;overflow:clip;background:#0b1038;color:#141B4A;z-index:90;font-family:BG,system-ui,sans-serif;font-size:16px;line-height:1.3;--dl:420px}
+.du:not([open]){display:none}.du::backdrop{background:#0b1038}
+.du *{box-sizing:border-box}
+.du-ic,.du-gok,.du-su,.du-cam{position:absolute;inset:0}
+.du-ic{background:linear-gradient(#58c4e8,#bdeaf3 var(--hz,38%));overflow:hidden;filter:blur(7px);transform:scale(1.02);transition:filter .45s ease-out,transform .45s ease-out}
+.du.net .du-ic{filter:none;transform:none}
+.du-gok i{position:absolute;background:center/contain no-repeat}
+.du-gn{width:15vh;height:15vh;left:67%;top:12%;background-image:url(img/bugun-gunes.webp)!important}
+.du-b1{width:19vh;height:12vh;left:24%;top:9.5%;background-image:url(img/bugun-bulut-1.webp)!important;animation:dub 40s linear infinite alternate}
+.du-b2{width:15vh;height:9vh;left:58%;top:19%;background-image:url(img/bugun-bulut-3.webp)!important;animation:dub 55s linear infinite alternate-reverse}
+@keyframes dub{to{transform:translateX(70px)}}
+.du-ada{position:absolute;bottom:calc(100% - var(--hz) - 12px);width:var(--aw);height:var(--ah);object-fit:contain;object-position:50% 100%;transform:translateY(105%);transition:transform .7s cubic-bezier(.2,.9,.3,1.12)}
+.du-ada.sol{left:var(--a1)}.du-ada.sag{right:var(--a1)}.du-ada.var{transform:none}
+.du-vp{position:absolute;bottom:calc(100% - var(--hz) - 16px);width:calc(var(--aw)*.82);left:58%;transform-origin:50% 95%;animation:duv 70s linear infinite alternate}
+.du-vp img{display:block;width:100%;height:auto;animation:dus 4.4s ease-in-out infinite;transform-origin:50% 92%}
+@keyframes duv{from{transform:translateX(18vw)}to{transform:translateX(-44vw)}}
+@keyframes dus{0%,100%{transform:rotate(-1.1deg)}50%{transform:translateY(3px) rotate(1.1deg)}}
+.du-su{top:var(--hz)}
+.du-dl{position:absolute;left:-20px;right:calc(-1*var(--dl));height:900px;background:repeat-x 0 0/var(--dl) auto;pointer-events:none;animation:dud 11s linear infinite}
+.du-dl::after{content:"";position:absolute;inset:calc(var(--dl)*.138) 0 0;background:var(--dip)}
+.du-dl.a{--dip:linear-gradient(#0b4d89,#1274a3 300px);background-image:url(img/bugun-dalga-1.webp);animation-duration:24s}
+.du-dl.b{--dip:linear-gradient(#1274a3,#17899f 300px);background-image:url(img/bugun-dalga-2.webp);animation-duration:17s;animation-direction:reverse}
+.du-dl.c{--dip:linear-gradient(#2097b9,#1274a3 300px);background-image:url(img/bugun-dalga-3.webp);animation-duration:13s}
+.du-su .a{top:-14px}.du-su .b{top:17vh}.du-su .c{top:36vh}
+.du:not(.net) .du-ic *{animation-play-state:paused}
+@keyframes dud{to{transform:translateX(calc(-1*var(--dl)))}}
+
+.du-son{position:absolute;left:0;right:0;top:0;bottom:0;padding:var(--t) 0 0;overflow:hidden;visibility:hidden}
+.du.net .du-son{visibility:visible}
+.du.dik .du-son{overflow-y:auto;overscroll-behavior:contain;top:var(--ks);padding-top:calc(var(--t) - var(--ks));padding-bottom:17vh;-webkit-mask:linear-gradient(#0000,#000 26px);mask:linear-gradient(#0000,#000 26px);scrollbar-width:none}
+.du-son::-webkit-scrollbar{display:none}
+.du-sr{position:relative;display:flex;justify-content:center;gap:0 var(--bo);height:var(--rh)}
+.du-sr>.du-dl{top:calc(var(--rh) - 20px);height:calc(100vh + 400px)}
+.du-sr.tek{padding-left:0}
+.du-t{position:relative;z-index:0;width:var(--tw);height:var(--th);flex:none;text-decoration:none!important;color:#141B4A!important;outline:0!important;box-shadow:none!important;align-self:flex-end;margin-bottom:2px;-webkit-tap-highlight-color:transparent}
+.du-t.oy{margin-right:calc(var(--or) - var(--tw) - var(--bo))}.du-t.ob{margin-right:var(--or)}
+.du-t.yeni{animation:dug .62s cubic-bezier(.2,.8,.3,1.05) both;animation-delay:calc(var(--i)*45ms)}
+@keyframes dug{from{opacity:0;transform:translate(var(--dx,0),var(--dy,-90px)) scale(.22)}45%{opacity:1}to{opacity:1;transform:none}}
+.du-g{position:absolute;inset:0;display:block;transform-origin:50% 92%;animation:dus 3.9s ease-in-out infinite;animation-delay:calc(var(--i)*-.7s)}
+.du-y{position:absolute;left:0;right:0;top:0;height:var(--yh);background:url(durbun/yelken-genis.webp) center/100% 100% no-repeat;padding:calc(var(--yh)*.33) 8.5% calc(var(--yh)*.15);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;text-align:center;filter:drop-shadow(0 3px 3px rgba(11,16,56,.22))}
+.du.uzun .du-y{background-image:url(durbun/yelken.webp);padding-top:calc(var(--yh)*.24);padding-bottom:calc(var(--yh)*.13)}
+.du-y b,.du-y small{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;hyphens:auto;max-width:100%}
+.du-y b{text-wrap:balance;font-weight:780;font-size:var(--fb,17px);line-height:1.16;-webkit-line-clamp:2;font-stretch:88%;letter-spacing:-.005em}
+.du-y small{text-wrap:balance;font-size:13.5px;line-height:1.24;color:#3a4270;font-weight:520;-webkit-line-clamp:var(--sc,1)}
+.du-t.ks .du-y small{-webkit-line-clamp:2}.du-t.uz .du-y small{display:none}.du-t.uz .du-y b{-webkit-line-clamp:3;font-size:calc(var(--fb,17px) - 1px)}
+.du.uzun .du-t .du-y small{display:-webkit-box}.du.uzun .du-t.uz .du-y small{-webkit-line-clamp:1}.du.uzun .du-y b{-webkit-line-clamp:3}
+.du-k{position:absolute;left:0;right:0;bottom:0;height:var(--kh);background:center/100% 100% no-repeat;display:flex;align-items:center;justify-content:center;padding-top:calc(var(--kh)*.16);font-weight:800;font-size:14.5px;letter-spacing:.09em;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.35)}
+.k1 .du-k{background-image:url(durbun/tekne-1.webp)}.k2 .du-k{background-image:url(durbun/tekne-2.webp)}.k3 .du-k{background-image:url(durbun/tekne-3.webp)}.k4 .du-k{background-image:url(durbun/tekne-4.webp)}.k5 .du-k{background-image:url(durbun/tekne-5.webp)}.k6 .du-k{background-image:url(durbun/tekne-6.webp)}.k7 .du-k{background-image:url(durbun/tekne-7.webp)}
+.k3 .du-k,.k4 .du-k,.k5 .du-k,.k6 .du-k{color:#0d1440;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+@media (hover:hover) and (pointer:fine){.du-t:hover{z-index:3}.du-t:hover .du-y{transform:scale(1.045)}.du-y{transition:transform .22s ease-out;transform-origin:50% 100%}}
+.du-t:focus-visible{z-index:3}.du-t:focus-visible .du-y::after{content:"";position:absolute;inset:calc(var(--yh)*.24) 1.5% calc(var(--yh)*.06);border:4px solid #141B4A;outline:3px solid #FFE94A;border-radius:12px}
+
+.du-cer{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);max-width:none;pointer-events:none;filter:drop-shadow(0 9px 12px rgba(6,10,44,.5));background:none}
+.du-cam{pointer-events:none;background:radial-gradient(60% 70% at 27% 14%,rgba(255,255,255,.30),transparent 60%),radial-gradient(50% 60% at 73% 12%,rgba(255,255,255,.20),transparent 60%)}
+.du.ac .du-cer{animation:duc .5s cubic-bezier(.2,.8,.25,1) both}.du.ac{animation:duf .22s ease-out both}
+@keyframes duc{from{transform:scale(1.7)}}@keyframes duf{from{opacity:0}}
+.du-tk{position:absolute;left:50%;top:var(--tt);width:var(--tkw);transform:translateX(-50%);pointer-events:none}
+.du-tk i{display:block;aspect-ratio:270/133;background:url(durbun/teker.webp) 0 0/400% 100% no-repeat;filter:drop-shadow(0 5px 5px rgba(6,10,44,.45));position:relative;z-index:1}
+.du-tk img{display:block;width:112%;max-width:none;height:auto;margin:0 -6% -9%;transform-origin:50% 90%}
+.du-tk.don img{animation:duo .3s ease-in-out}
+@keyframes duo{30%{transform:rotate(-5deg) translateY(2px)}70%{transform:rotate(5deg)}}
+
+.du-f{position:absolute;left:50%;top:var(--it);width:var(--iw);transform:translateX(-50%);margin:0;display:block;z-index:4}
+.du-f input{display:block;width:100%;height:var(--ih);margin:0;padding:0 24px;border:4px solid #141B4A;border-radius:99px;background:#fff;color:#0b1038;font:inherit;font-weight:700;font-size:clamp(18px,2.6vh,24px);text-align:center;box-shadow:0 5px 0 #0b1038,0 12px 22px rgba(6,10,44,.35);outline:0;appearance:none;-webkit-appearance:none}
+.du-f input::placeholder{color:#58608f;opacity:1;font-weight:600}
+.du-f input:focus{border-color:#1746C6}
+.du-f input::-webkit-search-cancel-button{display:none}
+.du-dw{position:absolute;left:0;right:0;top:var(--dt);z-index:4;display:flex;justify-content:center;align-items:center;gap:8px;padding:0 5%;pointer-events:none}
+.du-nx{pointer-events:auto;border:0;margin:0;height:36px;padding:0 16px;border-radius:99px;background:#FFD02E;color:#141B4A;font:inherit;font-weight:800;font-size:15.5px;cursor:pointer;box-shadow:0 3px 0 #a47b00;white-space:nowrap}.du-nx[hidden]{display:none}.du-nx:active{transform:translateY(2px);box-shadow:0 1px 0 #a47b00}.du.dik .du-nx{height:44px}
+.du-d{margin:0;max-width:620px;padding:4px 14px;border-radius:99px;background:rgba(11,16,56,.82);color:#fff;font-weight:650;font-size:15.5px;line-height:1.3;text-align:center;text-wrap:balance}
+.du-d:empty{display:none}
+.du-or{position:absolute;left:0;right:0;top:calc(var(--hz) + 7vh);display:flex;flex-wrap:wrap;justify-content:center;gap:10px clamp(10px,2.4vw,34px);z-index:3;padding:0 12%}
+.du.net .du-or,.du.yok .du-or{display:none}
+.du-or button{position:relative;border:0;margin:0;width:clamp(150px,15vw,210px);aspect-ratio:612/191;padding:2% 0 0;background:center/100% 100% no-repeat;font:inherit;font-weight:800;font-size:17px;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.35);cursor:pointer;display:flex;align-items:center;justify-content:center;animation:dus 4.2s ease-in-out infinite;transform-origin:50% 90%}
+.du-or button:nth-child(1){background-image:url(durbun/tekne-1.webp)}.du-or button:nth-child(2){background-image:url(durbun/tekne-2.webp);animation-delay:-1.4s}.du-or button:nth-child(3){background-image:url(durbun/tekne-7.webp);animation-delay:-2.6s}
+.du-x{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));z-index:6;border:0;margin:0;height:48px;padding:0 18px 0 14px;border-radius:99px;background:#FFD02E;color:#141B4A;font:inherit;font-weight:800;font-size:16.5px;display:inline-flex;align-items:center;gap:7px;cursor:pointer;box-shadow:0 3px 0 #a47b00}
+.du-x svg{width:18px;height:18px}
+.du-x:active{transform:translateY(2px);box-shadow:0 1px 0 #a47b00}
+.du.dik .du-x{width:44px;height:44px;padding:0;justify-content:center;right:8px;top:8px}.du.dik .du-x span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.du :focus-visible{outline:3px solid #FFE94A;outline-offset:2px}
+.du-gz{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.du,.du *{animation:none!important;transition:none!important}}

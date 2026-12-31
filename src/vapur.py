@@ -118,11 +118,12 @@ def _parca(dil):
     return re.sub(r' id="[^"]*"',"",ses),son.replace('<footer class="son" id="son">','<footer class="son ksa cikis">')
 SES,SON={},{}
 for _d in ("tr","en"): SES[_d],SON[_d]=_parca(_d)
+DUR={_d:re.search(r'<button class="dur".*?</button>',oku(os.path.join(OUT,"en/index.html" if _d=="en" else "index.html")),re.S)[0] for _d in ("tr","en")}  # dürbünlü arama düğmesi (yolculuk/durbun.js, durbun.css)
 def ust(dil,bol,cag,dug,sahneli):
     l=L[dil]; k=BOL[bol][3]; nav="".join(f'<a href="{h}"'+(' aria-current="true"' if i==k else "")+f">{a}</a>" for i,(a,h) in enumerate(MENU[dil]))
     ses=SES[dil]
     if sahneli: ses=re.sub(r'aria-label="[^"]*" title="[^"]*"',f'aria-label="{l["sa"]}" title="{l["sa"]}" data-a="{l["sa"]}" data-k="{l["sk"]}"',ses)
-    return f'<header class="yu"{"" if sahneli else f" data-c={chr(34)}{cag}{chr(34)}"}><a class="yu-ad" href="{l["ev"]}" aria-label="{l["eva"]}"><img class="ev" src="/yolculuk/img/ev.webp" width="34" height="34" alt="">Herkese Eğitim</a><nav aria-label="{l["ana"]}">{nav}</nav>{dug}{ses}</header>'
+    return f'<header class="yu"{"" if sahneli else f" data-c={chr(34)}{cag}{chr(34)}"}><a class="yu-ad" href="{l["ev"]}" aria-label="{l["eva"]}"><img class="ev" src="/yolculuk/img/ev.webp" width="34" height="34" alt="">Herkese Eğitim</a><nav aria-label="{l["ana"]}">{nav}</nav>{dug}{DUR[dil]}{ses}</header>'
 def kiyi(dil,bol,kapak=None):
     cag,ada,cal,_=BOL[bol]; c=CALGI[cal]; ad=c[2 if dil=="en" else 1]
     alt="".join(f'<img class="alt-c" data-c="{k}" hidden data-src="/yolculuk/img/{CALGI[k][0]}.webp" alt="" style="left:{x}%;top:{y}%;width:{w}%">' for k,(x,y,w) in YER.items())
@@ -212,7 +213,7 @@ def _kutu(p,dil):
     menu="".join(f'<a href="{h}"'+(' aria-current="page"' if i==6 else "")+f">{a}</a>" for i,(a,h) in enumerate(MENU[dil]))
     ses=re.sub(r'aria-label="[^"]*" title="[^"]*"',f'aria-label="{l["sa"]}" title="{l["sa"]}" data-a="{l["sa"]}" data-k="{l["sk"]}"',SES[dil])
     dug=f'<a class="yu-d" href="{"/bilinmeyen/" if en else "/en/unknown/"}" hreflang="{"tr" if en else "en"}" lang="{"tr" if en else "en"}" aria-label="{"Türkçe" if en else "English"}">{"TR" if en else "EN"}</a>'
-    ust_=f'<header class="yu"><a class="yu-ad" href="{l["ev"]}" aria-label="{l["eva"]}"><img class="ev" src="/yolculuk/img/ev.webp" width="34" height="34" alt="">Herkese Eğitim</a><nav aria-label="{l["ana"]}">{menu}</nav>{dug}{ses}</header>'
+    ust_=f'<header class="yu"><a class="yu-ad" href="{l["ev"]}" aria-label="{l["eva"]}"><img class="ev" src="/yolculuk/img/ev.webp" width="34" height="34" alt="">Herkese Eğitim</a><nav aria-label="{l["ana"]}">{menu}</nav>{dug}{DUR[dil]}{ses}</header>'
     soz=[re.sub("<[^>]+>","",re.search(r'id="soz%d">(.*?)</p>'%i,y)[1]).strip().rstrip(".") for i in (1,2)]
     bs=f'<section class="bs" data-bas="bilinmeyen" data-yol="/yolculuk/bas/"><canvas aria-hidden="true"></canvas><div class="bs-y"><h1>{"The Unknown" if en else "Bilinmeyen"}</h1><p>{soz[0]}. {soz[1]}.</p><button class="oy" type="button">{YINE}<span>{l["yine"]}</span></button></div></section>'
     y,n=re.subn(r'(?:<a class="siteye[^>]*>.*?</a>)+',lambda m:ust_+"\n"+bs,y,count=1,flags=re.S); assert n==1,p
@@ -239,3 +240,14 @@ for _p,_r,_a in (("bilinmeyen/index.html","paylas-bilinmeyen.png","Bilinmeyen: �
     y=y.replace("</title>",f'</title>\n<meta property="og:image" content="{_u}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="{_a}">\n<meta name="twitter:image" content="{_u}">',1)
     if y.count(_u)==2: open(_f,"w",encoding="utf-8").write(y)
     else: print("UYARI: paylaşım resmi yenilenemedi:",_p)
+
+# ---------------------------------------------------------------- dürbünlü arama: menüsü olan her sayfaya aynı css ve js
+_dc,_dj=oku(os.path.join(YD,"durbun.css")),oku(os.path.join(YD,"durbun.js")); _n=0
+for _k,_,_fs in os.walk(OUT):
+    for _f in _fs:
+        if not _f.endswith(".html"): continue
+        _p=os.path.join(_k,_f); y=oku(_p)
+        if '<button class="dur"' not in y or "/yolculuk/durbun.js" in y: continue
+        y=y.replace("</head>",f'<link rel="stylesheet" href="/yolculuk/durbun.css?v={damga(_dc)}"></head>',1); i=y.rindex("</body>")
+        open(_p,"w",encoding="utf-8").write(y[:i]+f'<script src="/yolculuk/durbun.js?v={damga(_dj)}"></script>'+y[i:]); _n+=1
+print("dürbün:",_n,"sayfa")
