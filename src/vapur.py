@@ -229,3 +229,13 @@ for _p,_d in (("bilinmeyen/index.html","tr"),("en/unknown/index.html","en")):
     try: _kutu(_p,_d)
     except (AssertionError,StopIteration,TypeError) as _h: print("UYARI: kutu sayfası değişmiş, eski başlığıyla kaldı:",_p,_h)
 print("kutu: başlık ve menü yeni, soru ve cevap kutusu aynı")
+
+# ---------------------------------------------------------------- kutu sayfalarının paylaşım resmi (kaynaktaki eski og.png yerinde durur, sayfa yenisini söyler)
+for _p,_r,_a in (("bilinmeyen/index.html","paylas-bilinmeyen.png","Bilinmeyen: örümcek, soru işaretli hamur kutular ve gece göğü"),
+                 ("en/unknown/index.html","paylas-bilinmeyen-en.png","The Unknown: a spider, clay boxes with question marks and the night sky")):
+    _f=os.path.join(OUT,*_p.split("/")); y=oku(_f); _u=B["SITE"].rstrip("/")+"/img/"+_r
+    shutil.copy(os.path.join(KOK,"data","marka",_r),os.path.join(OUT,"img",_r))
+    y=re.sub(r'\s*<meta\s[^>]*(?:property|name)="(?:og:image(?::[a-z_]+)?|twitter:image(?::[a-z]+)?)"[^>]*>',"",y)
+    y=y.replace("</title>",f'</title>\n<meta property="og:image" content="{_u}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="{_a}">\n<meta name="twitter:image" content="{_u}">',1)
+    if y.count(_u)==2: open(_f,"w",encoding="utf-8").write(y)
+    else: print("UYARI: paylaşım resmi yenilenemedi:",_p)
