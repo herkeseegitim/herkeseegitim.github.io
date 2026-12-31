@@ -3480,6 +3480,19 @@
     "tt": null,
     "x": null
    }
+  },
+  {
+   "id": "vlXHsWr3_Sk",
+   "baslik": "Bu devenin yükü neden eksik? | Atasözlerimizi Yaşatalım No. 70",
+   "dizi": "atasozu",
+   "urun": null,
+   "tarih": "2027-01-02",
+   "acilis": "2027-01-02T21:30",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
   }
  ],
  "videolar_en": [
@@ -4402,6 +4415,16 @@
    "video": "5twy3l7XgpM",
    "tarih": "2027-01-01",
    "acilis": "2027-01-01T21:30"
+  },
+  {
+   "no": 70,
+   "soz": "Yanlış hesap Bağdat'tan döner.",
+   "soru": "Bu devenin yükü neden eksik?",
+   "anlam": "Bir işi yanlış hesapla başlatınca yol uzar, sonunda yine baştan almak gerekir. Söz, geç fark edilen bir yanlışın da düzeltilebileceğini hatırlatır.",
+   "sozcuk": null,
+   "video": "vlXHsWr3_Sk",
+   "tarih": "2027-01-02",
+   "acilis": "2027-01-02T21:30"
   }
  ],
  "takvim": [
