@@ -3454,6 +3454,32 @@
     "tt": null,
     "x": null
    }
+  },
+  {
+   "id": "aMOGu7IsZrE",
+   "baslik": "Bu dağlar neden birbirine uzanıyor? | Atasözlerimizi Yaşatalım No. 68",
+   "dizi": "atasozu",
+   "urun": null,
+   "tarih": "2026-12-31",
+   "acilis": "2026-12-31T21:30",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "5twy3l7XgpM",
+   "baslik": "Bu çaydanlık neden fısıldıyor? | Atasözlerimizi Yaşatalım No. 69",
+   "dizi": "atasozu",
+   "urun": null,
+   "tarih": "2027-01-01",
+   "acilis": "2027-01-01T21:30",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
   }
  ],
  "videolar_en": [
@@ -4356,6 +4382,26 @@
    "video": "8y3JHuIen6U",
    "tarih": "2026-12-30",
    "acilis": "2026-12-30T21:30"
+  },
+  {
+   "no": 68,
+   "soz": "Dağ dağa kavuşmaz, insan insana kavuşur.",
+   "soru": "Bu dağlar neden birbirine uzanıyor?",
+   "anlam": "Bazen sevdiklerimizle aramıza yollar, şehirler, yıllar girer. Söz, insanların ne kadar uzak düşse de bir gün yeniden buluşabileceğini hatırlatır.",
+   "sozcuk": null,
+   "video": "aMOGu7IsZrE",
+   "tarih": "2026-12-31",
+   "acilis": "2026-12-31T21:30"
+  },
+  {
+   "no": 69,
+   "soz": "Yerin kulağı var.",
+   "soru": "Bu çaydanlık neden fısıldıyor?",
+   "anlam": "Gizli sandığımız bir söz bazen hiç beklemediğimiz bir yoldan başkalarına ulaşır. Söz, konuşurken nerede olduğumuza ve kimin duyabileceğine dikkat etmeyi hatırlatır.",
+   "sozcuk": null,
+   "video": "5twy3l7XgpM",
+   "tarih": "2027-01-01",
+   "acilis": "2027-01-01T21:30"
   }
  ],
  "takvim": [
