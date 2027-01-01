@@ -179,16 +179,26 @@ const Model = (() => {
     for (const o in L[id]) { let m = 0; for (let i = 0; i < N; i++) m += p[i] * L[id][o][i]; if (m > 0) after += m * entropy(update(p, id, o)); }
     return entropy(p) - after;
   };
-  const next = (p, left, rnd = Math.random) => { // the most telling object, with a little luck in it
+  const next = (p, left, rnd = Math.random, taste = () => 1) => { // the most telling object, with a little luck in it
     let best = left[0], top = -1;
-    for (const id of left) { const g = gain(p, id) * (.7 + .6 * rnd()); if (g > top) { top = g; best = id; } }
+    for (const id of left) { const g = gain(p, id) * taste(id) * (.7 + .6 * rnd()); if (g > top) { top = g; best = id; } }
     return best;
+  };
+  /* What the last rounds on this open page brought out. It lives in memory only and goes with the page.
+     Objects the last round did not show come first, the opening one is pure luck; then the most telling ones, a little less willingly each time they have been out. */
+  const TIRED = .6;
+  const memory = () => ({ last: [], now: [], times: {} });
+  const newRound = past => { if (past.now.length) { past.last = past.now.slice(0, 7); past.now = []; } return past; };
+  const pick = (p, left, past, rnd = Math.random) => {
+    const unseen = left.filter(id => !past.last.includes(id)), pool = unseen.length ? unseen : left;
+    const id = past.now.length ? next(p, pool, rnd, q => TIRED ** (past.times[q] || 0)) : pool[rnd() * pool.length | 0];
+    past.now.push(id); past.times[id] = (past.times[id] || 0) + 1; return id;
   };
   const guess = p => { let t = 0; for (let i = 0; i < N; i++) { t += p[i]; if (t >= .5) return A0 + i; } return A1; };
   // which way, and how hard, one answer pushed: above 0 older, below 0 younger
   const push = (id, out) => { const p = fresh(); return guess(update(p, id, out)) - guess(p); };
   const cut = (p, age, dir) => scale(p.map((w, i) => { const a = A0 + i; return dir > 0 ? (a > age ? w : w * 1e-4) : dir < 0 ? (a < age ? w : w * 1e-4) : w; }));
-  return { A0, A1, N, ids, like, fresh, update, next, guess, push, cut, now };
+  return { A0, A1, N, ids, like, fresh, update, next, memory, newRound, pick, guess, push, cut, now };
 })();
 
 /* Everything the drawer says. Two languages, one voice: old, dry, fond of you. */
@@ -867,6 +877,7 @@ function rush(age, then) {
 const $ = q => document.querySelector(q), drawer = $('.drawer'), svg = $('.inside > svg'), things = $('.things'), plate = $('.plate'), card = $('.card');
 let lang = 'tr', T = TEXT[lang];
 let sh = 360, openness = 0, play = null, cur = null, timers = [];
+const past = Model.memory(); // which objects this open page has already brought out; never written anywhere
 const wait = (ms, f) => { const id = setTimeout(f, calm ? Math.min(ms, 900) : ms); timers.push(id); return id; };
 const stopAll = () => { timers.forEach(clearTimeout); timers = []; };
 const say = (t, big) => { plate.textContent = t; plate.classList.toggle('big', !!big); plate.classList.toggle('long', t.length > 44); };
@@ -907,11 +918,11 @@ function lamps(p, dead) {
 }
 
 function start() {
-  stopAll(); rushOff(); document.body.classList.remove('giris'); card.hidden = true; play = { p: Model.fresh(), left: Model.ids.slice(), log: [], n: 0, total: 7, round: 1, trail: [], taps: 0, low: 0, high: 200 }; $('.slip').hidden = true;
+  stopAll(); rushOff(); document.body.classList.remove('giris'); card.hidden = true; Model.newRound(past); play = { p: Model.fresh(), left: Model.ids.slice(), log: [], n: 0, total: 7, round: 1, trail: [], taps: 0, low: 0, high: 200 }; $('.slip').hidden = true;
   $('.drawer').classList.remove('call'); lamps(play.p); nextThing();
 }
 function nextThing(extra) {
-  const id = extra || Model.next(play.p, play.left); if (!extra) { play.left.splice(play.left.indexOf(id), 1); play.n++; }
+  const id = extra || Model.pick(play.p, play.left, past); if (!extra) { play.left.splice(play.left.indexOf(id), 1); play.n++; }
   let li = LINERS.filter(l => l !== play.liner); play.liner = Items[id].liner !== play.liner ? Items[id].liner : li[Math.random() * li.length | 0];
   $('.floor').setAttribute('fill', `url(#${play.liner})`);
   things.innerHTML = ''; card.hidden = true;
