@@ -29,7 +29,7 @@ TR=[
   [('Basit Makineler','/urun/basit-makineler/'),('Bilgisayarın İçi','/urun/bilgisayarin-ici/'),('Yüzdeler','/urun/yuzdeler/'),('Öğretmenim','/ogretmenim/'),('Bütün atölyeler','/atolyeler/')],
   {'basit-makineler':('Basit Makineler','/urun/basit-makineler/'),'bilgisayarin-ici':('Bilgisayarın İçi','/urun/bilgisayarin-ici/'),'yuzdeler':('Yüzdeler','/urun/yuzdeler/')}),
  ('oyunlar',1,'oyunlar','Oyunlar','Oyunlar','Hepsi tarayıcıda açılır. Birini seçin, vapur bekler.',
-  [('Çekmece','/oyna/cekmece/'),('Tuttum!','/oyna/tuttum/'),('Vapur','/oyna/vapur/'),('Eşyası gitti','/oyna/esyasi-gitti/'),('2050 Kazısı','/oyna/2050-kazisi/'),('Ertelenenler','/oyna/ertelenenler/'),('Atasözü oyunu','/oyna/atasozu-oyunu/'),('Ritim Meyveleri','/oyna/ritim-meyveleri/')],
+  [('Çekmece seni tanıyor','/oyna/cekmece/'),('Tuttum!','/oyna/tuttum/'),('Vapur','/oyna/vapur/'),('Eşyası gitti','/oyna/esyasi-gitti/'),('2050 Kazısı','/oyna/2050-kazisi/'),('Ertelenenler','/oyna/ertelenenler/'),('Atasözü oyunu','/oyna/atasozu-oyunu/'),('Ritim Meyveleri','/oyna/ritim-meyveleri/')],
   {'ritim':('Ritim Meyveleri','/oyna/ritim-meyveleri/'),'ertelenenler':('Ertelenenler','/oyna/ertelenenler/'),'atasozu':('Atasözü oyunu','/oyna/atasozu-oyunu/'),'tatiller':('Dünyada tatiller (İngilizce)','/en/holidays-around-the-world/'),'vapur':('Vapur kalkıyor','/oyna/vapur/'),'kazi':('2050 Kazısı','/oyna/2050-kazisi/'),'esyasi':('Eşyası gitti, sözü kaldı','/oyna/esyasi-gitti/')}),
  ('bilinmeyen',1,'bilinmeyen','Bilinmeyen','Bilinmeyenin Kutusu','Bir konu yazın, insanlığın o konuda hâlâ bilmediğini öğrenin.',
   [('Kutuyu açın','/bilinmeyen/')],{'bilinmeyen':('Bilinmeyenin Kutusu','/bilinmeyen/')}),
@@ -61,7 +61,7 @@ EN=[
   [('Simple machines','/en/tools/simple-machines/'),('Loops','/en/play/loops-simulator/'),('Inside the computer','/en/tools/inside-the-computer/'),('Percentages','/en/tools/percentages/')],
   {'basit-makineler':('Simple machines','/en/tools/simple-machines/'),'bilgisayarin-ici':('Inside the computer','/en/tools/inside-the-computer/'),'yuzdeler':('Percentages','/en/tools/percentages/')}),
  ('games',1,'oyunlar','Games','Games','They all open in your browser. Pick one, the ferry will wait.',
-  [('The Drawer','/en/play/the-drawer/'),('Tuttum!','/en/play/tuttum/'),('Ferry','/en/play/ferry/'),('The word stayed','/en/play/the-word-stayed/'),('2050 Dig','/en/play/2050-dig/'),('Museum of Later','/en/play/museum-of-later/'),('Holidays','/en/holidays-around-the-world/'),('Rhythm Fruits','/en/tools/rhythm-fruits/')],
+  [('The drawer knows you','/en/play/the-drawer/'),('Tuttum!','/en/play/tuttum/'),('Ferry','/en/play/ferry/'),('The word stayed','/en/play/the-word-stayed/'),('2050 Dig','/en/play/2050-dig/'),('Museum of Later','/en/play/museum-of-later/'),('Holidays','/en/holidays-around-the-world/'),('Rhythm Fruits','/en/tools/rhythm-fruits/')],
   {'ritim':('Rhythm Fruits','/en/tools/rhythm-fruits/'),'ertelenenler':('Museum of Later','/en/play/museum-of-later/'),'atasozu':('Proverb game','/en/tools/proverb-game/'),'tatiller':('Holidays Around the World','/en/holidays-around-the-world/'),'vapur':('Istanbul ferry','/en/play/ferry/'),'kazi':('2050 Dig','/en/play/2050-dig/'),'esyasi':('The object is gone. The word stayed.','/en/play/the-word-stayed/')}),
  ('unknown',1,'bilinmeyen','Unknown','The Box of the Unknown','Type a topic. The box tells you what humanity still does not know about it.',
   [('Open the box','/en/unknown/')],{'bilinmeyen':('The Box of the Unknown','/en/unknown/')}),
@@ -83,7 +83,7 @@ GUVERTE=(('6',30.6,80.2,13.4,'bugun-kanun'),('2',14.2,83.9,10.4,'dun-klarnet'),(
 S={'tr':dict(
  baslik='Herkese Eğitim',h1='Geçmişin bilgeliği, bugünün teknolojisi',
  alt='Öğretmen, öğrenci ve merak eden herkes için eski aletlerin müzesi, 2050 vitrini, kısa filmler, oyunlar, atasözleri ve derste açılan araçlar. Hepsi aynı vapurda.',
- bin='Vapura binin',kaydir='Kaydırın, vapur kalksın',ben='İdiye Ökten',ben2='Öğrenme ve öğretme aşkıyla.',
+ bin='Vapura binin',kaydir='Kaydırın, vapur kalksın',ben='İdiye',ben2='Öğrenme ve öğretme aşkıyla.',
  atla='İçeriğe geç',menu='Ana menü',diger='EN',diger_l='English',ev='Herkese Eğitim ana sayfa',
  ses_ac='Müziği açın',ses_kapa='Müziği kapatın',onceki='Önceki iskele',sonraki='Sonraki iskele',hat='Vapurun uğradığı iskeleler',
  dun='Dün',bugun='Bugün',ge='2050',iskele='iskelesi',
@@ -95,7 +95,7 @@ S={'tr':dict(
 ),'en':dict(
  baslik='Herkese Eğitim',h1='Yesterday’s wisdom, today’s technology',
  alt='For teachers, students and anyone curious: a museum of lost tools, a display case from 2050, short films, games, Turkish proverbs and tools for class. All on the same ferry.',
- bin='Come aboard',kaydir='Scroll and the ferry sets off',ben='İdiye Ökten',ben2='For the love of learning and teaching.',
+ bin='Come aboard',kaydir='Scroll and the ferry sets off',ben='İdiye',ben2='For the love of learning and teaching.',
  atla='Skip to content',menu='Main',diger='TR',diger_l='Türkçe',ev='Herkese Eğitim, English home',
  ses_ac='Turn the music on',ses_kapa='Turn the music off',onceki='Previous pier',sonraki='Next pier',hat='Piers on this route',
  dun='Yesterday',bugun='Today',ge='2050',iskele='pier',
@@ -330,7 +330,7 @@ def tr():
     o+=tv('Salonun televizyonu','Düğmeleri çevirin, kanal değişsin.','Yeni videolar',[kanal(acik[-1])],L,alt,'videolar','vid-b','tr')
     # kara tahta
     o+='''<section class="kt-b" id="tahta" aria-labelledby="bsoz-b"><div class="kara"><div class="kara-y"><h3 id="bsoz-b">Bugünün atasözü</h3><p class="ts"><a href="'''+soz['u']+'''">'''+e(soz['s'])+'''</a></p></div><canvas aria-hidden="true"></canvas></div><div class="kara-a"><p id="t-ipucu">Bu tahta sizin de. Kalemi alın, yazın.</p><button type="button" id="t-kalem" aria-pressed="false">Kalem</button><button type="button" id="t-temizle">Temizle</button><a class="ts-a" href="'''+soz['u']+f'''">Anlamı ve videosu{OK}</a><a href="/atasozleri/">Bütün atasözleri{OK}</a></div></section>'''
-    o+=portre('Biz kimiz?',[('img/avatar.webp','İdiye Ökten','İdiye Ökten','Öğrenme ve öğretme aşkıyla.',f'<a href="/hakkinda/">Hakkında{OK}</a>'),('img/my-finch.webp','My Finch: kâğıttan katlanmış ispinoz','My Finch','Kelimelerden hayat bulan bir ekip arkadaşı.','')],'tr')
+    o+=portre('Biz kimiz?',[('img/avatar.webp','İdiye','İdiye','Öğrenme ve öğretme aşkıyla.',f'<a href="/hakkinda/">Hakkında{OK}</a>'),('img/my-finch.webp','My Finch: kâğıttan katlanmış ispinoz','My Finch','Kelimelerden hayat bulan bir ekip arkadaşı.','')],'tr')
     o+='<section class="afis" aria-labelledby="afis-b"><h3 id="afis-b">Nasıl kullanılır?</h3><ul>'+afis([(k,img(d['kapak_w'],'a-'+k,560,315),e(d['ad']),e(d['kisa']),d['liste'],'Bütün bölümler','') for k,d in(('notebooklm',B['NOTEBOOKLM']),('padlet',B['PADLET']),('wordwall',B['WORDWALL']))])+'</ul></section>'
     o+='''<section class="bvl" id="canta" aria-labelledby="canta-b"><div class="bvl-y"><h3 id="canta-b">Çanta</h3><p>Atölye ve araçları tek zip dosyasında indirin. Her dosya çift tıklayınca tarayıcıda açılır, internet istemez.</p></div><div class="bvl-g"><img src="img/salon-bavul.webp" alt="" loading="lazy" width="560" height="464"><ul>'''+''.join(f'<li><a href="/canta/#{k}">{a}</a></li>' for k,a in(('ogretmen','Öğretmen çantası'),('ogrenci','Öğrenci çantası'),('herkes','Herkes için')))+'</ul></div></section>'
     o+=B['qr_gizli']()+'<dialog id="kare" aria-labelledby="kare-b"><h3 id="kare-b"></h3><div class="kare-q"></div><p class="kare-a"></p><p class="kare-i">Adresi tahtadaki tarayıcıya yazın ya da karekodu telefonla okutun.</p><div class="dg"><a class="qr" href="#">Bu cihazda aç</a><button type="button" class="in kare-k">Kapat</button></div></dialog>'
@@ -354,7 +354,7 @@ def en():
     gun=lambda z: (lambda t: t.split(', ')[0] if sk else t)(B['fl_tarih_en'](z))
     alt=(f'<h5>Coming up{", 8 pm Istanbul time" if sk else ", Istanbul time"}</h5><ul class="yak">'+''.join(f'<li data-t="{z}"><b>{gun(z)}</b> {e(a)}</li>' for z,a in yak)+'</ul>' if yak else '')+f'<p class="hep"><a class="bin kp" href="/en/films/">All films{OK}</a><a class="bin kp mv" href="/en/videos/">All videos{OK}</a><a class="bin kp mv" href="/en/are-you-sure/">Are You Sure?{OK}</a><a class="bin kp mv" href="https://www.youtube.com/@MyFinchFilms">My Finch Films{OK}</a></p>'
     o+=tv('Series','Turn the knobs and the channel changes.','Programme',[kanal(acik[-1])],L,alt,'series','series-b','en')
-    H=[('','The Drawer',img('/en/play/the-drawer/og.png','the-drawer-en',480,270),'Seven things come out, it watches your hands, it guesses your age.','New game','/en/play/the-drawer/'),
+    H=[('','The drawer knows you',img('/en/play/the-drawer/og.png','the-drawer-en',480,270),'Seven things come out, it watches your hands, it guesses your age.','New game','/en/play/the-drawer/'),
      ('','Tuttum! (Got it!)',img('/en/play/tuttum/og.png','tuttum-en',480,270),'The cat pushes things off the table. Catch what matters just above the floor, let go of what wears you out.','New game','/en/play/tuttum/'),
      ('','Museum of Later',img('/img/ertelenenler-kart-en.webp','ertelenen-en',480,270),'Type something you keep putting off. It gets a museum case and a funny label. Do it, and the exhibit runs away.','New game','/en/play/museum-of-later/'),
      ('','2050 Dig',img('/img/kazi-sahne-en.webp','kazi-en',480,270,(0,.18,1,.82)),'Brush the soil until something from today comes out in amber. No one knows what it is. You write the museum label.','Game','/en/play/2050-dig/'),
@@ -371,7 +371,7 @@ def en():
     o+=r.replace('<p class="kapi-s" id="kapi-sonuc" role="status"></p>','')
     s=[('Lafla','with talk'),('peynir','cheese'),('gemisi','ship (of cheese)'),('yürümez.','doesn’t move')]
     o+='<section class="kt-b" id="tahta" aria-labelledby="bsoz-b"><div class="kara"><div class="kara-y"><h3 id="bsoz-b">A Turkish proverb, word by word. Tap a word.</h3><p class="ts sz" lang="tr">'+''.join(f'<button type="button" data-e="{b}"><b>{a}</b><i lang="en">{b}</i></button>' for a,b in s)+f'</p><p class="eb-l" id="eb-lit" role="status" hidden>In English: A cheese ship doesn’t move with talk.<br>Closest English saying: Fine words butter no parsnips.</p></div><canvas aria-hidden="true"></canvas></div><div class="kara-a"><p id="t-ipucu">This board is yours too. Take the chalk.</p><button type="button" id="t-kalem" aria-pressed="false">Chalk</button><button type="button" id="t-temizle">Wipe</button><button type="button" id="eb-again">Start over</button><a href="/en/proverbs/">More Turkish proverbs{OK}</a></div></section>'
-    o+=portre('Who makes this?',[('img/avatar.webp','İdiye Ökten','İdiye Ökten','For the love of learning and teaching. Makes the tools and the videos, and shares them for free.',f'<a href="/en/about/">About{OK}</a>'),('img/my-finch.webp','My Finch: a finch folded from paper','My Finch','A teammate who comes to life from words.','')],'en')
+    o+=portre('Who makes this?',[('img/avatar.webp','İdiye','İdiye','For the love of learning and teaching. Makes the tools and the videos, and shares them for free.',f'<a href="/en/about/">About{OK}</a>'),('img/my-finch.webp','My Finch: a finch folded from paper','My Finch','A teammate who comes to life from words.','')],'en')
     o+='<section class="afis iki" aria-labelledby="afis-b"><h3 id="afis-b">Free Chrome extensions</h3><ul>'+afis([
      ('eb-vt',img('/img/vitrin-eklenti-kart.webp','vitrin-en',560,315),'Vitrin','Find anything you saved on X in a second. Vitrin sorts your bookmarks onto shelves by topic.','/en/vitrin/','See how it works',f'<a class="mgz" href="{B["VITRIN_URL"]}">Get it on Chrome Web Store</a>'),
      ('eb-gc',img('/img/sicak-sandalye/sicak-sandalye-kart.webp','sandalye-en',560,315),'Grumpy Chair','Sit too long and your chair speaks up. Not for your health. It just needs to breathe.','/en/grumpy-chair/','See how it works',f'<a class="mgz" href="{B["SANDALYE_URL"]}">Get it on Chrome Web Store</a>')])+'</ul></section>'
