@@ -26,10 +26,10 @@ TR=[
   [('Çiztahta','/urun/ciztahta/'),('Yaztahta','/urun/yaztahta/'),('Vitrin','/vitrin/'),('Sıcak Sandalye','/sicak-sandalye/'),('Chrome eklentileri','/araclar/#eklentiler'),('Bütün araçlar','/araclar/')],
   {'ciztahta':('Çiztahta','/urun/ciztahta/'),'sicak-sandalye':('Sıcak Sandalye','/sicak-sandalye/'),'vitrin':('Vitrin','/vitrin/'),'yaztahta':('Yaztahta','/urun/yaztahta/'),'eklenti':('Chrome eklentileri','/araclar/#eklentiler')}),
  ('dersler',1,'dersler','Dersler','Dersler','Önce tahmin edin, sonra deneyin. Makara, bellek ve yüzde ekranda çalışıyor.',
-  [('Basit Makineler','/urun/basit-makineler/'),('Bilgisayarın İçi','/urun/bilgisayarin-ici/'),('Yüzdeler','/urun/yuzdeler/'),('Öğretmenim','/ogretmenim/'),('Bütün atölyeler','/atolyeler/')],
+  [('Basit Makineler','/urun/basit-makineler/'),('Bilgisayarın İçi','/urun/bilgisayarin-ici/'),('Yüzdeler','/urun/yuzdeler/'),('Kara Kutu','/oyna/kara-kutu/'),('Öğretmenim','/ogretmenim/'),('Bütün atölyeler','/atolyeler/')],
   {'basit-makineler':('Basit Makineler','/urun/basit-makineler/'),'bilgisayarin-ici':('Bilgisayarın İçi','/urun/bilgisayarin-ici/'),'yuzdeler':('Yüzdeler','/urun/yuzdeler/')}),
  ('oyunlar',1,'oyunlar','Oyunlar','Oyunlar','Hepsi tarayıcıda açılır. Birini seçin, vapur bekler.',
-  [('Çekmece seni tanıyor','/oyna/cekmece/'),('Tuttum!','/oyna/tuttum/'),('Vapur','/oyna/vapur/'),('Eşyası gitti','/oyna/esyasi-gitti/'),('2050 Kazısı','/oyna/2050-kazisi/'),('Ertelenenler','/oyna/ertelenenler/'),('Atasözü oyunu','/oyna/atasozu-oyunu/'),('Ritim Meyveleri','/oyna/ritim-meyveleri/')],
+  B['OYUN_GRUP']['oyunlar'],
   {'ritim':('Ritim Meyveleri','/oyna/ritim-meyveleri/'),'ertelenenler':('Ertelenenler','/oyna/ertelenenler/'),'atasozu':('Atasözü oyunu','/oyna/atasozu-oyunu/'),'tatiller':('Dünyada tatiller (İngilizce)','/en/holidays-around-the-world/'),'vapur':('Vapur kalkıyor','/oyna/vapur/'),'kazi':('2050 Kazısı','/oyna/2050-kazisi/'),'esyasi':('Eşyası gitti, sözü kaldı','/oyna/esyasi-gitti/'),'cekmece':('Çekmece seni tanıyor','/oyna/cekmece/')}),
  ('bilinmeyen',1,'bilinmeyen','Bilinmeyen','Bilinmeyenin Kutusu','Bir konu yazın, insanlığın o konuda hâlâ bilmediğini öğrenin.',
   [('Kutuyu açın','/bilinmeyen/')],{'bilinmeyen':('Bilinmeyenin Kutusu','/bilinmeyen/')}),
@@ -61,7 +61,7 @@ EN=[
   [('Simple machines','/en/tools/simple-machines/'),('Loops','/en/play/loops-simulator/'),('Inside the computer','/en/tools/inside-the-computer/'),('Percentages','/en/tools/percentages/')],
   {'basit-makineler':('Simple machines','/en/tools/simple-machines/'),'bilgisayarin-ici':('Inside the computer','/en/tools/inside-the-computer/'),'yuzdeler':('Percentages','/en/tools/percentages/')}),
  ('games',1,'oyunlar','Games','Games','They all open in your browser. Pick one, the ferry will wait.',
-  [('The drawer knows you','/en/play/the-drawer/'),('Tuttum!','/en/play/tuttum/'),('Ferry','/en/play/ferry/'),('The word stayed','/en/play/the-word-stayed/'),('2050 Dig','/en/play/2050-dig/'),('Museum of Later','/en/play/museum-of-later/'),('Holidays','/en/holidays-around-the-world/'),('Rhythm Fruits','/en/tools/rhythm-fruits/')],
+  B['OYUN_GRUP']['games'],
   {'ritim':('Rhythm Fruits','/en/tools/rhythm-fruits/'),'ertelenenler':('Museum of Later','/en/play/museum-of-later/'),'atasozu':('Proverb game','/en/tools/proverb-game/'),'tatiller':('Holidays Around the World','/en/holidays-around-the-world/'),'vapur':('Istanbul ferry','/en/play/ferry/'),'kazi':('2050 Dig','/en/play/2050-dig/'),'esyasi':('The object is gone. The word stayed.','/en/play/the-word-stayed/'),'cekmece':('The drawer knows you','/en/play/the-drawer/')}),
  ('unknown',1,'bilinmeyen','Unknown','The Box of the Unknown','Type a topic. The box tells you what humanity still does not know about it.',
   [('Open the box','/en/unknown/')],{'bilinmeyen':('The Box of the Unknown','/en/unknown/')}),
@@ -194,6 +194,11 @@ MAIL=('herkeseegitimtek@gmail.com','mailto:herkeseegitimtek@gmail.com')
 AYAK={'tr':[MAIL,('Filmler','/filmler/'),('2050','/2050/'),('Çanta','/canta/'),('Konu önerin','/konu/'),('Hakkında','/hakkinda/'),('Gizlilik','/gizlilik/')],'en':[MAIL,('Films','/en/films/'),('2050','/en/2050/'),('About','/en/about/'),('Privacy','/en/privacy/')]}
 GIZ={'tr':'Sitede çerez yok, sizi tanıyan bir takip yok. Hangi sayfanın kaç kez açıldığı sayılır. Videolar siz dokunana kadar yüklenmez. Vapurunuzun adı ve bulduğunuz çalgılar kendi cihazınızda kalır. © 2026 Herkese Eğitim','en':'Herkese Eğitim is Turkish for “education for everyone”. No cookies, and nothing that identifies you. We count how many times each page is opened. Videos load only when you tap them. Your ferry’s name and the instruments you find stay on your own device. © 2026 Herkese Eğitim'}
 IZLEDIN='<a class="izledin" id="izledin" href="#" hidden><img alt=""><div><small class="iz-k"></small><b class="iz-b"></b><span class="iz-i"></span></div></a>'  # biyografi bağlantısından gelen (?ig ?tt ?yt ?x ?li ?v=) için; ana.js doldurur
+def gruplu(i,d,cag):  # Oyunlar durağı: başlıklar, sıfatlar, her oyunun amacı (src/oyunlar.py). Dar ekranda başlıklar düğme olur, seçilenin oyunları görünür
+    k=d[0]; g=d[6]
+    return (f'<section class="levha gr c{d[1]}" id="{k}" data-i="{i}" tabindex="-1" aria-labelledby="{k}-b"><div class="lv-ad"><small>{cag[d[1]]}</small><h2 id="{k}-b">{e(d[4])}</h2><p>{e(d[5])}</p></div><div class="lv-y">'
+      f'<div class="gr-t n{len(g)}">'+''.join(f'<button type="button" aria-pressed="{"false" if j else "true"}" aria-controls="{k}-{j}"><b>{e(b)}</b><i>{e(s_)}</i></button>' for j,(b,s_,_) in enumerate(g))+'</div>'
+      f'<div class="gr-k n{len(g)}">'+''.join(f'<div class="gr-p{"" if j else " s"}" id="{k}-{j}"><h3>{e(b)} <i>{e(s_)}</i></h3><ul>'+''.join(f'<li><a href="{u}"><b>{e(a)}</b> <span>{e(am)}</span></a></li>' for a,u,am in l)+'</ul></div>' for j,(b,s_,l) in enumerate(g))+'</div></div></section>')
 def govde(dil):
     D,s=(TR,S['tr']) if dil=='tr' else (EN,S['en'])
     ad2kim={t[2]:e_[0] for t,e_ in zip(TR,D)}; menu={d[2]:d for d in D if d[3]}
@@ -203,6 +208,7 @@ def govde(dil):
     cag=(s['dun'],s['bugun'],s['ge'])
     lev=''
     for i,d in enumerate(D):
+        if d[0] in B['OYUN_GRUP']: lev+=gruplu(i,d,cag); continue
         lev+=f'<section class="levha c{d[1]}" id="{d[0]}" data-i="{i}" tabindex="-1" aria-labelledby="{d[0]}-b"><div class="lv-ad"><small>{cag[d[1]]}</small><h2 id="{d[0]}-b">{e(d[4])}</h2></div><div class="lv-y"><p>{e(d[5])}</p><ul class="lv-l">'+''.join(f'<li><a href="{u}">{e(a)}</a></li>' for a,u in d[6])
         if d[2] in OK_:
             no=OK_[d[2]][0]; lev+=f'<li class="cg"><button type="button" class="calgi-d" data-c="{no}">{NOTA}{e(s["calgi"][no][1])}</button></li>'

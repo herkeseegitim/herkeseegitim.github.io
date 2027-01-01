@@ -33,15 +33,17 @@ def _nasil():
         if l: o += f'<h3 class="ara-k" id="{A["k"]}">{E(A["ad"])}</h3><div class="dizi gen"><div class="raf">{"".join(vkart(v) for v in l)}</div></div>'
     return o
 _VP_TR, _VP_EN = resim("vapur/vapur-onizleme-tr.jpg", "vapur-kart-tr", 960), resim("vapur/vapur-onizleme-en.jpg", "vapur-kart-en", 960)
-VAPUR_LI = f'<li class="kart" data-sinif="hepsi" data-brans="hepsi"><a href="/oyna/vapur/"><img src="{_VP_TR}" alt="" loading="lazy"><b>Vapur kalkıyor</b><span>Tarayıcıda oynanır, sesli</span><span class="etk">Yeni</span></a></li>'
+VAPUR_LI = f'<li class="kart" data-sinif="hepsi" data-brans="hepsi"><a href="/oyna/vapur/"><img src="{_VP_TR}" alt="" loading="lazy"><b>Vapur kalkıyor</b><span>{OYUN_AMAC["/oyna/vapur/"]}. Tarayıcıda oynanır, sesli</span><span class="etk">Yeni</span></a></li>'
 _TU_K = resim(os.path.join(KOK,"oyna","tuttum","og.png"), "tuttum", 960)
-TUTTUM_LI = f'<li class="kart" data-sinif="hepsi" data-brans="hepsi"><a href="/oyna/tuttum/"><img src="{_TU_K}" alt="" loading="lazy" width="960" height="504" style="height:auto"><b>Tuttum!</b><span>Kedi masadan bir şey itiyor. Tek tuşla oynanır, sesli</span><span class="etk">Yeni</span></a></li>'
+TUTTUM_LI = f'<li class="kart" data-sinif="hepsi" data-brans="hepsi"><a href="/oyna/tuttum/"><img src="{_TU_K}" alt="" loading="lazy" width="960" height="504" style="height:auto"><b>Tuttum!</b><span>{OYUN_AMAC["/oyna/tuttum/"]}. Tek tuşla oynanır, sesli</span><span class="etk">Yeni</span></a></li>'
 _CE_K = resim(os.path.join(KOK,"oyna","cekmece","og.png"), "cekmece", 960)
 _CE_ALT, _CE_ALT_EN = "Petrol yeşili eski bir dolap. Açık çekmecede bandı kaçmış bir kaset var, bant yukarı uzanıp soru işareti olmuş. Yanındaki çekmecelerde “Yaşını saklayabilir misin” yazıyor", "An old teal chest of drawers. In the open one sits a cassette, its loose tape rises into a question mark. The drawers beside it read “Can you hide your age”"
-CEKMECE_LI = f'<li class="kart" data-sinif="hepsi" data-brans="hepsi"><a href="/oyna/cekmece/"><img src="{_CE_K}" alt="{_CE_ALT}" loading="lazy" width="960" height="504" style="height:auto"><b>Çekmece seni tanıyor</b><span>Yedi eşya çıkar, eline bakar, yaşını tahmin eder</span><span class="etk">Yeni</span></a></li>'
+CEKMECE_LI = f'<li class="kart" data-sinif="hepsi" data-brans="hepsi"><a href="/oyna/cekmece/"><img src="{_CE_K}" alt="{_CE_ALT}" loading="lazy" width="960" height="504" style="height:auto"><b>Çekmece seni tanıyor</b><span>{OYUN_AMAC["/oyna/cekmece/"]}</span><span class="etk">Yeni</span></a></li>'
+_BK_K = resim(os.path.join(KOK,"oyna","bunu-kim-soyledi","og.png"), "bunu-kim-soyledi", 960)
+BUNU_LI = f'<li class="kart" data-sinif="hepsi" data-brans="hepsi"><a href="/oyna/bunu-kim-soyledi/"><img src="{_BK_K}" alt="" loading="lazy" width="960" height="504" style="height:auto"><b>Bunu Kim Söyledi?</b><span>Yapay zekâ oyunu. {OYUN_AMAC["/oyna/bunu-kim-soyledi/"]}</span><span class="etk">Yeni</span></a></li>'
 # Çekmece, müzenin çıkışındaki kapı (İdiye 31 Ara "müzeye de koy"): /icinde-ne-var/ ve /en/inside/ odaları; koridordaki eşi data/icinde-ne-var/muze-kapi.html cekmece()
 _CE_KP, _CE_KP_EN = resim("cekmece/muze-kapisi-tr.webp", "cekmece-kapi", 640), resim("cekmece/muze-kapisi-en.webp", "the-drawer-kapi", 640)
-VAPUR_EN_LI = f'<li class="kart"><a href="/en/play/ferry/"><img src="{_VP_EN}" alt="" loading="lazy"><b>All aboard the Istanbul ferry</b><span>Plays in your browser, with sound</span><span class="etk">New</span></a></li>'
+VAPUR_EN_LI = f'<li class="kart"><a href="/en/play/ferry/"><img src="{_VP_EN}" alt="" loading="lazy"><b>All aboard the Istanbul ferry</b><span>{OYUN_AMAC["/en/play/ferry/"]}. Plays in your browser, with sound</span><span class="etk">New</span></a></li>'
 # g175 v3 (İdiye 20 Ara 11:21 "ana sayfaya, müzeye de link"): üç yer daha. 1) ana sayfa sarı yığının en üstü (VAPUR_NOT, telefonda Vitrin gibi tam genişlik);
 # 2) ana sayfa müze bandının sonu, örtülü vitrinden sonra İskele kartı (VAPUR_ISKELE, vitrin sayılmaz); 3) müze sayfaları: data/icinde-ne-var/muze-kapi.html koridorun sonuna İskele.
 # İngilizce ana sayfada sarı yığın ve müze bandı yok: bilet şeridinin başına bilet (_EB_BILET). Biçim yalnız ana sayfanın başında (ANA_KART_CSS); site.css değişmez.
@@ -92,7 +94,7 @@ KARA_KUTU = dict(id="kara-kutu", ad="Kara Kutu", tur="oyun", durum="yayinda", la
   kisa="Öğrenci önce tahmin eder, sonra makineyi deneyip içindekini bulur", kapak_w=resim(os.path.join(KOK,"oyna","kara-kutu","og.png"), "kara-kutu", 960), adres="/oyna/kara-kutu/")
 dersler_ = urunler + [KARA_KUTU]
 # g158: menüde Atölyeler ayrı durmaz, Araçlar sayfasının içinde
-_ARAC_ATL = '<h2 class="ara-b">Atölyeler ve oyunlar</h2><ul class="kartlar">' + "".join(kart(u) for u in urunler if u["tur"] in ("atolye","oyun")) + VAPUR_LI + TUTTUM_LI + CEKMECE_LI + '</ul><p class="ats-trs"><a href="/atolyeler/">Sınıfa ya da branşa göre süzün</a></p>'
+_ARAC_ATL = '<h2 class="ara-b">Atölyeler ve oyunlar</h2><ul class="kartlar">' + "".join(kart(u) for u in urunler if u["tur"] in ("atolye","oyun")) + BUNU_LI + VAPUR_LI + TUTTUM_LI + CEKMECE_LI + '</ul><p class="ats-trs"><a href="/atolyeler/">Sınıfa ya da branşa göre süzün</a></p>'
 # seçilenin içeriği TEK yerden gelir: Dersler sayfasındaki düğmeler de, /sinif/x/ ve /brans/b/ sayfaları da aynı listeyi yazar (İdiye 30 Ara: "derslerde kategori değişince içerik güncel değil")
 def secim(alan, x):
     l = [u for u in dersler_ if x in u[alan]]
