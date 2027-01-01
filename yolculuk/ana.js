@@ -17,7 +17,7 @@ function acOlc(W,H){var dik=matchMedia("(max-width:760px),(max-aspect-ratio:9/10
 /* film ancak sayfa görünürken başlar; başlamazsa vapur katman olarak gelir */
 function acYedek(){if(oldu)return;ac.classList.add("ac-gel");acSon()}
 if(az.matches)acSon();else{(function(){var oynar=0,bekle=0,son=0,takil=0,gor=function(){return document.visibilityState!=="hidden"};
- vid.muted=true;vid.src=innerWidth<=760?YOL+"img/acilis-k.mp4":YOL+"img/acilis.mp4";vid.addEventListener("ended",acSon);vid.addEventListener("error",acYedek);
+ vid.muted=true;vid.src=innerWidth<=760?YOL+"img/acilis-fener-k.mp4":YOL+"img/acilis-fener.mp4";vid.addEventListener("ended",acSon);vid.addEventListener("error",acYedek);
  function bas(){if(oldu||!vid||!gor())return;if(oynar&&!vid.paused)return;oynar=1;var oy=vid.play();if(oy&&oy.catch)oy.catch(function(h){if(h&&h.name==="AbortError")oynar=0;else acYedek()})}
  function gorun(){if(oldu||!vid)return;if(gor()){if(oynar||vid.readyState>3)bas()}else if(oynar)vid.pause()}
  vid.addEventListener("canplaythrough",function(){if(!oynar)bas()});document.addEventListener("visibilitychange",gorun);addEventListener("pageshow",gorun);

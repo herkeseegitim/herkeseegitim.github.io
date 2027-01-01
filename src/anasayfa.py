@@ -79,7 +79,7 @@ CALGI={'tr':{'2':('Klarnet','Klarneti vapura alın','Klarnet vapura bindi.'),'3'
 'en':{'2':('Clarinet','Take the clarinet aboard','The clarinet is aboard.'),'3':('Darbuka','Take the darbuka aboard','The darbuka is aboard.'),'4':('Amber glasses','Take the amber glasses aboard','The amber glasses are aboard.'),
  '5':('Baritone sax','Take the saxophone aboard','The saxophone is aboard.'),'6':('Kanun','Take the kanun aboard','The kanun is aboard.'),'7':('Accordion','Take the accordion aboard','The accordion is aboard.'),'8':('Wooden spoons','Take the spoons aboard','The wooden spoons are aboard.')}}
 # güvertedeki yerleri: (no, sol %, alt %, genişlik %, resim); arka sıra önce
-GUVERTE=(('6',30.6,80.2,13.4,'bugun-kanun'),('2',14.2,83.9,10.4,'dun-klarnet'),('3',19.4,84.2,9.8,'bugun-darbuka'),('4',28.2,84.4,9,'gelecek-kadehler'),('5',45.4,84.6,10,'bugun-saksofon'),('8',57.4,84.6,7.6,'bugun-kasik'),('7',67.4,87.2,14.5,'bugun-akordeon'))
+GUVERTE=(('6',28.5,80.2,13.4,'bugun-kanun'),('2',14.2,83.9,10.4,'dun-klarnet'),('3',19.4,84.2,9.8,'bugun-darbuka'),('4',28.2,84.4,9,'gelecek-kadehler'),('5',53.2,84.6,10,'bugun-saksofon'),('8',58.6,84.6,7.6,'bugun-kasik'),('7',67.4,87.2,14.5,'bugun-akordeon'))
 S={'tr':dict(
  baslik='Herkese Eğitim',h1='Geçmişin bilgeliği, bugünün teknolojisi',
  alt='Öğretmen, öğrenci ve merak eden herkes için eski aletlerin müzesi, 2050 vitrini, kısa filmler, oyunlar, atasözleri ve derste açılan araçlar. Hepsi aynı vapurda.',
@@ -148,7 +148,7 @@ def ada(dil,i,d):
 def gemi(g):
     s={'dun':'dun','bugun':'kil','gelecek':'kehribar'}.get(g,g)
     c=''.join(f'<span class="alt-c" data-c="{n}" hidden style="left:{x}%;top:{a}%;width:{w}%"><img data-src="img/{f}.webp" alt=""></span>' for n,x,a,w,f in GUVERTE)
-    return f'<div class="gemi"><div class="gemi-i"><img class="g" data-src="img/gemi-{s}.webp" alt=""><img class="fin" data-src="img/my-finch.webp" alt=""><p class="fla"></p>{c}<img class="sefi" data-sef="kasik {s}" data-src="img/sef-{s}.webp" alt=""></div></div>'
+    return f'<div class="gemi"><div class="gemi-i"><img class="g" data-src="img/gemi-{s}-kadran.webp" alt=""><img class="fin" data-src="img/my-finch.webp" alt=""><p class="fla"></p>{c}<img class="sefi" data-sef="kasik {s}" data-src="img/sef-{s}.webp" alt=""></div></div>'
 def bul(on,liste): return ''.join(f'<div class="bul" data-x="{x}" data-p="{p}" style="--w:{w};--h:{h};top:{t}%"><img data-src="img/{on}-{f}.webp" alt=""></div>' for f,w,h,x,t,p in liste)
 ARKA={
 'dun':('<div class="gun" style="--w:30;--x:.62;--y:.1"><img class="a-do" style="animation-duration:160s" data-src="img/dun-gunes-dis.webp" alt=""><img class="a-ter" style="animation-duration:110s" data-src="img/dun-gunes-ic.webp" alt=""></div>'
@@ -219,10 +219,10 @@ def govde(dil):
 <main>
 <section class="ac" id="ana" aria-label="Herkese Eğitim"><div class="ac-s"><div class="ac-g"><div class="ac-cer">
 <i class="ac-yan l"></i><i class="ac-yan r"></i><i class="ac-tepe"></i>
-<img class="ac-tam ac-ilk" src="img/ac-ilk.webp" alt=""><video class="ac-tam ac-v" muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
-<div class="ac-hal ac-tam"><img class="ac-tam" src="img/ac-zemin.webp" srcset="img/ac-zemin-k.webp 900w,img/ac-zemin.webp 1760w" sizes="(max-width:760px) 125vw,75vw" alt=""></div>
-<div class="ac-hal ac-tam ac-gemi-g"><div class="ac-tam ac-gemi"><img class="g" src="img/ac-gemi.webp" srcset="img/ac-gemi-k.webp 900w,img/ac-gemi.webp 1760w" sizes="(max-width:760px) 125vw,75vw" alt=""></div></div><div class="ac-hal ac-tam ac-su"><img src="img/ac-su.webp" srcset="img/ac-su-k.webp 900w,img/ac-su.webp 1760w" sizes="(max-width:760px) 125vw,75vw" alt=""></div>
-{''.join(f'<div class="ac-hal ac-k ac-{k}"><img{' data-sef="duz ac"' if k=="orumcek" else ""} src="img/ac-{k}.webp" alt=""></div>' for k in('ay','balon','orumcek','kus'))}
+<img class="ac-tam ac-ilk" src="img/ac-ilk-fener.webp" alt=""><video class="ac-tam ac-v" muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
+<div class="ac-hal ac-tam"><img class="ac-tam" src="img/ac-zemin-fener.webp" srcset="img/ac-zemin-fener-k.webp 900w,img/ac-zemin-fener.webp 1760w" sizes="(max-width:760px) 125vw,75vw" alt=""></div>
+<div class="ac-hal ac-tam ac-gemi-g"><div class="ac-tam ac-gemi"><img class="g" src="img/ac-gemi-fener.webp" srcset="img/ac-gemi-fener-k.webp 900w,img/ac-gemi-fener.webp 1760w" sizes="(max-width:760px) 125vw,75vw" alt=""></div></div><div class="ac-hal ac-tam ac-su"><img src="img/ac-su-fener.webp" srcset="img/ac-su-fener-k.webp 900w,img/ac-su-fener.webp 1760w" sizes="(max-width:760px) 125vw,75vw" alt=""></div>
+{''.join(f'<div class="ac-hal ac-k ac-{k}"><img{' data-sef="duz ac"' if k=="orumcek" else ""} src="img/ac-{k}{'-fener' if k in('ay','balon') else ''}.webp" alt=""></div>' for k in('balon','ay','orumcek','kus'))}
 </div></div><div class="ac-y"><h1 id="h1"><span>{e(h1[0])},</span> <span>{e(h1[1])}</span></h1><p class="ac-a">{e(s['alt'])}</p>{IZLEDIN if dil=="tr" else ""}
 <div class="ac-e"><a class="bin" href="#{D[0][0]}">{s['bin']} {YON.format('M12 4v15m-6-6 6 6 6-6')}</a><a class="ben" href="{'/hakkinda/' if dil=='tr' else '/en/about/'}"><img src="img/avatar.webp" alt="" width="54" height="54"><span>{s['ben']}<small>{s['ben2']}</small></span></a></div></div></div></section>
 <div class="yol"><div class="yol-s"><div aria-hidden="true">{sahne(dil,D)}</div>{lev}
@@ -400,7 +400,7 @@ def bas(dil):
     h,n=re.subn(r'(<meta name="theme-color" content=")[^"]*',r'\g<1>#0A0530',h); assert n==1
     oz=' '.join("'sha256-"+B['base64'].b64encode(hashlib.sha256(s.encode()).digest()).decode()+"'" for s in re.findall(r'<script>(.*?)</script>',h,re.S))
     h,n=re.subn(r"script-src [^;\"]*",f"script-src 'self' {oz}",h); assert n==1 and oz
-    return h+f'<link rel="preload" as="image" href="/yolculuk/img/ac-ilk.webp"><link rel="stylesheet" href="/yolculuk/ana.css?v={surum("ana.css")}"></head>\n'
+    return h+f'<link rel="preload" as="image" href="/yolculuk/img/ac-ilk-fener.webp"><link rel="stylesheet" href="/yolculuk/ana.css?v={surum("ana.css")}"></head>\n'
 def sayfa(dil):
     g=govde(dil); sem=re.findall(r'<script type="application/ld\+json">.*?</script>',ESKI[dil][ESKI[dil].index('</head>'):],re.S)
     # eski ana sayfanın her bölüm adresi (/#...) çalışır: karşılığı yazılmamış olan varsa salonun başına iner ve derleme söyler

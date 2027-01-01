@@ -36,8 +36,8 @@ MENU={"tr":[("Oyunlar","/#oyunlar"),("Dersler","/atolyeler/"),("Araçlar","/arac
 L={"tr":dict(ev="/",eva="Herkese Eğitim ana sayfa",ana="Ana menü",ses="Müziği açın",kapa="Müziği kapatın",cal="Gizli çalgı",yine="Baştan oynat",sa="Sesi açın",sk="Sesi kapatın"),
    "en":dict(ev="/en/",eva="Herkese Eğitim, English home",ana="Main",ses="Turn the music on",kapa="Turn the music off",cal="A hidden instrument",yine="Play again",sa="Turn the sound on",sk="Turn the sound off")}
 CALGI={2:("dun-klarnet","Klarnet","Clarinet"),3:("bugun-darbuka","Darbuka","Darbuka"),4:("gelecek-kadehler","Kehribar kadehler","Amber glasses"),5:("bugun-saksofon","Bariton saksofon","Baritone sax"),6:("bugun-kanun","Kanun","Kanun"),7:("bugun-akordeon","Akordeon","Accordion"),8:("bugun-kasik","Tahta kaşık","Wooden spoons")}
-YER={6:(30.6,80.2,13.4),2:(14.2,83.9,10.4),3:(19.4,84.2,9.8),4:(28.2,84.4,9),5:(45.4,84.6,10),8:(57.4,84.6,7.6),7:(67.4,87.2,14.5)}
-GEMI=("ic-gemi-dun","ic-gemi-kil","ic-gemi-kehribar")
+YER={6:(28.5,80.2,13.4),2:(14.2,83.9,10.4),3:(19.4,84.2,9.8),4:(28.2,84.4,9),5:(53.2,84.6,10),8:(58.6,84.6,7.6),7:(67.4,87.2,14.5)}
+GEMI=("ic-gemi-dun-kadran","ic-gemi-kil-kadran","ic-gemi-kehribar-kadran")
 
 # ---------------------------------------------------------------- renkler: eski kahverengi takım, çağın takımına çevrilir
 RENK={}
