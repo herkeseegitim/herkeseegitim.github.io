@@ -469,7 +469,7 @@ html:not(.js) .yol-s>[aria-hidden],html:not(.js) .rota{display:none}html:not(.js
 }
 @media (max-width:599px){
  .js .gr-t{grid-template-columns:repeat(2,minmax(0,1fr))}.js .gr-p ul{grid-template-columns:minmax(0,1fr);align-content:start;gap:5px}.js .gr-p a{height:auto;min-height:48px;padding:5px 13px 6px}
- .gr-t button{padding:6px 10px 7px}
+ .gr-t button{padding:6px 10px 7px}.gr-t.n3 i{white-space:normal;line-height:1.08}
 }
 @media (max-width:599px) and (max-height:700px){
  .js .gr .lv-ad{min-height:56px;padding-top:6px;padding-bottom:7px}.js .gr .lv-y{padding:8px 9px 9px;gap:6px}.js .gr-t{gap:5px}.gr-t button{min-height:44px;padding:4px 9px 5px;gap:2px}.gr-t b{font-size:15px;font-stretch:76%}
