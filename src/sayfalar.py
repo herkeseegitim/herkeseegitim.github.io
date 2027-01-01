@@ -13,7 +13,7 @@ def sayfa(baslik, aciklama, yol, govde, sema=None, yolcuk="", og=None, og_baslik
 def kart(u):
     durum = "" if u["durum"]=="yayinda" else f'<span class="etk">{tarih_tr(u["lansman"]) if u.get("lansman") else "Yakında"}</span>'
     img = f'<img src="{u["kapak_w"]}" alt="" loading="lazy">' if u.get("kapak_w") else f'<span class="kart-soru">{E(u["kisa"])}</span>'
-    return f'<li class="kart" data-sinif="{" ".join(u["siniflar"])}" data-brans="{" ".join(u["branslar"])}"><a href="{urun_sayfa(u)}">{img}<b>{E(u["ad"])}</b><span>{E(u["sinif"])}</span>{durum}</a></li>'
+    return f'<li class="kart" data-sinif="{" ".join(u["siniflar"])}" data-brans="{" ".join(u["branslar"])}"><a href="{u.get("adres") or urun_sayfa(u)}">{img}<b>{E(u["ad"])}</b><span>{E(u["sinif"])}</span>{durum}</a></li>'
 def vkart(v):
     return f'<figure>{vid_btn(v)}<figcaption><a href="{video_sayfa(v)}">{E(v.get("kisa_ad"))}</a></figcaption></figure>'
 def uv(u): return [v for v in videolar if v.get("urun")==u["id"]]
@@ -87,11 +87,15 @@ ANA_KART_CSS += ("<style>.mb-tb{display:block}.mb-tb img{width:100%;height:auto;
   ".mb-k50 i{grid-column:2;grid-row:2/4;align-self:center;margin-right:22px;font-style:normal;font-weight:700;font-size:17px;padding:13px 20px;border-radius:999px;background:#3D1101;color:#FFE3A0;white-space:nowrap}.mb-k50 a:hover i{background:#5C1A02}"
   "@media (max-width:760px){.mb-k50{grid-column:1/-1;grid-row:auto}.mb-k50 a{grid-template-columns:1fr;grid-template-rows:auto}.mb-k50 img{height:auto}.mb-k50 span{padding-right:22px}.mb-k50 i{grid-column:1;grid-row:auto;justify-self:start;margin:12px 22px 0}}"
   "</style>")
+# Kara Kutu (İdiye 1 Oca "Kara Kutu'yu siteye koy"): tek dosyalık oyun (build.py KARTLAR), ürün sayfası yok; kartı Dersler'de 4. sınıf ve bilişimin altında çıkar, doğrudan oyunu açar
+KARA_KUTU = dict(id="kara-kutu", ad="Kara Kutu", tur="oyun", durum="yayinda", lansman="2027-01-01", siniflar=["4"], branslar=["bilisim"], sinif="4. sınıf bilişim. Öğrenci önce tahmin eder, sonra makineyi deneyip içindekini bulur",
+  kisa="Öğrenci önce tahmin eder, sonra makineyi deneyip içindekini bulur", kapak_w=resim(os.path.join(KOK,"oyna","kara-kutu","og.png"), "kara-kutu", 960), adres="/oyna/kara-kutu/")
+dersler_ = urunler + [KARA_KUTU]
 # g158: menüde Atölyeler ayrı durmaz, Araçlar sayfasının içinde
 _ARAC_ATL = '<h2 class="ara-b">Atölyeler ve oyunlar</h2><ul class="kartlar">' + "".join(kart(u) for u in urunler if u["tur"] in ("atolye","oyun")) + VAPUR_LI + TUTTUM_LI + CEKMECE_LI + '</ul><p class="ats-trs"><a href="/atolyeler/">Sınıfa ya da branşa göre süzün</a></p>'
 # seçilenin içeriği TEK yerden gelir: Dersler sayfasındaki düğmeler de, /sinif/x/ ve /brans/b/ sayfaları da aynı listeyi yazar (İdiye 30 Ara: "derslerde kategori değişince içerik güncel değil")
 def secim(alan, x):
-    l = [u for u in urunler if x in u[alan]]
+    l = [u for u in dersler_ if x in u[alan]]
     return l, [v for u in l for v in uv(u)]
 def secim_say(l, vl): return f"{len(l)} atölye ve araç" + (f", {len(vl)} video" if vl else "")
 def secim_govde(l, vl, ortak):
@@ -100,7 +104,7 @@ def secim_govde(l, vl, ortak):
     if ortak: g += f'<h2 class="ara-b">Her sınıfta kullanılanlar</h2><ul class="kartlar">{"".join(kart(u) for u in ortak)}</ul>'
     return g
 _ORTAK = [u for u in urunler if "hepsi" in u["siniflar"]]
-_ders = [u for u in urunler if u["tur"] in ("atolye","oyun")]
+_ders = [u for u in dersler_ if u["tur"] in ("atolye","oyun")]
 def _dersler():
     dg = [("", "Hepsi", "Bütün dersler", None)]
     dg += [("sinif-" + x, f"{x}. sınıf", f"{x}. sınıf", ("siniflar", x, f"/sinif/{x}/")) for x in sorted({x for u in urunler for x in u["siniflar"] if x!="hepsi"}, key=int)]
@@ -114,7 +118,7 @@ def _dersler():
         else: say = f"{len(_ders)} atölye ve oyun"; ic = f'<ul class="kartlar">{"".join(kart(u) for u in _ders)}</ul>'
         pan += f'<section class="dr-p" id="dr-{k or "hepsi"}" data-say="{E(say)}"{" hidden" if k else ""}><h2 class="dr-b" tabindex="-1">{E(h)}</h2><p class="dr-n">{E(say)}</p>{ic}</section>'
     return dugme + '<p class="gizli" role="status" aria-live="polite" id="dr-durum"></p>' + pan
-_sema = lambda baslik, yol, l: [{"@context":"https://schema.org","@type":"CollectionPage","name":baslik,"url":SITE+yol,"hasPart":[{"@type":"CreativeWork","name":u["ad"],"url":SITE+urun_sayfa(u)} for u in l]}]
+_sema = lambda baslik, yol, l: [{"@context":"https://schema.org","@type":"CollectionPage","name":baslik,"url":SITE+yol,"hasPart":[{"@type":"CreativeWork","name":u["ad"],"url":SITE+(u.get("adres") or urun_sayfa(u))} for u in l]}]
 _DR_AC = "Öğrenme çıktılarına bağlı atölyeler ve oyunlar. Sınıfa ya da branşa göre süzün."
 yaz("/atolyeler/", sayfa("Dersler: atölyeler ve oyunlar | Herkese Eğitim", _DR_AC, "/atolyeler/", lbas("Dersler", _DR_AC, [("Defter", "Dersler"), ("İçinde", f"{len(_ders)} atölye ve oyun"), ("Son eklenen", E(son_ad(_ders)))]) + _dersler(), _sema("Dersler", "/atolyeler/", _ders), " / Dersler"))
 # Araçlar: tahta araçları, sonra üç Chrome eklentisi tek rafta (İdiye 30 Ara: "araçlardaki eklenti sadece çiztahta eklentisine gidiyor")
