@@ -28,7 +28,7 @@ OYUN_GRUP = {
    ("Museum of Later", "/en/play/museum-of-later/", "What you put off ends up in a museum"),
    ("Tuttum!", "/en/play/tuttum/", "Keep what matters, let the rest go")]),
   ("Play as a class", "fun", [
-   ("Holidays", "/en/holidays-around-the-world/", "A class quiz on holidays around the world"),
+   ("Holidays", "/en/holidays-around-the-world/", "A class quiz on world holidays"),
    ("Rhythm Fruits", "/en/tools/rhythm-fruits/", "Tap out a rhythm together")])],
 }
 OYUN_AMAC = {u: am for _g in OYUN_GRUP.values() for _b, _s, _l in _g for _ad, u, am in _l}

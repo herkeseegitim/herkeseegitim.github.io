@@ -426,7 +426,7 @@ html:not(.js) .yol-s>[aria-hidden],html:not(.js) .rota{display:none}html:not(.js
 .gr-p ul{display:grid;gap:6px;margin:0;padding:0;list-style:none}
 .gr-p a{display:flex;flex-direction:column;justify-content:center;height:100%;min-height:50px;padding:6px 13px 7px;border-radius:13px;background:var(--cz);color:var(--cy);text-decoration:none;transition:background-color .15s,color .15s}
 .gr-p a b{font-size:17px;line-height:1.2;font-weight:750;font-stretch:90%}
-.gr-p a span{font-size:15.5px;line-height:1.24;font-stretch:90%}
+.gr-p a span{text-wrap:balance;font-size:15.5px;line-height:1.24;font-stretch:90%}
 @media (hover:hover) and (pointer:fine){.gr-p a:hover{background:var(--az);color:var(--ay)}}
 .js .gr{width:min(1130px,calc(100% - 150px));grid-template-columns:clamp(176px,15.5vw,216px) minmax(0,1fr)}
 .js .gr:has(.gr-k.n3){width:min(1080px,calc(100% - 150px))}
@@ -450,6 +450,8 @@ html:not(.js) .yol-s>[aria-hidden],html:not(.js) .rota{display:none}html:not(.js
  .js .gr-p a{min-height:44px;padding:4px 9px 5px 10px;white-space:nowrap}.js .gr-p a b{font-size:16px;line-height:1.15}.js .gr-p a span{font-size:15px;line-height:1.2;font-stretch:79%}
 }
 @media (min-width:1360px) and (max-width:1439px) and (min-height:640px) and (min-aspect-ratio:9/10){.js .gr-p h3{font-size:17px;gap:3px 6px}.js .gr-p h3 i{padding:3px 7px 4px;font-size:12.5px}.js .gr-p a{padding-right:7px}}
+@media (min-width:1360px) and (min-height:640px) and (min-aspect-ratio:9/10){html[lang=en] .gr-k.n4 .gr-p a{padding-left:9px;padding-right:6px}html[lang=en] .gr-k.n4 .gr-p a span{font-size:14.5px}}
+@media (min-width:1360px) and (max-width:1439px) and (min-height:640px) and (min-aspect-ratio:9/10){.js .gr-k.n4{gap:6px}.js .gr-k.n4 .gr-p a{padding-left:8px;padding-right:5px}html[lang=en] .gr-k.n4 .gr-p a{padding-left:7px;padding-right:4px}html[lang=en] .gr-k.n4 .gr-p a span{font-size:14px;letter-spacing:-.01em}}
 @media (min-width:1560px) and (min-height:780px) and (min-aspect-ratio:9/10){.js .gr{grid-template-columns:184px minmax(0,1fr)}.js .gr-k{gap:14px}.js .gr-p h3{font-size:19px}.js .gr-p a b{font-size:17px}.js .gr-p a span{font-size:16px}.js .gr .lv-ad h2{font-size:36px}.js .gr .lv-ad p{font-size:16px}}
 @media (max-height:480px) and (min-aspect-ratio:9/10){
  .js .gr{width:calc(100% - 130px);grid-template-columns:104px minmax(0,1fr)}.js .gr .lv-ad{padding:8px 8px 8px 15px}.js .gr .lv-ad h2{font-size:21px}.js .gr .lv-ad small{display:none}
