@@ -21,6 +21,8 @@ OYUN_GRUP = {
    ("The drawer knows you", "/en/play/the-drawer/", "It guesses your age from old things"),
    ("Ferry", "/en/play/ferry/", "Cross the Bosphorus in old Istanbul"),
    ("The word stayed", "/en/play/the-word-stayed/", "Find the old thing inside a saying")]),
+  ("Get to know AI", "curious", [
+   ("Says Who?", "/en/play/says-who/", "Find the source before you believe it")]),
   ("Have a laugh", "imaginative", [
    ("2050 Dig", "/en/play/2050-dig/", "See today's things from the future"),
    ("Museum of Later", "/en/play/museum-of-later/", "What you put off ends up in a museum"),
@@ -31,4 +33,4 @@ OYUN_GRUP = {
 }
 OYUN_AMAC = {u: am for _g in OYUN_GRUP.values() for _b, _s, _l in _g for _ad, u, am in _l}
 # Kendi klasörü yerinde olmayan oyunun düğmesi konmaz; başlık boş kalırsa o da konmaz. Klasör gelince ikisi de kendiliğinden açılır.
-OYUN_GRUP = {k: [(b, t, o) for b, t, l in g for o in [[x for x in l if x[1] != "/oyna/bunu-kim-soyledi/" or os.path.exists(os.path.join(KOK, x[1].strip("/"), "index.html"))]] if o] for k, g in OYUN_GRUP.items()}
+OYUN_GRUP = {k: [(b, t, o) for b, t, l in g for o in [[x for x in l if x[1] not in ("/oyna/bunu-kim-soyledi/", "/en/play/says-who/") or os.path.exists(os.path.join(KOK, x[1].strip("/"), "index.html"))]] if o] for k, g in OYUN_GRUP.items()}

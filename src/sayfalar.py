@@ -43,6 +43,9 @@ BUNU_VAR = os.path.exists(os.path.join(KOK,"oyna","bunu-kim-soyledi","index.html
 _BK_K = BUNU_VAR and resim(os.path.join(KOK,"oyna","bunu-kim-soyledi","og.png"), "bunu-kim-soyledi", 960)
 BUNU_LI = f'<li class="kart" data-sinif="hepsi" data-brans="hepsi"><a href="/oyna/bunu-kim-soyledi/"><img src="{_BK_K}" alt="" loading="lazy" width="960" height="504" style="height:auto"><b>Bunu Kim Söyledi?</b><span>Yapay zekâ oyunu. {OYUN_AMAC["/oyna/bunu-kim-soyledi/"]}</span><span class="etk">Yeni</span></a></li>' if BUNU_VAR else ""
 # Çekmece, müzenin çıkışındaki kapı (İdiye 31 Ara "müzeye de koy"): /icinde-ne-var/ ve /en/inside/ odaları; koridordaki eşi data/icinde-ne-var/muze-kapi.html cekmece()
+SAYS_VAR = os.path.exists(os.path.join(KOK,"en","play","says-who","index.html"))
+_SW_K = SAYS_VAR and resim(os.path.join(KOK,"en","play","says-who","og.png"), "says-who", 960)
+SAYS_LI = f'<li class="kart"><a href="/en/play/says-who/"><img src="{_SW_K}" alt="" loading="lazy" width="960" height="504" style="height:auto"><b>Says Who?</b><span>A game about AI. {OYUN_AMAC["/en/play/says-who/"]}</span><span class="etk">New</span></a></li>' if SAYS_VAR else ""
 _CE_KP, _CE_KP_EN = resim("cekmece/muze-kapisi-tr.webp", "cekmece-kapi", 640), resim("cekmece/muze-kapisi-en.webp", "the-drawer-kapi", 640)
 VAPUR_EN_LI = f'<li class="kart"><a href="/en/play/ferry/"><img src="{_VP_EN}" alt="" loading="lazy"><b>All aboard the Istanbul ferry</b><span>{OYUN_AMAC["/en/play/ferry/"]}. Plays in your browser, with sound</span><span class="etk">New</span></a></li>'
 # g175 v3 (İdiye 20 Ara 11:21 "ana sayfaya, müzeye de link"): üç yer daha. 1) ana sayfa sarı yığının en üstü (VAPUR_NOT, telefonda Vitrin gibi tam genişlik);

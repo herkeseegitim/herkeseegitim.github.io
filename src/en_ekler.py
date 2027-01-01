@@ -60,7 +60,7 @@ _yeni("/en/tools/", bas("Tools | Herkese Eğitim", _EN_TOOLS_AC, "/en/tools/",
 {_en_yol(("Tools", None))}
 <section class="en-pbas"><h1>Tools</h1>
 <p>{E(_EN_TOOLS_AC)}</p></section>
-<h2 class="ara-b" id="class">For class</h2><ul class="kartlar">{_en_t_li}{LOOPS_LI}{VAPUR_EN_LI}</ul>
+<h2 class="ara-b" id="class">For class</h2><ul class="kartlar">{_en_t_li}{LOOPS_LI}{SAYS_LI}{VAPUR_EN_LI}</ul>
 <h2 class="ara-b" id="extensions">Chrome extensions</h2><p class="ek-p">They go into Chrome on a computer, not on a phone. All three are free, and each page shows how to add it, step by step.</p><ul class="kartlar">{SANDALYE_EN_LI}{VITRIN_EN_LI}{_en_ek_li}</ul>
 </div></main>{_EN_ALT}""")
 for k in _EN_TOOLS_KARTLI:
