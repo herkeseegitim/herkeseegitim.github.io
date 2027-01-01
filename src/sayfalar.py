@@ -39,8 +39,9 @@ TUTTUM_LI = f'<li class="kart" data-sinif="hepsi" data-brans="hepsi"><a href="/o
 _CE_K = resim(os.path.join(KOK,"oyna","cekmece","og.png"), "cekmece", 960)
 _CE_ALT, _CE_ALT_EN = "Petrol yeşili eski bir dolap. Açık çekmecede bandı kaçmış bir kaset var, bant yukarı uzanıp soru işareti olmuş. Yanındaki çekmecelerde “Yaşını saklayabilir misin” yazıyor", "An old teal chest of drawers. In the open one sits a cassette, its loose tape rises into a question mark. The drawers beside it read “Can you hide your age”"
 CEKMECE_LI = f'<li class="kart" data-sinif="hepsi" data-brans="hepsi"><a href="/oyna/cekmece/"><img src="{_CE_K}" alt="{_CE_ALT}" loading="lazy" width="960" height="504" style="height:auto"><b>Çekmece seni tanıyor</b><span>{OYUN_AMAC["/oyna/cekmece/"]}</span><span class="etk">Yeni</span></a></li>'
-_BK_K = resim(os.path.join(KOK,"oyna","bunu-kim-soyledi","og.png"), "bunu-kim-soyledi", 960)
-BUNU_LI = f'<li class="kart" data-sinif="hepsi" data-brans="hepsi"><a href="/oyna/bunu-kim-soyledi/"><img src="{_BK_K}" alt="" loading="lazy" width="960" height="504" style="height:auto"><b>Bunu Kim Söyledi?</b><span>Yapay zekâ oyunu. {OYUN_AMAC["/oyna/bunu-kim-soyledi/"]}</span><span class="etk">Yeni</span></a></li>'
+BUNU_VAR = os.path.exists(os.path.join(KOK,"oyna","bunu-kim-soyledi","index.html"))  # oyun klasörü yoksa kapısı da konmaz
+_BK_K = BUNU_VAR and resim(os.path.join(KOK,"oyna","bunu-kim-soyledi","og.png"), "bunu-kim-soyledi", 960)
+BUNU_LI = f'<li class="kart" data-sinif="hepsi" data-brans="hepsi"><a href="/oyna/bunu-kim-soyledi/"><img src="{_BK_K}" alt="" loading="lazy" width="960" height="504" style="height:auto"><b>Bunu Kim Söyledi?</b><span>Yapay zekâ oyunu. {OYUN_AMAC["/oyna/bunu-kim-soyledi/"]}</span><span class="etk">Yeni</span></a></li>' if BUNU_VAR else ""
 # Çekmece, müzenin çıkışındaki kapı (İdiye 31 Ara "müzeye de koy"): /icinde-ne-var/ ve /en/inside/ odaları; koridordaki eşi data/icinde-ne-var/muze-kapi.html cekmece()
 _CE_KP, _CE_KP_EN = resim("cekmece/muze-kapisi-tr.webp", "cekmece-kapi", 640), resim("cekmece/muze-kapisi-en.webp", "the-drawer-kapi", 640)
 VAPUR_EN_LI = f'<li class="kart"><a href="/en/play/ferry/"><img src="{_VP_EN}" alt="" loading="lazy"><b>All aboard the Istanbul ferry</b><span>{OYUN_AMAC["/en/play/ferry/"]}. Plays in your browser, with sound</span><span class="etk">New</span></a></li>'

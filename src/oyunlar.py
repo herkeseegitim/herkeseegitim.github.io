@@ -30,3 +30,5 @@ OYUN_GRUP = {
    ("Rhythm Fruits", "/en/tools/rhythm-fruits/", "Tap out a rhythm together")])],
 }
 OYUN_AMAC = {u: am for _g in OYUN_GRUP.values() for _b, _s, _l in _g for _ad, u, am in _l}
+# Kendi klasörü yerinde olmayan oyunun düğmesi konmaz; başlık boş kalırsa o da konmaz. Klasör gelince ikisi de kendiliğinden açılır.
+OYUN_GRUP = {k: [(b, t, o) for b, t, l in g for o in [[x for x in l if x[1] != "/oyna/bunu-kim-soyledi/" or os.path.exists(os.path.join(KOK, x[1].strip("/"), "index.html"))]] if o] for k, g in OYUN_GRUP.items()}
