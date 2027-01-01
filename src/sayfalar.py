@@ -36,6 +36,11 @@ _VP_TR, _VP_EN = resim("vapur/vapur-onizleme-tr.jpg", "vapur-kart-tr", 960), res
 VAPUR_LI = f'<li class="kart" data-sinif="hepsi" data-brans="hepsi"><a href="/oyna/vapur/"><img src="{_VP_TR}" alt="" loading="lazy"><b>Vapur kalkıyor</b><span>Tarayıcıda oynanır, sesli</span><span class="etk">Yeni</span></a></li>'
 _TU_K = resim(os.path.join(KOK,"oyna","tuttum","og.png"), "tuttum", 960)
 TUTTUM_LI = f'<li class="kart" data-sinif="hepsi" data-brans="hepsi"><a href="/oyna/tuttum/"><img src="{_TU_K}" alt="" loading="lazy" width="960" height="504" style="height:auto"><b>Tuttum!</b><span>Kedi masadan bir şey itiyor. Tek tuşla oynanır, sesli</span><span class="etk">Yeni</span></a></li>'
+_CE_K = resim(os.path.join(KOK,"oyna","cekmece","og.png"), "cekmece", 960)
+_CE_ALT, _CE_ALT_EN = "Petrol yeşili eski bir dolap. Açık çekmecede bandı kaçmış bir kaset var, bant yukarı uzanıp soru işareti olmuş. Yanındaki çekmecelerde “Yaşını saklayabilir misin” yazıyor", "An old teal chest of drawers. In the open one sits a cassette, its loose tape rises into a question mark. The drawers beside it read “Can you hide your age”"
+CEKMECE_LI = f'<li class="kart" data-sinif="hepsi" data-brans="hepsi"><a href="/oyna/cekmece/"><img src="{_CE_K}" alt="{_CE_ALT}" loading="lazy" width="960" height="504" style="height:auto"><b>Çekmece seni tanıyor</b><span>Yedi eşya çıkar, eline bakar, yaşını tahmin eder</span><span class="etk">Yeni</span></a></li>'
+# Çekmece, müzenin çıkışındaki kapı (İdiye 31 Ara "müzeye de koy"): /icinde-ne-var/ ve /en/inside/ odaları; koridordaki eşi data/icinde-ne-var/muze-kapi.html cekmece()
+_CE_KP, _CE_KP_EN = resim("cekmece/muze-kapisi-tr.webp", "cekmece-kapi", 640), resim("cekmece/muze-kapisi-en.webp", "the-drawer-kapi", 640)
 VAPUR_EN_LI = f'<li class="kart"><a href="/en/play/ferry/"><img src="{_VP_EN}" alt="" loading="lazy"><b>All aboard the Istanbul ferry</b><span>Plays in your browser, with sound</span><span class="etk">New</span></a></li>'
 # g175 v3 (İdiye 20 Ara 11:21 "ana sayfaya, müzeye de link"): üç yer daha. 1) ana sayfa sarı yığının en üstü (VAPUR_NOT, telefonda Vitrin gibi tam genişlik);
 # 2) ana sayfa müze bandının sonu, örtülü vitrinden sonra İskele kartı (VAPUR_ISKELE, vitrin sayılmaz); 3) müze sayfaları: data/icinde-ne-var/muze-kapi.html koridorun sonuna İskele.
@@ -83,7 +88,7 @@ ANA_KART_CSS += ("<style>.mb-tb{display:block}.mb-tb img{width:100%;height:auto;
   "@media (max-width:760px){.mb-k50{grid-column:1/-1;grid-row:auto}.mb-k50 a{grid-template-columns:1fr;grid-template-rows:auto}.mb-k50 img{height:auto}.mb-k50 span{padding-right:22px}.mb-k50 i{grid-column:1;grid-row:auto;justify-self:start;margin:12px 22px 0}}"
   "</style>")
 # g158: menüde Atölyeler ayrı durmaz, Araçlar sayfasının içinde
-_ARAC_ATL = '<h2 class="ara-b">Atölyeler ve oyunlar</h2><ul class="kartlar">' + "".join(kart(u) for u in urunler if u["tur"] in ("atolye","oyun")) + VAPUR_LI + TUTTUM_LI + '</ul><p class="ats-trs"><a href="/atolyeler/">Sınıfa ya da branşa göre süzün</a></p>'
+_ARAC_ATL = '<h2 class="ara-b">Atölyeler ve oyunlar</h2><ul class="kartlar">' + "".join(kart(u) for u in urunler if u["tur"] in ("atolye","oyun")) + VAPUR_LI + TUTTUM_LI + CEKMECE_LI + '</ul><p class="ats-trs"><a href="/atolyeler/">Sınıfa ya da branşa göre süzün</a></p>'
 # seçilenin içeriği TEK yerden gelir: Dersler sayfasındaki düğmeler de, /sinif/x/ ve /brans/b/ sayfaları da aynı listeyi yazar (İdiye 30 Ara: "derslerde kategori değişince içerik güncel değil")
 def secim(alan, x):
     l = [u for u in urunler if x in u[alan]]
@@ -1004,7 +1009,7 @@ def _mz_resim(ad):  # hamur çizimler: yolculuk/img/mz-*.webp
 def _mz_li(adres, ad, soru, resim_, vid, vid_soz, vid_ad):
     v = f'<a class="mz-vd" href="https://www.youtube.com/shorts/{vid}" rel="noopener" aria-label="{E(vid_ad)}">{vid_soz}</a>' if vid else ""
     return f'<li><a href="{adres}"><span class="mz-r">{resim_}</span><b>{E(ad)}</b></a><p>{E(soru)}</p>{v}</li>'
-def _mz_oda(adres, img, ad, soz, et): return f'<li class="kart"><a href="{adres}"><img src="{img}" alt="" loading="lazy" width="640" height="460"><b>{E(ad)}</b><span>{E(soz)}</span><span class="etk">{E(et)}</span></a></li>'
+def _mz_oda(adres, img, ad, soz, et, alt=""): return f'<li class="kart"><a href="{adres}"><img src="{img}" alt="{alt}" loading="lazy" width="640" height="460"><b>{E(ad)}</b><span>{E(soz)}</span><span class="etk">{E(et)}</span></a></li>'
 _mz_k = {"disket-usb": "disket-usb", "semaver-su-isiticisi": "semaver"}
 _MZ_TR = "Bir zamanlar her evde olan aletler. Vitrine girin, içini açın, bugünküyle karşılaştırın."
 _MZ_EN = "Tools every home once had. Step up to a case, open it up and compare it with today."
@@ -1014,7 +1019,8 @@ if _muze and VITRINLER:
     _r2 = "".join(_mz_li(INV_ADRES + b["slug"] + "/", b["ad"], b["soru"], _mz_resim(_mz_k[b["slug"]]), b.get("video"), "Videosu", f'{b["ad"]}: videosunu izleyin') for b in _ic)
     _r3 = (_mz_oda("/2050/", _V50, "2050 Vitrini", "Bugünün eşyaları 2050’de kehribar içinde bulunmuş. Rehber ne işe yaradıklarını tahmin ediyor.", "2050’ye girin")
       + _mz_oda("/oyna/ertelenenler/", "/img/ertelenenler-bant-tr.webp", "Ertelenenler Müzesi", "Ertelediğiniz işi yazın, komik etiketiyle vitrine girsin. Yapınca eser kaçar.", "Vitrine koyun")
-      + _mz_oda("/oyna/esyasi-gitti/", _ES_BT, "Eşyası gitti, sözü kaldı", "Sıradan bir mesajda yedi müze eşyası saklı. Hangisini bulursunuz?", "Oynayın"))
+      + _mz_oda("/oyna/esyasi-gitti/", _ES_BT, "Eşyası gitti, sözü kaldı", "Sıradan bir mesajda yedi müze eşyası saklı. Hangisini bulursunuz?", "Oynayın")
+      + _mz_oda("/oyna/cekmece/", _CE_KP, "Çekmece seni tanıyor", "Yedi eşya çıkar, eline bakar, yaşını tahmin eder", "Oynayın", _CE_ALT))
     _ld = [{"@type": "CreativeWork", "name": v["ad"], "url": SITE + vitrin_sayfa(v)} for v in VITRINLER] + [{"@type": "CreativeWork", "name": b["ad"], "description": b["kisa"], "url": SITE + INV_ADRES + b["slug"] + "/"} for b in _ic]
     yaz(INV_ADRES, sayfa("Müze: bütün vitrinler | Herkese Eğitim", _MZ_TR, INV_ADRES,
       f'''<div class="liste-bas"><div class="makale"><h1>Müze</h1><p>{_MZ_TR}</p></div></div>
@@ -1030,7 +1036,8 @@ if _muze and VITRINLER:
     _e2 = "".join(_mz_li("/en/inside/" + b["slug"] + "/", _ed[b["slug"]]["ad"], _ed[b["slug"]]["soru"], _mz_resim(_mz_k[b["slug"]]), *_evid(b), f'{_ed[b["slug"]]["ad"]}: watch the video') for b in _ic)
     _e3 = (_mz_oda("/en/2050/", _V50, "The 2050 Case", "Today’s things, found in amber in 2050. The guide guesses what they were for.", "Enter 2050")
       + _mz_oda("/en/play/museum-of-later/", "/img/ertelenenler-bant-en.webp", "The Museum of Later", "Write down what you keep putting off. It goes on display with a funny label, and runs away once you do it.", "Put it on display")
-      + _mz_oda("/en/play/the-word-stayed/", _ES_BE, "The object is gone. The word stayed.", "Seven museum pieces are hiding in one ordinary text message. Which ones can you find?", "Play"))
+      + _mz_oda("/en/play/the-word-stayed/", _ES_BE, "The object is gone. The word stayed.", "Seven museum pieces are hiding in one ordinary text message. Which ones can you find?", "Play")
+      + _mz_oda("/en/play/the-drawer/", _CE_KP_EN, "The drawer knows you", "Seven things come out, it watches your hands, it guesses your age", "Play", _CE_ALT_EN))
     yaz("/en/inside/", bas("Museum: all display cases | Herkese Eğitim", _MZ_EN, "/en/inside/",
       sema=[{"@context":"https://schema.org","@type":"CollectionPage","name":"Museum","description":_MZ_EN,"inLanguage":"en","url":SITE+"/en/inside/","hasPart":_en_in_ld}],
       og=_EN_INV_OG, dil="en", alt=[("en","/en/inside/"),("tr",INV_ADRES)], og_baslik="The museum: everyday tools, opened up", og_aciklama=_MZ_EN) + _EN_UST + f"""

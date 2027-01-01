@@ -29,7 +29,7 @@ TR=[
   [('Basit Makineler','/urun/basit-makineler/'),('Bilgisayarın İçi','/urun/bilgisayarin-ici/'),('Yüzdeler','/urun/yuzdeler/'),('Öğretmenim','/ogretmenim/'),('Bütün atölyeler','/atolyeler/')],
   {'basit-makineler':('Basit Makineler','/urun/basit-makineler/'),'bilgisayarin-ici':('Bilgisayarın İçi','/urun/bilgisayarin-ici/'),'yuzdeler':('Yüzdeler','/urun/yuzdeler/')}),
  ('oyunlar',1,'oyunlar','Oyunlar','Oyunlar','Hepsi tarayıcıda açılır. Birini seçin, vapur bekler.',
-  [('Tuttum!','/oyna/tuttum/'),('Vapur','/oyna/vapur/'),('Eşyası gitti','/oyna/esyasi-gitti/'),('2050 Kazısı','/oyna/2050-kazisi/'),('Ertelenenler','/oyna/ertelenenler/'),('Atasözü oyunu','/oyna/atasozu-oyunu/'),('Ritim Meyveleri','/oyna/ritim-meyveleri/')],
+  [('Çekmece','/oyna/cekmece/'),('Tuttum!','/oyna/tuttum/'),('Vapur','/oyna/vapur/'),('Eşyası gitti','/oyna/esyasi-gitti/'),('2050 Kazısı','/oyna/2050-kazisi/'),('Ertelenenler','/oyna/ertelenenler/'),('Atasözü oyunu','/oyna/atasozu-oyunu/'),('Ritim Meyveleri','/oyna/ritim-meyveleri/')],
   {'ritim':('Ritim Meyveleri','/oyna/ritim-meyveleri/'),'ertelenenler':('Ertelenenler','/oyna/ertelenenler/'),'atasozu':('Atasözü oyunu','/oyna/atasozu-oyunu/'),'tatiller':('Dünyada tatiller (İngilizce)','/en/holidays-around-the-world/'),'vapur':('Vapur kalkıyor','/oyna/vapur/'),'kazi':('2050 Kazısı','/oyna/2050-kazisi/'),'esyasi':('Eşyası gitti, sözü kaldı','/oyna/esyasi-gitti/')}),
  ('bilinmeyen',1,'bilinmeyen','Bilinmeyen','Bilinmeyenin Kutusu','Bir konu yazın, insanlığın o konuda hâlâ bilmediğini öğrenin.',
   [('Kutuyu açın','/bilinmeyen/')],{'bilinmeyen':('Bilinmeyenin Kutusu','/bilinmeyen/')}),
@@ -61,7 +61,7 @@ EN=[
   [('Simple machines','/en/tools/simple-machines/'),('Loops','/en/play/loops-simulator/'),('Inside the computer','/en/tools/inside-the-computer/'),('Percentages','/en/tools/percentages/')],
   {'basit-makineler':('Simple machines','/en/tools/simple-machines/'),'bilgisayarin-ici':('Inside the computer','/en/tools/inside-the-computer/'),'yuzdeler':('Percentages','/en/tools/percentages/')}),
  ('games',1,'oyunlar','Games','Games','They all open in your browser. Pick one, the ferry will wait.',
-  [('Tuttum!','/en/play/tuttum/'),('Ferry','/en/play/ferry/'),('The word stayed','/en/play/the-word-stayed/'),('2050 Dig','/en/play/2050-dig/'),('Museum of Later','/en/play/museum-of-later/'),('Holidays','/en/holidays-around-the-world/'),('Rhythm Fruits','/en/tools/rhythm-fruits/')],
+  [('The Drawer','/en/play/the-drawer/'),('Tuttum!','/en/play/tuttum/'),('Ferry','/en/play/ferry/'),('The word stayed','/en/play/the-word-stayed/'),('2050 Dig','/en/play/2050-dig/'),('Museum of Later','/en/play/museum-of-later/'),('Holidays','/en/holidays-around-the-world/'),('Rhythm Fruits','/en/tools/rhythm-fruits/')],
   {'ritim':('Rhythm Fruits','/en/tools/rhythm-fruits/'),'ertelenenler':('Museum of Later','/en/play/museum-of-later/'),'atasozu':('Proverb game','/en/tools/proverb-game/'),'tatiller':('Holidays Around the World','/en/holidays-around-the-world/'),'vapur':('Istanbul ferry','/en/play/ferry/'),'kazi':('2050 Dig','/en/play/2050-dig/'),'esyasi':('The object is gone. The word stayed.','/en/play/the-word-stayed/')}),
  ('unknown',1,'bilinmeyen','Unknown','The Box of the Unknown','Type a topic. The box tells you what humanity still does not know about it.',
   [('Open the box','/en/unknown/')],{'bilinmeyen':('The Box of the Unknown','/en/unknown/')}),
@@ -354,7 +354,8 @@ def en():
     gun=lambda z: (lambda t: t.split(', ')[0] if sk else t)(B['fl_tarih_en'](z))
     alt=(f'<h5>Coming up{", 8 pm Istanbul time" if sk else ", Istanbul time"}</h5><ul class="yak">'+''.join(f'<li data-t="{z}"><b>{gun(z)}</b> {e(a)}</li>' for z,a in yak)+'</ul>' if yak else '')+f'<p class="hep"><a class="bin kp" href="/en/films/">All films{OK}</a><a class="bin kp mv" href="/en/videos/">All videos{OK}</a><a class="bin kp mv" href="/en/are-you-sure/">Are You Sure?{OK}</a><a class="bin kp mv" href="https://www.youtube.com/@MyFinchFilms">My Finch Films{OK}</a></p>'
     o+=tv('Series','Turn the knobs and the channel changes.','Programme',[kanal(acik[-1])],L,alt,'series','series-b','en')
-    H=[('','Tuttum! (Got it!)',img('/en/play/tuttum/og.png','tuttum-en',480,270),'The cat pushes things off the table. Catch what matters just above the floor, let go of what wears you out.','New game','/en/play/tuttum/'),
+    H=[('','The Drawer',img('/en/play/the-drawer/og.png','the-drawer-en',480,270),'Seven things come out, it watches your hands, it guesses your age.','New game','/en/play/the-drawer/'),
+     ('','Tuttum! (Got it!)',img('/en/play/tuttum/og.png','tuttum-en',480,270),'The cat pushes things off the table. Catch what matters just above the floor, let go of what wears you out.','New game','/en/play/tuttum/'),
      ('','Museum of Later',img('/img/ertelenenler-kart-en.webp','ertelenen-en',480,270),'Type something you keep putting off. It gets a museum case and a funny label. Do it, and the exhibit runs away.','New game','/en/play/museum-of-later/'),
      ('','2050 Dig',img('/img/kazi-sahne-en.webp','kazi-en',480,270,(0,.18,1,.82)),'Brush the soil until something from today comes out in amber. No one knows what it is. You write the museum label.','Game','/en/play/2050-dig/'),
      ('','All aboard the Istanbul ferry',img('/img/vapur-kart-en.webp','vapur-en',480,270),'Drop the token, go on deck, feed the gulls. Plays in your browser, with sound.','Game','/en/play/ferry/'),
