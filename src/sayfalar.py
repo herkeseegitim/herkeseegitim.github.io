@@ -42,6 +42,8 @@ CEKMECE_LI = f'<li class="kart" data-sinif="hepsi" data-brans="hepsi"><a href="/
 BUNU_VAR = os.path.exists(os.path.join(KOK,"oyna","bunu-kim-soyledi","index.html"))  # oyun klasörü yoksa kapısı da konmaz
 _BK_K = BUNU_VAR and resim(os.path.join(KOK,"oyna","bunu-kim-soyledi","og.png"), "bunu-kim-soyledi", 960)
 BUNU_LI = f'<li class="kart" data-sinif="hepsi" data-brans="hepsi"><a href="/oyna/bunu-kim-soyledi/"><img src="{_BK_K}" alt="" loading="lazy" width="960" height="504" style="height:auto"><b>Bunu Kim Söyledi?</b><span>Yapay zekâ oyunu. {OYUN_AMAC["/oyna/bunu-kim-soyledi/"]}</span><span class="etk">Yeni</span></a></li>' if BUNU_VAR else ""
+_TI_K = resim(os.path.join(KOK,"oyna","tek-isik","og.png"), "tek-isik", 960)
+TEK_ISIK_LI = f'<li class="kart" data-sinif="hepsi" data-brans="hepsi"><a href="/oyna/tek-isik/"><img src="{_TI_K}" alt="" loading="lazy" width="960" height="504" style="height:auto"><b>Kaç fener lazım?</b><span>Matematik oyunu. {OYUN_AMAC["/oyna/tek-isik/"]}</span><span class="etk">Yeni</span></a></li>'  # kuralın kendisi hiçbir yerde yazmaz, oyuncu bulur
 # Çekmece, müzenin çıkışındaki kapı (İdiye 31 Ara "müzeye de koy"): /icinde-ne-var/ ve /en/inside/ odaları; koridordaki eşi data/icinde-ne-var/muze-kapi.html cekmece()
 SAYS_VAR = os.path.exists(os.path.join(KOK,"en","play","says-who","index.html"))
 _SW_K = SAYS_VAR and resim(os.path.join(KOK,"en","play","says-who","og.png"), "says-who", 960)
@@ -98,7 +100,7 @@ KARA_KUTU = dict(id="kara-kutu", ad="Kara Kutu", tur="oyun", durum="yayinda", la
   kisa="Öğrenci önce tahmin eder, sonra makineyi deneyip içindekini bulur", kapak_w=resim(os.path.join(KOK,"oyna","kara-kutu","og.png"), "kara-kutu", 960), adres="/oyna/kara-kutu/")
 dersler_ = urunler + [KARA_KUTU]
 # g158: menüde Atölyeler ayrı durmaz, Araçlar sayfasının içinde
-_ARAC_ATL = '<h2 class="ara-b">Atölyeler ve oyunlar</h2><ul class="kartlar">' + "".join(kart(u) for u in urunler if u["tur"] in ("atolye","oyun")) + BUNU_LI + VAPUR_LI + TUTTUM_LI + CEKMECE_LI + '</ul><p class="ats-trs"><a href="/atolyeler/">Sınıfa ya da branşa göre süzün</a></p>'
+_ARAC_ATL = '<h2 class="ara-b">Atölyeler ve oyunlar</h2><ul class="kartlar">' + "".join(kart(u) for u in urunler if u["tur"] in ("atolye","oyun")) + TEK_ISIK_LI + BUNU_LI + VAPUR_LI + TUTTUM_LI + CEKMECE_LI + '</ul><p class="ats-trs"><a href="/atolyeler/">Sınıfa ya da branşa göre süzün</a></p>'
 # seçilenin içeriği TEK yerden gelir: Dersler sayfasındaki düğmeler de, /sinif/x/ ve /brans/b/ sayfaları da aynı listeyi yazar (İdiye 30 Ara: "derslerde kategori değişince içerik güncel değil")
 def secim(alan, x):
     l = [u for u in dersler_ if x in u[alan]]

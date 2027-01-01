@@ -9,6 +9,8 @@ OYUN_GRUP = {
    ("Eşyası gitti", "/oyna/esyasi-gitti/", "Sözlerdeki eski eşyayı bulursunuz")]),
   ("Yapay zekâyı tanıyın", "merak uyandıran", [
    ("Bunu Kim Söyledi?", "/oyna/bunu-kim-soyledi/", "İnanmadan önce kaynağını sorarsınız")]),
+  ("Matematikle düşünün", "şaşırtıcı", [
+   ("Kaç fener lazım?", "/oyna/tek-isik/", "Işığı izler, kuralı bulursunuz")]),
   ("Gülün, eğlenin", "hayal gücü yüksek", [
    ("2050 Kazısı", "/oyna/2050-kazisi/", "Bugüne gelecekten bakarsınız"),
    ("Ertelenenler", "/oyna/ertelenenler/", "Ertelediğiniz iş müzelik olur"),
