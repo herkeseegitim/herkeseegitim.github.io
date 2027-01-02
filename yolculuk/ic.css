@@ -174,7 +174,7 @@ html[lang=en] .b-muze{--fd:20vw}html[lang=en] .b-sozler{--fd:20vw}
 /* ---- Müze girişi: bütün vitrinler sahnenin hemen altında, tek kırmızı rafta; bilgisayarda ve telefonda ilk ekranda görünür ---- */
 .b-muze{height:clamp(400px,calc(100svh - 262px),640px)}
 .mz{margin:0 0 56px;color:#141B4A}.mz h2:not(.gizli){margin:0 0 6px;font-size:clamp(32px,4vw,52px);line-height:1.05}.mz h2+p{margin:0 0 22px;font-size:18px;max-width:62ch}
-.mz-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.mz-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(13,minmax(0,1fr))}
 .mz-l li{min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:15.5px;line-height:1.32}
 .mz-l li>a:first-child{display:block;width:100%;color:#141B4A;text-decoration:none}
 .mz-r{display:flex;align-items:flex-end;justify-content:center;height:166px;padding-bottom:26px;background:url(/yolculuk/img/ic-raf.webp) 0 100%/100% 38px no-repeat}
@@ -189,12 +189,15 @@ html[lang=en] .b-muze{--fd:20vw}html[lang=en] .b-sozler{--fd:20vw}
 .vp .mz .kart img{aspect-ratio:64/46;width:100%;height:auto;object-fit:cover}
 @media (min-width:760px){.mz:not(.mz-ic) .mz-l b{font-size:17px}}@media (max-width:1180px){.mz-l b{font-size:16px}.mz-l li{font-size:14.5px}}
 @media (min-width:1281px){.mz:not(.mz-ic) .mz-l b{font-size:15px;letter-spacing:-.02em;padding:8px 2px 0}.mz:not(.mz-ic) .mz-l li{font-size:14.5px}.mz:not(.mz-ic) .mz-l p{margin:7px 5px 0}}
-@media (min-width:760px) and (max-width:1280px){.mz-l{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:14px}.mz-r{height:140px}.mz-r img{max-height:108px}}
+@media (max-width:1280px){.mz:not(.mz-ic) .mz-l::after{content:"";height:140px;background:url(/yolculuk/img/ic-raf.webp) 0 100%/100% 38px repeat-x}}
+@media (min-width:760px) and (max-width:1280px){.mz-l{grid-template-columns:repeat(7,minmax(0,1fr));row-gap:14px}.mz-r{height:140px}.mz-r img{max-height:108px}}
 @media (max-width:759px){.b-muze{--yan:1;height:clamp(296px,calc(100svh - 324px),350px)}.b-muze .bs-y{top:106px;left:18px;width:45vw;right:auto}.b-muze h1{font-size:clamp(46px,16.4vw,96px)}html[lang=en] .b-muze h1{font-size:clamp(34px,11.4vw,72px)}html[lang=en] .b-muze .bs-y{width:42.5vw}.b-muze p{font-size:16px;line-height:1.3;margin-top:6px}.b-muze .oy{position:absolute;top:auto;left:-6px;margin:0;margin-top:4px;padding:9px 8px;background:none;box-shadow:none;color:var(--by)}
  .mz{margin-bottom:44px}.mz-l{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:10px}.mz-l li{font-size:13.5px}.mz-r{height:92px;padding-bottom:16px;background-size:100% 24px}.mz-r img{max-height:72px;max-width:88%}.mz-l b{font-size:13px;letter-spacing:-.01em;padding:5px 2px 0}
+ .mz:not(.mz-ic) .mz-l::after{grid-column:span 3;height:92px;background-size:33.34% 24px}
  .mz:not(.mz-ic) .mz-l li>p,.mz:not(.mz-ic) .mz-vd{display:none}
  .mz-ic .mz-l{grid-template-columns:repeat(2,minmax(0,1fr))}.mz-ic .mz-r{height:140px}.mz-ic .mz-r img{max-height:116px}.mz-ic .mz-l b{font-size:17px}.mz-ic .mz-l li{font-size:15px}.mz-git>span{margin-left:0;flex-basis:100%;margin-top:-10px}}
 @media (max-width:430px){html[lang=en] .mz:not(.mz-ic) .mz-l b{font-size:12px;letter-spacing:-.02em}}
+@media (min-width:1281px){html[lang=en] .mz:not(.mz-ic) .mz-l b{font-size:13.5px}}@media (min-width:760px) and (max-width:860px){.mz:not(.mz-ic) .mz-l b{font-size:15px;padding:8px 2px 0}}
 @media (prefers-reduced-motion:reduce){.mz-r img{transition:none}}
 /* Dersler ve Araçlar: seçime göre değişen liste; Chrome eklentileri rafı */
 #eklentiler,#extensions,#tahta-araclari,#class{scroll-margin-top:96px}

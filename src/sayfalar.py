@@ -911,7 +911,7 @@ for b in INV:
 # içerik ?lang=en modunun aynısı (Türkçe sayfanın kopyası, dil baştan İngilizce), og/başlık/açıklama İngilizce, kendi paylaşım görseli (data/icinde-ne-var/en-og-muze*.png, 1200x630).
 # Türkçe sayfa ile hreflang tr/en çifti; Türkçe sayfada ?lang=en (ya da ?dil=en) İngilizce adrese yönlenir (öbür sorgu korunur).
 EN_MUZE = "/en/museum/"
-EN_MUZE_SLUG = {"kaset": "cassette", "telefon": "phone", "ansiklopedi": "encyclopedia", "fare": "ball-mouse", "fotograf-filmi": "photo-film", "video-kaset": "video-tape", "modem": "modem", "gaz-lambasi": "kerosene-lamp", "daktilo": "typewriter", "televizyon": "television", "radyo": "radio", "ankesorlu-telefon": "payphone"}
+EN_MUZE_SLUG = {"kaset": "cassette", "telefon": "phone", "ansiklopedi": "encyclopedia", "fare": "ball-mouse", "fotograf-filmi": "photo-film", "video-kaset": "video-tape", "modem": "modem", "gaz-lambasi": "kerosene-lamp", "daktilo": "typewriter", "televizyon": "television", "radyo": "radio", "ankesorlu-telefon": "payphone", "plakcalar": "record-player"}
 EN_INV_SAYFA = {"disket-usb": "icinde-ne-var/en-og-inside.png", "puff": "icinde-ne-var/en-og-inside.png", "semaver-su-isiticisi": "icinde-ne-var/en-og-inside.png"}  # g155 2/2: /en/inside/<slug>/ gerçek İngilizce sayfa
 def en_muze_adres(vs=None): return EN_MUZE + (EN_MUZE_SLUG[vs] + "/" if vs else "")
 # ---- /en/inside/ (g137): İngilizce "What's Inside?" listesi. Kartlar bolumler.json'dan listelenen bölümlerle aynı (tarih kapısı aynı); metinler burada.
@@ -923,7 +923,7 @@ EN_INV = [
    og_baslik="What’s inside a disposable vape? | What’s Inside?", og_aciklama="Take it apart on screen: a disposable e-cigarette, part by part. Not water vapor.")),
  ("semaver-su-isiticisi", dict(ad="Samovar & kettle", soru="How does a kettle switch itself off when the water boils?", kisa="Take a samovar and an electric kettle apart in 3D. Press Boil and watch the disc snap.", etk="Open it and take it apart", dil=True,
    og_baslik="How does a kettle switch itself off when the water boils? | What’s Inside?", og_aciklama="Take a coal samovar and a cordless kettle apart on screen. Press Boil and watch the bimetal disc click.")),
- ("muze", dict(ad="Museum of Lost Tools", soru="A cassette, a rotary phone, a ball mouse: open each one up.", kisa="Display cases: cassette, rotary phone, encyclopedia, ball mouse, photo film, video tape, dial-up modem, kerosene lamp, typewriter, television, radio, payphone. Open each one up and compare it with today.", etk="Enter the museum", dil=True,
+ ("muze", dict(ad="Museum of Lost Tools", soru="A cassette, a rotary phone, a ball mouse: open each one up.", kisa="Display cases: cassette, rotary phone, encyclopedia, ball mouse, photo film, video tape, dial-up modem, kerosene lamp, typewriter, television, radio, payphone, record player. Open each one up and compare it with today.", etk="Enter the museum", dil=True,
    og_baslik="Why is there a pencil next to this cassette? | Museum of Lost Tools", og_aciklama="Open up the cassette, wind the tape with a pencil, and compare old with new.")),
 ]
 # g150: /en/inside/ kartlarında Türkçe yazılı kapak görünmez (kural g148); İngilizce ya da yazısız 1200x675 görseller. Müze vitrin kartları sonra buraya eklenir.
@@ -942,6 +942,7 @@ EN_INV_MUZE_VITRIN = [
  ("televizyon", "Television", "Who climbed on your roof to fix the picture?", "icinde-ne-var/en-vitrin-televizyon.png"),  # vitrin 10
  ("radyo", "Radio", "Which show had to end before you left home?", "icinde-ne-var/en-vitrin-radyo.png"),  # vitrin 11
  ("ankesorlu-telefon", "Payphone", "Where were you cut off when the token ran out?", "icinde-ne-var/en-vitrin-ankesorlu-telefon.png"),  # vitrin 12
+ ("plakcalar", "Record player", "Which record always got stuck at your place?", "icinde-ne-var/en-vitrin-plakcalar.png"),  # vitrin 13
 ]
 _EN_INV_OG = "/img/paylas-vapur-fener-en.png"  # mevcut İngilizce paylaşım görseli; yeni görsel yok
 _en_in_li = ""; _en_in_ld = []; _en_in_kapi = ""
@@ -1169,6 +1170,8 @@ _EN_MUZE_BILGI = {  # adres: (İngilizce başlık, og başlığı, açıklama, p
     "Radio display case: turn the knob past the cities, watch the green eye close and find the show two siblings are waiting for. Then pick a song for today's small speaker.", "icinde-ne-var/en-og-muze-radio.png", "Radio"),  # vitrin 11
   "ankesorlu-telefon": ("Where were you cut off when the token ran out? | Museum of Lost Tools · Payphone", "Where were you cut off when the token ran out? · Museum of Lost Tools",
     "Payphone display case: the line went dead mid-sentence. Take the token a woman in the queue holds out, drop it in the slot and hear the call go on. Then see the same street today.", "icinde-ne-var/en-og-muze-payphone.png", "Payphone"),  # vitrin 12
+  "plakcalar": ("Which record always got stuck at your place? | Museum of Lost Tools · Record player", "Which record always got stuck at your place? · Museum of Lost Tools",
+    "Record player display case: the record is scratched and the needle keeps falling back to the same spot. Slide the arm so the song goes on and the couple on the sleeve can finish their dance. Then see the same table today.", "icinde-ne-var/en-og-muze-record-player.png", "Record player"),  # vitrin 13
 }
 _EN_MUZE_YON = ('try{var s=location.search;if(/[?&](lang|dil)=en(&|$)/.test(s)){var r=s.replace(/[?&](lang|dil)=en(?=&|$)/g,"").replace(/^&/,"?");'
   'location.replace("{Y}"+(r&&r!=="?"?r:"")+location.hash)}}catch(e){}'
