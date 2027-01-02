@@ -3511,6 +3511,32 @@
     "tt": null,
     "x": null
    }
+  },
+  {
+   "id": "eb2kGKsDJOA",
+   "baslik": "Bu mum neden bağırıyor? | Atasözlerimizi Yaşatalım No. 71",
+   "dizi": "atasozu",
+   "urun": null,
+   "tarih": "2027-01-03",
+   "acilis": "2027-01-03T21:30",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
+  },
+  {
+   "id": "tjpQB4dUDgo",
+   "baslik": "Bu horoz neden gece ötüyor? | Atasözlerimizi Yaşatalım No. 72",
+   "dizi": "atasozu",
+   "urun": null,
+   "tarih": "2027-01-04",
+   "acilis": "2027-01-04T21:30",
+   "platformlar": {
+    "ig": null,
+    "tt": null,
+    "x": null
+   }
   }
  ],
  "videolar_en": [
@@ -4443,6 +4469,26 @@
    "video": "vlXHsWr3_Sk",
    "tarih": "2027-01-02",
    "acilis": "2027-01-02T21:30"
+  },
+  {
+   "no": 71,
+   "soz": "Yalancının evi yanmış, kimse inanmamış.",
+   "soru": "Bu mum neden bağırıyor?",
+   "anlam": "Aynı şakayı her seferinde yapan, bir gün gerçekten yardım istediğinde zor duyulur. Söz, sözümüze duyulan güvenin yavaş kurulup çabuk yıprandığını hatırlatır.",
+   "sozcuk": null,
+   "video": "eb2kGKsDJOA",
+   "tarih": "2027-01-03",
+   "acilis": "2027-01-03T21:30"
+  },
+  {
+   "no": 72,
+   "soz": "Vakitsiz öten horozun başını keserler.",
+   "soru": "Bu horoz neden gece ötüyor?",
+   "anlam": "Doğru bir söz bile yanlış anda söylenince söyleyene iş açabilir. Söz, ne söylediğimiz kadar ne zaman söylediğimizin de önemli olduğunu hatırlatır.",
+   "sozcuk": null,
+   "video": "tjpQB4dUDgo",
+   "tarih": "2027-01-04",
+   "acilis": "2027-01-04T21:30"
   }
  ],
  "takvim": [
