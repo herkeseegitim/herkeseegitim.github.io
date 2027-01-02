@@ -174,7 +174,7 @@ html[lang=en] .b-muze{--fd:20vw}html[lang=en] .b-sozler{--fd:20vw}
 /* ---- Müze girişi: bütün vitrinler sahnenin hemen altında, tek kırmızı rafta; bilgisayarda ve telefonda ilk ekranda görünür ---- */
 .b-muze{height:clamp(400px,calc(100svh - 262px),640px)}
 .mz{margin:0 0 56px;color:#141B4A}.mz h2:not(.gizli){margin:0 0 6px;font-size:clamp(32px,4vw,52px);line-height:1.05}.mz h2+p{margin:0 0 22px;font-size:18px;max-width:62ch}
-.mz-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(11,minmax(0,1fr))}
+.mz-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
 .mz-l li{min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:15.5px;line-height:1.32}
 .mz-l li>a:first-child{display:block;width:100%;color:#141B4A;text-decoration:none}
 .mz-r{display:flex;align-items:flex-end;justify-content:center;height:166px;padding-bottom:26px;background:url(/yolculuk/img/ic-raf.webp) 0 100%/100% 38px no-repeat}
