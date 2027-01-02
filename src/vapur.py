@@ -123,7 +123,7 @@ def ust(dil,bol,cag,dug,sahneli):
     l=L[dil]; k=BOL[bol][3]; nav="".join(f'<a href="{h}"'+(' aria-current="true"' if i==k else "")+f">{a}</a>" for i,(a,h) in enumerate(MENU[dil]))
     ses=SES[dil]
     if sahneli: ses=re.sub(r'aria-label="[^"]*" title="[^"]*"',f'aria-label="{l["sa"]}" title="{l["sa"]}" data-a="{l["sa"]}" data-k="{l["sk"]}"',ses)
-    return f'<header class="yu"{"" if sahneli else f" data-c={chr(34)}{cag}{chr(34)}"}><a class="yu-ad" href="{l["ev"]}" aria-label="{l["eva"]}"><img class="ev" src="/yolculuk/img/ev.webp" width="34" height="34" alt="">Herkese Eğitim</a><nav aria-label="{l["ana"]}">{nav}</nav>{dug}{DUR[dil]}{ses}</header>'
+    return f'<header class="yu"{"" if sahneli else f" data-c={chr(34)}{cag}{chr(34)}"}><a class="yu-ad" href="{l["ev"]}" aria-label="{l["eva"]}"><img class="ev" src="/yolculuk/img/gulen-gemi.svg" width="34" height="34" alt="">Herkese Eğitim</a><nav aria-label="{l["ana"]}">{nav}</nav>{dug}{DUR[dil]}{ses}</header>'
 def kiyi(dil,bol,kapak=None):
     cag,ada,cal,_=BOL[bol]; c=CALGI[cal]; ad=c[2 if dil=="en" else 1]
     alt="".join(f'<img class="alt-c" data-c="{k}" hidden data-src="/yolculuk/img/{CALGI[k][0]}.webp" alt="" style="left:{x}%;top:{y}%;width:{w}%">' for k,(x,y,w) in YER.items())
@@ -213,7 +213,7 @@ def _kutu(p,dil):
     menu="".join(f'<a href="{h}"'+(' aria-current="page"' if i==6 else "")+f">{a}</a>" for i,(a,h) in enumerate(MENU[dil]))
     ses=re.sub(r'aria-label="[^"]*" title="[^"]*"',f'aria-label="{l["sa"]}" title="{l["sa"]}" data-a="{l["sa"]}" data-k="{l["sk"]}"',SES[dil])
     dug=f'<a class="yu-d" href="{"/bilinmeyen/" if en else "/en/unknown/"}" hreflang="{"tr" if en else "en"}" lang="{"tr" if en else "en"}" aria-label="{"Türkçe" if en else "English"}">{"TR" if en else "EN"}</a>'
-    ust_=f'<header class="yu"><a class="yu-ad" href="{l["ev"]}" aria-label="{l["eva"]}"><img class="ev" src="/yolculuk/img/ev.webp" width="34" height="34" alt="">Herkese Eğitim</a><nav aria-label="{l["ana"]}">{menu}</nav>{dug}{DUR[dil]}{ses}</header>'
+    ust_=f'<header class="yu"><a class="yu-ad" href="{l["ev"]}" aria-label="{l["eva"]}"><img class="ev" src="/yolculuk/img/gulen-gemi.svg" width="34" height="34" alt="">Herkese Eğitim</a><nav aria-label="{l["ana"]}">{menu}</nav>{dug}{DUR[dil]}{ses}</header>'
     soz=[re.sub("<[^>]+>","",re.search(r'id="soz%d">(.*?)</p>'%i,y)[1]).strip().rstrip(".") for i in (1,2)]
     bs=f'<section class="bs" data-bas="bilinmeyen" data-yol="/yolculuk/bas/"><canvas aria-hidden="true"></canvas><div class="bs-y"><h1>{"The Unknown" if en else "Bilinmeyen"}</h1><p>{soz[0]}. {soz[1]}.</p><button class="oy" type="button">{YINE}<span>{l["yine"]}</span></button></div></section>'
     y,n=re.subn(r'(?:<a class="siteye[^>]*>.*?</a>)+',lambda m:ust_+"\n"+bs,y,count=1,flags=re.S); assert n==1,p

@@ -15,7 +15,7 @@ a{color:inherit}h1,h2,p{margin:0}button,input{font:inherit;color:inherit}button{
 .yu{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;gap:18px;padding:14px clamp(14px,2.6vw,40px);color:var(--m,#fff);transition:color .3s;pointer-events:none}
 .yu>*{pointer-events:auto;position:relative}
 .yu::before{content:"";position:absolute;inset:0 0 -34px;background:linear-gradient(var(--pl,#0000) 38%,var(--pl0,#0000));opacity:0;transition:opacity .3s}.yu[data-c]:not([data-c=""])::before{opacity:1}
-.yu-ad{font-weight:800;font-stretch:78%;font-size:24px;letter-spacing:-.02em;line-height:1;text-decoration:none;padding:7px 0;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}.yu-ad .ev{display:block;width:34px;height:34px;flex:none;margin-top:-4px;filter:drop-shadow(0 1px 1px rgba(20,27,74,.35));transition:transform .3s cubic-bezier(.3,1.6,.5,1)}@media (hover:hover){.yu-ad:hover .ev{transform:rotate(-7deg) scale(1.1)}}
+.yu-ad{font-weight:800;font-stretch:78%;font-size:24px;letter-spacing:-.02em;line-height:1;text-decoration:none;padding:7px 0;min-height:44px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}.yu-ad .ev{display:block;width:34px;height:34px;flex:none;margin-top:-4px;filter:drop-shadow(0 1px 1px rgba(20,27,74,.35));transition:transform .3s cubic-bezier(.3,1.6,.5,1)}@media (hover:hover){.yu-ad:hover .ev{transform:rotate(-7deg) scale(1.1)}}
 .yu nav{display:flex;gap:2px;margin-left:auto}
 .yu nav a{text-decoration:none;font-weight:650;font-size:16.5px;padding:11px 12px;border-radius:99px;white-space:nowrap;transition:background-color .2s}
 .yu nav a[aria-current]{background:var(--mz,rgba(255,255,255,.16))}
