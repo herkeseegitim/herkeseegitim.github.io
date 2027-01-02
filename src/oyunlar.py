@@ -25,6 +25,8 @@ OYUN_GRUP = {
    ("The word stayed", "/en/play/the-word-stayed/", "Find the old thing inside a saying")]),
   ("Get to know AI", "curious", [
    ("Says Who?", "/en/play/says-who/", "Find the source before you believe it")]),
+  ("Think with maths", "surprising", [
+   ("How Many Lanterns?", "/en/play/how-many-lanterns/", "Follow the light, find the rule")]),
   ("Have a laugh", "imaginative", [
    ("2050 Dig", "/en/play/2050-dig/", "See today's things from the future"),
    ("Museum of Later", "/en/play/museum-of-later/", "What you put off ends up in a museum"),

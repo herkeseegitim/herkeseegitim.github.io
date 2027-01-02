@@ -44,6 +44,8 @@ _BK_K = BUNU_VAR and resim(os.path.join(KOK,"oyna","bunu-kim-soyledi","og.png"),
 BUNU_LI = f'<li class="kart" data-sinif="hepsi" data-brans="hepsi"><a href="/oyna/bunu-kim-soyledi/"><img src="{_BK_K}" alt="" loading="lazy" width="960" height="504" style="height:auto"><b>Bunu Kim Söyledi?</b><span>Yapay zekâ oyunu. {OYUN_AMAC["/oyna/bunu-kim-soyledi/"]}</span><span class="etk">Yeni</span></a></li>' if BUNU_VAR else ""
 _TI_K = resim(os.path.join(KOK,"oyna","tek-isik","og.png"), "tek-isik", 960)
 TEK_ISIK_LI = f'<li class="kart" data-sinif="hepsi" data-brans="hepsi"><a href="/oyna/tek-isik/"><img src="{_TI_K}" alt="" loading="lazy" width="960" height="504" style="height:auto"><b>Kaç fener lazım?</b><span>Matematik oyunu. {OYUN_AMAC["/oyna/tek-isik/"]}</span><span class="etk">Yeni</span></a></li>'  # kuralın kendisi hiçbir yerde yazmaz, oyuncu bulur
+_HL_K = resim(os.path.join(KOK,"en","play","how-many-lanterns","og.png"), "how-many-lanterns", 960)
+LANTERN_LI = f'<li class="kart"><a href="/en/play/how-many-lanterns/"><img src="{_HL_K}" alt="" loading="lazy" width="960" height="504" style="height:auto"><b>How Many Lanterns?</b><span>A maths game. {OYUN_AMAC["/en/play/how-many-lanterns/"]}</span><span class="etk">New</span></a></li>'
 # Çekmece, müzenin çıkışındaki kapı (İdiye 31 Ara "müzeye de koy"): /icinde-ne-var/ ve /en/inside/ odaları; koridordaki eşi data/icinde-ne-var/muze-kapi.html cekmece()
 SAYS_VAR = os.path.exists(os.path.join(KOK,"en","play","says-who","index.html"))
 _SW_K = SAYS_VAR and resim(os.path.join(KOK,"en","play","says-who","og.png"), "says-who", 960)
