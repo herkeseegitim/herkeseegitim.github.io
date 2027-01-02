@@ -911,7 +911,7 @@ for b in INV:
 # içerik ?lang=en modunun aynısı (Türkçe sayfanın kopyası, dil baştan İngilizce), og/başlık/açıklama İngilizce, kendi paylaşım görseli (data/icinde-ne-var/en-og-muze*.png, 1200x630).
 # Türkçe sayfa ile hreflang tr/en çifti; Türkçe sayfada ?lang=en (ya da ?dil=en) İngilizce adrese yönlenir (öbür sorgu korunur).
 EN_MUZE = "/en/museum/"
-EN_MUZE_SLUG = {"kaset": "cassette", "telefon": "phone", "ansiklopedi": "encyclopedia", "fare": "ball-mouse", "fotograf-filmi": "photo-film", "video-kaset": "video-tape", "modem": "modem", "gaz-lambasi": "kerosene-lamp", "daktilo": "typewriter"}
+EN_MUZE_SLUG = {"kaset": "cassette", "telefon": "phone", "ansiklopedi": "encyclopedia", "fare": "ball-mouse", "fotograf-filmi": "photo-film", "video-kaset": "video-tape", "modem": "modem", "gaz-lambasi": "kerosene-lamp", "daktilo": "typewriter", "televizyon": "television"}
 EN_INV_SAYFA = {"disket-usb": "icinde-ne-var/en-og-inside.png", "puff": "icinde-ne-var/en-og-inside.png", "semaver-su-isiticisi": "icinde-ne-var/en-og-inside.png"}  # g155 2/2: /en/inside/<slug>/ gerçek İngilizce sayfa
 def en_muze_adres(vs=None): return EN_MUZE + (EN_MUZE_SLUG[vs] + "/" if vs else "")
 # ---- /en/inside/ (g137): İngilizce "What's Inside?" listesi. Kartlar bolumler.json'dan listelenen bölümlerle aynı (tarih kapısı aynı); metinler burada.
@@ -923,7 +923,7 @@ EN_INV = [
    og_baslik="What’s inside a disposable vape? | What’s Inside?", og_aciklama="Take it apart on screen: a disposable e-cigarette, part by part. Not water vapor.")),
  ("semaver-su-isiticisi", dict(ad="Samovar & kettle", soru="How does a kettle switch itself off when the water boils?", kisa="Take a samovar and an electric kettle apart in 3D. Press Boil and watch the disc snap.", etk="Open it and take it apart", dil=True,
    og_baslik="How does a kettle switch itself off when the water boils? | What’s Inside?", og_aciklama="Take a coal samovar and a cordless kettle apart on screen. Press Boil and watch the bimetal disc click.")),
- ("muze", dict(ad="Museum of Lost Tools", soru="A cassette, a rotary phone, a ball mouse: open each one up.", kisa="Display cases: cassette, rotary phone, encyclopedia, ball mouse, photo film, video tape, dial-up modem, kerosene lamp, typewriter. Open each one up and compare it with today.", etk="Enter the museum", dil=True,
+ ("muze", dict(ad="Museum of Lost Tools", soru="A cassette, a rotary phone, a ball mouse: open each one up.", kisa="Display cases: cassette, rotary phone, encyclopedia, ball mouse, photo film, video tape, dial-up modem, kerosene lamp, typewriter, television. Open each one up and compare it with today.", etk="Enter the museum", dil=True,
    og_baslik="Why is there a pencil next to this cassette? | Museum of Lost Tools", og_aciklama="Open up the cassette, wind the tape with a pencil, and compare old with new.")),
 ]
 # g150: /en/inside/ kartlarında Türkçe yazılı kapak görünmez (kural g148); İngilizce ya da yazısız 1200x675 görseller. Müze vitrin kartları sonra buraya eklenir.
@@ -939,6 +939,7 @@ EN_INV_MUZE_VITRIN = [
  ("modem", "Dial-up modem", "Why did no one at home pick up the phone while you were going online?", "icinde-ne-var/en-vitrin-modem.png"),  # g171
  ("gaz-lambasi", "Kerosene lamp", "Why did oil lamp glass turn black?", "icinde-ne-var/en-vitrin-gaz-lambasi.png"),  # g180
  ("daktilo", "Typewriter", "How long would one wrong letter cost you?", "icinde-ne-var/en-vitrin-daktilo.png"),  # vitrin 09
+ ("televizyon", "Television", "Who climbed on your roof to fix the picture?", "icinde-ne-var/en-vitrin-televizyon.png"),  # vitrin 10
 ]
 _EN_INV_OG = "/img/paylas-vapur-fener-en.png"  # mevcut İngilizce paylaşım görseli; yeni görsel yok
 _en_in_li = ""; _en_in_ld = []; _en_in_kapi = ""
@@ -1160,6 +1161,8 @@ _EN_MUZE_BILGI = {  # adres: (İngilizce başlık, og başlığı, açıklama, p
     "Kerosene lamp display case: the wick knob turns, the flame grows and the glass goes black, then a smart lamp on the same table.", "icinde-ne-var/en-og-muze-kerosene-lamp.png", "Kerosene lamp"),  # g180
   "daktilo": ("How long would one wrong letter cost you? | Museum of Lost Tools · Typewriter", "How long would one wrong letter cost you? · Museum of Lost Tools",
     "Typewriter display case: fix one wrong letter with your own hands, see how long it took, then do it on a keyboard at the same table.", "icinde-ne-var/en-og-muze-typewriter.png", "Typewriter"),  # vitrin 09
+  "televizyon": ("Who climbed on your roof to fix the picture? | Museum of Lost Tools · Television", "Who climbed on your roof to fix the picture? · Museum of Lost Tools",
+    "Television display case: turn the antenna on the roof until the snow clears and catch the penalty, then switch on a thin screen in the same room.", "icinde-ne-var/en-og-muze-television.png", "Television"),  # vitrin 10
 }
 _EN_MUZE_YON = ('try{var s=location.search;if(/[?&](lang|dil)=en(&|$)/.test(s)){var r=s.replace(/[?&](lang|dil)=en(?=&|$)/g,"").replace(/^&/,"?");'
   'location.replace("{Y}"+(r&&r!=="?"?r:"")+location.hash)}}catch(e){}'
